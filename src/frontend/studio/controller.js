@@ -18,7 +18,7 @@ import { Notification } from '../../../lib/ui_components/common/index.js';
 import { ModalPanel } from '../../../lib/ui_components/layout/Panel/ModalPanel.js';
 import { DynamicPageRenderer } from '../../../lib/page-generator/index.js';
 import {
-    parseDocument, serializeDocument, getDiagram, createEmptyDocument, createIndex, touchModified, cloneJson, FORMAT,
+    parseDocument, serializeDocument, getDiagram, createEmptyDocument, createIndex, touchModified, cloneJson, FORMAT, upgradeDocument,
 } from '../uml/model/document.js';
 import { validateDocument } from '../uml/model/validate.js';
 import {
@@ -27,7 +27,7 @@ import {
     addLayer, removeLayer, updateLayer, moveLayer, layerItems, layerOf, isLayerBlocked,
 } from '../uml/model/edit.js';
 import { findText, replaceText, snippet } from '../uml/model/find.js';
-import { validateShape, validateStencil, createStencil, mergeShapes, shapeIdFor, STENCIL_FORMAT } from '../uml/model/stencil.js';
+import { validateShape, validateStencil, createStencil, mergeShapes, shapeIdFor, isStencilFormat } from '../uml/model/stencil.js';
 import { captureShape } from '../uml/render/capture.js';
 import { importDiagramText } from '../uml/import/index.js';
 import { autoLayout, canAutoLayout } from '../uml/layout/auto-layout.js';
@@ -59,10 +59,10 @@ const SAMPLES = [
 const LANGUAGES = [{ value: 'zh-TW', label: '繁體中文' }, { value: 'en', label: 'English' }];
 const AUTOSAVE_DELAY_MS = 400;
 const TOOL_SELECT = 'select';
-const EXPORT_KEY = 'umlmaker.export';
-const CODE_KEY = 'umlmaker.code';
-const CLIPBOARD_KEY = 'umlmaker.clipboard';
-const SHAPES_KEY = 'umlmaker.shapes';
+const EXPORT_KEY = 'uml4agent.export';
+const CODE_KEY = 'uml4agent.code';
+const CLIPBOARD_KEY = 'uml4agent.clipboard';
+const SHAPES_KEY = 'uml4agent.shapes';
 // the Arrange menu: what it offers, in order (the labels are umlStudio.arrange.<value>)
 const ARRANGE_ACTIONS = [
     'left', 'center', 'right', 'top', 'middle', 'bottom', 'horizontal', 'vertical',
@@ -228,6 +228,7 @@ export function createStudioController({
 
     /** Replace the working document (open / new / import). Resets undo and selection. */
     function openDocument(nextDoc, { stored = null, markDirty = false, quiet = false } = {}) {
+        upgradeDocument(nextDoc);          // a document of the product's former name
         const { valid, issues } = validate(nextDoc);
         if (!valid && !quiet) {
             const errors = issues.filter((i) => i.severity === 'error');
@@ -643,7 +644,7 @@ export function createStudioController({
     function destroyForm() {
         formToken += 1;
         if (form?.page) {
-            try { form.page.destroy?.(); } catch (error) { console.error('[UMLMaker] form destroy failed:', error); }
+            try { form.page.destroy?.(); } catch (error) { console.error('[Uml4Agent] form destroy failed:', error); }
         }
         form = null;
         const host = renderer?.getHost('props-form');
@@ -651,7 +652,7 @@ export function createStudioController({
     }
 
     function refreshProps() {
-        return buildProps().catch((error) => console.error('[UMLMaker] property form failed:', error));
+        return buildProps().catch((error) => console.error('[Uml4Agent] property form failed:', error));
     }
 
     async function buildProps() {
@@ -1161,7 +1162,7 @@ export function createStudioController({
                     shapes = [parsed];
                 } else {
                     const { valid, issues } = validateStencil(parsed, { schema });
-                    if (parsed.format !== STENCIL_FORMAT) return fail(t('shapes.notStencil'));
+                    if (!isStencilFormat(parsed.format)) return fail(t('shapes.notStencil'));
                     if (!valid) return fail(t('shapes.invalid', { message: `${issues[0].path} ${issues[0].message}` }));
                     shapes = parsed.shapes;
                 }
@@ -1172,7 +1173,7 @@ export function createStudioController({
             },
             'lib.export': () => {
                 const text = `${JSON.stringify(createStencil(doc?.meta?.name ? `${doc.meta.name} shapes` : 'Shapes', shapeLibrary), null, 2)}\n`;
-                downloadBlob(new Blob([text], { type: 'application/json' }), 'umlmaker-shapes.stencil.json');
+                downloadBlob(new Blob([text], { type: 'application/json' }), 'uml4agent-shapes.stencil.json');
                 tool.setState('lib.status', t('shapes.exported', { count: shapeLibrary.length }));
                 return text;
             },
@@ -1317,7 +1318,7 @@ export function createStudioController({
         try {
             openDocument(parseDocument(await fetchText(`./samples/${entry}.uml.json`)));
         } catch (error) {
-            console.error('[UMLMaker] load sample failed:', error);
+            console.error('[Uml4Agent] load sample failed:', error);
             notify.error(t('msg.loadFailed', { message: error.message }));
         }
     }
@@ -1860,7 +1861,8 @@ export function createStudioController({
             probeBackend().then((online) => { if (online) refreshDocs(); });
 
             const saved = local.readAutosave();
-            if (saved?.content && saved.content.format === FORMAT) {
+            // (what was being worked on before the rename is restored as well: upgradeDocument reads the former format id)
+            if (saved?.content && upgradeDocument(saved.content).format === FORMAT) {
                 openDocument(saved.content, { stored: saved.record || null, markDirty: !!saved.dirty, quiet: true });
                 if (saved.diagramId && getDiagram(doc, saved.diagramId)) switchDiagram(saved.diagramId);
                 if (saved.dirty) notify.info(t('docs.restored'));

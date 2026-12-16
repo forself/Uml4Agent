@@ -1004,7 +1004,9 @@ export function orphanIds(doc) {
 
 /* ───────────────────────── clipboard ───────────────────────── */
 
-export const CLIPBOARD_FORMAT = 'umlmaker-clipboard';
+export const CLIPBOARD_FORMAT = 'uml4agent-clipboard';
+/** What was copied under the product's former name can still be pasted. */
+export const LEGACY_CLIPBOARD_FORMATS = Object.freeze(['umlmaker-clipboard']);
 
 /**
  * What a copy takes along: the chosen nodes with everything nested in them, and every relation of the diagram that
@@ -1049,7 +1051,7 @@ export function copyItems(doc, diagramId, ids) {
  *          not nested in another pasted node (the caller decides which container they land in)
  */
 export function pasteItems(doc, diagramId, clip, { rules = null, dx = 0, dy = 0 } = {}) {
-    if (!clip || clip.format !== CLIPBOARD_FORMAT || !Array.isArray(clip.elements)) throw new EditError('clipboard', 'there is nothing to paste');
+    if (!clip || !(clip.format === CLIPBOARD_FORMAT || LEGACY_CLIPBOARD_FORMATS.includes(clip.format)) || !Array.isArray(clip.elements)) throw new EditError('clipboard', 'there is nothing to paste');
     const diagram = requireDiagram(doc, diagramId);
     const rule = rules?.diagrams?.[diagram.type];
     const fits = (el) => !rule || (rule.elements.includes(el.kind) && placementOf(rules, diagram.type, el.kind) === 'node');

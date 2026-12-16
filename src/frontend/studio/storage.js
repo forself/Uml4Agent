@@ -6,7 +6,7 @@
  *   save({ id?, name, content, version? }) → the stored record (id assigned on first save)
  *   remove(id)
  *
- * LocalStorageAdapter keeps documents in this browser; ApiStorageAdapter talks to the UMLMaker backend
+ * LocalStorageAdapter keeps documents in this browser; ApiStorageAdapter talks to the Uml4Agent backend
  * (.NET + SQLite, same origin). A stale `version` makes save() throw StorageConflictError (HTTP 409 on the API).
  * No DOM here: both adapters take their dependencies (storage / fetch) by injection, so they run under node --test.
  */
@@ -26,9 +26,9 @@ export class StorageError extends Error {
     }
 }
 
-const INDEX_KEY = 'umlmaker.index';
-const DOC_PREFIX = 'umlmaker.doc.';
-const AUTOSAVE_KEY = 'umlmaker.autosave';
+const INDEX_KEY = 'uml4agent.index';
+const DOC_PREFIX = 'uml4agent.doc.';
+const AUTOSAVE_KEY = 'uml4agent.autosave';
 
 function summary(record) {
     return { id: record.id, name: record.name, version: record.version, updatedAt: record.updatedAt };

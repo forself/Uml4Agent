@@ -1,5 +1,7 @@
 # UML 2.0 記法檢核表（NOTATION）
 
+[English](NOTATION.en.md) | 繁體中文
+
 依據：OMG UML 2.0 Superstructure Specification, formal/05-07-04（Notation 小節與 Annex A: Diagrams）。
 機器可讀版本：`src/frontend/uml/notation/uml2-notation.json`；各圖允許的元素與關係：`src/frontend/uml/model/diagram-rules.json`。
 

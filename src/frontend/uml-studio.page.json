@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "UmlStudioPage",
   "type": "tool",
-  "description": "UMLMaker Studio — UML 2.0 diagram editor. Every control on this page is declared here and wired to a trusted command id of studio/controller.js; strings are i18n keys resolved by studio/locale.js before rendering. Side tabs: properties, outline, layers, find and replace, JSON, code, issues, documents; the palette on the left lists the element and relation kinds of the diagram type and the shapes of the shape library.",
+  "description": "Uml4Agent Studio — UML 2.0 diagram editor. Every control on this page is declared here and wired to a trusted command id of studio/controller.js; strings are i18n keys resolved by studio/locale.js before rendering. Side tabs: properties, outline, layers, find and replace, JSON, code, issues, documents; the palette on the left lists the element and relation kinds of the diagram type and the shapes of the shape library.",
   "root": {
     "type": "group",
     "id": "shell",

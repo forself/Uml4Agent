@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UMLMaker 使用指南</title>
+  <title>Uml4Agent 使用指南</title>
 <style>
 :root { color-scheme: light dark; --bg:#f6f8fb; --card:#fff; --text:#172033; --muted:#526078; --line:#d9e0ea; --accent:#1769e0; --code:#eef2f7; }
 @media (prefers-color-scheme:dark) { :root { --bg:#10141c; --card:#171d28; --text:#edf2fa; --muted:#abb7ca; --line:#303a4b; --accent:#72a8ff; --code:#202838; } }
@@ -20,9 +20,10 @@ img { max-width:100%; height:auto; } blockquote { margin-left:0; padding-left:1r
 </head>
 <body>
 <main>
-<h1 id="umlmaker-使用指南">UMLMaker 使用指南</h1>
-<p>UMLMaker 是一個遵守 UML 2.0 記法的繪圖工具。<strong>圖是從 JSON 畫出來的，存檔也是 JSON</strong>——畫面上看到的每個形狀都對應文件（<code>*.uml.json</code>）裡的一個元素或關係，沒有任何「只存在畫面上」的東西。</p>
-<ul><li>啟動：<code>npm run dev</code>（純前端，<code>http://127.0.0.1:8123</code>）或 <code>npm run backend:run</code>（前端 + SQLite 後端，<code>http://127.0.0.1:5080</code>）</li><li>支援 13 種 UML 2.0 圖：類別、物件、套件、元件、複合結構、部署、使用案例、活動、狀態機、循序、通訊、互動總覽、時序</li><li>記法對照表：<a href="NOTATION.html">NOTATION.md</a>；架構與 JSON 格式：<a href="PLAN.html">PLAN.md</a></li></ul>
+<h1 id="uml4agent-使用指南">Uml4Agent 使用指南</h1>
+<p><a href="GUIDE.en.html">English</a> | 繁體中文</p>
+<p>Uml4Agent 是一個以 UML 2.0 為核心的繪圖工具（建置在 Bricks4Agent 上）。<strong>圖是從 JSON 畫出來的，存檔也是 JSON</strong>——畫面上看到的每個形狀都對應文件（<code>*.uml.json</code>）裡的一個元素或關係，沒有任何「只存在畫面上」的東西。</p>
+<ul><li>啟動：<code>npm run dev</code>（純前端，<code>http://127.0.0.1:8123</code>）或 <code>npm run backend:run</code>（前端 + SQLite 後端，<code>http://127.0.0.1:5080</code>）</li><li>支援 13 種 UML 2.0 圖：類別、物件、套件、元件、複合結構、部署、使用案例、活動、狀態機、循序、通訊、互動總覽、時序</li><li>UML 以外的圖：ER 圖（鳥爪記號與 Chen 記法）、階層圖、組織圖、邏輯電路圖、甘特圖、流程圖、方塊圖、心智圖、時間軸、看板、網路圖（第 13 到 15 節）</li><li>記法對照表：<a href="NOTATION.html">NOTATION.md</a>；架構與 JSON 格式：<a href="PLAN.html">PLAN.md</a></li></ul>
 <h2 id="1-畫面">1. 畫面</h2>
 <table><thead><tr><th>區域</th><th>內容</th></tr></thead><tbody><tr><td>第一列工具列</td><td>文件名稱（● = 有未儲存的變更）、新文件、開啟檔案、匯入 PlantUML／Mermaid 圖檔（見第 10 節）、儲存、存成檔案、範例文件、切換圖、新增圖、刪除圖、語言</td></tr><tr><td>第二列工具列</td><td>復原／重做／刪除、複製／貼上、排列（對齊、等距分佈、上下層順序、群組、連接線的反轉與重設）、自動排版、符合視窗、縮放、格線／貼齊／圖框／深色、匯出（JSON、PNG、複製圖片、PDF、ZIP）、匯出選項、狀態列</td></tr><tr><td>左側工具盤</td><td>這種圖<strong>可以放</strong>的元素與關係（由 <code>diagram-rules.json</code> 決定，換一種圖內容就不同），以及<strong>自訂圖形</strong>與「圖形庫…」（見第 9 節）</td></tr><tr><td>中間畫布</td><td>圖本身（Canvas）</td></tr><tr><td>右側分頁</td><td><strong>屬性</strong>（選取項目的表單）、<strong>大綱</strong>（圖／元素／關係樹）、<strong>圖層</strong>、<strong>尋找</strong>（尋找與取代）、<strong>JSON</strong>（可直接編輯的文件）、<strong>程式碼</strong>（與 Java／C#／TypeScript／JavaScript 互轉，見第 8 節）、<strong>問題</strong>（驗證結果）、<strong>文件</strong>（已儲存的文件）</td></tr></tbody></table>
 <h2 id="2-畫布操作">2. 畫布操作</h2>
@@ -83,7 +84,7 @@ img { max-width:100%; height:auto; } blockquote { margin-left:0; padding-left:1r
 <ul><li><strong>JSON</strong>：顯示整份文件。可以直接修改後按「套用 JSON」；語法錯誤或不符合 schema／圖規則的內容會被拒絕並說明原因。</li><li><strong>問題</strong>：即時驗證結果（結構 = JSON Schema，語意 = 參照是否存在、這種圖能不能放這種元素…）。點一筆會跳到對應的項目。分頁標籤上的數字是問題總數。</li></ul>
 <p>任何編輯（畫布、表單、JSON）若會讓文件比原本多出驗證錯誤，就不會套用。</p>
 <h2 id="6-儲存與開啟">6. 儲存與開啟</h2>
-<ul><li><strong>儲存</strong>把文件存到「文件」分頁選定的位置：<ul><li><strong>這個瀏覽器</strong>（localStorage）——純前端就能用；</li><li><strong>後端資料庫（SQLite）</strong>——以 <code>npm run backend:run</code> 啟動時可選。存檔帶版本號，若文件已在別處被改過會拒絕覆寫並提示。</li></ul></li><li>「另存新檔」建立新的一筆；點清單中的文件即開啟；「刪除所選」會先確認。</li><li>每次變更都會自動備份到瀏覽器；重新整理或不小心關掉分頁後，會還原上次未儲存的工作。</li><li>「開啟檔案」讀入 <code>.uml.json</code> 檔；「新文件」建立一份空白的類別圖。有未儲存的變更時會先詢問。</li><li><strong>存成檔案</strong>把文件寫成電腦上的 <code>.uml.json</code> 檔。第一次會問要存在哪裡，之後再按就直接寫回同一個檔案（Edge／Chrome 的 File System Access API）；不支援的瀏覽器改成下載。開啟另一份文件後會重新詢問。</li></ul>
+<ul><li><strong>儲存</strong>把文件存到「文件」分頁選定的位置：<ul><li><strong>這個瀏覽器</strong>（localStorage）——純前端就能用；</li><li><strong>後端資料庫（SQLite）</strong>——以 <code>npm run backend:run</code> 啟動時可選。存檔帶版本號，若文件已在別處被改過會拒絕覆寫並提示。</li></ul></li><li>「另存新檔」建立新的一筆；點清單中的文件即開啟；「刪除所選」會先確認。</li><li>每次變更都會自動備份到瀏覽器；重新整理或不小心關掉分頁後，會還原上次未儲存的工作。</li><li>「開啟檔案」讀入 <code>.uml.json</code> 檔；「新文件」建立一份空白的類別圖。有未儲存的變更時會先詢問。</li><li><strong>更名前的檔案</strong>：本工具原名 UMLMaker。舊的 <code>.uml.json</code>（<code>format</code> 是 <code>umlmaker</code>）、舊的圖形庫檔、瀏覽器裡原有的設定與文件都照常讀取；再次儲存時寫成現在的格式代號 <code>uml4agent</code>。</li><li><strong>存成檔案</strong>把文件寫成電腦上的 <code>.uml.json</code> 檔。第一次會問要存在哪裡，之後再按就直接寫回同一個檔案（Edge／Chrome 的 File System Access API）；不支援的瀏覽器改成下載。開啟另一份文件後會重新詢問。</li></ul>
 <h2 id="7-匯出">7. 匯出</h2>
 <table><thead><tr><th>格式</th><th>內容</th></tr></thead><tbody><tr><td>JSON</td><td>文件本身（<code>名稱.uml.json</code>），可再開啟、可放進版控</td></tr><tr><td>PNG</td><td>目前這張圖，2 倍解析度，不含選取框與格線</td></tr><tr><td>複製圖片</td><td>同一張 PNG 放進剪貼簿，可直接貼到簡報或文件</td></tr><tr><td>PDF</td><td>開啟瀏覽器列印對話框（選「另存為 PDF」），A4 單頁，方向依圖的長寬自動決定</td></tr><tr><td>ZIP</td><td>文件 JSON + 每張圖各一張 PNG</td></tr></tbody></table>
 <p>圖片一律由 JSON 重新渲染，所以匯出的圖與畫面完全一致。SVG 不提供（腳手架政策：視覺一律 Canvas）。</p>
@@ -109,7 +110,7 @@ img { max-width:100%; height:auto; } blockquote { margin-left:0; padding-left:1r
 <ul><li>左側工具盤最下面的「自訂圖形」列出圖形庫裡的圖形，點一個再點畫布就放上去。放上去的是種類為 <code>shape</code> 的元素，可以改名（雙擊）、改填色與線條顏色、調整大小，也可以複製、群組、分圖層。</li><li><strong>一般連接線</strong>（工具盤「關係」裡的「一般連接線」）把自訂圖形接到任何圖形。它的線條樣式（實線、虛線、點線）、兩端的箭頭與走法都在屬性表單裡選。</li><li>一般連接線<strong>至少要有一端是自訂圖形</strong>；兩個 UML 元素之間仍然只能用 UML 的關係。這是刻意的：自訂圖形是附註性質的圖案，不會讓 UML 的部分變得不合規範。循序圖與時序圖沒有一般連接線。</li><li>自訂圖形不參與程式碼轉換。</li></ul>
 <h3 id="圖形庫">圖形庫</h3>
 <p>工具盤的「圖形庫…」打開圖形庫：左邊是圖形清單，右邊是選取圖形的預覽（由畫圖的同一個元件畫出來）與它的 JSON 定義。</p>
-<table><thead><tr><th>按鈕</th><th>作用</th></tr></thead><tbody><tr><td>由選取項目建立</td><td>把畫布上選取的圖形（含它們之間的連接線）做成一個新圖形。先選好再開圖形庫</td></tr><tr><td>新增空白圖形</td><td>加一個圓角方塊當起點，再改它的定義</td></tr><tr><td>套用定義</td><td>把右邊編輯過的 JSON 存回圖形庫。定義裡的 <code>id</code> 和既有圖形相同就取代它，不同就是另一個新圖形</td></tr><tr><td>刪除圖形</td><td>從圖形庫移除（已經放在文件裡的不受影響）</td></tr><tr><td>匯入圖形庫檔案</td><td>讀入 <code>*.stencil.json</code>（或單一圖形的定義）。同 <code>id</code> 的取代，其他的新增</td></tr><tr><td>匯出圖形庫</td><td>下載 <code>umlmaker-shapes.stencil.json</code>，可以交給別人或放進版本控制</td></tr><tr><td>還原內建圖形</td><td>回到內建的那一組圖形</td></tr></tbody></table>
+<table><thead><tr><th>按鈕</th><th>作用</th></tr></thead><tbody><tr><td>由選取項目建立</td><td>把畫布上選取的圖形（含它們之間的連接線）做成一個新圖形。先選好再開圖形庫</td></tr><tr><td>新增空白圖形</td><td>加一個圓角方塊當起點，再改它的定義</td></tr><tr><td>套用定義</td><td>把右邊編輯過的 JSON 存回圖形庫。定義裡的 <code>id</code> 和既有圖形相同就取代它，不同就是另一個新圖形</td></tr><tr><td>刪除圖形</td><td>從圖形庫移除（已經放在文件裡的不受影響）</td></tr><tr><td>匯入圖形庫檔案</td><td>讀入 <code>*.stencil.json</code>（或單一圖形的定義）。同 <code>id</code> 的取代，其他的新增</td></tr><tr><td>匯出圖形庫</td><td>下載 <code>uml4agent-shapes.stencil.json</code>，可以交給別人或放進版本控制</td></tr><tr><td>還原內建圖形</td><td>回到內建的那一組圖形</td></tr></tbody></table>
 <ul><li>圖形庫存在這個瀏覽器（各份文件共用）；內建的圖形來自 <code>src/frontend/stencils/basic.stencil.json</code>。</li><li>文件保存的是<strong>放上去當時</strong>的定義。之後在圖形庫修改同一個圖形，不會改到已經畫好的圖；再放一次時，文件裡會多一份新的定義（<code>id</code> 後面加 <code>_2</code>），兩者並存。</li><li>「由選取項目建立」不是截圖：它把選取範圍單獨排版一次，把畫布實際使用的繪圖指令平移到 0,0 後存成定義，所以放大不會糊。</li><li>定義不合格（缺欄位、未知的步驟、不是合法的顏色…）會被拒絕並指出哪一個步驟有問題。</li></ul>
 <h3 id="定義的寫法">定義的寫法</h3>
 <pre><code class="language-json">{
@@ -125,7 +126,7 @@ img { max-width:100%; height:auto; } blockquote { margin-left:0; padding-left:1r
 <p>每個步驟都可以有 <code>stroke</code>（線條顏色，預設 <code>@stroke</code>）、<code>fill</code>（填色，預設不填）、<code>lineWidth</code>、<code>dash</code>；<code>text</code> 用 <code>color</code>。顏色可以是：</p>
 <ul><li><code>@stroke</code>、<code>@fill</code>、<code>@text</code>：用<strong>這個節點</strong>的線條、填色、文字顏色——圖形會跟著主題與節點自己的樣式走，建議優先使用；</li><li>主題色票，例如 <code>--cl-primary-light</code>；</li><li>十六進位色碼，例如 <code>#336699</code>；</li><li><code>none</code>。</li></ul>
 <p>圖形庫檔案（模具）的格式：</p>
-<pre><code class="language-json">{ &quot;format&quot;: &quot;umlmaker-stencil&quot;, &quot;formatVersion&quot;: 1, &quot;name&quot;: &quot;My shapes&quot;, &quot;shapes&quot;: [ { &quot;id&quot;: &quot;…&quot;, &quot;w&quot;: 100, &quot;h&quot;: 60, &quot;ops&quot;: [ … ] } ] }
+<pre><code class="language-json">{ &quot;format&quot;: &quot;uml4agent-stencil&quot;, &quot;formatVersion&quot;: 1, &quot;name&quot;: &quot;My shapes&quot;, &quot;shapes&quot;: [ { &quot;id&quot;: &quot;…&quot;, &quot;w&quot;: 100, &quot;h&quot;: 60, &quot;ops&quot;: [ … ] } ] }
 </code></pre>
 <p>範例「部署圖（圖層、群組、曲線、跳線、自訂圖形）」把這一節和第 2 節的群組、圖層、曲線、跳線放在同一張圖上。</p>
 <h2 id="10-匯入-plantuml-與-mermaid">10. 匯入 PlantUML 與 Mermaid</h2>
@@ -133,7 +134,7 @@ img { max-width:100%; height:auto; } blockquote { margin-left:0; padding-left:1r
 <table><thead><tr><th>檔案</th><th>讀什麼</th></tr></thead><tbody><tr><td>PlantUML：<code>.puml</code> <code>.plantuml</code> <code>.pu</code> <code>.iuml</code> <code>.wsd</code></td><td>檔案裡每一段 <code>@startuml … @enduml</code></td></tr><tr><td>Mermaid：<code>.mmd</code> <code>.mermaid</code></td><td>整個檔案是一張圖</td></tr><tr><td>Markdown：<code>.md</code> <code>.markdown</code></td><td>裡面的 <code> </code>`<code>mermaid </code> 與 <code> </code>`<code>plantuml </code> 區塊</td></tr></tbody></table>
 <table><thead><tr><th>來源</th><th>變成</th></tr></thead><tbody><tr><td>PlantUML 循序圖、Mermaid <code>sequenceDiagram</code></td><td>循序圖：生命線、同步／非同步／回覆／建立／刪除／遺失／尋獲訊息、<code>alt</code> <code>opt</code> <code>loop</code> <code>par</code> 等片段與各運算元、<code>ref</code></td></tr><tr><td>PlantUML 類別圖、Mermaid <code>classDiagram</code></td><td>類別圖：類別、介面、列舉、套件、成員、一般化、實現、關聯（含角色、多重性、聚合／組合、可導覽性）、相依、便條</td></tr><tr><td>Mermaid <code>erDiagram</code>；PlantUML 用 <code>entity</code> 與 <code>||--o{</code> 這類端點寫的圖</td><td>ER 圖：實體與屬性（含主鍵、外鍵、唯一鍵）、兩端帶數量的關係、非識別關係（虛線）。見第 13 節</td></tr><tr><td>PlantUML 狀態圖、Mermaid <code>stateDiagram</code></td><td>狀態機圖：狀態、複合狀態與區域、初始／終止／選擇、轉移的觸發／條件／動作</td></tr><tr><td>PlantUML 活動圖</td><td>活動圖：動作、決策、合併、分岔／會合、分割區、控制流</td></tr><tr><td>Mermaid <code>flowchart</code>／<code>graph</code></td><td>流程圖：每個節點依括號成為對應種類的步驟（處理、判斷、開始／結束、資料、資料庫、子流程…），子圖是群組框，線的文字、虛線、箭頭都保留。見第 15 節</td></tr><tr><td>Mermaid <code>mindmap</code>、PlantUML <code>@startmindmap</code></td><td>心智圖：縮排（PlantUML 是 <code>*</code> 的個數）決定誰在誰底下</td></tr><tr><td>PlantUML <code>@startwbs</code></td><td>階層圖：寫法同上</td></tr><tr><td>Mermaid <code>timeline</code></td><td>時間軸：每個時期一欄，底下是它的事件（<code>section</code> 不保留）</td></tr><tr><td>Mermaid <code>kanban</code></td><td>看板：欄與卡片，卡片的負責人（<code>assigned</code>）、工單（<code>ticket</code>）、優先度（<code>priority</code>）</td></tr><tr><td>PlantUML 使用案例圖、元件圖、部署圖、物件圖</td><td>對應的 UML 圖</td></tr><tr><td>SQL：<code>.sql</code> <code>.ddl</code>（<code>CREATE TABLE</code>、<code>ALTER TABLE … ADD</code>）</td><td>每個檔案一張新的 ER 圖：資料表是實體，外鍵是關係。見第 13 節</td></tr><tr><td>PlantUML 的 C4 巨集（<code>Person</code>、<code>System</code>、<code>Container</code>、<code>Component</code>、<code>Rel</code>、<code>…_Boundary</code>）</td><td>元件圖：人物與資料庫用自訂圖形，系統／容器是帶構造型的元件，邊界是套件</td></tr></tbody></table>
 <p>需要知道的事：</p>
-<ul><li><strong>位置不會匯入</strong>（這兩種格式本來就沒有座標）：循序圖由語意排版，其他圖用自動排版；直線會穿過別的圖形的連接線自動改成「自動繞線」。</li><li>PlantUML 檔案不會寫明自己是哪一種圖，系統從內容判斷；判斷不出來的會列在結果裡。</li><li>決策菱形在 UML 不顯示名稱，所以 PlantUML 活動圖菱形裡的問題會放進分支的守衛條件（例如 <code>[In stock? yes]</code>），同時保留為決策節點的名稱。</li><li>Mermaid 的 <code>flowchart</code> 匯入成流程圖（不是活動圖）；節點如果在子圖裡被提到，就屬於那個子圖。</li><li>資料庫、雲、佇列、資料夾、人物等 UML 沒有的圖形，用圖形庫的自訂圖形畫（見第 9 節）；圖形庫裡沒有時，改成帶構造型的 UML 元素。</li><li>循序圖的便條放在圖的右側，不會留在原本的訊息旁邊。</li><li>樣式（<code>skinparam</code>、顏色、<code>classDef</code>、<code>style</code>）一律略過。</li><li>還沒有對應圖種的（甘特圖、圓餅圖、Git 圖、使用者旅程…）不匯入，結果裡會說明。</li><li>每種圖只能放規則允許的元素與關係；放不進去的會列出來，不會硬塞。</li></ul>
+<ul><li><strong>位置不會匯入</strong>（這兩種格式本來就沒有座標）：循序圖由語意排版，其他圖用自動排版；直線會穿過別的圖形的連接線自動改成「自動繞線」。</li><li>PlantUML 檔案不會寫明自己是哪一種圖，系統從內容判斷；判斷不出來的會列在結果裡。</li><li>決策菱形在 UML 不顯示名稱，所以 PlantUML 活動圖菱形裡的問題會放進分支的守衛條件（例如 <code>[In stock? yes]</code>），同時保留為決策節點的名稱。</li><li>Mermaid 的 <code>flowchart</code> 匯入成流程圖（不是活動圖）；節點如果在子圖裡被提到，就屬於那個子圖。</li><li>資料庫、雲、佇列、資料夾、人物等 UML 沒有的圖形，用圖形庫的自訂圖形畫（見第 9 節）；圖形庫裡沒有時，改成帶構造型的 UML 元素。</li><li>循序圖的便條放在圖的右側，不會留在原本的訊息旁邊。</li><li>樣式（<code>skinparam</code>、顏色、<code>classDef</code>、<code>style</code>）一律略過。</li><li>目前還不能匯入的（甘特圖、圓餅圖、Git 圖、使用者旅程…）會略過，結果裡會說明。</li><li>每種圖只能放規則允許的元素與關係；放不進去的會列出來，不會硬塞。</li></ul>
 <h3 id="大量測試">大量測試</h3>
 <p>不用開瀏覽器就能把整個資料夾跑一遍：每張圖都經過匯入、驗證（結構與圖規則）、排版與繪製計畫，最後印出統計。</p>
 <pre><code>npm run import:corpus -- &lt;檔案或資料夾&gt; [更多…] [--out &lt;資料夾&gt;] [--report &lt;報告.json&gt;] [--quiet]
@@ -155,9 +156,9 @@ new UmlDiagram({
 </code></pre>
 <p>在 JSON 頁面定義（ToolPageDefinition）裡則是 <code>{ &quot;type&quot;: &quot;component&quot;, &quot;component&quot;: &quot;UmlDiagram&quot;, &quot;options&quot;: { … } }</code>，先以 <code>ComponentFactory.register('UmlDiagram', UmlDiagram)</code> 註冊。</p>
 <h2 id="13-圖的種類-uml-以外的家族與-er-圖">13. 圖的種類：UML 以外的家族與 ER 圖</h2>
-<p>UMLMaker 以 UML 2.0 為核心，另外收錄其他有明確記法規範的圖。圖種用兩種方式分類：</p>
-<ul><li><strong>標準家族</strong>：UML、ER 模型。家族有標記（UML、ER），表示這種圖依該標準的規則驗證、依該標準的圖例繪製。</li><li><strong>功能分類</strong>：結構與資料、架構與部署、流程與狀態、互動、需求、組織與階層、規劃與時程、電路與邏輯。</li></ul>
-<p>不是每種圖都屬於某個標準家族：階層圖、組織圖、甘特圖、邏輯電路圖沒有家族，只列在功能分類底下，也沒有標記（見第 14 節）。</p>
+<p>Uml4Agent 以 UML 2.0 為核心，另外收錄其他有明確記法規範的圖。圖種用兩種方式分類：</p>
+<ul><li><strong>標準家族</strong>：UML、ER 模型。家族有標記（UML、ER），表示這種圖依該標準的規則驗證、依該標準的圖例繪製。</li><li><strong>功能分類</strong>：結構與資料、架構與部署、流程與狀態、互動、需求、組織與階層、規劃與時程、電路與邏輯、一般與方塊、構想與整理。</li></ul>
+<p>不是每種圖都屬於某個標準家族：階層圖、組織圖、甘特圖、邏輯電路圖（第 14 節），以及流程圖、方塊圖、心智圖、時間軸、看板、網路圖（第 15 節）沒有家族，只列在功能分類底下，也沒有標記。</p>
 <p>工具列的「新增圖…」選單先列各家族（<code>UML › 類別圖</code>、<code>ER 模型 › ER 圖（鳥爪記號）</code>、<code>ER 模型 › ER 圖（Chen 記法）</code>），再列各功能分類（<code>結構與資料 › 類別圖 · UML</code>、<code>結構與資料 › ER 圖（鳥爪記號） · ER</code>）。同一種圖從哪一邊選都一樣，後面的標記告訴你它屬於哪個家族。</p>
 <p>標記也出現在：</p>
 <ul><li>圖的清單：<code>Lending · ER 圖（鳥爪記號） · ER</code>。</li><li>工具盤：每個項目名稱後面的小字。便條與便條錨線是每個家族都有的，跟著所在的圖；自訂圖形與一般連接線不屬於任何家族，沒有標記。</li><li>狀態列：一張圖裡放了家族以外的項目（自訂圖形、一般連接線）時，顯示「含 N 個非 UML 項目」。圖仍然合法，只是提醒它不是純粹的該家族的圖。</li></ul>

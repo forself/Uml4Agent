@@ -3,7 +3,7 @@
 // 逐一解析:必須 (a) 不逃出 dist 根 (b) 目標檔案存在;另掃禁止樣式(腳手架外部路徑)。
 // 用法:node scripts/verify-sealed.mjs <distDir>
 //
-// UMLMaker 客製(已登記於 scripts/mechanism.json 的 customized,升級機制時不會被覆蓋):
+// Uml4Agent 客製(已登記於 scripts/mechanism.json 的 customized,升級機制時不會被覆蓋):
 //   1. side-effect import 只認「陳述句開頭」的 import '…'。原本的樣式會把字串內容當成匯入,例如
 //      語系檔的 'Package import', packageMerge: '…'(上游 ImportWizard/locale.js 也中同一個誤判)。
 //   2. 腳手架快照(lib/)裡的 .html 是說明/展示頁,不是執行期資源(應用只載入 lib 的 JS/CSS)。這些頁面

@@ -1,6 +1,6 @@
 {
   "$schema": "../uml/model/uml-document.schema.json",
-  "format": "umlmaker",
+  "format": "uml4agent",
   "formatVersion": 1,
   "meta": { "name": "Online Shop — Use Cases", "created": "2026-10-21T11:00:00Z", "modified": "2026-10-21T11:00:00Z" },
   "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },

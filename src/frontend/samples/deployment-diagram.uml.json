@@ -1,19 +1,19 @@
 {
   "$schema": "../uml/model/uml-document.schema.json",
-  "format": "umlmaker",
+  "format": "uml4agent",
   "formatVersion": 1,
-  "meta": { "name": "UMLMaker — Deployment", "created": "2026-11-18T10:00:00Z", "modified": "2026-11-18T10:00:00Z" },
+  "meta": { "name": "Uml4Agent — Deployment", "created": "2026-11-18T10:00:00Z", "modified": "2026-11-18T10:00:00Z" },
   "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
   "model": {
     "elements": [
       { "id": "n_client", "kind": "device", "name": "Browser PC" },
       { "id": "n_web", "kind": "node", "name": "Web Server", "members": ["ee_net"] },
       { "id": "ee_net", "kind": "executionEnvironment", "name": ".NET 10 runtime", "members": ["a_api"] },
-      { "id": "a_api", "kind": "artifact", "name": "UmlMakerApi.dll" },
+      { "id": "a_api", "kind": "artifact", "name": "Uml4AgentApi.dll" },
       { "id": "n_db", "kind": "device", "name": "Storage", "members": ["a_db"] },
-      { "id": "a_db", "kind": "artifact", "name": "umlmaker.db" },
+      { "id": "a_db", "kind": "artifact", "name": "uml4agent.db" },
       { "id": "a_dist", "kind": "artifact", "name": "dist.zip" },
-      { "id": "c_api", "kind": "component", "name": "UmlMakerApi" },
+      { "id": "c_api", "kind": "component", "name": "Uml4AgentApi" },
       { "id": "n_1", "kind": "note", "text": "SQLite file lives next to the API\nunless a connection string says otherwise." }
     ],
     "relations": [

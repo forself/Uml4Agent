@@ -1,4 +1,4 @@
--- Municipal archive (SQL Server flavour). Written for the tests of UMLMaker.
+-- Municipal archive (SQL Server flavour). Written for the tests of Uml4Agent.
 USE [Archive]
 GO
 SET ANSI_NULLS ON

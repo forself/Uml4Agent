@@ -50,8 +50,8 @@ Locale.register('en', 'umlDiagram', {
         shape: 'Custom shape', connector: 'Plain connector', entity: 'Entity', relationship: 'Relationship',
         treeNode: 'Item', orgPosition: 'Position', parentOf: 'Parent of', reportsDotted: 'Dotted-line report',
         task: 'Task', milestone: 'Milestone', precedes: 'Precedes',
-        gate: 'Gate', logicInput: 'Input', logicOutput: 'Output', flipFlop: 'Flip-flop', logicBlock: 'Block', wire: 'Wire',
-        flowStep: 'Step', flowLane: 'Lane', boundary: 'Boundary', block: 'Block', netDevice: 'Device', kanbanColumn: 'Column', kanbanCard: 'Card', period: 'Period', periodEvent: 'Event', flow: 'Flow', netLink: 'Link',
+        gate: 'Gate', logicInput: 'Input', logicOutput: 'Output', flipFlop: 'Flip-flop', logicBlock: 'Function block', wire: 'Wire',
+        flowStep: 'Step', flowLane: 'Lane', boundary: 'Boundary', block: 'Block', netDevice: 'Network device', kanbanColumn: 'Column', kanbanCard: 'Card', period: 'Period', periodEvent: 'Event', flow: 'Flow', netLink: 'Network link',
         // add-kinds:kinds:en
     },
 });

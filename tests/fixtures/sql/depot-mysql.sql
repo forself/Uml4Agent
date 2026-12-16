@@ -1,4 +1,4 @@
-# Tram depot (MySQL flavour). Written for the tests of UMLMaker.
+# Tram depot (MySQL flavour). Written for the tests of Uml4Agent.
 DROP TABLE IF EXISTS `tram`;
 CREATE TABLE `depot` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,

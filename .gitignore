@@ -21,7 +21,7 @@ dist/
 # 腳手架位置(每機自有;解析順序 env B4A_ROOT > 此檔 > 同層搜尋)
 .b4a-root
 
-# UMLMaker
+# Uml4Agent
 backend/bin/
 backend/obj/
 backend/App_Data/

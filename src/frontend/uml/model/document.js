@@ -5,7 +5,9 @@
  * This module never mutates the caller's object unless the function name says so (touchModified).
  */
 
-export const FORMAT = 'umlmaker';
+export const FORMAT = 'uml4agent';
+/** Format ids of documents written under the product's former name (UMLMaker): read, never written. */
+export const LEGACY_FORMATS = Object.freeze(['umlmaker']);
 export const FORMAT_VERSION = 1;
 
 export const DEFAULT_STYLE = Object.freeze({
@@ -30,6 +32,15 @@ export function parseDocument(text) {
     if (doc === null || typeof doc !== 'object' || Array.isArray(doc)) {
         throw new TypeError('UML document must be a JSON object.');
     }
+    return upgradeDocument(doc);
+}
+
+/**
+ * A document written under a former format id is one of today's: its id becomes the current one (in place), so it is
+ * saved under today's id from then on. Nothing else about it changes.
+ */
+export function upgradeDocument(doc) {
+    if (doc && typeof doc === 'object' && LEGACY_FORMATS.includes(doc.format)) doc.format = FORMAT;
     return doc;
 }
 

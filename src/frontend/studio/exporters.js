@@ -66,7 +66,7 @@ export async function buildZip(doc, canvas, options = EXPORT_DEFAULTS) {
         diagrams.push({ id: diagram.id, type: diagram.type, name: diagram.name || diagram.id, image: `diagrams/${name}`, scale: image.scale });
     }
     const manifest = {
-        generator: 'UMLMaker', format: doc.format, formatVersion: doc.formatVersion, generated: new Date().toISOString(),
+        generator: 'Uml4Agent', format: doc.format, formatVersion: doc.formatVersion, generated: new Date().toISOString(),
         document: documentName, diagrams,
     };
     zip.addFile('manifest.json', `${JSON.stringify(manifest, null, 2)}\n`);
