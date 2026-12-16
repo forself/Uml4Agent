@@ -1,12 +1,16 @@
-# UMLMaker
+# Uml4Agent
+
+[English](README.en.md) | 繁體中文
 
 以 UML 2.0 為核心的繪圖工具（UML 的擴充集）：UML 的部分遵守 UML 2.0 的規範與圖例；其他標準家族（目前是 ER 模型）各有自己的圖例，並在介面上清楚標示。
 **所有圖都由 JSON 定義渲染（Canvas），結果以 JSON 儲存**。
 以 **Bricks4Agent** 元件庫 + 頁面生成器建置（零第三方 runtime）。腳手架引用機制=「junction 開發 + 發佈快照」，詳見 [docs/dev-and-publish.md](docs/dev-and-publish.md)。
 
-- 使用指南：[docs/GUIDE.md](docs/GUIDE.md)（操作、屬性表單的 UML 文字語法、儲存、匯出）
+本工具原名 UMLMaker。更名前寫出的東西都照常讀取：文件（`"format": "umlmaker"`）、圖形庫檔、瀏覽器裡的設定與文件、後端的資料庫檔；再次儲存時寫成現在的名稱。
+
+- 使用指南：[docs/GUIDE.md](docs/GUIDE.md)（操作、屬性表單的 UML 文字語法、儲存、匯出）；英文版 [docs/GUIDE.en.md](docs/GUIDE.en.md)
 - 分析與規劃：[docs/PLAN.md](docs/PLAN.md)（架構、JSON 格式、階段、決議；第 14 節是實作結果）
-- UML 2.0 記法檢核表：[docs/NOTATION.md](docs/NOTATION.md)（117 條）
+- UML 2.0 記法檢核表：[docs/NOTATION.md](docs/NOTATION.md)（117 條）；英文版 [docs/NOTATION.en.md](docs/NOTATION.en.md)
 - 文件 JSON Schema：[src/frontend/uml/model/uml-document.schema.json](src/frontend/uml/model/uml-document.schema.json)
 - 範例：`src/frontend/samples/*.uml.json`（31 份，涵蓋 13 種 UML 2.0 圖、進階記法、連接線的用法、圖層、群組、曲線、跳線與自訂圖形、ER 圖的兩種記法，以及階層圖、組織圖、邏輯電路圖、甘特圖、流程圖、方塊圖、心智圖、時間軸、看板、網路圖）
 - 程式碼互轉：類別圖 ↔ Java／C#／TypeScript／JavaScript（指南第 8 節；設計紀錄在規劃書 14.7）；ER 圖 ↔ SQL（指南第 13 節；規劃書 14.12）
@@ -38,7 +42,8 @@
 - **匯出**：JSON、PNG、複製圖片到剪貼簿、PDF（列印）、ZIP（JSON + 每張圖的 PNG）；倍率、範圍、主題、紙張可在「匯出選項」調整。
 - **程式碼互轉**：類別圖產生 Java／C#／TypeScript／JavaScript 骨架；由原始碼匯入成類別圖（只讀宣告，不需編譯環境）；
   把圖的變更寫回既有原始檔時只改宣告、保留方法本體，寫入前先看差異。解析器手寫，沒有第三方相依。
-- **匯入**：PlantUML（`.puml`）、Mermaid（`.mmd`）與 Markdown 裡的圖區塊，轉成對應的 UML 圖；讀不懂或放不進去的逐筆列出。
+- **匯入**：PlantUML（`.puml`）、Mermaid（`.mmd`）、Markdown 裡的圖區塊與 SQL（`.sql`），轉成對應的圖
+  （Mermaid 的 `flowchart`、`mindmap`、`timeline`、`kanban` 成為流程圖、心智圖、時間軸、看板）；讀不懂或放不進去的逐筆列出。
   `npm run import:corpus -- <資料夾>` 可以不開瀏覽器把整個資料夾跑一遍（匯入、驗證、排版）並輸出統計。
 - **介面**：繁體中文 / English、亮色 / 深色主題。
 
@@ -49,7 +54,7 @@ Studio 顯示什麼、允許什麼都寫在 JSON 定義裡，不在程式裡：
 | `src/frontend/uml-studio.page.json` | 整個頁面的控制項與它們觸發的指令 |
 | `src/frontend/uml/notation/uml2-notation.json` | UML 2.0 的圖例：每種元素 / 關係的形狀、線型、箭頭 |
 | `src/frontend/uml/notation/er-notation.json` | ER 家族的圖例（實體、關係、鳥爪端點）；載入時與 UML 圖例合併，不能改寫 UML 的項目 |
-| `src/frontend/uml/notation/legends.json` | 圖例檔的清單：UML 是基底，其餘（`er`、`tree`、`logic`、`gantt`）依序合併成一張圖例表 |
+| `src/frontend/uml/notation/legends.json` | 圖例檔的清單：UML 是基底，其餘（`er`、`tree`、`logic`、`gantt`、`general`）依序合併成一張圖例表 |
 | `src/frontend/uml/model/diagram-rules.json` | 每種圖能放什麼、什麼能連到什麼、新元素怎麼放、誰是容器、自動排版方向；圖種屬於哪個標準家族、哪個功能分類 |
 | `src/frontend/uml/model/element-defaults.json` | 新元素的預設名稱、尺寸、屬性 |
 | `src/frontend/studio/uml-element-forms.json` | 每種元素 / 關係的屬性表單，以及匯出選項、程式碼選項兩個對話框 |
@@ -63,7 +68,7 @@ Studio 顯示什麼、允許什麼都寫在 JSON 定義裡，不在程式裡：
 ## 結構
 
 ```
-UMLMaker\
+Uml4Agent\
 ├── lib\                 腳手架掛載點(gitignored):開發=junction、發佈=快照
 │   ├── ui_components\   元件庫(權威清單 metadata\component-catalog.json)
 │   ├── page-generator\  PageDefinition 靜態產碼 + 動態渲染
@@ -75,7 +80,7 @@ UMLMaker\
 │   ├── stencils\        內建的自訂圖形 basic.stencil.json
 │   └── uml\             UML 引擎(純模組):
 │       ├── model\       schema、diagram-rules、element-defaults、validate、document、edit(所有變更的唯一入口)、find(尋找取代)、stencil(圖形定義)
-│       ├── notation\    legends.json(圖例檔清單)、uml2 / er / tree / logic / gantt-notation.json、merge(合併成一張表)
+│       ├── notation\    legends.json(圖例檔清單)、uml2 / er / tree / logic / gantt / general-notation.json、merge(合併成一張表)
 │       ├── layout\      量測、邊線(直線 / 直角 / 自動繞線 / 曲線)、跳線、循序 / 時序語意排版、auto-layout
 │       ├── render\      RenderPlan、Canvas painter、UML 文字的格式化與解析、自訂圖形的繪製與擷取
 │       ├── sql\         ER 圖 ↔ SQL:parse-sql(讀 DDL)、sql-model(模型 → 資料表,外鍵欄位的推斷)、emit-sql、to-er(合併進模型)、sql-dialects.json
@@ -83,7 +88,7 @@ UMLMaker\
 │       ├── code\        程式碼互轉:code-languages.json、tokenizer、parse-clike(Java / C#)、parse-script(TS / JS)、spec、emit、to-uml、sync、diff
 │       └── components\UmlDiagram\   Canvas 元件(檢視 + editor.js 編輯互動)
 ├── backend\             .NET 10 Minimal API + BaseOrm + SQLite(文件儲存,同源供應前端)
-├── scripts\             dev-link / dev / sync-lib / publish / verify-sealed(範本) + check-samples / audit-project / static-server / sync-backend-lib / build-docs-html(本專案)
+├── scripts\             dev-link / dev / sync-lib / publish / verify-sealed(範本) + check-samples / audit-project / static-server / sync-backend-lib / build-docs-html / add-kinds / import-corpus(本專案)
 ├── docs\                使用指南、規劃、記法、機制文件
 ├── tests\               unit(node --test)、browser(系統 Edge)、backend(真實 HTTP)、golden(RenderPlan JSON、PNG、產生的原始檔)、fixtures(測試用原始檔)
 └── dist\                發佈產物(gitignored;publish.mjs 產生)
@@ -94,7 +99,7 @@ UMLMaker\
 ```powershell
 npm install                    # 只有 playwright-core(devDependency,不下載瀏覽器)
 npm run dev                    # 純前端:http://127.0.0.1:8123(儲存在瀏覽器)
-npm run backend:run            # 後端 + 前端同源:http://127.0.0.1:5080(SQLite 於 backend\App_Data\umlmaker.db)
+npm run backend:run            # 後端 + 前端同源:http://127.0.0.1:5080(SQLite 於 backend\App_Data\uml4agent.db)
 
 npm test                       # 範例通過 schema 與圖規則 + CSP/SVG/色碼稽核 + node 單元測試(含 RenderPlan 黃金 JSON)
 npm run test:browser           # 系統 Edge 實跑:黃金 PNG 比對 + 以真實滑鼠 / 鍵盤操作的編輯流程(--update 重建黃金圖)
@@ -111,7 +116,7 @@ npm run docs:html              # 由 Markdown 重新產生 README.html 與 docs\
 `--section "<區塊名>"` 只跑指定的編輯區塊（可用逗號分隔多個）、`--dist` 改測發佈產物。
 
 後端 API：`GET /health`、`GET|POST /api/documents`、`GET|PUT|DELETE /api/documents/{id}`（PUT 帶 `version` 做樂觀鎖，不符回 409）。
-BaseOrm 預設為單檔複本模式（只引用 SQLite 套件）；`dotnet build backend/UmlMakerApi.csproj -p:UseBaseOrmProject=true` 可改參考 Bricks4Agent 的 BaseOrm 專案。
+BaseOrm 預設為單檔複本模式（只引用 SQLite 套件）；`dotnet build backend/Uml4AgentApi.csproj -p:UseBaseOrmProject=true` 可改參考 Bricks4Agent 的 BaseOrm 專案。
 要讓後端供應發佈產物，把 `Frontend:ProjectRoot` 設成 `dist` 的路徑。
 
 ## 規則
@@ -126,6 +131,6 @@ BaseOrm 預設為單檔複本模式（只引用 SQLite 套件）；`dotnet build
 
 5. 程式碼互轉(`src/frontend/uml/code/`)只讀寫宣告,不引入任何語言的編譯器;要支援新語言,在 `code-languages.json` 加一張表,並補上解析器與產生器的方言。
 
-6. 文件的任何變更都經過 `src/frontend/uml/model/edit.js`(它依 `diagram-rules.json` 把關);要支援新的元素或關係,先改 schema、圖例表、規則表、預設值表與表單定義,`npm test` 會檢查這幾張表互相對得上。
+6. 文件的任何變更都經過 `src/frontend/uml/model/edit.js`(它依 `diagram-rules.json` 把關);要支援新的元素或關係,先改 schema、圖例表、規則表、預設值表與表單定義(`node scripts/add-kinds.mjs <描述檔>` 可以一次寫好),`npm test` 會檢查這幾張表互相對得上。
 
 7. `scripts/mechanism.json` 的 `customized` 列出本專案改過的範本腳本(`dev.mjs`、`verify-sealed.mjs`),升級機制時不會被覆蓋。

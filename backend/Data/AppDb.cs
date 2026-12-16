@@ -1,7 +1,7 @@
 using BaseOrm;
-using UmlMaker.Api.Models;
+using Uml4Agent.Api.Models;
 
-namespace UmlMaker.Api.Data;
+namespace Uml4Agent.Api.Data;
 
 /// <summary>
 /// BaseOrm-backed database (SQLite by default). Mirrors the AppDb pattern of the Bricks4Agent SPA template.

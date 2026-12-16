@@ -186,7 +186,7 @@ test('DEP-01/02: nodes are 3-D boxes with keywords; nested nodes and artifacts s
     assert.equal(dep.glyphs('node3d').length, 4);
     const order = dep.layout.nodes.map((n) => n.id);
     assert.ok(order.indexOf('n_web') < order.indexOf('ee_net') && order.indexOf('ee_net') < order.indexOf('a_api'), 'outer → inner → artifact');
-    assert.deepEqual(dep.texts(dep.node('a_api').content.lines), ['«artifact»', 'UmlMakerApi.dll']);
+    assert.deepEqual(dep.texts(dep.node('a_api').content.lines), ['«artifact»', 'Uml4AgentApi.dll']);
 });
 
 test('DEP-03/04: communication paths, deploy and manifest', () => {

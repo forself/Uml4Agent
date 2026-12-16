@@ -1,5 +1,5 @@
 /**
- * UMLMaker entry. Bricks4Agent "definition-driven" bootstrap:
+ * Uml4Agent entry. Bricks4Agent "definition-driven" bootstrap:
  *   1. register the project's Canvas component so the page JSON can name it,
  *   2. fetch the JSON definitions: the page (uml-studio.page.json), the notation (the UML legend and the legend of
  *      every other family, merged into one table), the rules, the defaults, the
@@ -15,6 +15,7 @@ import { UmlDiagram } from './uml/components/UmlDiagram/index.js';
 import { mergeNotation, legendFiles } from './uml/notation/merge.js';
 import { createStudioController } from './studio/controller.js';
 import { initLanguage, localize } from './studio/locale.js';
+import { carryOverStorage } from './studio/storage-keys.js';
 
 ComponentFactory.register('UmlDiagram', UmlDiagram);
 
@@ -43,7 +44,7 @@ async function fetchJson(target) {
 function browserStorage() {
     try {
         const storage = window.localStorage;
-        storage.getItem('umlmaker.probe');
+        storage.getItem('uml4agent.probe');
         return storage;
     } catch {
         return null;   // storage blocked (private mode / policy): the Studio still works, nothing persists
@@ -52,9 +53,10 @@ function browserStorage() {
 
 async function main() {
     const app = document.getElementById('app');
-    if (!app) throw new Error('UMLMaker requires #app.');
+    if (!app) throw new Error('Uml4Agent requires #app.');
     window.__umlBootPhase = 'definitions';
     const storage = browserStorage();
+    carryOverStorage(storage);         // settings and documents kept under the product's former name
     document.documentElement.lang = initLanguage(storage) === 'en' ? 'en' : 'zh-Hant';
     const names = Object.keys(DEFINITIONS);
     const loaded = await Promise.all(names.map((name) => fetchJson(DEFINITIONS[name])));
@@ -85,6 +87,6 @@ async function main() {
 }
 
 main().catch((error) => {
-    console.error('[UMLMaker] boot failed:', error);
+    console.error('[Uml4Agent] boot failed:', error);
     window.__umlBootError = String(error?.message || error);
 });

@@ -1,10 +1,10 @@
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.FileProviders;
-using UmlMaker.Api.Data;
-using UmlMaker.Api.Models;
+using Uml4Agent.Api.Data;
+using Uml4Agent.Api.Models;
 
-// UMLMaker backend — .NET 10 Minimal API + BaseOrm + SQLite (default).
+// Uml4Agent backend — .NET 10 Minimal API + BaseOrm + SQLite (default).
 // Responsibilities: store/retrieve whole UML JSON documents, serve the frontend from the same origin
 // (strict CSP connect-src 'self'). No authentication in v1 (local tool); see docs/PLAN.md §8.5.
 
@@ -18,7 +18,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.PropertyNameCaseInsensitive = true;
 });
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=App_Data/umlmaker.db";
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=App_Data/uml4agent.db";
 connectionString = EnsureSqliteDirectory(connectionString, builder.Environment.ContentRootPath);
 var db = new AppDb(connectionString);
 db.EnsureCreated();
@@ -125,9 +125,10 @@ static string? ValidateContent(JsonElement content, out string contentText, out 
     {
         return "content must be a JSON object.";
     }
-    if (!content.TryGetProperty("format", out var format) || format.ValueKind != JsonValueKind.String || format.GetString() != "umlmaker")
+    // "umlmaker" is the format id of the product's former name: such documents are still accepted
+    if (!content.TryGetProperty("format", out var format) || format.ValueKind != JsonValueKind.String || format.GetString() is not ("uml4agent" or "umlmaker"))
     {
-        return "content.format must be \"umlmaker\".";
+        return "content.format must be \"uml4agent\".";
     }
     if (!content.TryGetProperty("formatVersion", out var version) || version.ValueKind != JsonValueKind.Number || !version.TryGetInt32(out formatVersion) || formatVersion < 1)
     {
@@ -185,6 +186,20 @@ static string EnsureSqliteDirectory(string connectionString, string contentRoot)
     if (!string.IsNullOrEmpty(directory))
     {
         Directory.CreateDirectory(directory);
+        // The database of the product's former name is carried over: the file is renamed (nothing is copied or
+        // overwritten), together with the journal files SQLite keeps beside it.
+        var former = Path.Combine(directory, "umlmaker.db");
+        if (Path.GetFileName(dataSource) == "uml4agent.db" && !File.Exists(dataSource) && File.Exists(former))
+        {
+            File.Move(former, dataSource);
+            foreach (var suffix in new[] { "-wal", "-shm", "-journal" })
+            {
+                if (File.Exists(former + suffix) && !File.Exists(dataSource + suffix))
+                {
+                    File.Move(former + suffix, dataSource + suffix);
+                }
+            }
+        }
     }
     csb.DataSource = dataSource;
     return csb.ToString();

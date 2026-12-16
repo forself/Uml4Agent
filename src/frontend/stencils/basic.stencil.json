@@ -1,5 +1,5 @@
 {
-  "format": "umlmaker-stencil",
+  "format": "uml4agent-stencil",
   "formatVersion": 1,
   "name": "Basic shapes",
   "description": "The shapes the Studio's shape library starts with. Each one is a list of drawing steps in a box of w × h; see docs/GUIDE.md (custom shapes) for the vocabulary. @stroke / @fill / @text take the colours of the node that uses the shape, so shapes follow the theme and the node's own style.",

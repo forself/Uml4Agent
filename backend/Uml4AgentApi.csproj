@@ -5,8 +5,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <RootNamespace>UmlMaker.Api</RootNamespace>
-    <AssemblyName>UmlMakerApi</AssemblyName>
+    <RootNamespace>Uml4Agent.Api</RootNamespace>
+    <AssemblyName>Uml4AgentApi</AssemblyName>
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 

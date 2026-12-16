@@ -1,7 +1,7 @@
 using System.Text.Json;
 using BaseOrm;
 
-namespace UmlMaker.Api.Models;
+namespace Uml4Agent.Api.Models;
 
 /// <summary>
 /// One UML document (the whole *.uml.json) stored as text. The JSON is the source of truth;

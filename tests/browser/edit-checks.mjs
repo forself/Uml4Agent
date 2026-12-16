@@ -572,7 +572,7 @@ export async function runEditChecks({ page, check, only = null }) {
         await tab('JSON');
         await settle();
         const text = await S(() => window.__umlStudio.pageRenderer.getRenderer().getComponent('json-text').getValue());
-        check('the JSON tab shows the document itself', text.includes('"format": "umlmaker"') && text.includes('"c_payment"'), `${text.length} chars`);
+        check('the JSON tab shows the document itself', text.includes('"format": "uml4agent"') && text.includes('"c_payment"'), `${text.length} chars`);
         await S((value) => window.__umlStudio.pageRenderer.getRenderer().getComponent('json-text').setValue(value), text.replace('"name": "Payment"', '"name": "Settlement"'));
         await page.click('[data-tool-node="json-apply"] button');
         await settle();
@@ -640,7 +640,7 @@ export async function runEditChecks({ page, check, only = null }) {
         const gen = (a, b) => ({ id: `g_${a}_${b}`, kind: 'generalization', source: `c_${a}`, target: `c_${b}` });
         const relations = [gen('dog', 'animal'), gen('cat', 'animal'), gen('puppy', 'dog'), { id: 'a_owner_dog', kind: 'association', source: 'c_owner', target: 'c_dog' }];
         await openDocument({
-            format: 'umlmaker', formatVersion: 1, meta: { name: 'Layout' }, model: { elements: classes, relations },
+            format: 'uml4agent', formatVersion: 1, meta: { name: 'Layout' }, model: { elements: classes, relations },
             diagrams: [{ id: 'd_1', type: 'class', name: 'Zoo', frame: { show: true }, nodes: classes.map((c) => ({ ref: c.id, x: 100, y: 100 })), edges: relations.map((r) => ({ ref: r.id })) }],
         });
         await run('uml.auto-layout');
@@ -689,14 +689,14 @@ export async function runEditChecks({ page, check, only = null }) {
         };
         const json = await download('export-json');
         const parsed = JSON.parse(json.bytes.toString('utf8'));
-        check('JSON export downloads the document', json.name === 'Order_System.uml.json' && parsed.format === 'umlmaker' && parsed.model.elements.length === 9, json.name);
+        check('JSON export downloads the document', json.name === 'Order_System.uml.json' && parsed.format === 'uml4agent' && parsed.model.elements.length === 9, json.name);
         const png = await download('export-png');
         check('PNG export downloads a 2× image of the diagram', png.name.endsWith('@2x.png') && png.bytes.subarray(1, 4).toString('latin1') === 'PNG' && png.bytes.length > 20000, `${png.name} · ${png.bytes.length} bytes`);
         const zip = await download('export-zip');
         const listing = zip.bytes.toString('latin1');
         check('ZIP export bundles the JSON and one PNG per diagram',
             zip.name === 'Order_System.zip' && zip.bytes.subarray(0, 2).toString('latin1') === 'PK' && listing.includes('Order_System.uml.json')
-            && listing.includes('diagrams/Domain_Model.png') && listing.includes('manifest.json') && listing.includes('"generator": "UMLMaker"'),
+            && listing.includes('diagrams/Domain_Model.png') && listing.includes('manifest.json') && listing.includes('"generator": "Uml4Agent"'),
             `${zip.name} · ${zip.bytes.length} bytes`);
 
         await S(() => {
@@ -741,7 +741,7 @@ export async function runEditChecks({ page, check, only = null }) {
         await page.click('.uml-export-options .dynamic-form__footer .basic-btn--save');
         await settle();
         const chosen = await S(() => ({
-            options: window.__umlStudio.controller.getExportOptions(), stored: JSON.parse(localStorage.getItem('umlmaker.export') || '{}'),
+            options: window.__umlStudio.controller.getExportOptions(), stored: JSON.parse(localStorage.getItem('uml4agent.export') || '{}'),
             open: !!document.querySelector('.uml-export-options'),
         }));
         check('saving the dialog changes the export settings, stores them and closes it', chosen.options.scale === 3 && chosen.stored.scale === 3 && !chosen.open, JSON.stringify(chosen.options));
@@ -778,12 +778,12 @@ export async function runEditChecks({ page, check, only = null }) {
         await S(() => { window.showSaveFilePicker = undefined; });
         await load('class-diagram');
         const fallback = await download('save-file');
-        check('without the File System Access API the document is downloaded instead', fallback.name === 'Order_System.uml.json' && JSON.parse(fallback.bytes.toString('utf8')).format === 'umlmaker', fallback.name);
+        check('without the File System Access API the document is downloaded instead', fallback.name === 'Order_System.uml.json' && JSON.parse(fallback.bytes.toString('utf8')).format === 'uml4agent', fallback.name);
     });
 
     /* ── copy / paste, align / distribute, alignment guides ── */
     await section('clipboard & arrange', async () => {
-        await S(() => localStorage.removeItem('umlmaker.clipboard'));
+        await S(() => localStorage.removeItem('uml4agent.clipboard'));
         await load('class-diagram');
         const toasts = () => S(() => [...document.querySelectorAll('.notification-item .notification-message')].map((n) => n.textContent));
         const quiet = async () => {
@@ -805,9 +805,9 @@ export async function runEditChecks({ page, check, only = null }) {
         await page.keyboard.press('Control+c');
         await settle();
         state = await disabled();
-        const stored = await S(() => JSON.parse(localStorage.getItem('umlmaker.clipboard') || 'null'));
+        const stored = await S(() => JSON.parse(localStorage.getItem('uml4agent.clipboard') || 'null'));
         check('Ctrl+C copies the selected class: Paste becomes available and the copy is kept for other documents and tabs',
-            !state.copy && !state.paste && stored?.format === 'umlmaker-clipboard' && stored.elements.length === 1 && (await toasts()).some((t) => t.includes('1')), JSON.stringify(state));
+            !state.copy && !state.paste && stored?.format === 'uml4agent-clipboard' && stored.elements.length === 1 && (await toasts()).some((t) => t.includes('1')), JSON.stringify(state));
         let m = await model();
         const original = node(m, 'c_product');
         await page.keyboard.press('Control+v');
@@ -838,16 +838,16 @@ export async function runEditChecks({ page, check, only = null }) {
         await page.keyboard.press('Control+d');
         await settle();
         m = await model();
-        check('Ctrl+D duplicates the selection without touching the clipboard', byName(m, 'Customer').length === 2 && (await S(() => JSON.parse(localStorage.getItem('umlmaker.clipboard')).elements.length)) === 2);
+        check('Ctrl+D duplicates the selection without touching the clipboard', byName(m, 'Customer').length === 2 && (await S(() => JSON.parse(localStorage.getItem('uml4agent.clipboard')).elements.length)) === 2);
         const duplicate = byName(m, 'Customer').find((e) => e.id !== 'c_customer').id;
         await page.keyboard.press('Control+x');
         await settle();
         m = await model();
-        check('Ctrl+X removes the selection and keeps it on the clipboard', !el(m, duplicate) && (await S(() => JSON.parse(localStorage.getItem('umlmaker.clipboard')).elements[0].name)) === 'Customer');
+        check('Ctrl+X removes the selection and keeps it on the clipboard', !el(m, duplicate) && (await S(() => JSON.parse(localStorage.getItem('uml4agent.clipboard')).elements[0].name)) === 'Customer');
 
         // the toolbar buttons, and pasting into another document
         await quiet();
-        await openDocument({ format: 'umlmaker', formatVersion: 1, meta: { name: 'Other' }, model: { elements: [], relations: [] }, diagrams: [{ id: 'd_1', type: 'class', name: 'Classes', editable: true, nodes: [], edges: [] }] });
+        await openDocument({ format: 'uml4agent', formatVersion: 1, meta: { name: 'Other' }, model: { elements: [], relations: [] }, diagrams: [{ id: 'd_1', type: 'class', name: 'Classes', editable: true, nodes: [], edges: [] }] });
         await page.click('[data-tool-node="paste"] button');
         await settle();
         m = await model();
@@ -1101,12 +1101,12 @@ export async function runEditChecks({ page, check, only = null }) {
         check('in the Code tab the association is a class of its own, referring to the two classes it joins',
             code.hint.includes('Enrollment.java') && code.text.includes('public class Enrollment {') && code.text.includes('private Student student;') && code.text.includes('public Grade grade;'), code.hint);
         await page.click('[data-tool-node="side"] .tab-button:has-text("屬性")');
-        await S(() => { localStorage.removeItem('umlmaker.code'); localStorage.removeItem('umlmaker.clipboard'); });
+        await S(() => { localStorage.removeItem('uml4agent.code'); localStorage.removeItem('uml4agent.clipboard'); });
     });
 
     /* ── code ⇄ model: preview, export, import, write back ── */
     await section('code', async () => {
-        await S(() => localStorage.removeItem('umlmaker.code'));
+        await S(() => localStorage.removeItem('uml4agent.code'));
         await load('class-diagram');
         const tab = (text) => page.click(`[data-tool-node="side"] .tab-button:has-text("${text}")`);
         const preview = () => S(() => ({
@@ -1124,7 +1124,7 @@ export async function runEditChecks({ page, check, only = null }) {
             return { name: file.suggestedFilename(), bytes: readFileSync(await file.path()) };
         };
         const emptyDocument = () => ({
-            format: 'umlmaker', formatVersion: 1, meta: { name: 'Shop' }, model: { elements: [], relations: [] },
+            format: 'uml4agent', formatVersion: 1, meta: { name: 'Shop' }, model: { elements: [], relations: [] },
             diagrams: [{ id: 'd_1', type: 'class', name: 'Classes', editable: true, frame: { show: true }, nodes: [], edges: [] }],
         });
 
@@ -1143,7 +1143,7 @@ export async function runEditChecks({ page, check, only = null }) {
         await page.click('[data-tool-node="code-language"] .dropdown__option:has-text("TypeScript")');
         await settle();
         view = await preview();
-        const stored = await S(() => JSON.parse(localStorage.getItem('umlmaker.code') || '{}'));
+        const stored = await S(() => JSON.parse(localStorage.getItem('uml4agent.code') || '{}'));
         check('choosing another language rewrites the preview and is remembered',
             view.language === 'typescript' && view.code.includes('export class Product {') && view.code.includes('private sku: string;') && stored.language === 'typescript', `${view.hint} · stored ${stored.language}`);
         await page.keyboard.press('Escape');
@@ -1174,7 +1174,7 @@ export async function runEditChecks({ page, check, only = null }) {
         await page.click(`${scopeField} .dropdown__menu >> text="只有目前這張圖上的類別"`);
         await page.click('.uml-code-options .dynamic-form__footer .basic-btn--save');
         await settle();
-        const options = await S(() => ({ now: window.__umlStudio.controller.getCodeOptions(), stored: JSON.parse(localStorage.getItem('umlmaker.code') || '{}'), open: !!document.querySelector('.uml-code-options') }));
+        const options = await S(() => ({ now: window.__umlStudio.controller.getCodeOptions(), stored: JSON.parse(localStorage.getItem('uml4agent.code') || '{}'), open: !!document.querySelector('.uml-code-options') }));
         check('saving it changes the settings, stores them and closes the dialog', options.now.scope === 'diagram' && options.stored.scope === 'diagram' && !options.open, JSON.stringify(options.now));
         await S(() => window.__umlStudio.controller.setCodeOptions({ scope: 'document', language: 'csharp' }));
 
@@ -1323,7 +1323,7 @@ export async function runEditChecks({ page, check, only = null }) {
         await page.click('[data-tool-node="code-sync"] button');
         await page.waitForFunction(() => !!document.querySelector('.notification-item.warning'), null, { timeout: 5000 }).catch(() => {});
         check('a browser without folder access is told what to use instead', (await toasts()).some((text) => text.includes('Edge') && text.includes('ZIP')), (await toasts()).join(' | '));
-        await S(() => { localStorage.removeItem('umlmaker.code'); });
+        await S(() => { localStorage.removeItem('uml4agent.code'); });
         await tab('屬性');
     });
 
@@ -1750,7 +1750,7 @@ export async function runEditChecks({ page, check, only = null }) {
 
     /* ── custom shapes and the shape library ── */
     await section('shape library', async () => {
-        await S(() => localStorage.removeItem('umlmaker.shapes'));
+        await S(() => localStorage.removeItem('uml4agent.shapes'));
         await load('class-diagram');
         const toasts = () => S(() => [...document.querySelectorAll('.notification-item .notification-message')].map((n) => n.textContent));
         const quiet = async () => {
@@ -1824,7 +1824,7 @@ export async function runEditChecks({ page, check, only = null }) {
             shapes.length === original.length + 1 && dialog.active === captured.id && captured.w === 200 && captured.h === 300
             && captured.ops.some((op) => op.op === 'text' && op.text === 'CardPayment') && captured.ops.some((op) => op.op === 'path' && op.fixed) && dialog.status.includes('2'),
             `${captured.id} ${captured.w}×${captured.h} · ${captured.ops.length} steps · ${dialog.status}`);
-        check('the library is kept in the browser', (await S(() => JSON.parse(localStorage.getItem('umlmaker.shapes') || '[]').length)) === original.length + 1);
+        check('the library is kept in the browser', (await S(() => JSON.parse(localStorage.getItem('uml4agent.shapes') || '[]').length)) === original.length + 1);
 
         // editing the definition as JSON
         const edited = { ...captured, name: 'Payments', label: 'none' };
@@ -1846,15 +1846,15 @@ export async function runEditChecks({ page, check, only = null }) {
 
         // stencil files: export and import
         const exported = JSON.parse(await command('lib.export'));
-        check('Export writes the library as a stencil file', exported.format === 'umlmaker-stencil' && exported.shapes.length === original.length + 1 && exported.shapes.some((s) => s.name === 'Payments'), `${exported.shapes.length} shapes`);
+        check('Export writes the library as a stencil file', exported.format === 'uml4agent-stencil' && exported.shapes.length === original.length + 1 && exported.shapes.some((s) => s.name === 'Payments'), `${exported.shapes.length} shapes`);
         const imported = await S(async () => {
-            const stencil = { format: 'umlmaker-stencil', formatVersion: 1, name: 'Mine', shapes: [
+            const stencil = { format: 'uml4agent-stencil', formatVersion: 1, name: 'Mine', shapes: [
                 { id: 'ticket', name: 'Ticket', w: 120, h: 50, label: 'center', ops: [{ op: 'roundRect', x: 0, y: 0, w: 120, h: 50, radius: 10, fill: '--cl-success-light' }, { op: 'line', x1: 90, y1: 0, x2: 90, y2: 50, dash: [3, 3] }] },
                 { id: 'database', name: 'Database', w: 80, h: 100, label: 'below', ops: [{ op: 'rect', x: 0, y: 0, w: 80, h: 100, fill: '@fill' }] },
             ] };
             const dialogNow = window.__umlStudio.controller.getLibraryDialog();
             const merged = await dialogNow.commands['lib.import'](null, [new File([JSON.stringify(stencil)], 'mine.stencil.json', { type: 'application/json' })]);
-            const refused = await dialogNow.commands['lib.import'](null, [new File(['{ "format": "umlmaker", "model": {} }'], 'doc.json', { type: 'application/json' })]);
+            const refused = await dialogNow.commands['lib.import'](null, [new File(['{ "format": "uml4agent", "model": {} }'], 'doc.json', { type: 'application/json' })]);
             return { added: merged?.added, replaced: merged?.replaced, refused };
         });
         shapes = await library();
@@ -1885,7 +1885,7 @@ export async function runEditChecks({ page, check, only = null }) {
         // copy to another document: the definition travels with the shape
         await click(await centre(db));
         await page.keyboard.press('Control+c');
-        await openDocument({ format: 'umlmaker', formatVersion: 1, meta: { name: 'Other' }, model: { elements: [], relations: [] }, diagrams: [{ id: 'd_1', type: 'usecase', name: 'Cases', editable: true, nodes: [], edges: [] }] });
+        await openDocument({ format: 'uml4agent', formatVersion: 1, meta: { name: 'Other' }, model: { elements: [], relations: [] }, diagrams: [{ id: 'd_1', type: 'usecase', name: 'Cases', editable: true, nodes: [], edges: [] }] });
         await S(() => window.__umlStudio.controller.getCanvas().canvas.focus());
         await page.keyboard.press('Control+v');
         await settle();
@@ -1894,7 +1894,7 @@ export async function runEditChecks({ page, check, only = null }) {
             doc.model.elements.length === 1 && doc.model.elements[0].kind === 'shape' && doc.shapes?.length === 1 && doc.shapes[0].h === 90, JSON.stringify(doc.shapes?.map((s) => s.id)));
         check('…and the palette also lists what only the document has', (await S(() => window.__umlStudio.controller.state.uml.paletteShapes.length)) === original.length + 2);
 
-        await S((shapesBefore) => { window.__umlStudio.controller.setShapeLibrary(shapesBefore); localStorage.removeItem('umlmaker.shapes'); localStorage.removeItem('umlmaker.clipboard'); }, original);
+        await S((shapesBefore) => { window.__umlStudio.controller.setShapeLibrary(shapesBefore); localStorage.removeItem('uml4agent.shapes'); localStorage.removeItem('uml4agent.clipboard'); }, original);
     });
 
     /* ── PlantUML / Mermaid import ── */
@@ -2072,7 +2072,7 @@ export async function runEditChecks({ page, check, only = null }) {
     });
 
     await section('chen', async () => {
-        await S(() => localStorage.removeItem('umlmaker.code'));
+        await S(() => localStorage.removeItem('uml4agent.code'));
         await load('er-chen');
         const parts = (id) => S((edgeId) => window.__umlStudio.controller.getCanvas().getEdgeParts(edgeId), id);
         const tab = (text) => page.click(`[data-tool-node="side"] .tab-button:has-text("${text}")`);
@@ -2525,7 +2525,7 @@ export async function runEditChecks({ page, check, only = null }) {
     });
 
     await section('sql', async () => {
-        await S(() => localStorage.removeItem('umlmaker.code'));
+        await S(() => localStorage.removeItem('uml4agent.code'));
         await load('er-diagram');
         const tab = (text) => page.click(`[data-tool-node="side"] .tab-button:has-text("${text}")`);
         const preview = () => S(() => ({
@@ -2581,7 +2581,7 @@ export async function runEditChecks({ page, check, only = null }) {
         view = await preview();
         check('another dialect quotes its own way, and the choice is remembered',
             view.language === 'sqlserver' && view.code.includes('CREATE TABLE [Order] (') && view.code.includes('REFERENCES [Order] (isbn)')
-            && JSON.parse(await S(() => localStorage.getItem('umlmaker.code'))).dialect === 'sqlserver', view.code.slice(0, 80));
+            && JSON.parse(await S(() => localStorage.getItem('uml4agent.code'))).dialect === 'sqlserver', view.code.slice(0, 80));
 
         const file = await download('code-export');
         check('Export downloads the script as one .sql file', /-sqlserver\.sql$/.test(file.name) && file.text === view.code && file.text.includes('CREATE TABLE LoanItem ('), `${file.name} · ${file.text.length} chars`);
@@ -2633,7 +2633,7 @@ export async function runEditChecks({ page, check, only = null }) {
         check('a class diagram shows code again: the list offers the programming languages',
             view.language === 'java' && view.code.includes('.java ──') && JSON.stringify(programming) === JSON.stringify(['Java', 'C#', 'TypeScript', 'JavaScript']) && back.language === 'csharp' && back.code.includes('.cs ──'),
             `${view.language} → ${back.language} · ${programming.join(', ')}`);
-        await S(() => localStorage.removeItem('umlmaker.code'));
+        await S(() => localStorage.removeItem('uml4agent.code'));
     });
 
     await section('storage', async () => {
@@ -2678,8 +2678,46 @@ export async function runEditChecks({ page, check, only = null }) {
         check('a stored document can be reopened', reopened.record?.id === 'local-1' && reopened.dirty === false, JSON.stringify(reopened.record));
     });
 
+    /* ── the former name: what was written as UMLMaker is still read ── */
+    await section('former name', async () => {
+        await load('class-diagram');
+        const title = await S(() => ({ tab: document.title, heading: document.querySelector('[data-tool-node="app-title"], .tool-page__title, h1')?.textContent || '' }));
+        check('the product is called Uml4Agent', title.tab === 'Uml4Agent', JSON.stringify(title));
+        // a document of the former name: opened as an object or as a file, it is one of today's and is saved as such
+        await openDocument({ format: 'umlmaker', formatVersion: 1, meta: { name: 'Old one' }, model: { elements: [{ id: 'c_a', kind: 'class', name: 'A' }], relations: [] },
+            diagrams: [{ id: 'd_1', type: 'class', name: 'D', nodes: [{ ref: 'c_a', x: 60, y: 60 }], edges: [] }] });
+        let state = await S(() => ({ format: window.__umlStudio.controller.getDocument().format, errors: window.__umlStudio.controller.state.uml.issues.filter((i) => i.severity === 'error').length }));
+        check('a document written as UMLMaker opens without complaint and is of today\'s format from then on', state.format === 'uml4agent' && state.errors === 0, JSON.stringify(state));
+        await S(async () => {
+            const text = JSON.stringify({ format: 'umlmaker', formatVersion: 1, meta: { name: 'Old file' }, model: { elements: [], relations: [] }, diagrams: [{ id: 'd_1', type: 'usecase', name: 'U', nodes: [], edges: [] }] });
+            await window.__umlStudio.controller.commands['uml.import-file'](null, [new File([text], 'old.uml.json', { type: 'application/json' })]);
+        });
+        await settle();
+        state = await S(() => ({ format: window.__umlStudio.controller.getDocument().format, name: window.__umlStudio.controller.getDocument().meta.name, toasts: [...document.querySelectorAll('.notification-item .notification-message')].map((n) => n.textContent) }));
+        check('…and so does an old file chosen with "Open file"', state.format === 'uml4agent' && state.name === 'Old file', JSON.stringify(state));
+        // what the browser kept under the former name is carried over when the Studio starts
+        await S(() => {
+            for (const key of Object.keys(localStorage)) if (key.startsWith('uml4agent.') || key.startsWith('umlmaker.')) localStorage.removeItem(key);
+            localStorage.setItem('umlmaker.lang', 'en');
+            localStorage.setItem('umlmaker.export', JSON.stringify({ scale: 3 }));
+        });
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForFunction(() => window.__appReady === true || Boolean(window.__umlBootError), null, { timeout: 30000 });
+        const carried = await S(() => ({
+            lang: document.documentElement.lang, old: Object.keys(localStorage).filter((key) => key.startsWith('umlmaker.')),
+            now: localStorage.getItem('uml4agent.lang'), scale: window.__umlStudio.controller.getExportOptions().scale,
+        }));
+        check('settings kept under the former name are carried over: the language and the export options are as they were',
+            carried.lang === 'en' && carried.now === 'en' && carried.scale === 3 && carried.old.length === 0, JSON.stringify(carried));
+        // back to the language the other blocks expect
+        await S(() => { for (const key of Object.keys(localStorage)) if (key.startsWith('uml4agent.')) localStorage.removeItem(key); });
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForFunction(() => window.__appReady === true || Boolean(window.__umlBootError), null, { timeout: 30000 });
+    });
+
     /* ── language ── */
     await section('language', async () => {
+        await load('class-diagram');           // (what is open is restored after the reload: the checks below look at a class diagram)
         await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), run('uml.set-language', 'en')]);
         await page.waitForFunction(() => window.__appReady === true || Boolean(window.__umlBootError), null, { timeout: 30000 });
         const en = await S(() => ({

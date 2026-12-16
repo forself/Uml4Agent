@@ -9,7 +9,7 @@ import Locale from '../../../lib/ui_components/i18n/index.js';
 const PREFIX = 'i18n:';
 
 Locale.register('zh-TW', 'umlStudio', {
-    title: 'UMLMaker',
+    title: 'Uml4Agent',
     untitled: '未命名',
     toolbar: {
         newDoc: '新文件', open: '開啟檔案', save: '儲存', samples: '範例文件…', diagram: '圖', addDiagram: '新增圖…', removeDiagram: '刪除圖',
@@ -64,7 +64,7 @@ Locale.register('zh-TW', 'umlStudio', {
         capture: '由選取項目建立', blank: '新增空白圖形', apply: '套用定義', remove: '刪除圖形', import: '匯入圖形庫檔案（.json）', export: '匯出圖形庫', reset: '還原內建圖形', close: '關閉',
         captured: '已把選取的 {count} 個圖形做成「{name}」', nothingSelected: '請先在圖上選取要做成圖形的節點（循序圖與時序圖的項目不行）',
         applied: '已更新「{name}」', added: '已新增「{name}」', removed: '已刪除「{name}」', pickFirst: '請先在清單中選一個圖形',
-        invalid: '定義有誤：{message}', parseError: 'JSON 語法錯誤：{message}', notStencil: '這不是圖形庫檔案（format 應為 umlmaker-stencil）',
+        invalid: '定義有誤：{message}', parseError: 'JSON 語法錯誤：{message}', notStencil: '這不是圖形庫檔案（format 應為 uml4agent-stencil）',
         imported: '已匯入：新增 {added} 個、更新 {replaced} 個圖形', exported: '已匯出圖形庫（{count} 個圖形）', resetDone: '已還原內建圖形',
         confirmRemove: '確定從圖形庫刪除「{name}」？已經放在文件裡的圖形不受影響。', confirmReset: '把圖形庫還原成內建的圖形？自己建立的圖形會從圖形庫移除（文件裡用到的不受影響）。',
         inDocument: '這份文件', inUse: '這份文件用了 {count} 個', newName: '新圖形', status: '{id} · {w} × {h} · {ops} 個步驟',
@@ -129,7 +129,7 @@ Locale.register('zh-TW', 'umlStudio', {
     },
     msg: {
         loadFailed: '無法載入：{message}', invalidDoc: '文件有 {count} 個錯誤，第一個：{message}', nothingToExport: '沒有可匯出的圖',
-        exported: '已匯出 {what}', copied: '已複製圖片到剪貼簿', copyFailed: '無法寫入剪貼簿：{message}', notUml: '這不是 UMLMaker 文件',
+        exported: '已匯出 {what}', copied: '已複製圖片到剪貼簿', copyFailed: '無法寫入剪貼簿：{message}', notUml: '這不是 Uml4Agent 文件',
         lastDiagram: '文件至少要有一張圖', confirmRemoveDiagram: '確定刪除圖「{name}」？只出現在這張圖的元素也會一併刪除。',
         diagramAdded: '已新增圖「{name}」', layoutDone: '已自動排版', layoutUnsupported: '這種圖的位置由語意決定，不需要自動排版',
         nothingToCopy: '請先選取要複製的圖形（循序圖與時序圖的項目不能複製）', copiedItems: '已複製 {count} 個元素，Ctrl+V 貼上', nothingToPaste: '剪貼簿裡沒有可貼上的圖形',
@@ -236,7 +236,7 @@ Locale.register('zh-TW', 'umlStudio', {
 });
 
 Locale.register('en', 'umlStudio', {
-    title: 'UMLMaker',
+    title: 'Uml4Agent',
     untitled: 'Untitled',
     toolbar: {
         newDoc: 'New', open: 'Open file', save: 'Save', samples: 'Samples…', diagram: 'Diagram', addDiagram: 'Add diagram…', removeDiagram: 'Delete diagram',
@@ -291,7 +291,7 @@ Locale.register('en', 'umlStudio', {
         capture: 'From the selection', blank: 'New blank shape', apply: 'Apply definition', remove: 'Delete shape', import: 'Import a stencil file (.json)', export: 'Export library', reset: 'Restore built-in shapes', close: 'Close',
         captured: 'Made "{name}" from the {count} selected shape(s)', nothingSelected: 'Select the nodes to make a shape of first (items of sequence and timing diagrams cannot be used)',
         applied: 'Updated "{name}"', added: 'Added "{name}"', removed: 'Deleted "{name}"', pickFirst: 'Pick a shape in the list first',
-        invalid: 'The definition is not valid: {message}', parseError: 'JSON syntax error: {message}', notStencil: 'This is not a stencil file (format must be umlmaker-stencil)',
+        invalid: 'The definition is not valid: {message}', parseError: 'JSON syntax error: {message}', notStencil: 'This is not a stencil file (format must be uml4agent-stencil)',
         imported: 'Imported: {added} new, {replaced} updated', exported: 'Exported the library ({count} shapes)', resetDone: 'Built-in shapes restored',
         confirmRemove: 'Delete "{name}" from the library? Shapes already placed in documents are not affected.', confirmReset: 'Restore the built-in shapes? The shapes you made leave the library (what documents use is not affected).',
         inDocument: 'this document', inUse: 'used {count} time(s) here', newName: 'New shape', status: '{id} · {w} × {h} · {ops} step(s)',
@@ -356,7 +356,7 @@ Locale.register('en', 'umlStudio', {
     },
     msg: {
         loadFailed: 'Cannot load: {message}', invalidDoc: 'The document has {count} error(s); first: {message}', nothingToExport: 'Nothing to export',
-        exported: 'Exported {what}', copied: 'Image copied to the clipboard', copyFailed: 'Cannot write to the clipboard: {message}', notUml: 'This is not a UMLMaker document',
+        exported: 'Exported {what}', copied: 'Image copied to the clipboard', copyFailed: 'Cannot write to the clipboard: {message}', notUml: 'This is not a Uml4Agent document',
         lastDiagram: 'A document keeps at least one diagram', confirmRemoveDiagram: 'Delete diagram "{name}"? Elements shown only there are deleted too.',
         diagramAdded: 'Added diagram "{name}"', layoutDone: 'Layout applied', layoutUnsupported: 'This diagram is laid out by its meaning; nothing to arrange',
         nothingToCopy: 'Select the shapes to copy first (items of sequence and timing diagrams cannot be copied)', copiedItems: 'Copied {count} element(s); Ctrl+V pastes',
@@ -494,7 +494,7 @@ export function localize(value) {
     return value;
 }
 
-const LANG_KEY = 'umlmaker.lang';
+const LANG_KEY = 'uml4agent.lang';
 
 export function initLanguage(storage) {
     let lang = null;

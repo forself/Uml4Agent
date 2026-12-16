@@ -1,4 +1,4 @@
-/* UMLMaker 應用層樣式 — 一律用 var(--cl-*) token，不硬編色碼（稽核規則同上游）。
+/* Uml4Agent 應用層樣式 — 一律用 var(--cl-*) token，不硬編色碼（稽核規則同上游）。
    theme.css 已於 index.html 引入；此檔只放版面。所有 UI 結構來自 uml-studio.page.json。 */
 html, body {
     margin: 0;

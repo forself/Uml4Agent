@@ -1,4 +1,4 @@
--- Clinic bookings (PostgreSQL flavour). Written for the tests of UMLMaker.
+-- Clinic bookings (PostgreSQL flavour). Written for the tests of Uml4Agent.
 SET search_path TO clinic;
 
 CREATE TABLE clinic.department (

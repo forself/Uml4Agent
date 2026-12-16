@@ -81,7 +81,7 @@ test('LocalStorageAdapter: save / list / load / version conflict / remove / auto
 
 test('LocalStorageAdapter survives a corrupt index and a full storage', async () => {
     const raw = memoryStorage();
-    raw.setItem('umlmaker.index', '{not json');
+    raw.setItem('uml4agent.index', '{not json');
     const store = new LocalStorageAdapter(raw);
     assert.deepEqual(await store.list(), []);
     const full = { getItem: () => null, setItem: () => { const e = new Error('full'); e.name = 'QuotaExceededError'; throw e; }, removeItem: () => {} };

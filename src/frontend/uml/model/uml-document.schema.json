@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://umlmaker.local/schema/uml-document.schema.json",
-  "title": "UMLMaker document (formatVersion 1)",
-  "description": "A UML 2.0 document: semantic model (elements, relations) plus diagram views (positions, sizes, routes). Rendered by UMLMaker's Canvas engine; colours are theme tokens.",
+  "$id": "https://uml4agent.local/schema/uml-document.schema.json",
+  "title": "Uml4Agent document (formatVersion 1)",
+  "description": "A UML 2.0 document: semantic model (elements, relations) plus diagram views (positions, sizes, routes). Rendered by Uml4Agent's Canvas engine; colours are theme tokens.",
   "type": "object",
   "required": [
     "format",
@@ -16,7 +16,11 @@
       "type": "string"
     },
     "format": {
-      "const": "umlmaker"
+      "enum": [
+        "uml4agent",
+        "umlmaker"
+      ],
+      "description": "uml4agent. A document written under the product's former name says umlmaker: it is read, and written back as uml4agent."
     },
     "formatVersion": {
       "type": "integer",

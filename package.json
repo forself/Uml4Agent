@@ -1,5 +1,5 @@
 {
-  "name": "umlmaker",
+  "name": "uml4agent",
   "version": "0.1.0",
   "description": "UML 2.0 drawing tool built on Bricks4Agent — JSON-defined diagrams rendered on Canvas, saved as JSON.",
   "type": "module",
@@ -16,8 +16,8 @@
     "docs:check": "node scripts/build-docs-html.mjs --check",
     "test": "npm run check:samples && npm run audit && npm run docs:check && npm run test:unit",
     "backend:sync": "node scripts/sync-backend-lib.mjs",
-    "backend:build": "node scripts/sync-backend-lib.mjs --ensure && dotnet build backend/UmlMakerApi.csproj",
-    "backend:run": "dotnet run --project backend/UmlMakerApi.csproj",
+    "backend:build": "node scripts/sync-backend-lib.mjs --ensure && dotnet build backend/Uml4AgentApi.csproj",
+    "backend:run": "dotnet run --project backend/Uml4AgentApi.csproj",
     "test:browser": "node tests/browser/studio-smoke.mjs",
     "test:dist": "node scripts/publish.mjs && node tests/browser/studio-smoke.mjs --dist --only class-diagram",
     "test:backend": "npm run backend:build && node --test \"tests/backend/**/*.test.mjs\"",

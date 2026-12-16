@@ -1,4 +1,4 @@
-// studio-smoke.mjs — real-browser gate for UMLMaker (system Edge through playwright-core; no browser download).
+// studio-smoke.mjs — real-browser gate for Uml4Agent (system Edge through playwright-core; no browser download).
 //
 // What it proves, in a fresh Edge context against a self-hosted static server:
 //   1. the Studio boots from uml-studio.page.json under the strict CSP with zero violations / console errors;

@@ -1,4 +1,4 @@
-// Backend integration test: the real UMLMaker API (.NET Minimal API + BaseOrm + SQLite) driven over HTTP by the
+// Backend integration test: the real Uml4Agent API (.NET Minimal API + BaseOrm + SQLite) driven over HTTP by the
 // same ApiStorageAdapter the Studio uses. Needs a built backend (npm run backend:build); skipped when it is missing.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +20,7 @@ function findDll() {
         const dir = path.join(bin, config);
         if (!existsSync(dir)) continue;
         for (const tfm of readdirSync(dir)) {
-            const dll = path.join(dir, tfm, 'UmlMakerApi.dll');
+            const dll = path.join(dir, tfm, 'Uml4AgentApi.dll');
             if (existsSync(dll)) return dll;
         }
     }
@@ -36,7 +36,7 @@ const freePort = () => new Promise((resolve, reject) => {
 const dll = findDll();
 const skip = dll ? false : 'backend is not built (run: npm run backend:build)';
 const sampleDoc = () => ({
-    format: 'umlmaker', formatVersion: 1, meta: { name: 'Order System' },
+    format: 'uml4agent', formatVersion: 1, meta: { name: 'Order System' },
     model: { elements: [{ id: 'c_order', kind: 'class', name: 'Order' }], relations: [] },
     diagrams: [{ id: 'd_1', type: 'class', name: 'Domain', nodes: [{ ref: 'c_order', x: 10, y: 20 }], edges: [] }],
 });
@@ -47,13 +47,13 @@ let baseUrl = '';
 let api = null;
 let log = '';
 
-async function startServer() {
+async function startServer(dbFile = 'test.db') {
     const port = await freePort();
     baseUrl = `http://127.0.0.1:${port}`;
     log = '';
     server = spawn('dotnet', [dll, '--urls', baseUrl], {
         cwd: backendDir,
-        env: { ...process.env, ConnectionStrings__DefaultConnection: `Data Source=${path.join(dataDir, 'test.db')}`, ASPNETCORE_ENVIRONMENT: 'Production', DOTNET_NOLOGO: '1' },
+        env: { ...process.env, ConnectionStrings__DefaultConnection: `Data Source=${path.join(dataDir, dbFile)}`, ASPNETCORE_ENVIRONMENT: 'Production', DOTNET_NOLOGO: '1' },
         stdio: ['ignore', 'pipe', 'pipe'],
     });
     server.stdout.on('data', (chunk) => { log += chunk; });
@@ -77,7 +77,7 @@ function stopServer() {
 
 before(async () => {
     if (skip) return;
-    dataDir = mkdtempSync(path.join(os.tmpdir(), 'umlmaker-api-'));
+    dataDir = mkdtempSync(path.join(os.tmpdir(), 'uml4agent-api-'));
     await startServer();
 });
 
@@ -126,10 +126,10 @@ test('a stale version is refused with 409 and nothing is overwritten', { skip },
 
 test('the envelope is validated: format, model, diagrams, size', { skip }, async () => {
     const bad = (content, pattern) => assert.rejects(api.save({ name: 'x', content }), (e) => e instanceof StorageError && e.status === 400 && pattern.test(e.message));
-    await bad({ ...sampleDoc(), format: 'other' }, /format must be "umlmaker"/);
+    await bad({ ...sampleDoc(), format: 'other' }, /format must be "uml4agent"/);
     await bad({ ...sampleDoc(), formatVersion: 0 }, /formatVersion/);
-    await bad({ format: 'umlmaker', formatVersion: 1, diagrams: [] }, /model must be an object/);
-    await bad({ format: 'umlmaker', formatVersion: 1, model: {} }, /diagrams must be an array/);
+    await bad({ format: 'uml4agent', formatVersion: 1, diagrams: [] }, /model must be an object/);
+    await bad({ format: 'uml4agent', formatVersion: 1, model: {} }, /diagrams must be an array/);
     const huge = sampleDoc();
     huge.meta.padding = 'x'.repeat(4 * 1024 * 1024 + 16);
     await bad(huge, /exceeds 4 MB/);
@@ -165,4 +165,29 @@ test('documents survive a restart (SQLite file)', { skip }, async () => {
     const afterRestart = await api.list();
     assert.deepEqual(afterRestart.map((r) => [r.id, r.name, r.version]), before.map((r) => [r.id, r.name, r.version]));
     assert.equal((await api.load(before[0].id)).content.meta.name, 'Order System v2');
+});
+
+test('a document and a database of the former name (UMLMaker) are still taken', { skip }, async () => {
+    // the format id of the former name is accepted; it is stored as it was sent (the Studio upgrades it when it opens it)
+    const old = await api.save({ name: 'Old', content: { ...sampleDoc(), format: 'umlmaker' } });
+    assert.equal((await api.load(old.id)).content.format, 'umlmaker');
+    // the database file of the former name is carried over when the backend starts with today's file name:
+    // renamed, not copied, with everything that was in it
+    await stopServer();
+    await startServer('umlmaker.db');
+    const kept = await api.save({ name: 'Kept across the rename', content: sampleDoc() });
+    await stopServer();
+    assert.ok(existsSync(path.join(dataDir, 'umlmaker.db')));
+    await startServer('uml4agent.db');
+    assert.deepEqual((await api.list()).map((r) => r.name), ['Kept across the rename']);
+    assert.equal((await api.load(kept.id)).content.meta.name, 'Order System');
+    assert.deepEqual([existsSync(path.join(dataDir, 'umlmaker.db')), existsSync(path.join(dataDir, 'uml4agent.db'))], [false, true]);
+    // a database of today's name is never replaced by one of the former name
+    await stopServer();
+    await startServer('umlmaker.db');
+    await api.save({ name: 'Left behind', content: sampleDoc() });
+    await stopServer();
+    await startServer('uml4agent.db');
+    assert.deepEqual((await api.list()).map((r) => r.name), ['Kept across the rename']);
+    assert.ok(existsSync(path.join(dataDir, 'umlmaker.db')), 'the other file is left where it is');
 });

@@ -1,6 +1,6 @@
-# UMLMaker 分析與規劃書（基於 Bricks4Agent）
+# Uml4Agent 分析與規劃書（基於 Bricks4Agent）
 
-- 版本：v0.13（2026-12-16；以 Visio 與 Mermaid 為準補齊圖種的第一批：流程圖、方塊圖、心智圖、時間軸、看板、網路圖，見第 14.15 節。v0.12：階層圖、組織圖、邏輯電路圖、甘特圖，見第 14.14 節。v0.11：ER 圖的 Chen 記法，見第 14.13 節。v0.10：ER 圖與 SQL 互轉，見第 14.12 節。v0.9：目標由「UML 2.0 繪圖工具」擴大為「UML 的擴充集」：標準家族、功能分類與 ER 圖，見第 14.11 節。v0.8：新增 PlantUML／Mermaid 匯入與大量測試工具，見第 14.10 節。v0.7：群組、圖層、上下層順序、跳線、曲線、尋找取代與自訂圖形庫，見第 14.9 節。v0.6：編輯便利性與連接線實體化，見第 14.8 節。v0.5：程式碼與類別圖互轉，見第 14.7 節。v0.4：Phase 0–5 全部完成，實作結果與原規劃的差異見第 14 節。v0.3 納入使用者決議：後端 SQLite、`editable` 圖屬性，見第 13 節；v0.1 誤將 B4A 解讀為 Basic4Android 已整份重寫）
+- 版本：v0.14（2026-12-16；產品更名為 Uml4Agent 並加上英文文件，見第 14.16 節。v0.13：以 Visio 與 Mermaid 為準補齊圖種的第一批：流程圖、方塊圖、心智圖、時間軸、看板、網路圖，見第 14.15 節。v0.12：階層圖、組織圖、邏輯電路圖、甘特圖，見第 14.14 節。v0.11：ER 圖的 Chen 記法，見第 14.13 節。v0.10：ER 圖與 SQL 互轉，見第 14.12 節。v0.9：目標由「UML 2.0 繪圖工具」擴大為「UML 的擴充集」：標準家族、功能分類與 ER 圖，見第 14.11 節。v0.8：新增 PlantUML／Mermaid 匯入與大量測試工具，見第 14.10 節。v0.7：群組、圖層、上下層順序、跳線、曲線、尋找取代與自訂圖形庫，見第 14.9 節。v0.6：編輯便利性與連接線實體化，見第 14.8 節。v0.5：程式碼與類別圖互轉，見第 14.7 節。v0.4：Phase 0–5 全部完成，實作結果與原規劃的差異見第 14 節。v0.3 納入使用者決議：後端 SQLite、`editable` 圖屬性，見第 13 節；v0.1 誤將 B4A 解讀為 Basic4Android 已整份重寫）
 - 基礎：**B4A = Bricks4Agent**（`D:\work\Tim2026\packages\Bricks4Agent`，commit `8454ee6`，2026-10-21）
 - 核心原則：**JSON 是唯一真相來源**。UML 圖由 JSON 文件渲染產生；工具 UI 本身也由 JSON（ToolPageDefinition）產生；UML 2.0 的圖例（記法）也以 JSON 表格驅動；編輯結果以 JSON 儲存，PNG 只是匯出副產品。
 
@@ -10,7 +10,7 @@
 
 | 需求原文 | 解讀 |
 |---|---|
-| 引用 B4A | 以 Bricks4Agent 為腳手架：用 `tools/create-project` 建立 UMLMaker 消費專案（`lib/` junction 直連腳手架，發佈時快照封閉），UI 只用 B4A 元件庫，缺的能力依 B4A 契約補元件。 |
+| 引用 B4A | 以 Bricks4Agent 為腳手架：用 `tools/create-project` 建立 Uml4Agent 消費專案（`lib/` junction 直連腳手架，發佈時快照封閉），UI 只用 B4A 元件庫，缺的能力依 B4A 契約補元件。 |
 | 遵守 UML 2.0 的規範與圖例 | 以 OMG UML 2.0 Superstructure（formal/05-07-04）的 Notation 為準：13 種圖、元素形狀、箭頭、線型、文字格式、圖框。記法表以 JSON 檔（`uml2-notation.json`）定義，渲染器照表畫。 |
 | 所有圖片基於 JSON 定義生成 | 渲染器唯一輸入是 UML 文件 JSON；畫布上的拖曳、改名、連線都轉成 JSON 變更再重畫。符合 B4A「定義驅動」哲學（PageDefinition → 頁面、custom component JSON → 元件）。 |
 | 生成結果以 JSON 儲存 | 檔案格式為 `*.uml.json`（模型 + 圖面佈局 + 樣式）。重新載入同一份 JSON 得到像素相同的圖。 |
@@ -26,7 +26,7 @@
 
 **已決議（2026-10-21，詳見第 13 節）**
 
-- D1：引擎程式碼先放在 UMLMaker 專案內，依 B4A 元件契約與 manifest 格式撰寫，日後可整件上游到 `ui_components/viz/UmlDiagram/`。
+- D1：引擎程式碼先放在 Uml4Agent 專案內，依 B4A 元件契約與 manifest 格式撰寫，日後可整件上游到 `ui_components/viz/UmlDiagram/`。
 - D2：Studio 提供完整互動編輯；**可編輯性是圖的選填屬性** `diagram.editable`（預設 true），`false` 的圖只能檢視、縮放、匯出。
 - D3：不提供 SVG。匯出格式：JSON、PNG、剪貼簿 PNG、PDF（B4A `PrintLayout` + 瀏覽器列印）、整份文件 ZIP（B4A `SimpleZip`），見第 8.7 節。
 - D4：儲存本機與後端並存；後端為 .NET 10 Minimal API + BaseOrm，預設 SQLite。
@@ -190,7 +190,7 @@ B4A 的精神是「定義 JSON 進、可執行的頁面與元件出」；本專�
 
 ```json
 {
-  "format": "umlmaker",
+  "format": "uml4agent",
   "formatVersion": 1,
   "meta": { "name": "Order System", "created": "2026-10-21T10:00:00Z", "modified": "2026-10-21T10:00:00Z" },
   "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
@@ -350,7 +350,7 @@ d.validate() → [{ severity, elementId, message }];
   "schema_version": 1, "name": "UmlStudioPage", "type": "tool",
   "root": { "type": "group", "id": "shell", "layout": { "mode": "stack", "gap": "none" }, "children": [
     { "type": "group", "id": "toolbar", "layout": { "mode": "row", "gap": "sm", "align": "center" }, "children": [
-      { "type": "component", "id": "title", "component": "Heading", "options": { "text": "UMLMaker", "level": 1 } },
+      { "type": "component", "id": "title", "component": "Heading", "options": { "text": "Uml4Agent", "level": 1 } },
       { "type": "component", "id": "diagram-select", "component": "Dropdown", "options": { "items": [] }, "bindings": { "items": "uml.diagrams", "value": "uml.activeDiagram" }, "events": { "onChange": "uml.switch-diagram" } },
       { "type": "component", "id": "new-diagram", "component": "Dropdown", "options": { "placeholder": "新增圖", "items": [] }, "bindings": { "items": "uml.diagramTypes" }, "events": { "onChange": "uml.new-diagram" } },
       { "type": "component", "id": "undo", "component": "BasicButton", "options": { "type": "custom", "customLabel": "復原" }, "bindings": { "disabled": "uml.cannotUndo" }, "events": { "onClick": "uml.undo" } },
@@ -394,7 +394,7 @@ command 命名：`uml.<動詞-受詞>`。全部指令都是「讀 state / 文件
 ### 8.3 復原 / 重做
 
 - Undo：JSON 快照堆疊（上限 100），每個指令完成後 push；畫布拖曳在 pointerup 才記一筆。
-- 自動備份：每次變更後 debounce 2 秒寫 `localStorage`（鍵 `umlmaker:autosave:<docId>`）；啟動時提示還原。
+- 自動備份：每次變更後 debounce 2 秒寫 `localStorage`（鍵 `uml4agent:autosave:<docId>`）；啟動時提示還原。
 - 匯出格式與做法見第 8.7 節。
 
 ### 8.4 儲存：本機與後端並存（決議 D4）
@@ -412,8 +412,8 @@ command 命名：`uml.<動詞-受詞>`。全部指令都是「讀 state / 文件
 
 沿用 B4A `templates/spa/backend` 的做法，去掉本專案不需要的商城與 JWT：
 
-- 專案 `backend/UmlMakerApi.csproj`（net10.0、`TreatWarningsAsErrors`，與 B4A 零警告門檻一致）。BaseOrm 接入有兩種模式（皆為 B4A BaseOrm README 所列）：**預設 copy 模式**，編譯 `Data/BaseOrm.cs` 單檔複本、只引用 SQLite 套件；`dotnet build -p:UseBaseOrmProject=true` 切 package 模式，`ProjectReference` B4A 的 `BaseOrm.csproj`（路徑由 `backend/Directory.Build.props` 從 `B4A_ROOT` 或 `.b4a-root` 解析）。預設不用 package 模式的原因：BaseOrm.csproj 連帶拉進 SqlClient / MySqlConnector / Npgsql，其間接套件目前有 NuGet 弱點稽核警告（NU1902 / NU1903），在零警告門檻下直接建置失敗；B4A 自身的 SPA 範本後端在 2026-10-21 也因同樣稽核與 NU1605 降級而建不過，屬上游待修。`Data/BaseOrm.cs` 複本需隨 B4A 更新同步：`npm run backend:sync`（`scripts/sync-backend-lib.mjs`；`--check` 比對、`--ensure` 只在缺檔時補，`backend:build` 會先跑 `--ensure`）。
-- 資料庫：預設 `Data Source=App_Data/umlmaker.db`（相對 `backend/`，啟動自動建目錄與資料表，`App_Data/` gitignored；刻意不叫 `data/`——Windows 檔名不分大小寫，會與原始碼資料夾 `Data/` 撞名）；改連線字串即可切 SQL Server / MySQL / PostgreSQL（`BaseDb.UseX`），本計畫只驗證 SQLite。
+- 專案 `backend/Uml4AgentApi.csproj`（net10.0、`TreatWarningsAsErrors`，與 B4A 零警告門檻一致）。BaseOrm 接入有兩種模式（皆為 B4A BaseOrm README 所列）：**預設 copy 模式**，編譯 `Data/BaseOrm.cs` 單檔複本、只引用 SQLite 套件；`dotnet build -p:UseBaseOrmProject=true` 切 package 模式，`ProjectReference` B4A 的 `BaseOrm.csproj`（路徑由 `backend/Directory.Build.props` 從 `B4A_ROOT` 或 `.b4a-root` 解析）。預設不用 package 模式的原因：BaseOrm.csproj 連帶拉進 SqlClient / MySqlConnector / Npgsql，其間接套件目前有 NuGet 弱點稽核警告（NU1902 / NU1903），在零警告門檻下直接建置失敗；B4A 自身的 SPA 範本後端在 2026-10-21 也因同樣稽核與 NU1605 降級而建不過，屬上游待修。`Data/BaseOrm.cs` 複本需隨 B4A 更新同步：`npm run backend:sync`（`scripts/sync-backend-lib.mjs`；`--check` 比對、`--ensure` 只在缺檔時補，`backend:build` 會先跑 `--ensure`）。
+- 資料庫：預設 `Data Source=App_Data/uml4agent.db`（相對 `backend/`，啟動自動建目錄與資料表，`App_Data/` gitignored；刻意不叫 `data/`——Windows 檔名不分大小寫，會與原始碼資料夾 `Data/` 撞名）；改連線字串即可切 SQL Server / MySQL / PostgreSQL（`BaseDb.UseX`），本計畫只驗證 SQLite。
 - 資料表 `UmlDocuments(Id, Name, FormatVersion, Version, Content TEXT, CreatedAt, UpdatedAt)`：整份 UML JSON 以文字存 `Content`，不拆表；`Version` 作樂觀鎖。
 - API（JSON camelCase）：
 
@@ -422,7 +422,7 @@ command 命名：`uml.<動詞-受詞>`。全部指令都是「讀 state / 文件
 | GET | `/health` | 狀態與文件數 |
 | GET | `/api/documents` | 摘要清單（不含內容） |
 | GET | `/api/documents/{id}` | 完整文件 |
-| POST | `/api/documents` | `{ name?, content }` → 201；content 必須是 `format: "umlmaker"`、有 `formatVersion` / `model` / `diagrams` 的物件，上限 4 MB |
+| POST | `/api/documents` | `{ name?, content }` → 201；content 必須是 `format: "uml4agent"`、有 `formatVersion` / `model` / `diagrams` 的物件，上限 4 MB |
 | PUT | `/api/documents/{id}` | `{ name?, content, version? }`；`version` 與目前不符 → 409 |
 | DELETE | `/api/documents/{id}` | 204 |
 
@@ -496,7 +496,7 @@ command 命名：`uml.<動詞-受詞>`。全部指令都是「讀 state / 文件
 | 瀏覽器 | `npm run test:browser`（`tests/browser/studio-smoke.mjs`；仿 B4A `studio-integration-smoke.mjs`：自架靜態伺服 + playwright-core devDependency + 系統 Edge，不下載瀏覽器） | Studio 在嚴格 CSP 下啟動；頁面定義的每個元件都是已掛載的實例且畫布是 `UmlDiagram`；五張範例逐一載入、螢幕畫布確實有畫、`exportPNG` 與 `tests/golden/png/*.png` 比對（絕對像素預算，預設最多 20 px，同機重跑為 0）；命中測試、縮放、符合視窗、提示文字；深色模式重繪且切回後影像完全相同；CSP 違規、console 錯誤、頁面錯誤、失敗請求皆為零。`--update` 重建黃金圖，`--headed` 看得到瀏覽器 |
 | 政策 | `scripts/audit-project.mjs` | 複用 B4A A–G 規則掃 `src/`（含 SVG 硬零）、散裝 hex 檢查 |
 | 格式 | `scripts/check-samples.mjs` | 範例通過 schema（零依賴子集驗證器 `src/frontend/uml/model/mini-schema.js`，app 與腳本共用 `validate.js`）；id 唯一、參照完整、圖規則；記法表與規則表涵蓋 schema 全部 kind；（Phase 3 起）`uml-element-forms.json` 每個 kind 有表單、欄位名對得上 schema、欄位型別在 B4A 允許清單內 |
-| 後端 | `dotnet test backend.Tests`（xunit，仿 SPA 範本 `backend.Tests`） | 文件 CRUD、版本衝突 409、內容驗證拒絕非 umlmaker JSON、SQLite 檔案自動建立 |
+| 後端 | `dotnet test backend.Tests`（xunit，仿 SPA 範本 `backend.Tests`） | 文件 CRUD、版本衝突 409、內容驗證拒絕非 uml4agent JSON、SQLite 檔案自動建立 |
 | 發佈 | `node scripts/publish.mjs` | 封閉驗證、`SNAPSHOT.json`、`b4a.lock.json` 釘版 |
 
 ---
@@ -504,7 +504,7 @@ command 命名：`uml.<動詞-受詞>`。全部指令都是「讀 state / 文件
 ## 10. 專案目錄結構（create-project 範本 + 本專案）
 
 ```
-UMLMaker/
+Uml4Agent/
 ├─ .b4a-root                     ← D:\work\Tim2026\packages\Bricks4Agent（每機、gitignored）
 ├─ b4a.lock.json                 ← 釘 B4A tree（入版控）
 ├─ lib/                          ← junction → B4A {ui_components, page-generator, custom_components}（gitignored）
@@ -521,8 +521,8 @@ UMLMaker/
 ├─ docs/
 │  ├─ PLAN.md                    ← 本文件
 │  └─ NOTATION.md                ← 記法檢核表（Phase 0）
-├─ backend/                      ← .NET 10 Minimal API（UmlMakerApi.csproj、Directory.Build.props、Program.cs、Data/AppDb.cs、Data/BaseOrm.cs 複本、Models/、appsettings.json）
-│  └─ App_Data/umlmaker.db       ← SQLite（gitignored，啟動自動建立）
+├─ backend/                      ← .NET 10 Minimal API（Uml4AgentApi.csproj、Directory.Build.props、Program.cs、Data/AppDb.cs、Data/BaseOrm.cs 複本、Models/、appsettings.json）
+│  └─ App_Data/uml4agent.db       ← SQLite（gitignored，啟動自動建立）
 ├─ tests/
 │  ├─ unit/**/*.test.mjs
 │  ├─ browser/studio-smoke.mjs
@@ -570,7 +570,7 @@ Phase 0 → 1 → 2 循序；Phase 3 可在 Phase 2 後段並行；Phase 4 各�
 | 工具頁事件名受限、綁定深比較成本 | 中 | 文件不進 state；畫布事件只用 `onSelect` / `onChange` |
 | B4A 升級造成 API 漂移 | 中 | `b4a.lock.json` 釘 tree；升級走 `upgrade-project.mjs --dry-run` 審閱 |
 | 無 SVG 匯出不符部分使用情境 | 低 | 事先確認（第 13 節）；PNG 支援 3x 以補列印清晰度 |
-| 非同層佈局（UMLMaker 不在 Bricks4Agent 旁） | 低 | `.b4a-root` 或 `B4A_ROOT` 指定；CI 用 `--no-junction` 複本模式 |
+| 非同層佈局（Uml4Agent 不在 Bricks4Agent 旁） | 低 | `.b4a-root` 或 `B4A_ROOT` 指定；CI 用 `--no-junction` 複本模式 |
 
 ---
 
@@ -578,7 +578,7 @@ Phase 0 → 1 → 2 循序；Phase 3 可在 Phase 2 後段並行；Phase 4 各�
 
 | # | 問題 | 使用者回覆 | 決議 |
 |---|---|---|---|
-| D1 | 專案位置與歸屬 | 同意 | 引擎與 `UmlDiagram` 先放 UMLMaker，日後再評估上游到 B4A `viz/` |
+| D1 | 專案位置與歸屬 | 同意 | 引擎與 `UmlDiagram` 先放 Uml4Agent，日後再評估上游到 B4A `viz/` |
 | D2 | 編輯器 vs 轉換器 | 「圖的可選屬性」 | 解讀為**可編輯性是圖的選填屬性**：`diagram.editable`（預設 true）。Studio 提供完整互動編輯；`false` 的圖只能檢視、縮放、匯出。若解讀有誤請指正 |
 | D3 | SVG | 可 | 不出 SVG。同日追加「都加上」：匯出格式為 JSON、PNG、剪貼簿 PNG、PDF（`PrintLayout` + 瀏覽器列印）、整份文件 ZIP（`SimpleZip`），見第 8.7 節 |
 | D4 | 儲存方式 | 都要有，後端預設接 SQLite | 本機 adapter 與 API adapter 並存；後端 .NET 10 Minimal API + BaseOrm，預設 SQLite（第 8.4 / 8.5 節） |
@@ -699,7 +699,7 @@ Java 沒有 `0..1` 的寫法、TypeScript 沒有套件可見性、只有 C# 有�
 
 **Studio**：「程式碼」分頁寫在 `uml-studio.page.json`；選項對話框是 `uml-element-forms.json` 的 `code` 表單；
 「寫回資料夾」的預覽對話框是另一份工具頁定義 `studio/code-sync.page.json`，由第二個 `DynamicPageRenderer`（tool 模式）渲染在 `ModalPanel` 裡，
-有自己的狀態（`sync.*`）與指令登錄。設定存在 localStorage `umlmaker.code`。資料夾讀寫用 File System Access API，沒有時退回上傳與 ZIP。
+有自己的狀態（`sync.*`）與指令登錄。設定存在 localStorage `uml4agent.code`。資料夾讀寫用 File System Access API，沒有時退回上傳與 ZIP。
 為了容納第六個分頁（英文標籤較長），側欄由 340 px 加寬到 420 px。
 
 **編輯介面新增**：`edit.js` 的 `showElement` / `showRelation`（把模型裡已有的元素或關係顯示到另一張圖上）。
@@ -726,7 +726,7 @@ Java 沒有 `0..1` 的寫法、TypeScript 沒有套件可見性、只有 C# 有�
 
 | 功能 | `edit.js` | 說明 |
 |---|---|---|
-| 複製／貼上／再製／剪下 | `copyItems`、`pasteItems` | 剪貼簿是純 JSON（`umlmaker-clipboard`），存在 localStorage `umlmaker.clipboard`，可跨文件與分頁；貼上時重新編 id 並改寫彼此的參照 |
+| 複製／貼上／再製／剪下 | `copyItems`、`pasteItems` | 剪貼簿是純 JSON（`uml4agent-clipboard`），存在 localStorage `uml4agent.clipboard`，可跨文件與分頁；貼上時重新編 id 並改寫彼此的參照 |
 | 對齊／等距分佈 | `alignNodes`、`distributeNodes` | 以版面算出的矩形為準（尺寸不一定存在文件裡）；容器帶著成員移動 |
 | 對齊輔助線 | （`editor.js` 的 `guideSnap`） | 「貼齊」開：格線決定落點，輔助線只提示；「貼齊」關：靠近就吸附。一次只有一條吸附規則，落點才可預期 |
 | 文字位移 | `setLabelOffset` | 鍵值 `name`、`stereotype`、`guard`、兩端的角色與多重性、`classBox` |
@@ -814,7 +814,7 @@ SVG（違反 Canvas 政策）；`.vsdx`；多人協作。其中前七項在 §14
 - 群組不能整組縮放；圖層不適用於循序圖與時序圖的生命線、訊息與片段。
 - 容器永遠在成員後面，上下層順序不會改變這一點。
 - 曲線不會自己跳線（可以被跨過）；自動繞線不會產生曲線。
-- 圖形庫存在瀏覽器（localStorage `umlmaker.shapes`），要跨機器請匯出模具檔。
+- 圖形庫存在瀏覽器（localStorage `uml4agent.shapes`），要跨機器請匯出模具檔。
 - 自訂圖形不參與程式碼轉換與自動繞線以外的 UML 規則。
 
 **與 Visio 相比仍未做**：縮圖導覽；非 UML 的圖種（流程圖、組織圖…只能用自訂圖形拼）；SVG（違反 Canvas 政策）；`.vsdx`；多人協作；
@@ -1206,3 +1206,49 @@ Chen 記法的圖是概念模型，通常不列外鍵欄位，照第 14.12 節�
 - 心智圖：根節點沒有特別的外觀；左側節點因貼齊格線，右緣可能差幾像素。
 - 網路圖：設備圖示是自己畫的簡圖（11 種），沒有機架圖、沒有連接埠層級的連線。
 - 匯入 Mermaid／PlantUML 的甘特圖仍未做；Mermaid 的 `block` 語法還沒有讀取（方塊圖只能在工具裡畫）。
+
+### 14.16 2026-12-16 追加：更名為 Uml4Agent，加上英文文件
+
+這個工具從建案那天起沿用資料夾名稱叫 UMLMaker。使用者指出它應該叫 **Uml4Agent**（與 Bricks4Agent、Pdf4Agent 同一系列），
+先建立了私有儲存庫 `forself/Uml4Agent`，接著要求：「改，加上英文的說明文件」。
+
+**改了什麼**
+
+| 範圍 | 原本 | 現在 |
+|---|---|---|
+| 顯示名稱（標題、文件、註解、訊息） | UMLMaker | Uml4Agent |
+| 套件名稱（`package.json`） | `umlmaker` | `uml4agent` |
+| 後端專案、組件、命名空間 | `UmlMakerApi`、`UmlMaker.Api` | `Uml4AgentApi`、`Uml4Agent.Api` |
+| 文件的格式代號（`format`） | `umlmaker` | `uml4agent` |
+| 圖形庫檔、剪貼簿的格式代號 | `umlmaker-stencil`、`umlmaker-clipboard` | `uml4agent-stencil`、`uml4agent-clipboard` |
+| 瀏覽器儲存的鍵 | `umlmaker.*` | `uml4agent.*` |
+| 後端資料庫檔 | `App_Data/umlmaker.db` | `App_Data/uml4agent.db` |
+
+本機的資料夾 `D:\proj\UMLMaker` 沒有改（那是使用者的資料夾，本文件裡提到它的地方保留原樣）。
+
+**更名前寫出的東西都還讀得進來**——這是這次更名唯一需要設計的地方：
+
+1. **文件**：`document.js` 的 `LEGACY_FORMATS` 列出舊代號；`upgradeDocument` 在讀入時把舊代號換成新的（其他內容不動），
+   `parseDocument`、`openDocument`、自動備份的還原都會經過它。結構定義的 `format` 同時接受兩個代號，所以舊檔在任何一個驗證點都不會被拒絕；
+   寫出去的一律是新代號。
+2. **圖形庫檔與剪貼簿**：`LEGACY_STENCIL_FORMATS`、`LEGACY_CLIPBOARD_FORMATS`，讀舊寫新。
+3. **瀏覽器裡的設定與文件**：`studio/storage-keys.js` 的 `carryOverStorage` 在 Studio 啟動、讀任何設定之前，把 `umlmaker.` 開頭的鍵搬到 `uml4agent.`。
+   是搬移不是複製；新鍵已經存在時兩邊都不動——這裡不覆寫也不丟棄任何東西。
+4. **後端**：`content.format` 接受兩個代號；啟動時如果 `uml4agent.db` 不存在而同一個資料夾裡有 `umlmaker.db`，就把舊檔改名（連同 SQLite 的日誌檔），
+   新檔已經存在時不動舊檔。
+
+舊名稱在原始碼裡只留在上面這幾個「刻意讀舊格式」的地方，`rename.test.mjs` 會檢查其他地方沒有殘留。
+
+**英文文件**
+
+- 新增 `README.en.md`、`docs/GUIDE.en.md`、`docs/NOTATION.en.md`，內容與中文版相同；每份文件標題下方有切換語言的連結。
+- 介面上的標籤用英文介面實際顯示的字（取自 `studio/locale.js` 與元件的 `locale.js`），不是另外翻譯。
+- 這三份也有 `.html` 版本（`build-docs-html.mjs` 的清單；英文的頁面標成 `lang="en"`），`npm test` 會檢查是否同步。
+- **本規劃書（PLAN.md）沒有英文版**：它是分析與決策的紀錄，不是說明文件；`docs/dev-and-publish.md` 是腳手架範本附的機制文件，也沒有翻譯。
+
+**測試**
+
+- 單元 `rename.test.mjs`（4）：名稱、舊文件讀入後成為新格式、舊圖形庫檔與剪貼簿、瀏覽器儲存的搬移（含新鍵已存在、儲存空間拒絕寫入）。
+- 後端：舊格式代號被接受；舊資料庫檔被改名接手、新檔已存在時不被取代（真的啟動兩次伺服器驗證）。
+- 瀏覽器 `--section "former name"`（4 項）：標題、以物件與以檔案開啟舊文件、重新載入後語言與匯出選項仍在。
+- 部署圖範例裡的工件名稱跟著後端改成 `Uml4AgentApi.dll`，它的繪圖基準與黃金圖因此更新。

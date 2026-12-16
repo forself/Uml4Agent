@@ -34,7 +34,7 @@ export function canPickDirectory() {
 }
 
 export function pickDirectory(mode = 'read') {
-    return window.showDirectoryPicker({ id: 'umlmaker-code', mode });
+    return window.showDirectoryPicker({ id: 'uml4agent-code', mode });
 }
 
 /**

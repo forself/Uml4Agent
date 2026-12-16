@@ -26,7 +26,7 @@ export function createStaticServer({ root, allow = /^(src|lib|docs)\//, port = 0
         try {
             const url = new URL(request.url ?? '/', 'http://127.0.0.1');
             if (url.pathname === '/') { response.writeHead(302, { Location: index }).end(); return; }
-            // the Studio probes /health to see whether the UMLMaker backend is serving it; this server is not one
+            // the Studio probes /health to see whether the Uml4Agent backend is serving it; this server is not one
             if (url.pathname === '/health') {
                 response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end('{"status":"static"}');
                 return;

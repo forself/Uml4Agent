@@ -14,9 +14,9 @@ test('inline: text is escaped before anything else; code, bold and links; local 
 });
 
 test('headings carry ids; the first level-1 heading is the page title', () => {
-    const { html: out, title } = markdownToHtml('# UMLMaker `v1`\n\n## 快速開始\n\ntext');
-    assert.equal(title, 'UMLMaker v1');
-    assert.ok(out.includes('<h1 id="umlmaker-v1">UMLMaker <code>v1</code></h1>'));
+    const { html: out, title } = markdownToHtml('# Uml4Agent `v1`\n\n## 快速開始\n\ntext');
+    assert.equal(title, 'Uml4Agent v1');
+    assert.ok(out.includes('<h1 id="uml4agent-v1">Uml4Agent <code>v1</code></h1>'));
     assert.ok(out.includes('<h2 id="快速開始">快速開始</h2>'));
     assert.equal(slugify('8.5 後端：.NET 10'), '8-5-後端-net-10');
 });

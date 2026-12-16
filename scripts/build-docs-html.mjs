@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { markdownToHtml } from './lib/markdown.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DOCUMENTS = ['README.md', 'docs/GUIDE.md', 'docs/PLAN.md', 'docs/NOTATION.md'];
+const DOCUMENTS = ['README.md', 'README.en.md', 'docs/GUIDE.md', 'docs/GUIDE.en.md', 'docs/PLAN.md', 'docs/NOTATION.md', 'docs/NOTATION.en.md'];
 const SHELL_SOURCE = 'docs/dev-and-publish.html';
 const FALLBACK_STYLE = 'body{margin:0;font:16px/1.7 system-ui,sans-serif}main{max-width:1080px;margin:40px auto;padding:0 24px}'
     + 'table{border-collapse:collapse}th,td{padding:8px 12px;border:1px solid}pre{overflow:auto;padding:16px}';
@@ -25,10 +25,10 @@ function shellStyle() {
 
 const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function page(markdown, style, fallbackTitle) {
+function page(markdown, style, fallbackTitle, lang = 'zh-Hant') {
     const { html, title } = markdownToHtml(markdown);
     return `<!doctype html>
-<html lang="zh-Hant">
+<html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,7 +53,7 @@ for (const relative of DOCUMENTS) {
     const source = path.join(root, relative);
     if (!existsSync(source)) continue;
     const target = source.replace(/\.md$/, '.html');
-    const html = page(readFileSync(source, 'utf8'), style, path.basename(relative, '.md'));
+    const html = page(readFileSync(source, 'utf8'), style, path.basename(relative, '.md'), /\.en\.md$/.test(relative) ? 'en' : 'zh-Hant');
     const current = existsSync(target) ? readFileSync(target, 'utf8') : null;
     const label = path.relative(root, target);
     if (current === html) { console.log(`✓ ${label}`); continue; }

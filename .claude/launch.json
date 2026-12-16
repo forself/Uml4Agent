@@ -10,7 +10,7 @@
     {
       "name": "backend",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "backend/UmlMakerApi.csproj"],
+      "runtimeArgs": ["run", "--project", "backend/Uml4AgentApi.csproj"],
       "port": 5080
     }
   ]

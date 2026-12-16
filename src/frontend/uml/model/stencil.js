@@ -5,12 +5,15 @@
  *   { id, name, w, h, label: 'center' | 'below' | 'none', outline: 'rect' | 'ellipse' | 'diamond', ops: [ … ] }
  * A document keeps the definitions it uses (document.shapes), so it renders anywhere. A stencil is a JSON file that
  * carries definitions from one place to another:
- *   { format: 'umlmaker-stencil', formatVersion: 1, name, shapes: [ … ] }
+ *   { format: 'uml4agent-stencil', formatVersion: 1, name, shapes: [ … ] }
  */
 import { validateAgainstSchema } from './mini-schema.js';
 import { cloneJson } from './document.js';
 
-export const STENCIL_FORMAT = 'umlmaker-stencil';
+export const STENCIL_FORMAT = 'uml4agent-stencil';
+/** Stencil files written under the product's former name: read, never written. */
+export const LEGACY_STENCIL_FORMATS = Object.freeze(['umlmaker-stencil']);
+export const isStencilFormat = (format) => format === STENCIL_FORMAT || LEGACY_STENCIL_FORMATS.includes(format);
 export const STENCIL_VERSION = 1;
 
 /** What each drawing step needs besides its paints. */
@@ -51,7 +54,7 @@ export function stencilSchema(documentSchema) {
         additionalProperties: false,
         properties: {
             $schema: { type: 'string' },
-            format: { const: STENCIL_FORMAT },
+            format: { enum: [STENCIL_FORMAT, ...LEGACY_STENCIL_FORMATS] },
             formatVersion: { type: 'integer', minimum: 1, maximum: STENCIL_VERSION },
             name: { $ref: '#/$defs/shortText' },
             description: { $ref: '#/$defs/text' },
