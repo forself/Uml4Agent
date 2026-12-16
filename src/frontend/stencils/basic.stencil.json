@@ -1,0 +1,82 @@
+{
+  "format": "umlmaker-stencil",
+  "formatVersion": 1,
+  "name": "Basic shapes",
+  "description": "The shapes the Studio's shape library starts with. Each one is a list of drawing steps in a box of w × h; see docs/GUIDE.md (custom shapes) for the vocabulary. @stroke / @fill / @text take the colours of the node that uses the shape, so shapes follow the theme and the node's own style.",
+  "shapes": [
+    {
+      "id": "database", "name": "Database", "w": 80, "h": 90, "label": "below",
+      "ops": [
+        { "op": "path", "d": "M 0 12 L 0 78 C 0 94 80 94 80 78 L 80 12 C 80 -4 0 -4 0 12 Z", "fill": "@fill" },
+        { "op": "path", "d": "M 0 12 C 0 28 80 28 80 12" }
+      ]
+    },
+    {
+      "id": "queue", "name": "Queue", "w": 110, "h": 50, "label": "below",
+      "ops": [
+        { "op": "path", "d": "M 12 0 L 98 0 C 114 0 114 50 98 50 L 12 50 C -4 50 -4 0 12 0 Z", "fill": "@fill" },
+        { "op": "path", "d": "M 98 0 C 82 0 82 50 98 50" }
+      ]
+    },
+    {
+      "id": "cloud", "name": "Cloud", "w": 130, "h": 80, "label": "center", "outline": "ellipse",
+      "ops": [
+        { "op": "path", "d": "M 36 70 C 16 74 2 62 4 46 C 0 30 14 14 36 20 C 46 2 84 0 94 18 C 116 12 130 30 126 46 C 132 62 112 78 92 70 C 80 80 50 80 36 70 Z", "fill": "@fill" }
+      ]
+    },
+    {
+      "id": "document", "name": "Document", "w": 100, "h": 70, "label": "center",
+      "ops": [
+        { "op": "path", "d": "M 0 0 L 100 0 L 100 58 C 75 46 60 72 50 62 C 38 50 20 74 0 62 Z", "fill": "@fill" }
+      ]
+    },
+    {
+      "id": "folder", "name": "Folder", "w": 100, "h": 70, "label": "center",
+      "ops": [
+        { "op": "polygon", "points": [{ "x": 0, "y": 0 }, { "x": 36, "y": 0 }, { "x": 44, "y": 12 }, { "x": 100, "y": 12 }, { "x": 100, "y": 70 }, { "x": 0, "y": 70 }], "fill": "@fill" },
+        { "op": "line", "x1": 0, "y1": 12, "x2": 44, "y2": 12 }
+      ]
+    },
+    {
+      "id": "hexagon", "name": "Hexagon", "w": 110, "h": 60, "label": "center",
+      "ops": [
+        { "op": "polygon", "points": [{ "x": 16, "y": 0 }, { "x": 94, "y": 0 }, { "x": 110, "y": 30 }, { "x": 94, "y": 60 }, { "x": 16, "y": 60 }, { "x": 0, "y": 30 }], "fill": "@fill" }
+      ]
+    },
+    {
+      "id": "chevron", "name": "Step", "w": 120, "h": 50, "label": "center",
+      "ops": [
+        { "op": "polygon", "points": [{ "x": 0, "y": 0 }, { "x": 100, "y": 0 }, { "x": 120, "y": 25 }, { "x": 100, "y": 50 }, { "x": 0, "y": 50 }, { "x": 20, "y": 25 }], "fill": "@fill" }
+      ]
+    },
+    {
+      "id": "person", "name": "Person", "w": 48, "h": 60, "label": "below",
+      "ops": [
+        { "op": "path", "d": "M 2 60 C 2 38 12 28 24 28 C 36 28 46 38 46 60 Z", "fill": "@fill" },
+        { "op": "ellipse", "cx": 24, "cy": 13, "rx": 11, "ry": 11, "fill": "@fill" }
+      ]
+    },
+    {
+      "id": "callout", "name": "Callout", "w": 150, "h": 80, "label": "center",
+      "ops": [
+        { "op": "path", "d": "M 8 0 L 142 0 C 147 0 150 3 150 8 L 150 56 C 150 61 147 64 142 64 L 56 64 L 30 80 L 36 64 L 8 64 C 3 64 0 61 0 56 L 0 8 C 0 3 3 0 8 0 Z", "fill": "@fill" }
+      ]
+    },
+    {
+      "id": "window", "name": "Window", "w": 130, "h": 86, "label": "below",
+      "ops": [
+        { "op": "roundRect", "x": 0, "y": 0, "w": 130, "h": 86, "radius": 6, "fill": "@fill" },
+        { "op": "line", "x1": 0, "y1": 18, "x2": 130, "y2": 18 },
+        { "op": "ellipse", "cx": 11, "cy": 9, "rx": 3, "ry": 3, "fill": "@stroke" },
+        { "op": "ellipse", "cx": 22, "cy": 9, "rx": 3, "ry": 3, "fill": "@stroke" },
+        { "op": "ellipse", "cx": 33, "cy": 9, "rx": 3, "ry": 3, "fill": "@stroke" }
+      ]
+    },
+    {
+      "id": "star", "name": "Star", "w": 64, "h": 62, "label": "below",
+      "ops": [
+        { "op": "polygon", "points": [{ "x": 32, "y": 2 }, { "x": 39.6, "y": 23.5 }, { "x": 62.4, "y": 24.1 }, { "x": 44.4, "y": 38 }, { "x": 50.8, "y": 59.9 }, { "x": 32, "y": 47 }, { "x": 13.2, "y": 59.9 }, { "x": 19.6, "y": 38 }, { "x": 1.6, "y": 24.1 }, { "x": 24.4, "y": 23.5 }], "fill": "@fill" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "name": "UmlShapeLibraryPage",
+  "type": "tool",
+  "description": "The shape library (opened from the palette). The controller shows it in a ModalPanel with its own state (lib.*) and command registry: the shapes of the library, a preview of the chosen one drawn by the same canvas component as the diagrams, its JSON definition (editable), and the commands that add a shape from the selection, apply an edited definition, remove a shape, and import or export the library as a stencil file.",
+  "root": {
+    "type": "group",
+    "id": "lib-shell",
+    "class_names": ["uml-lib-shell"],
+    "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+    "children": [
+      { "type": "component", "id": "lib-summary", "component": "Text", "options": { "tag": "div", "variant": "body", "text": "" }, "bindings": { "text": "lib.summary" } },
+      {
+        "type": "group",
+        "id": "lib-body",
+        "class_names": ["uml-lib-body"],
+        "layout": { "mode": "row", "gap": "sm", "align": "stretch" },
+        "children": [
+          {
+            "type": "group",
+            "id": "lib-list-pane",
+            "class_names": ["uml-lib-list"],
+            "aria_label": "i18n:umlStudio.shapes.list",
+            "layout": { "mode": "stack", "gap": "xs", "align": "stretch" },
+            "children": [
+              { "type": "component", "id": "lib-shapes", "component": "List", "options": { "items": [] }, "bindings": { "items": "lib.shapes", "activeId": "lib.active" }, "events": { "onItemClick": "lib.pick" } }
+            ]
+          },
+          {
+            "type": "group",
+            "id": "lib-edit-pane",
+            "class_names": ["uml-lib-edit"],
+            "layout": { "mode": "stack", "gap": "xs", "align": "stretch" },
+            "children": [
+              { "type": "component", "id": "lib-preview", "component": "UmlDiagram", "options": { "editable": false, "showGrid": false, "showFrame": false, "tooltip": false, "height": "170px", "ariaLabel": "Shape preview" } },
+              { "type": "component", "id": "lib-json", "component": "TextArea", "options": { "label": "i18n:umlStudio.shapes.json", "value": "", "rows": 12, "monospace": true }, "bindings": { "value": "lib.json" } }
+            ]
+          }
+        ]
+      },
+      { "type": "component", "id": "lib-status", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "" }, "bindings": { "text": "lib.status" } },
+      {
+        "type": "group",
+        "id": "lib-actions",
+        "class_names": ["uml-actions", "uml-actions--wrap"],
+        "layout": { "mode": "row", "gap": "sm", "align": "center" },
+        "children": [
+          { "type": "component", "id": "lib-capture", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.shapes.capture", "variant": "primary", "size": "small" }, "events": { "onClick": "lib.capture" } },
+          { "type": "component", "id": "lib-new", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.shapes.blank", "variant": "secondary", "size": "small" }, "events": { "onClick": "lib.new" } },
+          { "type": "component", "id": "lib-apply", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.shapes.apply", "variant": "secondary", "size": "small" }, "events": { "onClick": "lib.apply" } },
+          { "type": "component", "id": "lib-remove", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.shapes.remove", "variant": "secondary", "size": "small" }, "events": { "onClick": "lib.remove" } },
+          { "type": "component", "id": "lib-import", "component": "UploadButton", "options": { "type": "file", "customAccept": ".json,application/json", "size": "small", "multiple": false, "tooltip": "i18n:umlStudio.shapes.import", "maxSize": 4194304 }, "events": { "onSelect": "lib.import" } },
+          { "type": "component", "id": "lib-export", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.shapes.export", "variant": "secondary", "size": "small" }, "events": { "onClick": "lib.export" } },
+          { "type": "component", "id": "lib-reset", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.shapes.reset", "variant": "secondary", "size": "small" }, "events": { "onClick": "lib.reset" } },
+          { "type": "component", "id": "lib-close", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.shapes.close", "variant": "secondary", "size": "small" }, "events": { "onClick": "lib.close" } }
+        ]
+      }
+    ]
+  }
+}

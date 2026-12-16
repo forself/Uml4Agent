@@ -1,0 +1,14 @@
+@startuml
+object "order 1042" as o1 {
+  number = 1042
+  status = "PAID"
+}
+object customer
+customer : name = "Ada"
+map Prices {
+  tea => 3
+  coffee => 4
+}
+o1 --> customer : placedBy
+o1 *-- Prices
+@enduml

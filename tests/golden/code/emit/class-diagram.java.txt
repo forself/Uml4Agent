@@ -1,0 +1,85 @@
+// ── Order.java ──
+import java.util.Date;
+import java.util.List;
+
+public class Order implements Discountable {
+    private int id;
+    private Date createdAt;
+    public OrderStatus status = OPEN;
+    private static int count;
+    private List<OrderItem> items;
+    private Customer buyer;
+    private Payment payment;
+
+    public void addItem(Product p, int qty) {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+
+    public Money total() {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+
+    protected boolean validate() {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+}
+
+// ── OrderItem.java ──
+public class OrderItem {
+    private int quantity;
+    private Money unitPrice;
+    private Product product;
+
+    public Money subtotal() {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+}
+
+// ── Product.java ──
+public class Product {
+    private String sku;
+    private String name;
+    private Money price;
+}
+
+// ── Customer.java ──
+import java.util.List;
+
+public class Customer {
+    private String name;
+    private String email;
+    private List<Order> orders;
+
+    public Order placeOrder() {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+}
+
+// ── Payment.java ──
+public abstract class Payment {
+    protected Money amount;
+
+    public abstract boolean authorize();
+}
+
+// ── CardPayment.java ──
+public class CardPayment extends Payment {
+    private String cardNumber;
+
+    public boolean authorize() {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+}
+
+// ── Discountable.java ──
+public interface Discountable {
+    void applyDiscount(double rate);
+}
+
+// ── OrderStatus.java ──
+public enum OrderStatus {
+    OPEN,
+    PAID,
+    SHIPPED,
+    CANCELLED
+}

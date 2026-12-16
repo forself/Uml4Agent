@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/dev.mjs", "--port", "8123"],
+      "port": 8123
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "backend/UmlMakerApi.csproj"],
+      "port": 5080
+    }
+  ]
+}

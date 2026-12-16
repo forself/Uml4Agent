@@ -1,0 +1,120 @@
+// ── shop/Order.cs ──
+using System;
+using System.Collections.Generic;
+using shop.util;
+
+namespace shop
+{
+    public abstract class Order<T> : Payable where T : Comparable<T>
+    {
+        private readonly int id;
+        public string? note { get; set; }
+        protected List<string> tags { get; set; }
+        internal double weight { get; set; } = 1.5;
+        public static int count { get; set; } = 0;
+        private object plain;
+        private Money? price;
+        private Strings strings;
+
+        public Order(int id)
+        {
+        }
+
+        public Money total => throw new NotImplementedException();
+
+        public bool add(T item, int qty = 1)
+        {
+            throw new NotImplementedException();
+        }
+
+        protected T find(string key, out T found, ref int hits)
+        {
+            throw new NotImplementedException();
+        }
+
+        public abstract bool validate();
+
+        private static void reset()
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<T> all(List<int> ids)
+        {
+            throw new NotImplementedException();
+        }
+
+        public class Builder
+        {
+            public Order build()
+            {
+                throw new NotImplementedException();
+            }
+        }
+    }
+}
+
+// ── shop/Payable.cs ──
+namespace shop
+{
+    public interface Payable
+    {
+        int RETRIES { get; set; }
+        string currency { get; set; }
+
+        bool pay(Money amount);
+    }
+}
+
+// ── shop/Status.cs ──
+namespace shop
+{
+    public enum Status
+    {
+        OPEN,
+        PAID
+    }
+}
+
+// ── shop/Money.cs ──
+namespace shop
+{
+    public record Money(int cents, string currency)
+    {
+    }
+}
+
+// ── shop/util/Strings.cs ──
+using System;
+using System.Collections.Generic;
+using shop;
+
+namespace shop.util
+{
+    public static class Strings
+    {
+        private List<Order> orders;
+
+        public static string trim(string s)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
+
+// ── shop/util/Point.cs ──
+namespace shop.util
+{
+    public struct Point
+    {
+        public double x { get; set; }
+        public double y { get; set; }
+    }
+}
+
+// ── SpecialOrder.cs ──
+using shop;
+
+public class SpecialOrder : Order
+{
+}

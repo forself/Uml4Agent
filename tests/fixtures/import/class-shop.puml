@@ -1,0 +1,53 @@
+@startuml
+hide empty members
+skinparam classAttributeIconSize 0
+package "Domain" {
+  abstract class Entity<ID> {
+    # id : ID
+    + {abstract} validate() : boolean
+  }
+  class Order extends Entity implements Auditable {
+    - items : List<OrderItem>
+    - {static} nextNumber : int = 1
+    + total() : Money
+    + void addItem(Product product, int quantity)
+    --
+    + String getNumber()
+  }
+  class OrderItem {
+    - quantity : int
+    + Money subtotal()
+  }
+  class Product <<aggregate root>> {
+    + name : String
+    + price : Money
+  }
+  interface Auditable {
+    + lastModified() : Instant
+  }
+  enum OrderStatus {
+    NEW
+    PAID
+    SHIPPED
+    CANCELLED
+  }
+}
+package Infrastructure #DDDDDD {
+  class "Order Repository" as Repo
+  class EventBus
+}
+Order "1" *-- "1..*" OrderItem : contains >
+OrderItem "many" --> "1" Product
+Order ..> OrderStatus : uses
+Order o-- "0..1" Customer : placed by
+Customer <|-- VipCustomer
+Repo ..|> Auditable
+Repo --> Order : loads
+EventBus <-- Order
+Order : + cancel()
+note right of Order : Totals are recalculated\non every change
+note "Shared kernel" as N1
+N1 .. Product
+class Money <<(V,#FF7700) value object>>
+Money -[hidden]- EventBus
+@enduml

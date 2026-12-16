@@ -1,0 +1,139 @@
+// ── Order.js ──
+/** @implements {Discountable} */
+export class Order {
+  /** @type {number} */
+  #id;
+
+  /** @type {Date} */
+  #createdAt;
+
+  /** @type {OrderStatus} */
+  status = OPEN;
+
+  /** @type {number} */
+  static #count;
+
+  /** @type {OrderItem[]} */
+  #items;
+
+  /** @type {Customer} */
+  #buyer;
+
+  /** @type {Payment | null} */
+  #payment;
+
+  /**
+   * @param {Product} p
+   * @param {number} [qty=1]
+   */
+  addItem(p, qty = 1) {
+    throw new Error('Not implemented');
+  }
+
+  /** @returns {Money} */
+  total() {
+    throw new Error('Not implemented');
+  }
+
+  /**
+   * @returns {boolean}
+   * @protected
+   */
+  validate() {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── OrderItem.js ──
+export class OrderItem {
+  /** @type {number} */
+  #quantity;
+
+  /** @type {Money} */
+  #unitPrice;
+
+  /** @type {Product} */
+  #product;
+
+  /** @returns {Money} */
+  subtotal() {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── Product.js ──
+export class Product {
+  /** @type {string} */
+  #sku;
+
+  /** @type {string} */
+  #name;
+
+  /** @type {Money} */
+  #price;
+}
+
+// ── Customer.js ──
+export class Customer {
+  /** @type {string} */
+  #name;
+
+  /** @type {string | null} */
+  #email;
+
+  /** @type {Order[]} */
+  #orders;
+
+  /** @returns {Order} */
+  placeOrder() {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── Payment.js ──
+/** @abstract */
+export class Payment {
+  /**
+   * @type {Money}
+   * @protected
+   */
+  amount;
+
+  /**
+   * @returns {boolean}
+   * @abstract
+   */
+  authorize() {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── CardPayment.js ──
+import { Payment } from './Payment.js';
+
+export class CardPayment extends Payment {
+  /** @type {string} */
+  #cardNumber;
+
+  /** @returns {boolean} */
+  authorize() {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── Discountable.js ──
+/** @interface */
+export class Discountable {
+  /** @param {number} rate */
+  applyDiscount(rate) {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── OrderStatus.js ──
+export const OrderStatus = Object.freeze({
+  OPEN: 'OPEN',
+  PAID: 'PAID',
+  SHIPPED: 'SHIPPED',
+  CANCELLED: 'CANCELLED',
+});

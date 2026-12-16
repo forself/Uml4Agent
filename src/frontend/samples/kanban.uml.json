@@ -1,0 +1,46 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Library web site relaunch — board", "created": "2026-12-16T14:00:00Z", "modified": "2026-12-16T14:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "c_backlog", "kind": "kanbanColumn", "name": "Backlog", "members": ["k_hours", "k_access", "k_news"] },
+      { "id": "k_hours", "kind": "kanbanCard", "name": "Page of opening hours", "ticket": "WEB-21" },
+      { "id": "k_access", "kind": "kanbanCard", "name": "Screen reader check", "ticket": "WEB-24", "priority": "High" },
+      { "id": "k_news", "kind": "kanbanCard", "name": "News archive", "ticket": "WEB-26" },
+      { "id": "c_doing", "kind": "kanbanColumn", "name": "In progress", "members": ["k_search", "k_members"] },
+      { "id": "k_search", "kind": "kanbanCard", "name": "Catalogue search", "ticket": "WEB-12", "assignee": "K. Mbeki" },
+      { "id": "k_members", "kind": "kanbanCard", "name": "Member pages", "ticket": "WEB-15", "assignee": "K. Mbeki" },
+      { "id": "c_review", "kind": "kanbanColumn", "name": "Review", "members": ["k_pages"] },
+      { "id": "k_pages", "kind": "kanbanCard", "name": "Page designs", "ticket": "WEB-9", "assignee": "A. Silva" },
+      { "id": "c_done", "kind": "kanbanColumn", "name": "Done", "members": ["k_sitemap", "k_requirements"] },
+      { "id": "k_sitemap", "kind": "kanbanCard", "name": "Site map", "ticket": "WEB-4", "assignee": "A. Silva" },
+      { "id": "k_requirements", "kind": "kanbanCard", "name": "Requirements", "ticket": "WEB-2", "assignee": "M. Haddad" }
+    ],
+    "relations": [
+
+    ]
+  },
+  "diagrams": [
+    { "id": "d_board", "type": "kanban", "name": "Board", "editable": true, "frame": {"show": true},
+      "nodes": [
+        { "ref": "c_backlog", "x": 40, "y": 40, "w": 200, "h": 260 },
+        { "ref": "k_hours", "x": 50, "y": 80, "w": 180, "h": 70 },
+        { "ref": "k_access", "x": 50, "y": 160, "w": 180, "h": 70 },
+        { "ref": "k_news", "x": 50, "y": 240, "w": 180, "h": 50 },
+        { "ref": "c_doing", "x": 260, "y": 40, "w": 200, "h": 260 },
+        { "ref": "k_search", "x": 270, "y": 80, "w": 180, "h": 70 },
+        { "ref": "k_members", "x": 270, "y": 160, "w": 180, "h": 70 },
+        { "ref": "c_review", "x": 480, "y": 40, "w": 200, "h": 260 },
+        { "ref": "k_pages", "x": 490, "y": 80, "w": 180, "h": 70 },
+        { "ref": "c_done", "x": 700, "y": 40, "w": 200, "h": 260 },
+        { "ref": "k_sitemap", "x": 710, "y": 80, "w": 180, "h": 70 },
+        { "ref": "k_requirements", "x": 710, "y": 160, "w": 180, "h": 70 }
+      ],
+      "edges": [
+
+      ] }
+  ]
+}

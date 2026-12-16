@@ -1,0 +1,1876 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://umlmaker.local/schema/uml-document.schema.json",
+  "title": "UMLMaker document (formatVersion 1)",
+  "description": "A UML 2.0 document: semantic model (elements, relations) plus diagram views (positions, sizes, routes). Rendered by UMLMaker's Canvas engine; colours are theme tokens.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "model",
+    "diagrams"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "umlmaker"
+    },
+    "formatVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "style": {
+      "$ref": "#/$defs/style"
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "elements",
+        "relations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        }
+      }
+    },
+    "diagrams": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagram"
+      }
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions"
+    },
+    "shapes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shapeDefinition"
+      },
+      "maxItems": 500,
+      "description": "Shape definitions the document uses (custom shape library). Kept in the document so it renders anywhere."
+    }
+  },
+  "$defs": {
+    "safeKeyPattern": "^(?!(__proto__|prototype|constructor)$)[A-Za-z_$][A-Za-z0-9_$.-]*$",
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!(__proto__|prototype|constructor)$)[A-Za-z_][A-Za-z0-9_.-]*$"
+    },
+    "idList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "shortText": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "paint": {
+      "type": "string",
+      "description": "A theme token (--cl-*) or a hex colour. Tokens are preferred; hex is user-chosen override.",
+      "pattern": "^(--cl-[a-z0-9]+(?:-[a-z0-9]+)*|#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{8})$"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Free-form passthrough data preserved on round-trip.",
+      "propertyNames": {
+        "pattern": "^(?!(__proto__|prototype|constructor)$)[A-Za-z_$][A-Za-z0-9_$.-]*$"
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "author": {
+          "$ref": "#/$defs/shortText"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "created": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "modified": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        }
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontSize": {
+          "type": "number",
+          "minimum": 6,
+          "maximum": 72
+        },
+        "lineWidth": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 8
+        },
+        "stroke": {
+          "$ref": "#/$defs/paint"
+        },
+        "fill": {
+          "$ref": "#/$defs/paint"
+        },
+        "text": {
+          "$ref": "#/$defs/paint"
+        },
+        "background": {
+          "$ref": "#/$defs/paint"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "dash": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maxItems": 4
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "+",
+        "-",
+        "#",
+        "~"
+      ]
+    },
+    "multiplicity": {
+      "type": "string",
+      "pattern": "^(\\*|[0-9]+|[0-9]+\\.\\.([0-9]+|\\*))$"
+    },
+    "attribute": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "visibility": {
+          "$ref": "#/$defs/visibility"
+        },
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "type": {
+          "$ref": "#/$defs/shortText"
+        },
+        "multiplicity": {
+          "$ref": "#/$defs/multiplicity"
+        },
+        "default": {
+          "$ref": "#/$defs/shortText"
+        },
+        "isStatic": {
+          "type": "boolean"
+        },
+        "isDerived": {
+          "type": "boolean"
+        },
+        "isReadOnly": {
+          "type": "boolean"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        },
+        "keys": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PK",
+              "FK",
+              "UK"
+            ]
+          },
+          "description": "kind \"entity\" only: the keys this attribute is part of — PK primary key, FK foreign key, UK unique key."
+        },
+        "isRequired": {
+          "type": "boolean",
+          "description": "kind \"entity\" only: the attribute must have a value (NOT NULL). A primary key attribute is required without saying so."
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "in",
+            "out",
+            "inout",
+            "return"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "type": {
+          "$ref": "#/$defs/shortText"
+        },
+        "default": {
+          "$ref": "#/$defs/shortText"
+        },
+        "multiplicity": {
+          "$ref": "#/$defs/multiplicity"
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "visibility": {
+          "$ref": "#/$defs/visibility"
+        },
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "returnType": {
+          "$ref": "#/$defs/shortText"
+        },
+        "isStatic": {
+          "type": "boolean"
+        },
+        "isAbstract": {
+          "type": "boolean"
+        },
+        "isQuery": {
+          "type": "boolean"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "value": {
+          "$ref": "#/$defs/shortText"
+        }
+      }
+    },
+    "internalTransition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trigger": {
+          "$ref": "#/$defs/shortText"
+        },
+        "guard": {
+          "$ref": "#/$defs/shortText"
+        },
+        "effect": {
+          "$ref": "#/$defs/shortText"
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "required": [
+        "members"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "members": {
+          "$ref": "#/$defs/idList"
+        }
+      }
+    },
+    "operand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "guard": {
+          "$ref": "#/$defs/shortText"
+        },
+        "messages": {
+          "$ref": "#/$defs/idList"
+        }
+      }
+    },
+    "elementKind": {
+      "type": "string",
+      "enum": [
+        "class",
+        "interface",
+        "enumeration",
+        "datatype",
+        "primitive",
+        "naryAssociation",
+        "note",
+        "package",
+        "actor",
+        "usecase",
+        "subject",
+        "lifeline",
+        "message",
+        "fragment",
+        "interactionUse",
+        "stateInvariant",
+        "continuation",
+        "durationConstraint",
+        "initial",
+        "activityFinal",
+        "flowFinal",
+        "action",
+        "decision",
+        "merge",
+        "fork",
+        "join",
+        "objectNode",
+        "sendSignal",
+        "acceptEvent",
+        "timeEvent",
+        "partition",
+        "pin",
+        "expansionRegion",
+        "expansionNode",
+        "interruptibleRegion",
+        "state",
+        "final",
+        "choice",
+        "junction",
+        "shallowHistory",
+        "deepHistory",
+        "entryPoint",
+        "exitPoint",
+        "terminate",
+        "component",
+        "port",
+        "node",
+        "device",
+        "executionEnvironment",
+        "artifact",
+        "instance",
+        "collaboration",
+        "part",
+        "timeline",
+        "shape",
+        "entity",
+        "treeNode",
+        "orgPosition",
+        "gate",
+        "logicInput",
+        "logicOutput",
+        "flipFlop",
+        "logicBlock",
+        "task",
+        "milestone",
+        "flowStep",
+        "flowLane",
+        "boundary",
+        "block",
+        "netDevice",
+        "kanbanColumn",
+        "kanbanCard",
+        "period",
+        "periodEvent"
+      ]
+    },
+    "messageKind": {
+      "type": "string",
+      "enum": [
+        "sync",
+        "async",
+        "reply",
+        "create",
+        "delete",
+        "lost",
+        "found"
+      ]
+    },
+    "fragmentOperator": {
+      "type": "string",
+      "enum": [
+        "alt",
+        "opt",
+        "loop",
+        "par",
+        "break",
+        "critical",
+        "neg",
+        "assert",
+        "strict",
+        "seq",
+        "ignore",
+        "consider"
+      ]
+    },
+    "element": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/elementKind"
+        },
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "stereotypes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        },
+        "documentation": {
+          "$ref": "#/$defs/text"
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        },
+        "isAbstract": {
+          "type": "boolean"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operation"
+          }
+        },
+        "literals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        },
+        "templateParams": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "extensionPoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        },
+        "members": {
+          "$ref": "#/$defs/idList"
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ]
+        },
+        "classifier": {
+          "$ref": "#/$defs/shortText"
+        },
+        "isActor": {
+          "type": "boolean"
+        },
+        "messageKind": {
+          "$ref": "#/$defs/messageKind"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/shortText"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operator": {
+          "$ref": "#/$defs/fragmentOperator"
+        },
+        "operands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operand"
+          }
+        },
+        "covered": {
+          "$ref": "#/$defs/idList"
+        },
+        "ref": {
+          "$ref": "#/$defs/shortText"
+        },
+        "condition": {
+          "$ref": "#/$defs/shortText"
+        },
+        "entry": {
+          "$ref": "#/$defs/shortText"
+        },
+        "exit": {
+          "$ref": "#/$defs/shortText"
+        },
+        "do": {
+          "$ref": "#/$defs/shortText"
+        },
+        "internalTransitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/internalTransition"
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/region"
+          }
+        },
+        "isSubmachine": {
+          "type": "boolean"
+        },
+        "provided": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot"
+          }
+        },
+        "multiplicity": {
+          "$ref": "#/$defs/multiplicity"
+        },
+        "sequenceNumber": {
+          "$ref": "#/$defs/shortText"
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stateChange"
+          }
+        },
+        "time": {
+          "type": "number"
+        },
+        "isCallBehavior": {
+          "type": "boolean",
+          "description": "Activity: the action calls a behaviour (drawn with the rake symbol)."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "parallel",
+            "iterative",
+            "stream"
+          ],
+          "description": "Expansion region: how the elements of the input collection are processed (shown as a keyword)."
+        },
+        "display": {
+          "type": "string",
+          "enum": [
+            "state",
+            "value"
+          ],
+          "description": "Timing diagram timeline: state = stepped state line (default); value = general value lifeline (values between crossings)."
+        },
+        "sourceGate": {
+          "type": "boolean",
+          "description": "Sequence: the message comes in through a gate on the frame (source is null)."
+        },
+        "targetGate": {
+          "type": "boolean",
+          "description": "Sequence: the message leaves through a gate on the frame (target is null)."
+        },
+        "timeConstraint": {
+          "$ref": "#/$defs/shortText",
+          "description": "Sequence: time constraint shown at the receiving end of the message, e.g. {t..t+3}."
+        },
+        "isCoregion": {
+          "type": "boolean",
+          "description": "Sequence: a par fragment on one lifeline drawn in the shorthand coregion notation (square brackets)."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Timing diagram duration constraint: length of the interval that starts at `time`."
+        },
+        "shape": {
+          "$ref": "#/$defs/id",
+          "description": "kind \"shape\": the id of the shape definition (document.shapes) this element is drawn with."
+        },
+        "isWeak": {
+          "type": "boolean",
+          "description": "kind \"entity\": a weak (dependent) entity — it is identified through another entity."
+        },
+        "title": {
+          "$ref": "#/$defs/shortText",
+          "description": "kind \"orgPosition\": the title of the position (the name is who holds it, or the name of the unit)."
+        },
+        "unit": {
+          "$ref": "#/$defs/shortText",
+          "description": "kind \"orgPosition\": the department or unit the position belongs to."
+        },
+        "isVacant": {
+          "type": "boolean",
+          "description": "kind \"orgPosition\": nobody holds the position; drawn with a dashed outline."
+        },
+        "gateType": {
+          "type": "string",
+          "enum": [
+            "and",
+            "or",
+            "not",
+            "nand",
+            "nor",
+            "xor",
+            "xnor",
+            "buffer"
+          ],
+          "description": "kind \"gate\": what the gate computes (default and)."
+        },
+        "inputs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "kind \"gate\": how many inputs it has (default 2; an inverter and a buffer have one)."
+        },
+        "ffType": {
+          "type": "string",
+          "enum": [
+            "d",
+            "jk",
+            "t",
+            "sr"
+          ],
+          "description": "kind \"flipFlop\": the type, which gives it its pins (default d)."
+        },
+        "pinsIn": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/shortText"
+          },
+          "description": "kind \"logicBlock\": the names of its input pins, top to bottom. A name that starts with / is a negated pin."
+        },
+        "pinsOut": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/shortText"
+          },
+          "description": "kind \"logicBlock\": the names of its output pins, top to bottom."
+        },
+        "start": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "kind \"task\" / \"milestone\": its (first) day, YYYY-MM-DD."
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "kind \"task\": its last day, YYYY-MM-DD (the day is part of the task)."
+        },
+        "progress": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "kind \"task\": how much of it is done, in percent."
+        },
+        "assignee": {
+          "$ref": "#/$defs/shortText",
+          "description": "kind \"task\" / \"milestone\": who it is assigned to."
+        },
+        "stepType": {
+          "type": "string",
+          "enum": [
+            "process",
+            "decision",
+            "terminator",
+            "data",
+            "document",
+            "subprocess",
+            "database",
+            "connector",
+            "preparation",
+            "manualInput",
+            "manualOperation"
+          ]
+        },
+        "blockType": {
+          "type": "string",
+          "enum": [
+            "box",
+            "rounded",
+            "ellipse",
+            "diamond",
+            "triangle",
+            "hexagon",
+            "cylinder",
+            "cloud",
+            "arrowRight",
+            "arrowLeft",
+            "arrowUp",
+            "arrowDown"
+          ]
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": [
+            "router",
+            "switch",
+            "firewall",
+            "server",
+            "workstation",
+            "laptop",
+            "printer",
+            "cloud",
+            "storage",
+            "accessPoint",
+            "phone"
+          ]
+        },
+        "ticket": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "priority": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    },
+    "relationKind": {
+      "type": "string",
+      "enum": [
+        "association",
+        "generalization",
+        "realization",
+        "dependency",
+        "anchor",
+        "include",
+        "extend",
+        "controlFlow",
+        "objectFlow",
+        "transition",
+        "assembly",
+        "delegation",
+        "communicationPath",
+        "deploy",
+        "manifest",
+        "link",
+        "packageImport",
+        "packageMerge",
+        "containment",
+        "connector",
+        "relationship",
+        "parentOf",
+        "reportsDotted",
+        "wire",
+        "precedes",
+        "flow",
+        "netLink"
+      ]
+    },
+    "associationEnd": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/shortText"
+        },
+        "multiplicity": {
+          "$ref": "#/$defs/multiplicity"
+        },
+        "navigable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "aggregation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "shared",
+            "composite"
+          ]
+        },
+        "visibility": {
+          "$ref": "#/$defs/visibility"
+        },
+        "isOrdered": {
+          "type": "boolean"
+        },
+        "qualifier": {
+          "$ref": "#/$defs/shortText"
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "source",
+        "target"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/relationKind"
+        },
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "stereotypes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          }
+        },
+        "documentation": {
+          "$ref": "#/$defs/text"
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        },
+        "sourceEnd": {
+          "$ref": "#/$defs/associationEnd"
+        },
+        "targetEnd": {
+          "$ref": "#/$defs/associationEnd"
+        },
+        "associationClass": {
+          "$ref": "#/$defs/id"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          },
+          "description": "Association only: attributes of the association itself. With these (or operations) the association is an association class and is drawn with its own class box."
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operation"
+          },
+          "description": "Association only: operations of the association itself."
+        },
+        "extensionPoint": {
+          "$ref": "#/$defs/shortText"
+        },
+        "condition": {
+          "$ref": "#/$defs/shortText"
+        },
+        "guard": {
+          "$ref": "#/$defs/shortText"
+        },
+        "weight": {
+          "$ref": "#/$defs/shortText"
+        },
+        "trigger": {
+          "$ref": "#/$defs/shortText"
+        },
+        "effect": {
+          "$ref": "#/$defs/shortText"
+        },
+        "interfaceName": {
+          "$ref": "#/$defs/shortText"
+        },
+        "isInterrupting": {
+          "type": "boolean",
+          "description": "Activity: an interrupting edge leaving an interruptible region (drawn as a lightning bolt)."
+        },
+        "lineStyle": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "dashed",
+            "dotted"
+          ],
+          "description": "kind \"connector\" only: how the line is drawn (default solid)."
+        },
+        "sourceHead": {
+          "$ref": "#/$defs/arrowhead",
+          "description": "kind \"connector\" only: the arrowhead at the source end (default none)."
+        },
+        "targetHead": {
+          "$ref": "#/$defs/arrowhead",
+          "description": "kind \"connector\" only: the arrowhead at the target end (default none)."
+        },
+        "sourceCardinality": {
+          "$ref": "#/$defs/cardinality",
+          "description": "kind \"relationship\" only: the cardinality shown at the source end (absent: nothing is drawn there)."
+        },
+        "targetCardinality": {
+          "$ref": "#/$defs/cardinality",
+          "description": "kind \"relationship\" only: the cardinality shown at the target end (absent: nothing is drawn there)."
+        },
+        "isIdentifying": {
+          "type": "boolean",
+          "description": "kind \"relationship\" only: false = a non-identifying relationship, drawn dashed (default true, solid)."
+        },
+        "foreignKey": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "description": "kind \"relationship\" only: the columns the relationship is made of — column = an attribute of the entity that holds the key, references = the attribute of the other entity it refers to. Absent: found by name (uml/sql/sql-model.js).",
+          "items": {
+            "type": "object",
+            "required": [
+              "column",
+              "references"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "column": {
+                "$ref": "#/$defs/shortText"
+              },
+              "references": {
+                "$ref": "#/$defs/shortText"
+              }
+            }
+          }
+        },
+        "sourcePin": {
+          "$ref": "#/$defs/shortText",
+          "description": "kind \"wire\" only: the output pin of the source the wire starts at."
+        },
+        "targetPin": {
+          "$ref": "#/$defs/shortText",
+          "description": "kind \"wire\" only: the input pin of the target the wire ends in."
+        },
+        "dependencyType": {
+          "type": "string",
+          "enum": [
+            "FS",
+            "SS",
+            "FF",
+            "SF"
+          ],
+          "description": "kind \"precedes\" only: finish-to-start (default), start-to-start, finish-to-finish, start-to-finish."
+        },
+        "lag": {
+          "type": "integer",
+          "minimum": -3660,
+          "maximum": 3660,
+          "description": "kind \"precedes\" only: days the successor waits longer (negative: may overlap)."
+        }
+      }
+    },
+    "diagramType": {
+      "type": "string",
+      "enum": [
+        "class",
+        "object",
+        "package",
+        "component",
+        "compositeStructure",
+        "deployment",
+        "usecase",
+        "activity",
+        "statemachine",
+        "sequence",
+        "communication",
+        "interactionOverview",
+        "timing",
+        "er",
+        "erChen",
+        "hierarchy",
+        "orgChart",
+        "logic",
+        "gantt",
+        "flowchart",
+        "block",
+        "mindmap",
+        "timeline",
+        "kanban",
+        "network"
+      ]
+    },
+    "point": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "offset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dx": {
+          "type": "number"
+        },
+        "dy": {
+          "type": "number"
+        }
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "side": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ]
+        },
+        "t": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "ref",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0
+        },
+        "z": {
+          "type": "integer",
+          "description": "Drawing order among the nodes of a layer (higher = in front). Absent = the order of the nodes array."
+        },
+        "compartments": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "attributes": {
+              "type": "boolean"
+            },
+            "operations": {
+              "type": "boolean"
+            },
+            "literals": {
+              "type": "boolean"
+            },
+            "internalActivities": {
+              "type": "boolean"
+            },
+            "extensionPoints": {
+              "type": "boolean"
+            },
+            "slots": {
+              "type": "boolean"
+            }
+          }
+        },
+        "collapsed": {
+          "type": "boolean"
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "default",
+            "alternate"
+          ],
+          "description": "alternate = the notation table's alternate form (interface as ball, actor as «actor» box, inline sd frame)."
+        },
+        "layer": {
+          "$ref": "#/$defs/id",
+          "description": "The layer (diagram.layers) this node is on; absent = the bottom layer."
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "routing": {
+          "type": "string",
+          "enum": [
+            "straight",
+            "orthogonal",
+            "curved",
+            "auto"
+          ],
+          "description": "straight = one segment (plus waypoints); orthogonal = right angles; auto = right angles that go around the other shapes; curved = a smooth curve that leaves both nodes at a right angle and passes through the waypoints."
+        },
+        "waypoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "maxItems": 64
+        },
+        "sourceAnchor": {
+          "$ref": "#/$defs/anchor",
+          "description": "Where the line leaves the source: a side of its outline and the position along it; absent = chosen by the router."
+        },
+        "targetAnchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/offset"
+            },
+            "stereotype": {
+              "$ref": "#/$defs/offset"
+            },
+            "sourceRole": {
+              "$ref": "#/$defs/offset"
+            },
+            "sourceMultiplicity": {
+              "$ref": "#/$defs/offset"
+            },
+            "targetRole": {
+              "$ref": "#/$defs/offset"
+            },
+            "targetMultiplicity": {
+              "$ref": "#/$defs/offset"
+            },
+            "guard": {
+              "$ref": "#/$defs/offset"
+            },
+            "classBox": {
+              "$ref": "#/$defs/offset"
+            }
+          }
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        },
+        "layer": {
+          "$ref": "#/$defs/id",
+          "description": "The layer (diagram.layers) this edge is on; absent = the bottom layer."
+        }
+      }
+    },
+    "lifelineView": {
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "length": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "description": "Sequence: x is the left edge of the head (auto-spaced when omitted). Timing: only the row order matters."
+    },
+    "messageView": {
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "y": {
+          "type": "number"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/offset"
+            }
+          }
+        },
+        "endpoint": {
+          "$ref": "#/$defs/point"
+        }
+      }
+    },
+    "fragmentView": {
+      "type": "object",
+      "description": "Combined fragment or interaction use in a sequence diagram. Its rectangle is derived from the messages it encloses; x/w override the horizontal extent, y+h (both) pin it manually.",
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "diagram": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "$ref": "#/$defs/diagramType"
+        },
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "documentation": {
+          "$ref": "#/$defs/text"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "Optional. false = view, zoom and export only (default true)."
+        },
+        "frame": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "show": {
+              "type": "boolean"
+            },
+            "kind": {
+              "$ref": "#/$defs/shortText"
+            },
+            "name": {
+              "$ref": "#/$defs/shortText"
+            }
+          }
+        },
+        "canvas": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "type": "number",
+              "minimum": 0
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0
+            },
+            "grid": {
+              "type": "number",
+              "minimum": 0
+            },
+            "background": {
+              "$ref": "#/$defs/paint"
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "lifelines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lifelineView"
+          }
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/messageView"
+          }
+        },
+        "fragments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fragmentView"
+          }
+        },
+        "messageSpacing": {
+          "type": "number",
+          "minimum": 8
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        },
+        "timeAxis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "$ref": "#/$defs/shortText"
+            },
+            "pixelsPerUnit": {
+              "type": "number",
+              "minimum": 1
+            }
+          }
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "maxItems": 64
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          },
+          "maxItems": 500
+        },
+        "lineJumps": {
+          "type": "string",
+          "enum": [
+            "none",
+            "arc",
+            "gap"
+          ],
+          "description": "What an edge does where it crosses one drawn before it: none (default), arc = hop over it, gap = leave a gap."
+        },
+        "gantt": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "type \"gantt\": the time scale. unit = what a column of the header is; dayWidth = the width of one day (absent: the legend's width for the unit); weekends: false = do not shade Saturdays and Sundays; statusDate = a day to mark with a line.",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "day",
+                "week",
+                "month"
+              ]
+            },
+            "dayWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 200
+            },
+            "weekends": {
+              "type": "boolean"
+            },
+            "statusDate": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          }
+        }
+      }
+    },
+    "stateChange": {
+      "type": "object",
+      "description": "Timing diagram: the lifeline enters `state` at `time`; `event` labels the cause.",
+      "required": [
+        "time",
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "time": {
+          "type": "number"
+        },
+        "state": {
+          "$ref": "#/$defs/shortText"
+        },
+        "event": {
+          "$ref": "#/$defs/shortText"
+        }
+      }
+    },
+    "shapePaint": {
+      "type": "string",
+      "description": "A theme token (--cl-*), a hex colour, a paint of the element that uses the shape (@stroke, @fill, @text) or none.",
+      "pattern": "^(--cl-[a-z0-9]+(?:-[a-z0-9]+)*|#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{8}|@stroke|@fill|@text|none)$"
+    },
+    "shapeOp": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "additionalProperties": false,
+      "description": "One drawing step of a shape, in the box of the shape (0…w, 0…h). rect / roundRect: x y w h (radius); ellipse: cx cy rx ry; line: x1 y1 x2 y2; polyline / polygon: points; path: d = path data (M L H V C S Q T A Z) in the same coordinates, optionally moved to x y, turned by rotate (radians) and enlarged by scale — fixed: true keeps its size when the shape is resized (only its place follows); text: x y (top of the line) text, with size, bold, italic, align. stroke / fill / color: a paint; stroke defaults to @stroke, color to @text, fill to none.",
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "rect",
+            "roundRect",
+            "ellipse",
+            "line",
+            "polyline",
+            "polygon",
+            "path",
+            "text"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cx": {
+          "type": "number"
+        },
+        "cy": {
+          "type": "number"
+        },
+        "rx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ry": {
+          "type": "number",
+          "minimum": 0
+        },
+        "x1": {
+          "type": "number"
+        },
+        "y1": {
+          "type": "number"
+        },
+        "x2": {
+          "type": "number"
+        },
+        "y2": {
+          "type": "number"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 2,
+          "maxItems": 1024
+        },
+        "d": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9eE .,+-]*$"
+        },
+        "rotate": {
+          "type": "number"
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "fixed": {
+          "type": "boolean"
+        },
+        "text": {
+          "$ref": "#/$defs/shortText"
+        },
+        "size": {
+          "type": "number",
+          "minimum": 6,
+          "maximum": 72
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "stroke": {
+          "$ref": "#/$defs/shapePaint"
+        },
+        "fill": {
+          "$ref": "#/$defs/shapePaint"
+        },
+        "color": {
+          "$ref": "#/$defs/shapePaint"
+        },
+        "lineWidth": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 8
+        },
+        "dash": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maxItems": 4
+        }
+      }
+    },
+    "shapeDefinition": {
+      "type": "object",
+      "required": [
+        "id",
+        "w",
+        "h",
+        "ops"
+      ],
+      "additionalProperties": false,
+      "description": "A user-defined shape: a list of drawing steps in a box of w × h. An element of kind \"shape\" is drawn with it, scaled to the size of its node. label = where the element's name goes (center: inside, below: under the shape, none); outline = the outline connectors attach to.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "category": {
+          "$ref": "#/$defs/shortText"
+        },
+        "w": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4000
+        },
+        "h": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4000
+        },
+        "label": {
+          "type": "string",
+          "enum": [
+            "center",
+            "below",
+            "none"
+          ]
+        },
+        "outline": {
+          "type": "string",
+          "enum": [
+            "rect",
+            "ellipse",
+            "diamond"
+          ]
+        },
+        "ops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shapeOp"
+          },
+          "minItems": 1,
+          "maxItems": 2000
+        }
+      }
+    },
+    "arrowhead": {
+      "type": "string",
+      "enum": [
+        "none",
+        "open",
+        "filledTriangle",
+        "hollowTriangle",
+        "hollowDiamond",
+        "filledDiamond",
+        "cross",
+        "filledCircle",
+        "circlePlus"
+      ]
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "A layer of a diagram. Layers are listed bottom to top: a later layer is drawn over an earlier one. visible: false hides its nodes and edges (also in exports); locked: true keeps them from being selected or changed on the canvas.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "id",
+        "members"
+      ],
+      "additionalProperties": false,
+      "description": "Nodes that are selected and moved as one. members = refs of nodes of this diagram, or ids of other groups of it (a group inside a group).",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/shortText"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 2,
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      }
+    },
+    "cardinality": {
+      "type": "string",
+      "enum": [
+        "one",
+        "zeroOrOne",
+        "oneOrMany",
+        "zeroOrMany"
+      ],
+      "description": "How many instances at this end take part in a relationship: exactly one, zero or one, one or many, zero or many."
+    }
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": {
+    "name": "Code model",
+    "created": "2026-12-16T00:00:00Z",
+    "modified": "2026-12-16T00:00:00Z"
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  },
+  "model": {
+    "elements": [
+      {
+        "id": "p_shop",
+        "kind": "package",
+        "name": "shop",
+        "members": [
+          "c_order",
+          "c_builder",
+          "i_payable",
+          "e_status",
+          "c_money",
+          "p_util"
+        ]
+      },
+      {
+        "id": "p_util",
+        "kind": "package",
+        "name": "util",
+        "members": [
+          "c_strings",
+          "d_point"
+        ]
+      },
+      {
+        "id": "c_order",
+        "kind": "class",
+        "name": "Order",
+        "templateParams": [
+          "T extends Comparable<T>"
+        ],
+        "attributes": [
+          {
+            "visibility": "-",
+            "name": "id",
+            "type": "Integer",
+            "isReadOnly": true
+          },
+          {
+            "visibility": "+",
+            "name": "note",
+            "type": "String",
+            "multiplicity": "0..1"
+          },
+          {
+            "visibility": "#",
+            "name": "tags",
+            "type": "String",
+            "multiplicity": "1..*",
+            "properties": [
+              "ordered"
+            ]
+          },
+          {
+            "visibility": "~",
+            "name": "weight",
+            "type": "Real",
+            "default": "1.5"
+          },
+          {
+            "visibility": "+",
+            "name": "count",
+            "type": "Integer",
+            "isStatic": true,
+            "default": "0"
+          },
+          {
+            "visibility": "+",
+            "name": "total",
+            "type": "Money",
+            "isDerived": true
+          },
+          {
+            "name": "plain"
+          }
+        ],
+        "operations": [
+          {
+            "visibility": "+",
+            "name": "Order",
+            "params": [
+              {
+                "name": "id",
+                "type": "Integer"
+              }
+            ]
+          },
+          {
+            "visibility": "+",
+            "name": "add",
+            "params": [
+              {
+                "name": "item",
+                "type": "T"
+              },
+              {
+                "name": "qty",
+                "type": "Integer",
+                "default": "1"
+              }
+            ],
+            "returnType": "Boolean"
+          },
+          {
+            "visibility": "#",
+            "name": "find",
+            "params": [
+              {
+                "name": "key",
+                "type": "String"
+              },
+              {
+                "direction": "out",
+                "name": "found",
+                "type": "T"
+              },
+              {
+                "direction": "inout",
+                "name": "hits",
+                "type": "Integer"
+              }
+            ],
+            "returnType": "T"
+          },
+          {
+            "visibility": "+",
+            "name": "validate",
+            "params": [],
+            "returnType": "Boolean",
+            "isAbstract": true
+          },
+          {
+            "visibility": "-",
+            "name": "reset",
+            "params": [],
+            "isStatic": true
+          },
+          {
+            "name": "all",
+            "params": [
+              {
+                "name": "ids",
+                "type": "Integer",
+                "multiplicity": "*"
+              }
+            ],
+            "returnType": "List<T>",
+            "isQuery": true
+          }
+        ]
+      },
+      {
+        "id": "c_builder",
+        "kind": "class",
+        "name": "Order.Builder",
+        "operations": [
+          {
+            "visibility": "+",
+            "name": "build",
+            "params": [],
+            "returnType": "Order"
+          }
+        ]
+      },
+      {
+        "id": "i_payable",
+        "kind": "interface",
+        "name": "Payable",
+        "attributes": [
+          {
+            "name": "RETRIES",
+            "type": "Integer",
+            "default": "3"
+          },
+          {
+            "name": "currency",
+            "type": "String"
+          }
+        ],
+        "operations": [
+          {
+            "name": "pay",
+            "params": [
+              {
+                "name": "amount",
+                "type": "Money"
+              }
+            ],
+            "returnType": "Boolean"
+          }
+        ]
+      },
+      {
+        "id": "e_status",
+        "kind": "enumeration",
+        "name": "Status",
+        "literals": [
+          "OPEN",
+          "PAID"
+        ]
+      },
+      {
+        "id": "c_money",
+        "kind": "class",
+        "name": "Money",
+        "stereotypes": [
+          "record"
+        ],
+        "attributes": [
+          {
+            "name": "cents",
+            "type": "Integer"
+          },
+          {
+            "name": "currency",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "id": "c_strings",
+        "kind": "class",
+        "name": "Strings",
+        "stereotypes": [
+          "utility"
+        ],
+        "operations": [
+          {
+            "visibility": "+",
+            "name": "trim",
+            "params": [
+              {
+                "name": "s",
+                "type": "String"
+              }
+            ],
+            "returnType": "String",
+            "isStatic": true
+          }
+        ]
+      },
+      {
+        "id": "d_point",
+        "kind": "datatype",
+        "name": "Point",
+        "attributes": [
+          {
+            "visibility": "+",
+            "name": "x",
+            "type": "Real"
+          },
+          {
+            "visibility": "+",
+            "name": "y",
+            "type": "Real"
+          }
+        ]
+      },
+      {
+        "id": "c_special",
+        "kind": "class",
+        "name": "Special Order"
+      }
+    ],
+    "relations": [
+      {
+        "id": "g_1",
+        "kind": "generalization",
+        "source": "c_special",
+        "target": "c_order"
+      },
+      {
+        "id": "r_1",
+        "kind": "realization",
+        "source": "c_order",
+        "target": "i_payable"
+      },
+      {
+        "id": "a_1",
+        "kind": "association",
+        "source": "c_order",
+        "target": "c_money",
+        "targetEnd": {
+          "role": "price",
+          "multiplicity": "0..1",
+          "navigable": true
+        }
+      },
+      {
+        "id": "a_2",
+        "kind": "association",
+        "source": "c_order",
+        "target": "c_strings",
+        "sourceEnd": {
+          "role": "orders",
+          "multiplicity": "*"
+        },
+        "targetEnd": {
+          "navigable": true,
+          "aggregation": "shared"
+        }
+      }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_code",
+      "type": "class",
+      "name": "Code model",
+      "editable": true,
+      "frame": {
+        "show": true
+      },
+      "nodes": [
+        {
+          "ref": "p_shop",
+          "x": 40,
+          "y": 40,
+          "w": 822,
+          "h": 913
+        },
+        {
+          "ref": "p_util",
+          "x": 440,
+          "y": 610,
+          "w": 393,
+          "h": 158
+        },
+        {
+          "ref": "c_order",
+          "x": 70,
+          "y": 280
+        },
+        {
+          "ref": "c_builder",
+          "x": 70,
+          "y": 840
+        },
+        {
+          "ref": "i_payable",
+          "x": 70,
+          "y": 80
+        },
+        {
+          "ref": "e_status",
+          "x": 240,
+          "y": 840
+        },
+        {
+          "ref": "c_money",
+          "x": 260,
+          "y": 640
+        },
+        {
+          "ref": "c_strings",
+          "x": 470,
+          "y": 650
+        },
+        {
+          "ref": "d_point",
+          "x": 710,
+          "y": 650
+        },
+        {
+          "ref": "c_special",
+          "x": 390,
+          "y": 1020
+        }
+      ],
+      "edges": [
+        {
+          "ref": "g_1",
+          "routing": "straight"
+        },
+        {
+          "ref": "r_1",
+          "routing": "straight"
+        },
+        {
+          "ref": "a_1",
+          "routing": "straight"
+        },
+        {
+          "ref": "a_2",
+          "routing": "straight"
+        }
+      ]
+    }
+  ]
+}

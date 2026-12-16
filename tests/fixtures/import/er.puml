@@ -1,0 +1,39 @@
+@startuml
+title Clinic bookings
+hide circle
+skinparam linetype ortho
+
+entity "Patient" as pat {
+  * id : number <<generated>>
+  --
+  * name : text
+  phone : text <<unique>>
+}
+entity Doctor {
+  * id : number
+  --
+  name : text
+  speciality : text
+}
+package "Scheduling" {
+  entity Appointment {
+    * doctor_id : number <<FK>>
+    * slot : timestamp
+    --
+    patient_id : number <<FK>>
+    reason : text
+  }
+}
+entity Room
+
+pat ||..o{ Appointment : books
+Doctor ||--o{ Appointment : holds
+Appointment }o..o| Room
+Room -- Doctor : assigned to
+note right of Room : Rooms are booked\nper appointment.
+note left of Doctor
+  On call
+  at weekends
+end note
+this line is nothing
+@enduml

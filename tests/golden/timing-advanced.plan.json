@@ -1,0 +1,1234 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 1148,
+      "h": 362,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 131,
+          "y": -8
+        },
+        {
+          "x": 131,
+          "y": 8
+        },
+        {
+          "x": 123,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "sd Bus write",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 50,
+      "w": 810,
+      "h": 110,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_ctl",
+      "timingRow": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 50,
+      "x2": 230,
+      "y2": 160,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 55,
+      "text": ":Controller",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_ctl"
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 71,
+      "text": "Idle",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "stateLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 79,
+      "x2": 830,
+      "y2": 79,
+      "stroke": "--cl-text",
+      "lineWidth": 0.5,
+      "dash": [
+        2,
+        3
+      ],
+      "stateGuide": true
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 97,
+      "text": "Sending",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "stateLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 105,
+      "x2": 830,
+      "y2": 105,
+      "stroke": "--cl-text",
+      "lineWidth": 0.5,
+      "dash": [
+        2,
+        3
+      ],
+      "stateGuide": true
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 123,
+      "text": "Waiting",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "stateLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 131,
+      "x2": 830,
+      "y2": 131,
+      "stroke": "--cl-text",
+      "lineWidth": 0.5,
+      "dash": [
+        2,
+        3
+      ],
+      "stateGuide": true
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 79
+        },
+        {
+          "x": 350,
+          "y": 79
+        },
+        {
+          "x": 350,
+          "y": 105
+        },
+        {
+          "x": 470,
+          "y": 105
+        },
+        {
+          "x": 470,
+          "y": 131
+        },
+        {
+          "x": 650,
+          "y": 131
+        },
+        {
+          "x": 650,
+          "y": 79
+        },
+        {
+          "x": 830,
+          "y": 79
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 2,
+      "id": "tl_ctl",
+      "stateLine": "ll_ctl"
+    },
+    {
+      "op": "text",
+      "x": 354,
+      "y": 62,
+      "text": "start",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "eventLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 160,
+      "w": 810,
+      "h": 54,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_bus",
+      "timingRow": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 160,
+      "x2": 230,
+      "y2": 214,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 165,
+      "text": ":DataBus",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_bus"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 176
+        },
+        {
+          "x": 345,
+          "y": 176
+        },
+        {
+          "x": 355,
+          "y": 198
+        },
+        {
+          "x": 495,
+          "y": 198
+        },
+        {
+          "x": 505,
+          "y": 176
+        },
+        {
+          "x": 645,
+          "y": 176
+        },
+        {
+          "x": 655,
+          "y": 198
+        },
+        {
+          "x": 830,
+          "y": 198
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "id": "tl_bus",
+      "valueLine": "ll_bus"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 198
+        },
+        {
+          "x": 345,
+          "y": 198
+        },
+        {
+          "x": 355,
+          "y": 176
+        },
+        {
+          "x": 495,
+          "y": 176
+        },
+        {
+          "x": 505,
+          "y": 198
+        },
+        {
+          "x": 645,
+          "y": 198
+        },
+        {
+          "x": 655,
+          "y": 176
+        },
+        {
+          "x": 830,
+          "y": 176
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "valueLine": "ll_bus"
+    },
+    {
+      "op": "text",
+      "x": 290,
+      "y": 179,
+      "text": "0x00",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "valueLabel": true
+    },
+    {
+      "op": "text",
+      "x": 425,
+      "y": 179,
+      "text": "0x3F",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "valueLabel": true
+    },
+    {
+      "op": "text",
+      "x": 575,
+      "y": 179,
+      "text": "0xA2",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "valueLabel": true
+    },
+    {
+      "op": "text",
+      "x": 740,
+      "y": 179,
+      "text": "0x00",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "valueLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 214,
+      "x2": 830,
+      "y2": 214,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "timeAxis": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 214,
+      "x2": 230,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 230,
+      "y": 223,
+      "text": "0ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 290,
+      "y1": 214,
+      "x2": 290,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 290,
+      "y": 223,
+      "text": "1ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 350,
+      "y1": 214,
+      "x2": 350,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 350,
+      "y": 223,
+      "text": "2ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 410,
+      "y1": 214,
+      "x2": 410,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 410,
+      "y": 223,
+      "text": "3ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 470,
+      "y1": 214,
+      "x2": 470,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 223,
+      "text": "4ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 530,
+      "y1": 214,
+      "x2": 530,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 530,
+      "y": 223,
+      "text": "5ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 590,
+      "y1": 214,
+      "x2": 590,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 590,
+      "y": 223,
+      "text": "6ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 650,
+      "y1": 214,
+      "x2": 650,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 650,
+      "y": 223,
+      "text": "7ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 710,
+      "y1": 214,
+      "x2": 710,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 710,
+      "y": 223,
+      "text": "8ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 770,
+      "y1": 214,
+      "x2": 770,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 770,
+      "y": 223,
+      "text": "9ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 830,
+      "y1": 214,
+      "x2": 830,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 830,
+      "y": 223,
+      "text": "10ms",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 350,
+          "y": 105
+        },
+        {
+          "x": 350,
+          "y": 187
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "m_tx",
+      "message": "timing"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 350,
+      "y": 187,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 356,
+      "y": 138,
+      "text": "write",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m_tx"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 650,
+          "y": 187
+        },
+        {
+          "x": 650,
+          "y": 79
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "m_ack",
+      "message": "timing"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 650,
+      "y": 79,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 656,
+      "y": 125,
+      "text": "ack",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m_ack"
+    },
+    {
+      "op": "line",
+      "x1": 470,
+      "y1": 59,
+      "x2": 650,
+      "y2": 59,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "duration": "dc_wait"
+    },
+    {
+      "op": "line",
+      "x1": 470,
+      "y1": 55,
+      "x2": 470,
+      "y2": 63,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "durationTick": "dc_wait"
+    },
+    {
+      "op": "line",
+      "x1": 650,
+      "y1": 55,
+      "x2": 650,
+      "y2": 63,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "durationTick": "dc_wait"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 470,
+      "y": 59,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open",
+      "scale": 0.7
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 650,
+      "y": 59,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open",
+      "scale": 0.7
+    },
+    {
+      "op": "text",
+      "x": 560,
+      "y": 40,
+      "text": "{d..3*d}",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "durationLabel": "dc_wait"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 900,
+          "y": 250
+        },
+        {
+          "x": 1128,
+          "y": 250
+        },
+        {
+          "x": 1140,
+          "y": 262
+        },
+        {
+          "x": 1140,
+          "y": 330
+        },
+        {
+          "x": 900,
+          "y": 330
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1128,
+          "y": 250
+        },
+        {
+          "x": 1128,
+          "y": 262
+        },
+        {
+          "x": 1140,
+          "y": 262
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 908,
+      "y": 258,
+      "text": "General value lifeline: the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 908,
+      "y": 274,
+      "text": "value",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 908,
+      "y": 290,
+      "text": "is written between the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 908,
+      "y": 306,
+      "text": "crossings.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 900,
+          "y": 268.5043478260869
+        },
+        {
+          "x": 595.7281553398059,
+          "y": 214
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "ll_ctl",
+      "elementKind": "lifeline",
+      "name": ":Controller",
+      "shape": "rect",
+      "x": 40,
+      "y": 50,
+      "w": 810,
+      "h": 110
+    },
+    {
+      "kind": "node",
+      "id": "tl_ctl",
+      "elementKind": "timeline",
+      "name": ":Controller",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 79
+        },
+        {
+          "x": 350,
+          "y": 79
+        },
+        {
+          "x": 350,
+          "y": 105
+        },
+        {
+          "x": 470,
+          "y": 105
+        },
+        {
+          "x": 470,
+          "y": 131
+        },
+        {
+          "x": 650,
+          "y": 131
+        },
+        {
+          "x": 650,
+          "y": 79
+        },
+        {
+          "x": 830,
+          "y": 79
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "ll_bus",
+      "elementKind": "lifeline",
+      "name": ":DataBus",
+      "shape": "rect",
+      "x": 40,
+      "y": 160,
+      "w": 810,
+      "h": 54
+    },
+    {
+      "kind": "node",
+      "id": "tl_bus",
+      "elementKind": "timeline",
+      "name": ":DataBus",
+      "shape": "rect",
+      "x": 230,
+      "y": 176,
+      "w": 600,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "m_tx",
+      "elementKind": "message",
+      "name": "write",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 350,
+          "y": 105
+        },
+        {
+          "x": 350,
+          "y": 187
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m_ack",
+      "elementKind": "message",
+      "name": "ack",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 650,
+          "y": 187
+        },
+        {
+          "x": 650,
+          "y": 79
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "dc_wait",
+      "elementKind": "durationConstraint",
+      "name": "{d..3*d}",
+      "shape": "rect",
+      "x": 470,
+      "y": 40,
+      "w": 180,
+      "h": 23
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 900,
+      "y": 250,
+      "w": 240,
+      "h": 80
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 900,
+          "y": 268.5043478260869
+        },
+        {
+          "x": 595.7281553398059,
+          "y": 214
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 1164,
+    "h": 378
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 1148,
+      "h": 362
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 115,
+      "h": 24,
+      "cut": 8,
+      "text": "sd Bus write",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

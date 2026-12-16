@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor Customer
+actor "Support Agent" as Agent
+:Payment Provider: as PSP
+rectangle "Online Shop" {
+  usecase "Browse catalogue" as UC1
+  usecase "Place order" as UC2
+  usecase (Pay by card) as UC3
+  (Track order) as UC4
+  usecase "Refund order" as UC5
+}
+Customer --> UC1
+Customer --> UC2
+Customer --> UC4
+UC2 ..> UC3 : <<include>>
+UC5 .> UC2 : <<extend>>
+Agent --> UC5
+UC3 -- PSP
+Agent --|> Customer
+Customer -> (Write review)
+@enduml

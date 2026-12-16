@@ -1,0 +1,78 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Online Shop — Use Cases", "created": "2026-10-21T11:00:00Z", "modified": "2026-10-21T11:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "a_customer", "kind": "actor", "name": "Customer" },
+      { "id": "a_member", "kind": "actor", "name": "Member" },
+      { "id": "a_admin", "kind": "actor", "name": "Admin" },
+      { "id": "a_payment", "kind": "actor", "name": "Payment Provider", "stereotypes": ["external"] },
+      { "id": "s_shop", "kind": "subject", "name": "Online Shop",
+        "members": ["uc_browse", "uc_order", "uc_pay", "uc_card", "uc_coupon", "uc_login", "uc_manage"] },
+      { "id": "uc_browse", "kind": "usecase", "name": "Browse Catalog" },
+      { "id": "uc_order", "kind": "usecase", "name": "Place Order", "extensionPoints": ["apply coupon"] },
+      { "id": "uc_pay", "kind": "usecase", "name": "Make Payment", "isAbstract": true },
+      { "id": "uc_card", "kind": "usecase", "name": "Pay by Card" },
+      { "id": "uc_coupon", "kind": "usecase", "name": "Apply Coupon" },
+      { "id": "uc_login", "kind": "usecase", "name": "Log In" },
+      { "id": "uc_manage", "kind": "usecase", "name": "Manage Products" },
+      { "id": "n_1", "kind": "note", "text": "Condition: {coupon code entered}\nExtension point: apply coupon" }
+    ],
+    "relations": [
+      { "id": "r_cust_browse", "kind": "association", "source": "a_customer", "target": "uc_browse" },
+      { "id": "r_cust_order", "kind": "association", "source": "a_customer", "target": "uc_order" },
+      { "id": "r_member_coupon", "kind": "association", "source": "a_member", "target": "uc_coupon" },
+      { "id": "r_admin_manage", "kind": "association", "source": "a_admin", "target": "uc_manage" },
+      { "id": "r_admin_login", "kind": "association", "source": "a_admin", "target": "uc_login" },
+      { "id": "r_payment_pay", "kind": "association", "source": "a_payment", "target": "uc_pay" },
+      { "id": "r_order_pay", "kind": "include", "source": "uc_order", "target": "uc_pay" },
+      { "id": "r_order_login", "kind": "include", "source": "uc_order", "target": "uc_login" },
+      { "id": "r_coupon_order", "kind": "extend", "source": "uc_coupon", "target": "uc_order", "extensionPoint": "apply coupon", "condition": "coupon code entered" },
+      { "id": "r_member_gen", "kind": "generalization", "source": "a_member", "target": "a_customer" },
+      { "id": "r_card_gen", "kind": "generalization", "source": "uc_card", "target": "uc_pay" },
+      { "id": "r_note", "kind": "anchor", "source": "n_1", "target": "r_coupon_order" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_uc",
+      "type": "usecase",
+      "name": "Shop",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1200, "height": 760, "grid": 10 },
+      "nodes": [
+        { "ref": "s_shop",     "x": 300, "y": 60,  "w": 560, "h": 620, "z": 0 },
+        { "ref": "a_customer", "x": 80,  "y": 160, "w": 36,  "h": 56 },
+        { "ref": "a_member",   "x": 80,  "y": 420, "w": 36,  "h": 56 },
+        { "ref": "a_admin",    "x": 1000, "y": 160, "w": 36, "h": 56 },
+        { "ref": "a_payment",  "x": 950, "y": 420, "w": 150, "h": 56, "variant": "alternate" },
+        { "ref": "uc_browse",  "x": 360, "y": 100, "w": 180, "h": 70 },
+        { "ref": "uc_order",   "x": 360, "y": 220, "w": 180, "h": 90 },
+        { "ref": "uc_login",   "x": 620, "y": 100, "w": 180, "h": 70 },
+        { "ref": "uc_pay",     "x": 620, "y": 320, "w": 180, "h": 70 },
+        { "ref": "uc_card",    "x": 620, "y": 460, "w": 180, "h": 70 },
+        { "ref": "uc_coupon",  "x": 360, "y": 460, "w": 180, "h": 70 },
+        { "ref": "uc_manage",  "x": 620, "y": 580, "w": 180, "h": 70 },
+        { "ref": "n_1",        "x": 60,  "y": 560, "w": 220, "h": 70 }
+      ],
+      "edges": [
+        { "ref": "r_cust_browse", "routing": "straight" },
+        { "ref": "r_cust_order", "routing": "straight" },
+        { "ref": "r_member_coupon", "routing": "straight" },
+        { "ref": "r_admin_manage", "routing": "straight" },
+        { "ref": "r_admin_login", "routing": "straight" },
+        { "ref": "r_payment_pay", "routing": "straight" },
+        { "ref": "r_order_pay", "routing": "straight", "labels": { "stereotype": { "dx": 0, "dy": -10 } } },
+        { "ref": "r_order_login", "routing": "straight" },
+        { "ref": "r_coupon_order", "routing": "straight" },
+        { "ref": "r_member_gen", "routing": "straight" },
+        { "ref": "r_card_gen", "routing": "straight" },
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}

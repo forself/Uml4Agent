@@ -1,0 +1,72 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Returning a book", "created": "2026-12-16T14:00:00Z", "modified": "2026-12-16T14:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "l_reader", "kind": "flowLane", "name": "Reader", "members": ["s_start", "s_receipt"] },
+      { "id": "l_desk", "kind": "flowLane", "name": "Lending desk", "members": ["s_scan", "s_fee", "s_hold", "s_shelve", "s_end"] },
+      { "id": "l_system", "kind": "flowLane", "name": "Library system", "members": ["s_record", "s_late", "s_reserved", "s_notify"] },
+      { "id": "s_start", "kind": "flowStep", "name": "Book handed in", "stepType": "terminator" },
+      { "id": "s_scan", "kind": "flowStep", "name": "Scan the barcode", "stepType": "process" },
+      { "id": "s_record", "kind": "flowStep", "name": "Loan record", "stepType": "database" },
+      { "id": "s_late", "kind": "flowStep", "name": "Overdue?", "stepType": "decision" },
+      { "id": "s_fee", "kind": "flowStep", "name": "Take the late fee", "stepType": "manualInput" },
+      { "id": "s_receipt", "kind": "flowStep", "name": "Receipt", "stepType": "document" },
+      { "id": "s_reserved", "kind": "flowStep", "name": "Reserved by someone?", "stepType": "decision" },
+      { "id": "s_notify", "kind": "flowStep", "name": "Notify the next reader", "stepType": "subprocess" },
+      { "id": "s_hold", "kind": "flowStep", "name": "Put on the hold shelf", "stepType": "manualOperation" },
+      { "id": "s_shelve", "kind": "flowStep", "name": "Back to its shelf", "stepType": "manualOperation" },
+      { "id": "s_end", "kind": "flowStep", "name": "Done", "stepType": "terminator" }
+    ],
+    "relations": [
+      { "id": "f_scan", "kind": "flow", "source": "s_start", "target": "s_scan", "targetHead": "filledTriangle" },
+      { "id": "f_record", "kind": "flow", "source": "s_scan", "target": "s_record", "targetHead": "filledTriangle" },
+      { "id": "f_late", "kind": "flow", "source": "s_record", "target": "s_late", "targetHead": "filledTriangle" },
+      { "id": "f_fee", "kind": "flow", "source": "s_late", "target": "s_fee", "targetHead": "filledTriangle", "name": "yes" },
+      { "id": "f_receipt", "kind": "flow", "source": "s_fee", "target": "s_receipt", "targetHead": "filledTriangle" },
+      { "id": "f_paid", "kind": "flow", "source": "s_fee", "target": "s_reserved", "targetHead": "filledTriangle" },
+      { "id": "f_ontime", "kind": "flow", "source": "s_late", "target": "s_reserved", "targetHead": "filledTriangle", "name": "no" },
+      { "id": "f_notify", "kind": "flow", "source": "s_reserved", "target": "s_notify", "targetHead": "filledTriangle", "name": "yes" },
+      { "id": "f_hold", "kind": "flow", "source": "s_notify", "target": "s_hold", "targetHead": "filledTriangle" },
+      { "id": "f_shelve", "kind": "flow", "source": "s_reserved", "target": "s_shelve", "targetHead": "filledTriangle", "name": "no" },
+      { "id": "f_end1", "kind": "flow", "source": "s_hold", "target": "s_end", "targetHead": "filledTriangle" },
+      { "id": "f_end2", "kind": "flow", "source": "s_shelve", "target": "s_end", "targetHead": "filledTriangle" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_return", "type": "flowchart", "name": "Return of a book", "editable": true, "frame": {"show": true},
+      "nodes": [
+        { "ref": "l_reader", "x": 40, "y": 40, "w": 220, "h": 890 },
+        { "ref": "l_desk", "x": 260, "y": 40, "w": 290, "h": 890 },
+        { "ref": "l_system", "x": 550, "y": 40, "w": 350, "h": 890 },
+        { "ref": "s_start", "x": 70, "y": 90, "w": 160, "h": 40 },
+        { "ref": "s_scan", "x": 330, "y": 180, "w": 160, "h": 50 },
+        { "ref": "s_record", "x": 670, "y": 270, "w": 120, "h": 60 },
+        { "ref": "s_late", "x": 650, "y": 370, "w": 160, "h": 60 },
+        { "ref": "s_fee", "x": 330, "y": 480, "w": 160, "h": 50 },
+        { "ref": "s_receipt", "x": 90, "y": 570, "w": 120, "h": 60 },
+        { "ref": "s_reserved", "x": 580, "y": 570, "w": 300, "h": 60 },
+        { "ref": "s_notify", "x": 610, "y": 680, "w": 240, "h": 50 },
+        { "ref": "s_hold", "x": 290, "y": 770, "w": 240, "h": 50 },
+        { "ref": "s_shelve", "x": 310, "y": 680, "w": 200, "h": 50 },
+        { "ref": "s_end", "x": 350, "y": 860, "w": 120, "h": 40 }
+      ],
+      "edges": [
+        { "ref": "f_scan", "routing": "orthogonal" },
+        { "ref": "f_record", "routing": "orthogonal" },
+        { "ref": "f_late", "routing": "orthogonal" },
+        { "ref": "f_fee", "routing": "orthogonal" },
+        { "ref": "f_receipt", "routing": "orthogonal" },
+        { "ref": "f_paid", "routing": "orthogonal" },
+        { "ref": "f_ontime", "routing": "orthogonal" },
+        { "ref": "f_notify", "routing": "orthogonal" },
+        { "ref": "f_hold", "routing": "orthogonal" },
+        { "ref": "f_shelve", "routing": "orthogonal" },
+        { "ref": "f_end1", "routing": "orthogonal" },
+        { "ref": "f_end2", "routing": "auto" }
+      ] }
+  ]
+}

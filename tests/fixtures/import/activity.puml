@@ -1,0 +1,32 @@
+@startuml
+title Order fulfilment
+start
+:Receive order;
+if (In stock?) then (yes)
+  :Reserve items;
+  fork
+    :Charge card;
+  fork again
+    :Print label;
+    note right: labels are batched
+  end fork
+  while (More parcels?) is (yes)
+    :Pack parcel;
+  endwhile (no)
+elseif (Back-orderable?) then (yes)
+  :Create back order;
+else (no)
+  :Reject order;
+  stop
+endif
+partition Shipping {
+  :Hand over to carrier;
+  -> tracking number;
+  :Notify customer
+  by e-mail;
+}
+repeat
+  :Poll carrier;
+repeat while (Delivered?) is (no) not (yes)
+stop
+@enduml

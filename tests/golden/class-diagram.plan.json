@@ -1,0 +1,1833 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 36,
+      "y": 32,
+      "w": 1268,
+      "h": 692,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 36,
+          "y": 32
+        },
+        {
+          "x": 197,
+          "y": 32
+        },
+        {
+          "x": 197,
+          "y": 48
+        },
+        {
+          "x": 189,
+          "y": 56
+        },
+        {
+          "x": 36,
+          "y": 56
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 44,
+      "y": 36,
+      "text": "class Domain Model",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 80,
+      "w": 200,
+      "h": 110,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_customer"
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 86,
+      "text": "Customer",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 108,
+      "x2": 260,
+      "y2": 108,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 114,
+      "text": "-name : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 130,
+      "text": "-email : String [0..1]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 152,
+      "x2": 260,
+      "y2": 152,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 158,
+      "text": "+placeOrder() : Order",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 380,
+      "y": 80,
+      "w": 326,
+      "h": 196,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_order"
+    },
+    {
+      "op": "text",
+      "x": 543,
+      "y": 86,
+      "text": "«entity»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 543,
+      "y": 102,
+      "text": "Order",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 380,
+      "y1": 124,
+      "x2": 706,
+      "y2": 124,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 130,
+      "text": "-id : int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 146,
+      "text": "-createdAt : Date",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 162,
+      "text": "+status : OrderStatus = OPEN",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 178,
+      "text": "-count : int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": true
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 194,
+      "text": "+/total : Money {readOnly}",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 380,
+      "y1": 216,
+      "x2": 706,
+      "y2": 216,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 222,
+      "text": "+addItem(p : Product, qty : int = 1) : void",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 238,
+      "text": "+total() : Money {query}",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 254,
+      "text": "#validate() : boolean",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 760,
+      "y": 80,
+      "w": 200,
+      "h": 110,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_item"
+    },
+    {
+      "op": "text",
+      "x": 860,
+      "y": 86,
+      "text": "OrderItem",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 760,
+      "y1": 108,
+      "x2": 960,
+      "y2": 108,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 114,
+      "text": "-quantity : int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 130,
+      "text": "-unitPrice : Money",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 760,
+      "y1": 152,
+      "x2": 960,
+      "y2": 152,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 158,
+      "text": "+subtotal() : Money",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 1080,
+      "y": 80,
+      "w": 200,
+      "h": 120,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_product"
+    },
+    {
+      "op": "text",
+      "x": 1180,
+      "y": 86,
+      "text": "Product",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 1080,
+      "y1": 108,
+      "x2": 1280,
+      "y2": 108,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 1088,
+      "y": 114,
+      "text": "-sku : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1088,
+      "y": 130,
+      "text": "-name : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1088,
+      "y": 146,
+      "text": "-price : Money",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 1080,
+      "y1": 168,
+      "x2": 1280,
+      "y2": 168,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 380,
+      "y": 400,
+      "w": 200,
+      "h": 100,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_payment"
+    },
+    {
+      "op": "text",
+      "x": 480,
+      "y": 406,
+      "text": "Payment",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 380,
+      "y1": 428,
+      "x2": 580,
+      "y2": 428,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 434,
+      "text": "#amount : Money",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 380,
+      "y1": 456,
+      "x2": 580,
+      "y2": 456,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 462,
+      "text": "+authorize() : boolean",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 380,
+      "y": 600,
+      "w": 200,
+      "h": 100,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_card"
+    },
+    {
+      "op": "text",
+      "x": 480,
+      "y": 606,
+      "text": "CardPayment",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 380,
+      "y1": 628,
+      "x2": 580,
+      "y2": 628,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 634,
+      "text": "-cardNumber : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 380,
+      "y1": 656,
+      "x2": 580,
+      "y2": 656,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 662,
+      "text": "+authorize() : boolean",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 760,
+      "y": 400,
+      "w": 276,
+      "h": 90,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "i_discount"
+    },
+    {
+      "op": "text",
+      "x": 898,
+      "y": 406,
+      "text": "«interface»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 898,
+      "y": 422,
+      "text": "Discountable",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 760,
+      "y1": 444,
+      "x2": 1036,
+      "y2": 444,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 450,
+      "text": "+applyDiscount(rate : double) : void",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 400,
+      "w": 180,
+      "h": 120,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_status"
+    },
+    {
+      "op": "text",
+      "x": 150,
+      "y": 406,
+      "text": "«enumeration»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 150,
+      "y": 422,
+      "text": "OrderStatus",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 444,
+      "x2": 240,
+      "y2": 444,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 450,
+      "text": "OPEN",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 466,
+      "text": "PAID",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 482,
+      "text": "SHIPPED",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 498,
+      "text": "CANCELLED",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 760,
+          "y": 260
+        },
+        {
+          "x": 988,
+          "y": 260
+        },
+        {
+          "x": 1000,
+          "y": 272
+        },
+        {
+          "x": 1000,
+          "y": 330
+        },
+        {
+          "x": 760,
+          "y": 330
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 988,
+          "y": 260
+        },
+        {
+          "x": 988,
+          "y": 272
+        },
+        {
+          "x": 1000,
+          "y": 272
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 268,
+      "text": "total 為衍生屬性，",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 284,
+      "text": "由所有 OrderItem.subtotal()",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 300,
+      "text": "加總。",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 279.87513025762456,
+          "y": 148.4585655380623
+        },
+        {
+          "x": 380,
+          "y": 159.69973890339426
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_customer_order"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -10 -6 L -20 0 L -10 6 Z",
+      "x": 260,
+      "y": 146.22715404699738,
+      "rotate": -3.0297893011125994,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "hollowDiamond"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 380,
+      "y": 159.69973890339426,
+      "rotate": 0.11180335247719389,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 307.3247355332321,
+      "y": 120.55424469968352,
+      "text": "buyer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceRole",
+      "edgeId": "r_customer_order"
+    },
+    {
+      "op": "text",
+      "x": 304.20075944574126,
+      "y": 166.3794270603579,
+      "text": "1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceMultiplicity",
+      "edgeId": "r_customer_order"
+    },
+    {
+      "op": "text",
+      "x": 355.6743708118833,
+      "y": 127.77887738109865,
+      "text": "orders",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "r_customer_order"
+    },
+    {
+      "op": "text",
+      "x": 352.55039472439245,
+      "y": 173.60405974177303,
+      "text": "*",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_customer_order"
+    },
+    {
+      "op": "text",
+      "x": 320,
+      "y": 100.5383812010444,
+      "text": "places",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "r_customer_order"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 725.8185006498467,
+          "y": 153.20127593708705
+        },
+        {
+          "x": 760,
+          "y": 148.5646687697161
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_order_item"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -10 -6 L -20 0 L -10 6 Z",
+      "x": 706,
+      "y": 155.88958990536278,
+      "rotate": 3.006768867405805,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledDiamond"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 760,
+      "y": 148.5646687697161,
+      "rotate": -0.13482378618398835,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 745.5369710125017,
+      "y": 156.65474382053156,
+      "text": "1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceMultiplicity",
+      "edgeId": "r_order_item"
+    },
+    {
+      "op": "text",
+      "x": 740.281529637345,
+      "y": 129.11120088627158,
+      "text": "items",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "r_order_item"
+    },
+    {
+      "op": "text",
+      "x": 744.045169192931,
+      "y": 156.85710179605692,
+      "text": "1..*",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_order_item"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 960,
+          "y": 136.5625
+        },
+        {
+          "x": 1080,
+          "y": 138.4375
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_item_product"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L -2 6 M -12 6 L -2 -6",
+      "x": 960,
+      "y": 136.5625,
+      "rotate": -3.1259689249693166,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "cross"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 1080,
+      "y": 138.4375,
+      "rotate": 0.015623728620476831,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 977.7790798346169,
+      "y": 142.8420070024955,
+      "text": "*",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceMultiplicity",
+      "edgeId": "r_item_product"
+    },
+    {
+      "op": "text",
+      "x": 1062.2209201653832,
+      "y": 116.15799299750451,
+      "text": "product",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "r_item_product"
+    },
+    {
+      "op": "text",
+      "x": 1061.7834735613678,
+      "y": 144.154575654476,
+      "text": "1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_item_product"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 543,
+          "y": 276
+        },
+        {
+          "x": 543,
+          "y": 338
+        },
+        {
+          "x": 480,
+          "y": 338
+        },
+        {
+          "x": 480,
+          "y": 400
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_order_payment"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L -2 6 M -12 6 L -2 -6",
+      "x": 543,
+      "y": 276,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "cross"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 480,
+      "y": 400,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 537,
+      "y": 286,
+      "text": "1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceMultiplicity",
+      "edgeId": "r_order_payment"
+    },
+    {
+      "op": "text",
+      "x": 486,
+      "y": 374,
+      "text": "payment",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "r_order_payment"
+    },
+    {
+      "op": "text",
+      "x": 474,
+      "y": 374,
+      "text": "0..1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_order_payment"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 514
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_card_gen"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -14 -8 L -14 8 Z",
+      "x": 480,
+      "y": 500,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "hollowTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 624.5,
+          "y": 276
+        },
+        {
+          "x": 624.5,
+          "y": 338
+        },
+        {
+          "x": 898,
+          "y": 338
+        },
+        {
+          "x": 898,
+          "y": 386
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_order_discount"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -14 -8 L -14 8 Z",
+      "x": 898,
+      "y": 400,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "hollowTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 380,
+          "y": 227
+        },
+        {
+          "x": 150,
+          "y": 227
+        },
+        {
+          "x": 150,
+          "y": 400
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_order_status"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 150,
+      "y": 400,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 178.5,
+      "y": 205,
+      "text": "«use»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "r_order_status"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 779.1880341880342,
+          "y": 260
+        },
+        {
+          "x": 706,
+          "y": 234.59050445103858
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "c_customer",
+      "elementKind": "class",
+      "name": "Customer",
+      "shape": "rect",
+      "x": 60,
+      "y": 80,
+      "w": 200,
+      "h": 110
+    },
+    {
+      "kind": "node",
+      "id": "c_order",
+      "elementKind": "class",
+      "name": "Order",
+      "shape": "rect",
+      "x": 380,
+      "y": 80,
+      "w": 326,
+      "h": 196
+    },
+    {
+      "kind": "node",
+      "id": "c_item",
+      "elementKind": "class",
+      "name": "OrderItem",
+      "shape": "rect",
+      "x": 760,
+      "y": 80,
+      "w": 200,
+      "h": 110
+    },
+    {
+      "kind": "node",
+      "id": "c_product",
+      "elementKind": "class",
+      "name": "Product",
+      "shape": "rect",
+      "x": 1080,
+      "y": 80,
+      "w": 200,
+      "h": 120
+    },
+    {
+      "kind": "node",
+      "id": "c_payment",
+      "elementKind": "class",
+      "name": "Payment",
+      "shape": "rect",
+      "x": 380,
+      "y": 400,
+      "w": 200,
+      "h": 100
+    },
+    {
+      "kind": "node",
+      "id": "c_card",
+      "elementKind": "class",
+      "name": "CardPayment",
+      "shape": "rect",
+      "x": 380,
+      "y": 600,
+      "w": 200,
+      "h": 100
+    },
+    {
+      "kind": "node",
+      "id": "i_discount",
+      "elementKind": "interface",
+      "name": "Discountable",
+      "shape": "rect",
+      "x": 760,
+      "y": 400,
+      "w": 276,
+      "h": 90
+    },
+    {
+      "kind": "node",
+      "id": "e_status",
+      "elementKind": "enumeration",
+      "name": "OrderStatus",
+      "shape": "rect",
+      "x": 60,
+      "y": 400,
+      "w": 180,
+      "h": 120
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 760,
+      "y": 260,
+      "w": 240,
+      "h": 70
+    },
+    {
+      "kind": "edge",
+      "id": "r_customer_order",
+      "relationKind": "association",
+      "name": "places",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 260,
+          "y": 146.22715404699738
+        },
+        {
+          "x": 380,
+          "y": 159.69973890339426
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_order_item",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 706,
+          "y": 155.88958990536278
+        },
+        {
+          "x": 760,
+          "y": 148.5646687697161
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_item_product",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 960,
+          "y": 136.5625
+        },
+        {
+          "x": 1080,
+          "y": 138.4375
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_order_payment",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 543,
+          "y": 276
+        },
+        {
+          "x": 543,
+          "y": 338
+        },
+        {
+          "x": 480,
+          "y": 338
+        },
+        {
+          "x": 480,
+          "y": 400
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_card_gen",
+      "relationKind": "generalization",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 500
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_order_discount",
+      "relationKind": "realization",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 624.5,
+          "y": 276
+        },
+        {
+          "x": 624.5,
+          "y": 338
+        },
+        {
+          "x": 898,
+          "y": 338
+        },
+        {
+          "x": 898,
+          "y": 400
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_order_status",
+      "relationKind": "dependency",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 380,
+          "y": 227
+        },
+        {
+          "x": 150,
+          "y": 227
+        },
+        {
+          "x": 150,
+          "y": 400
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 779.1880341880342,
+          "y": 260
+        },
+        {
+          "x": 706,
+          "y": 234.59050445103858
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 28,
+    "y": 24,
+    "w": 1284,
+    "h": 708
+  },
+  "frame": {
+    "rect": {
+      "x": 36,
+      "y": 32,
+      "w": 1268,
+      "h": 692
+    },
+    "tab": {
+      "x": 36,
+      "y": 32,
+      "w": 161,
+      "h": 24,
+      "cut": 8,
+      "text": "class Domain Model",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

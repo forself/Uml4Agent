@@ -1,0 +1,30 @@
+/' a file with several diagrams,
+   one of them of a kind that has no UML counterpart '/
+@startuml first
+Alice -> Bob: Hello
+Bob --> Alice: Hi
+@enduml
+
+@startmindmap
+* root
+** branch
+@endmindmap
+
+@startuml
+(*) --> "Check input"
+"Check input" --> "Process"
+-->[done] "Report"
+--> (*)
+@enduml
+
+@startuml empty
+skinparam monochrome true
+@enduml
+
+@startuml
+!include common.iuml
+class A
+class B
+A --> B
+some line nobody understands ???
+@enduml

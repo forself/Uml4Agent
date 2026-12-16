@@ -1,0 +1,1261 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 49,
+      "y": 2,
+      "w": 1085,
+      "h": 502,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 49,
+          "y": 2
+        },
+        {
+          "x": 240,
+          "y": 2
+        },
+        {
+          "x": 240,
+          "y": 18
+        },
+        {
+          "x": 232,
+          "y": 26
+        },
+        {
+          "x": 49,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 57,
+      "y": 6,
+      "text": "cmp Runtime components",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 140,
+      "y": 150,
+      "w": 160,
+      "h": 70,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "cmp_web"
+    },
+    {
+      "op": "text",
+      "x": 220,
+      "y": 169,
+      "text": "«component»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 220,
+      "y": 185,
+      "text": "WebUI",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 283,
+      "y": 156,
+      "w": 11,
+      "h": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1,
+      "glyph": "componentIcon"
+    },
+    {
+      "op": "rect",
+      "x": 280,
+      "y": 158,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 280,
+      "y": 163,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "line",
+      "x1": 140,
+      "y1": 185,
+      "x2": 122,
+      "y2": 185,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "path",
+      "d": "M 0 -9 A 9 9 0 0 0 0 9",
+      "x": 113,
+      "y": 185,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round",
+      "glyph": "socket",
+      "interfaceName": "IAuth"
+    },
+    {
+      "op": "text",
+      "x": 109,
+      "y": 177,
+      "text": "IAuth",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 460,
+      "y": 140,
+      "w": 190,
+      "h": 90,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "cmp_orders"
+    },
+    {
+      "op": "text",
+      "x": 555,
+      "y": 169,
+      "text": "«component»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 555,
+      "y": 185,
+      "text": "OrderService",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 633,
+      "y": 146,
+      "w": 11,
+      "h": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1,
+      "glyph": "componentIcon"
+    },
+    {
+      "op": "rect",
+      "x": 630,
+      "y": 148,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 630,
+      "y": 153,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 840,
+      "y": 50,
+      "w": 190,
+      "h": 70,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "cmp_pay"
+    },
+    {
+      "op": "text",
+      "x": 935,
+      "y": 69,
+      "text": "«component»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 935,
+      "y": 85,
+      "text": "PaymentAdapter",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 1013,
+      "y": 56,
+      "w": 11,
+      "h": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1,
+      "glyph": "componentIcon"
+    },
+    {
+      "op": "rect",
+      "x": 1010,
+      "y": 58,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 1010,
+      "y": 63,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 840,
+      "y": 250,
+      "w": 170,
+      "h": 70,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "cmp_store"
+    },
+    {
+      "op": "text",
+      "x": 925,
+      "y": 269,
+      "text": "«component»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 925,
+      "y": 285,
+      "text": "OrderStore",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 993,
+      "y": 256,
+      "w": 11,
+      "h": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1,
+      "glyph": "componentIcon"
+    },
+    {
+      "op": "rect",
+      "x": 990,
+      "y": 258,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 990,
+      "y": 263,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "line",
+      "x1": 1010,
+      "y1": 285,
+      "x2": 1028,
+      "y2": 285,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "ellipse",
+      "cx": 1034,
+      "cy": 285,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "glyph": "ball",
+      "interfaceName": "IBackup"
+    },
+    {
+      "op": "text",
+      "x": 1044,
+      "y": 277,
+      "text": "IBackup",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 450,
+      "y": 350,
+      "w": 210,
+      "h": 72,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "i_audit"
+    },
+    {
+      "op": "text",
+      "x": 555,
+      "y": 356,
+      "text": "«interface»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 555,
+      "y": 372,
+      "text": "IAudit",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 450,
+      "y1": 394,
+      "x2": 660,
+      "y2": 394,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 458,
+      "y": 400,
+      "text": "+record(event : String)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 140,
+      "y": 350,
+      "w": 160,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "a_jar"
+    },
+    {
+      "op": "text",
+      "x": 220,
+      "y": 364,
+      "text": "«artifact»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 220,
+      "y": 380,
+      "text": "orders.jar",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 284,
+          "y": 355
+        },
+        {
+          "x": 291,
+          "y": 355
+        },
+        {
+          "x": 294,
+          "y": 358
+        },
+        {
+          "x": 294,
+          "y": 368
+        },
+        {
+          "x": 284,
+          "y": 368
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "fill": "--cl-bg",
+      "glyph": "artifactIcon"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 291,
+          "y": 355
+        },
+        {
+          "x": 291,
+          "y": 358
+        },
+        {
+          "x": 294,
+          "y": 358
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 840,
+          "y": 400
+        },
+        {
+          "x": 1098,
+          "y": 400
+        },
+        {
+          "x": 1110,
+          "y": 412
+        },
+        {
+          "x": 1110,
+          "y": 480
+        },
+        {
+          "x": 840,
+          "y": 480
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1098,
+          "y": 400
+        },
+        {
+          "x": 1098,
+          "y": 412
+        },
+        {
+          "x": 1110,
+          "y": 412
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 848,
+      "y": 408,
+      "text": "IAuth and IBackup are not wired",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 848,
+      "y": 424,
+      "text": "yet:",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 848,
+      "y": 440,
+      "text": "they show as a free socket and",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 848,
+      "y": 456,
+      "text": "ball.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 300,
+          "y": 185
+        },
+        {
+          "x": 371,
+          "y": 185
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "as_web_orders"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 386,
+          "y": 185
+        },
+        {
+          "x": 460,
+          "y": 185
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "as_web_orders"
+    },
+    {
+      "op": "path",
+      "d": "M 0 -9 A 9 9 0 0 0 0 9",
+      "x": 380,
+      "y": 185,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round",
+      "glyph": "socket",
+      "connector": "as_web_orders"
+    },
+    {
+      "op": "ellipse",
+      "cx": 380,
+      "cy": 185,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "glyph": "ball",
+      "connector": "as_web_orders"
+    },
+    {
+      "op": "text",
+      "x": 380,
+      "y": 154,
+      "text": "IOrders",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "as_web_orders"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 650,
+          "y": 160
+        },
+        {
+          "x": 736.2963291646362,
+          "y": 137.2904396935168
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "as_orders_pay"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 750.8024472235759,
+          "y": 133.47304020432213
+        },
+        {
+          "x": 840,
+          "y": 110
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "as_orders_pay"
+    },
+    {
+      "op": "path",
+      "d": "M 0 -9 A 9 9 0 0 0 0 9",
+      "x": 745,
+      "y": 135,
+      "rotate": -0.25732371497108864,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round",
+      "glyph": "socket",
+      "connector": "as_orders_pay"
+    },
+    {
+      "op": "ellipse",
+      "cx": 745,
+      "cy": 135,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "glyph": "ball",
+      "connector": "as_orders_pay"
+    },
+    {
+      "op": "text",
+      "x": 745,
+      "y": 95.47368421052632,
+      "text": "IPayments",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "as_orders_pay"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 650,
+          "y": 210.67567567567568
+        },
+        {
+          "x": 736.3117294627456,
+          "y": 234.0031701250664
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "as_orders_store"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 750.7921803581696,
+          "y": 237.916805502208
+        },
+        {
+          "x": 840,
+          "y": 262.02702702702703
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "as_orders_store"
+    },
+    {
+      "op": "path",
+      "d": "M 0 -9 A 9 9 0 0 0 0 9",
+      "x": 745,
+      "y": 236.35135135135135,
+      "rotate": 0.2639637236257046,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round",
+      "glyph": "socket",
+      "connector": "as_orders_store"
+    },
+    {
+      "op": "ellipse",
+      "cx": 745,
+      "cy": 236.35135135135135,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "glyph": "ball",
+      "connector": "as_orders_store"
+    },
+    {
+      "op": "text",
+      "x": 745,
+      "y": 199.51351351351352,
+      "text": "IStore",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "as_orders_store"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 555,
+          "y": 230
+        },
+        {
+          "x": 555,
+          "y": 336
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_orders_audit"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -14 -8 L -14 8 Z",
+      "x": 555,
+      "y": 350,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "hollowTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 271.53846153846155,
+          "y": 350
+        },
+        {
+          "x": 477.6923076923077,
+          "y": 230
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "d_jar_orders"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 477.6923076923077,
+      "y": 230,
+      "rotate": -0.5271459435864096,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 394.35897435897436,
+      "y": 282,
+      "text": "«manifest»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "d_jar_orders"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 962.0967741935484,
+          "y": 400
+        },
+        {
+          "x": 936.2903225806451,
+          "y": 320
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "cmp_web",
+      "elementKind": "component",
+      "name": "WebUI",
+      "shape": "rect",
+      "x": 140,
+      "y": 150,
+      "w": 160,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "cmp_orders",
+      "elementKind": "component",
+      "name": "OrderService",
+      "shape": "rect",
+      "x": 460,
+      "y": 140,
+      "w": 190,
+      "h": 90
+    },
+    {
+      "kind": "node",
+      "id": "cmp_pay",
+      "elementKind": "component",
+      "name": "PaymentAdapter",
+      "shape": "rect",
+      "x": 840,
+      "y": 50,
+      "w": 190,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "cmp_store",
+      "elementKind": "component",
+      "name": "OrderStore",
+      "shape": "rect",
+      "x": 840,
+      "y": 250,
+      "w": 170,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "i_audit",
+      "elementKind": "interface",
+      "name": "IAudit",
+      "shape": "rect",
+      "x": 450,
+      "y": 350,
+      "w": 210,
+      "h": 72
+    },
+    {
+      "kind": "node",
+      "id": "a_jar",
+      "elementKind": "artifact",
+      "name": "orders.jar",
+      "shape": "rect",
+      "x": 140,
+      "y": 350,
+      "w": 160,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 840,
+      "y": 400,
+      "w": 270,
+      "h": 80
+    },
+    {
+      "kind": "edge",
+      "id": "as_web_orders",
+      "relationKind": "assembly",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 300,
+          "y": 185
+        },
+        {
+          "x": 460,
+          "y": 185
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "as_orders_pay",
+      "relationKind": "assembly",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 650,
+          "y": 160
+        },
+        {
+          "x": 840,
+          "y": 110
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "as_orders_store",
+      "relationKind": "assembly",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 650,
+          "y": 210.67567567567568
+        },
+        {
+          "x": 840,
+          "y": 262.02702702702703
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_orders_audit",
+      "relationKind": "realization",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 555,
+          "y": 230
+        },
+        {
+          "x": 555,
+          "y": 350
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "d_jar_orders",
+      "relationKind": "dependency",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 271.53846153846155,
+          "y": 350
+        },
+        {
+          "x": 477.6923076923077,
+          "y": 230
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 962.0967741935484,
+          "y": 400
+        },
+        {
+          "x": 936.2903225806451,
+          "y": 320
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 41,
+    "y": -6,
+    "w": 1101,
+    "h": 518
+  },
+  "frame": {
+    "rect": {
+      "x": 49,
+      "y": 2,
+      "w": 1085,
+      "h": 502
+    },
+    "tab": {
+      "x": 49,
+      "y": 2,
+      "w": 191,
+      "h": 24,
+      "cut": 8,
+      "text": "cmp Runtime components",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

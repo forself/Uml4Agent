@@ -1,0 +1,24 @@
+@startuml
+[*] --> Idle
+Idle --> Processing : submit [valid] / log()
+Idle : entry / clear form
+Idle : waiting for input
+state Processing {
+  [*] --> Validating
+  Validating --> Charging : ok
+  Charging --> [*] : charged
+  --
+  [*] --> Notifying
+  Notifying --> [*]
+}
+state "Waiting for stock" as Waiting
+state check <<choice>>
+Processing --> check
+check --> Done : [in stock]
+check --> Waiting : [else]
+Waiting --> Done : restocked
+Done --> [*]
+Processing -left-> Failed : error
+Failed --> Idle : retry
+note right of Failed : Failures are reported to support
+@enduml

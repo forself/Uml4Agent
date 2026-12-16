@@ -1,0 +1,1275 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 36,
+      "y": 12,
+      "w": 1118,
+      "h": 502,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 36,
+          "y": 12
+        },
+        {
+          "x": 189,
+          "y": 12
+        },
+        {
+          "x": 189,
+          "y": 28
+        },
+        {
+          "x": 181,
+          "y": 36
+        },
+        {
+          "x": 36,
+          "y": 36
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 44,
+      "y": 16,
+      "text": "dep Single server",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 360,
+          "y": 70
+        },
+        {
+          "x": 370,
+          "y": 60
+        },
+        {
+          "x": 700,
+          "y": 60
+        },
+        {
+          "x": 690,
+          "y": 70
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "node3d"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 690,
+          "y": 70
+        },
+        {
+          "x": 700,
+          "y": 60
+        },
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 690,
+          "y": 330
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 360,
+      "y": 70,
+      "w": 330,
+      "h": 260,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_web"
+    },
+    {
+      "op": "text",
+      "x": 525,
+      "y": 76,
+      "text": "Web Server",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 840,
+          "y": 130
+        },
+        {
+          "x": 850,
+          "y": 120
+        },
+        {
+          "x": 1070,
+          "y": 120
+        },
+        {
+          "x": 1060,
+          "y": 130
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "node3d"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 1060,
+          "y": 130
+        },
+        {
+          "x": 1070,
+          "y": 120
+        },
+        {
+          "x": 1070,
+          "y": 270
+        },
+        {
+          "x": 1060,
+          "y": 280
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 840,
+      "y": 130,
+      "w": 220,
+      "h": 150,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_db"
+    },
+    {
+      "op": "text",
+      "x": 950,
+      "y": 136,
+      "text": "«device»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 950,
+      "y": 152,
+      "text": "Storage",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 60,
+          "y": 140
+        },
+        {
+          "x": 70,
+          "y": 130
+        },
+        {
+          "x": 240,
+          "y": 130
+        },
+        {
+          "x": 230,
+          "y": 140
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "node3d"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 230,
+          "y": 140
+        },
+        {
+          "x": 240,
+          "y": 130
+        },
+        {
+          "x": 240,
+          "y": 220
+        },
+        {
+          "x": 230,
+          "y": 230
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 140,
+      "w": 170,
+      "h": 90,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_client"
+    },
+    {
+      "op": "text",
+      "x": 145,
+      "y": 169,
+      "text": "«device»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 145,
+      "y": 185,
+      "text": "Browser PC",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 390,
+          "y": 130
+        },
+        {
+          "x": 400,
+          "y": 120
+        },
+        {
+          "x": 660,
+          "y": 120
+        },
+        {
+          "x": 650,
+          "y": 130
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "node3d"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 650,
+          "y": 130
+        },
+        {
+          "x": 660,
+          "y": 120
+        },
+        {
+          "x": 660,
+          "y": 290
+        },
+        {
+          "x": 650,
+          "y": 300
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 390,
+      "y": 130,
+      "w": 260,
+      "h": 170,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ee_net"
+    },
+    {
+      "op": "text",
+      "x": 520,
+      "y": 136,
+      "text": "«executionEnvironment»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 520,
+      "y": 152,
+      "text": ".NET 10 runtime",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 430,
+      "y": 200,
+      "w": 190,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "a_api"
+    },
+    {
+      "op": "text",
+      "x": 525,
+      "y": 214,
+      "text": "«artifact»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 525,
+      "y": 230,
+      "text": "UmlMakerApi.dll",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 604,
+          "y": 205
+        },
+        {
+          "x": 611,
+          "y": 205
+        },
+        {
+          "x": 614,
+          "y": 208
+        },
+        {
+          "x": 614,
+          "y": 218
+        },
+        {
+          "x": 604,
+          "y": 218
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "fill": "--cl-bg",
+      "glyph": "artifactIcon"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 611,
+          "y": 205
+        },
+        {
+          "x": 611,
+          "y": 208
+        },
+        {
+          "x": 614,
+          "y": 208
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 870,
+      "y": 190,
+      "w": 160,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "a_db"
+    },
+    {
+      "op": "text",
+      "x": 950,
+      "y": 204,
+      "text": "«artifact»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 950,
+      "y": 220,
+      "text": "umlmaker.db",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 1014,
+          "y": 195
+        },
+        {
+          "x": 1021,
+          "y": 195
+        },
+        {
+          "x": 1024,
+          "y": 198
+        },
+        {
+          "x": 1024,
+          "y": 208
+        },
+        {
+          "x": 1014,
+          "y": 208
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "fill": "--cl-bg",
+      "glyph": "artifactIcon"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1021,
+          "y": 195
+        },
+        {
+          "x": 1021,
+          "y": 198
+        },
+        {
+          "x": 1024,
+          "y": 198
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 360,
+      "y": 430,
+      "w": 150,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "a_dist"
+    },
+    {
+      "op": "text",
+      "x": 435,
+      "y": 444,
+      "text": "«artifact»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 435,
+      "y": 460,
+      "text": "dist.zip",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 494,
+          "y": 435
+        },
+        {
+          "x": 501,
+          "y": 435
+        },
+        {
+          "x": 504,
+          "y": 438
+        },
+        {
+          "x": 504,
+          "y": 448
+        },
+        {
+          "x": 494,
+          "y": 448
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "fill": "--cl-bg",
+      "glyph": "artifactIcon"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 501,
+          "y": 435
+        },
+        {
+          "x": 501,
+          "y": 438
+        },
+        {
+          "x": 504,
+          "y": 438
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 590,
+      "y": 430,
+      "w": 180,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_api"
+    },
+    {
+      "op": "text",
+      "x": 680,
+      "y": 444,
+      "text": "«component»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 680,
+      "y": 460,
+      "text": "UmlMakerApi",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 753,
+      "y": 436,
+      "w": 11,
+      "h": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1,
+      "glyph": "componentIcon"
+    },
+    {
+      "op": "rect",
+      "x": 750,
+      "y": 438,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 750,
+      "y": 443,
+      "w": 6,
+      "h": 3,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 840,
+          "y": 380
+        },
+        {
+          "x": 1118,
+          "y": 380
+        },
+        {
+          "x": 1130,
+          "y": 392
+        },
+        {
+          "x": 1130,
+          "y": 444
+        },
+        {
+          "x": 840,
+          "y": 444
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1118,
+          "y": 380
+        },
+        {
+          "x": 1118,
+          "y": 392
+        },
+        {
+          "x": 1130,
+          "y": 392
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 848,
+      "y": 388,
+      "text": "SQLite file lives next to the API",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 848,
+      "y": 404,
+      "text": "unless a connection string says",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 848,
+      "y": 420,
+      "text": "otherwise.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 183.55263157894737
+        },
+        {
+          "x": 360,
+          "y": 188.28947368421052
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cp_client_web"
+    },
+    {
+      "op": "text",
+      "x": 300,
+      "y": 163.21052631578948,
+      "text": "HTTPS",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "cp_client_web"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 700,
+          "y": 197
+        },
+        {
+          "x": 840,
+          "y": 198.64705882352942
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cp_web_db"
+    },
+    {
+      "op": "text",
+      "x": 770,
+      "y": 175.48470588235293,
+      "text": "file I/O",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "cp_web_db"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 445.75471698113205,
+          "y": 430
+        },
+        {
+          "x": 434.8,
+          "y": 330
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "dp_dist"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 434.8,
+      "y": 330,
+      "rotate": -1.6799084151280148,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 447.1537358490566,
+      "y": 372,
+      "text": "«deploy»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "dp_dist"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 582,
+          "y": 260
+        },
+        {
+          "x": 659.7826086956521,
+          "y": 430
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "mf_api"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 659.7826086956521,
+      "y": 430,
+      "rotate": 1.1416859208605703,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 630.551662404092,
+      "y": 337,
+      "text": "«manifest»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "mf_api"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 979.1666666666666,
+          "y": 380
+        },
+        {
+          "x": 955.46875,
+          "y": 250
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "n_web",
+      "elementKind": "node",
+      "name": "Web Server",
+      "shape": "rect",
+      "x": 360,
+      "y": 60,
+      "w": 340,
+      "h": 270
+    },
+    {
+      "kind": "node",
+      "id": "n_db",
+      "elementKind": "device",
+      "name": "Storage",
+      "shape": "rect",
+      "x": 840,
+      "y": 120,
+      "w": 230,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "n_client",
+      "elementKind": "device",
+      "name": "Browser PC",
+      "shape": "rect",
+      "x": 60,
+      "y": 130,
+      "w": 180,
+      "h": 100
+    },
+    {
+      "kind": "node",
+      "id": "ee_net",
+      "elementKind": "executionEnvironment",
+      "name": ".NET 10 runtime",
+      "shape": "rect",
+      "x": 390,
+      "y": 120,
+      "w": 270,
+      "h": 180
+    },
+    {
+      "kind": "node",
+      "id": "a_api",
+      "elementKind": "artifact",
+      "name": "UmlMakerApi.dll",
+      "shape": "rect",
+      "x": 430,
+      "y": 200,
+      "w": 190,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "a_db",
+      "elementKind": "artifact",
+      "name": "umlmaker.db",
+      "shape": "rect",
+      "x": 870,
+      "y": 190,
+      "w": 160,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "a_dist",
+      "elementKind": "artifact",
+      "name": "dist.zip",
+      "shape": "rect",
+      "x": 360,
+      "y": 430,
+      "w": 150,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "c_api",
+      "elementKind": "component",
+      "name": "UmlMakerApi",
+      "shape": "rect",
+      "x": 590,
+      "y": 430,
+      "w": 180,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 840,
+      "y": 380,
+      "w": 290,
+      "h": 64
+    },
+    {
+      "kind": "edge",
+      "id": "cp_client_web",
+      "relationKind": "communicationPath",
+      "name": "HTTPS",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 183.55263157894737
+        },
+        {
+          "x": 360,
+          "y": 188.28947368421052
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "cp_web_db",
+      "relationKind": "communicationPath",
+      "name": "file I/O",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 700,
+          "y": 197
+        },
+        {
+          "x": 840,
+          "y": 198.64705882352942
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "dp_dist",
+      "relationKind": "deploy",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 445.75471698113205,
+          "y": 430
+        },
+        {
+          "x": 434.8,
+          "y": 330
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "mf_api",
+      "relationKind": "manifest",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 582,
+          "y": 260
+        },
+        {
+          "x": 659.7826086956521,
+          "y": 430
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 979.1666666666666,
+          "y": 380
+        },
+        {
+          "x": 955.46875,
+          "y": 250
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 28,
+    "y": 4,
+    "w": 1134,
+    "h": 518
+  },
+  "frame": {
+    "rect": {
+      "x": 36,
+      "y": 12,
+      "w": 1118,
+      "h": 502
+    },
+    "tab": {
+      "x": 36,
+      "y": 12,
+      "w": 153,
+      "h": 24,
+      "cut": 8,
+      "text": "dep Single server",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

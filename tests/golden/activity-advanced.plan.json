@@ -1,0 +1,1584 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 1088,
+      "h": 712,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 146,
+          "y": -8
+        },
+        {
+          "x": 146,
+          "y": 8
+        },
+        {
+          "x": 138,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "act Ship order",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 780,
+      "h": 640,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "p_org",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 68,
+      "x2": 820,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 430,
+      "y": 46,
+      "text": "Fulfilment",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 68,
+      "w": 400,
+      "h": 612,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "p_wh",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 96,
+      "x2": 440,
+      "y2": 96,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 240,
+      "y": 74,
+      "text": "Warehouse",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 440,
+      "y": 68,
+      "w": 380,
+      "h": 612,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "p_ship",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 440,
+      "y1": 96,
+      "x2": 820,
+      "y2": 96,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 630,
+      "y": 74,
+      "text": "Shipping",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 470,
+      "y": 130,
+      "w": 320,
+      "h": 200,
+      "radius": 12,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "ir_1",
+      "region": "interruptibleRegion"
+    },
+    {
+      "op": "roundRect",
+      "x": 100,
+      "y": 270,
+      "w": 280,
+      "h": 150,
+      "radius": 12,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "er_1",
+      "region": "expansionRegion"
+    },
+    {
+      "op": "text",
+      "x": 112,
+      "y": 276,
+      "text": "«iterative»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 240,
+      "cy": 120,
+      "rx": 10,
+      "ry": 10,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "i_1",
+      "glyph": "filledCircle"
+    },
+    {
+      "op": "roundRect",
+      "x": 170,
+      "y": 160,
+      "w": 140,
+      "h": 44,
+      "radius": 10,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "act_receive"
+    },
+    {
+      "op": "text",
+      "x": 240,
+      "y": 174,
+      "text": "Receive order",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 234,
+      "y": 198,
+      "w": 12,
+      "h": 12,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "pin_items",
+      "glyph": "pin"
+    },
+    {
+      "op": "text",
+      "x": 250,
+      "y": 196,
+      "text": "items",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 220,
+      "y": 264,
+      "w": 40,
+      "h": 12,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "en_in",
+      "glyph": "expansionNode"
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 264,
+      "x2": 230,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "expansionCell": true
+    },
+    {
+      "op": "line",
+      "x1": 240,
+      "y1": 264,
+      "x2": 240,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "expansionCell": true
+    },
+    {
+      "op": "line",
+      "x1": 250,
+      "y1": 264,
+      "x2": 250,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "expansionCell": true
+    },
+    {
+      "op": "roundRect",
+      "x": 170,
+      "y": 324,
+      "w": 140,
+      "h": 44,
+      "radius": 10,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "act_pick"
+    },
+    {
+      "op": "text",
+      "x": 240,
+      "y": 338,
+      "text": "Pick item",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 296,
+      "y1": 353,
+      "x2": 296,
+      "y2": 363,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "glyph": "rake"
+    },
+    {
+      "op": "line",
+      "x1": 291,
+      "y1": 357,
+      "x2": 301,
+      "y2": 357,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "line",
+      "x1": 291,
+      "y1": 357,
+      "x2": 291,
+      "y2": 363,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "line",
+      "x1": 301,
+      "y1": 357,
+      "x2": 301,
+      "y2": 363,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "rect",
+      "x": 220,
+      "y": 414,
+      "w": 40,
+      "h": 12,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "en_out",
+      "glyph": "expansionNode"
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 414,
+      "x2": 230,
+      "y2": 426,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "expansionCell": true
+    },
+    {
+      "op": "line",
+      "x1": 240,
+      "y1": 414,
+      "x2": 240,
+      "y2": 426,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "expansionCell": true
+    },
+    {
+      "op": "line",
+      "x1": 250,
+      "y1": 414,
+      "x2": 250,
+      "y2": 426,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "expansionCell": true
+    },
+    {
+      "op": "roundRect",
+      "x": 170,
+      "y": 490,
+      "w": 140,
+      "h": 44,
+      "radius": 10,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "act_pack"
+    },
+    {
+      "op": "text",
+      "x": 240,
+      "y": 504,
+      "text": "Pack parcel",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 234,
+      "y": 484,
+      "w": 12,
+      "h": 12,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "pin_in",
+      "glyph": "pin"
+    },
+    {
+      "op": "roundRect",
+      "x": 490,
+      "y": 170,
+      "w": 130,
+      "h": 44,
+      "radius": 10,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "act_wait"
+    },
+    {
+      "op": "text",
+      "x": 555,
+      "y": 184,
+      "text": "Await courier",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 640,
+          "y": 260
+        },
+        {
+          "x": 770,
+          "y": 260
+        },
+        {
+          "x": 770,
+          "y": 308
+        },
+        {
+          "x": 640,
+          "y": 308
+        },
+        {
+          "x": 654,
+          "y": 284
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ae_cancel",
+      "glyph": "concavePentagon"
+    },
+    {
+      "op": "text",
+      "x": 712,
+      "y": 268,
+      "text": "Cancel",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 712,
+      "y": 284,
+      "text": "request",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 480,
+      "y": 420,
+      "w": 150,
+      "h": 44,
+      "radius": 10,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "act_handover"
+    },
+    {
+      "op": "text",
+      "x": 555,
+      "y": 434,
+      "text": "Hand over parcel",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 555,
+      "cy": 542,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "af_1",
+      "glyph": "bullseye"
+    },
+    {
+      "op": "ellipse",
+      "cx": 555,
+      "cy": 542,
+      "rx": 6.6000000000000005,
+      "ry": 6.6000000000000005,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "roundRect",
+      "x": 660,
+      "y": 420,
+      "w": 140,
+      "h": 44,
+      "radius": 10,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "act_refund"
+    },
+    {
+      "op": "text",
+      "x": 730,
+      "y": 434,
+      "text": "Refund customer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 730,
+      "cy": 542,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "ff_1",
+      "glyph": "circleCross"
+    },
+    {
+      "op": "line",
+      "x1": 721.5147186257615,
+      "y1": 533.5147186257615,
+      "x2": 738.4852813742385,
+      "y2": 550.4852813742385,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 721.5147186257615,
+      "y1": 550.4852813742385,
+      "x2": 738.4852813742385,
+      "y2": 533.5147186257615,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 850,
+          "y": 150
+        },
+        {
+          "x": 1068,
+          "y": 150
+        },
+        {
+          "x": 1080,
+          "y": 162
+        },
+        {
+          "x": 1080,
+          "y": 214
+        },
+        {
+          "x": 850,
+          "y": 214
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1068,
+          "y": 150
+        },
+        {
+          "x": 1068,
+          "y": 162
+        },
+        {
+          "x": 1080,
+          "y": 162
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 858,
+      "y": 158,
+      "text": "A cancel request aborts",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 858,
+      "y": 174,
+      "text": "everything",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 858,
+      "y": 190,
+      "text": "inside the dashed region.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 130
+        },
+        {
+          "x": 240,
+          "y": 160
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cf_01"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 240,
+      "y": 160,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 210
+        },
+        {
+          "x": 240,
+          "y": 264
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "of_01"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 240,
+      "y": 264,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 276
+        },
+        {
+          "x": 240,
+          "y": 324
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "of_02"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 240,
+      "y": 324,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 368
+        },
+        {
+          "x": 240,
+          "y": 414
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "of_03"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 240,
+      "y": 414,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 426
+        },
+        {
+          "x": 240,
+          "y": 484
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "of_04"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 240,
+      "y": 484,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 310,
+          "y": 512
+        },
+        {
+          "x": 400,
+          "y": 512
+        },
+        {
+          "x": 400,
+          "y": 110
+        },
+        {
+          "x": 555,
+          "y": 110
+        },
+        {
+          "x": 555,
+          "y": 170
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cf_02"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 555,
+      "y": 170,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 555,
+          "y": 214
+        },
+        {
+          "x": 555,
+          "y": 420
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cf_03"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 555,
+      "y": 420,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 555,
+          "y": 464
+        },
+        {
+          "x": 555,
+          "y": 530
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cf_04"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 555,
+      "y": 530,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 719.8227848101266,
+          "y": 308
+        },
+        {
+          "x": 722.6337575120347,
+          "y": 355.01604246972266
+        },
+        {
+          "x": 716.3624064070384,
+          "y": 367.412419170915
+        },
+        {
+          "x": 729.9793657448602,
+          "y": 360.587580829085
+        },
+        {
+          "x": 723.708014639864,
+          "y": 372.98395753027734
+        },
+        {
+          "x": 726.5189873417721,
+          "y": 420
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cf_05",
+      "interrupting": true,
+      "join": "miter"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 726.5189873417721,
+      "y": 420,
+      "rotate": 1.511079889581185,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 730,
+          "y": 464
+        },
+        {
+          "x": 730,
+          "y": 530
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cf_06"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 730,
+      "y": 530,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 850,
+          "y": 198.47761194029852
+        },
+        {
+          "x": 790,
+          "y": 207.07462686567163
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "p_org",
+      "elementKind": "partition",
+      "name": "Fulfilment",
+      "shape": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 780,
+      "h": 640
+    },
+    {
+      "kind": "node",
+      "id": "p_wh",
+      "elementKind": "partition",
+      "name": "Warehouse",
+      "shape": "rect",
+      "x": 40,
+      "y": 68,
+      "w": 400,
+      "h": 612
+    },
+    {
+      "kind": "node",
+      "id": "p_ship",
+      "elementKind": "partition",
+      "name": "Shipping",
+      "shape": "rect",
+      "x": 440,
+      "y": 68,
+      "w": 380,
+      "h": 612
+    },
+    {
+      "kind": "node",
+      "id": "ir_1",
+      "elementKind": "interruptibleRegion",
+      "name": "",
+      "shape": "rect",
+      "x": 470,
+      "y": 130,
+      "w": 320,
+      "h": 200
+    },
+    {
+      "kind": "node",
+      "id": "er_1",
+      "elementKind": "expansionRegion",
+      "name": "",
+      "shape": "rect",
+      "x": 100,
+      "y": 270,
+      "w": 280,
+      "h": 150
+    },
+    {
+      "kind": "node",
+      "id": "i_1",
+      "elementKind": "initial",
+      "name": "",
+      "shape": "rect",
+      "x": 230,
+      "y": 110,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "act_receive",
+      "elementKind": "action",
+      "name": "Receive order",
+      "shape": "rect",
+      "x": 170,
+      "y": 160,
+      "w": 140,
+      "h": 44
+    },
+    {
+      "kind": "node",
+      "id": "pin_items",
+      "elementKind": "pin",
+      "name": "items",
+      "shape": "rect",
+      "x": 234,
+      "y": 198,
+      "w": 12,
+      "h": 12
+    },
+    {
+      "kind": "node",
+      "id": "en_in",
+      "elementKind": "expansionNode",
+      "name": "",
+      "shape": "rect",
+      "x": 220,
+      "y": 264,
+      "w": 40,
+      "h": 12
+    },
+    {
+      "kind": "node",
+      "id": "act_pick",
+      "elementKind": "action",
+      "name": "Pick item",
+      "shape": "rect",
+      "x": 170,
+      "y": 324,
+      "w": 140,
+      "h": 44
+    },
+    {
+      "kind": "node",
+      "id": "en_out",
+      "elementKind": "expansionNode",
+      "name": "",
+      "shape": "rect",
+      "x": 220,
+      "y": 414,
+      "w": 40,
+      "h": 12
+    },
+    {
+      "kind": "node",
+      "id": "act_pack",
+      "elementKind": "action",
+      "name": "Pack parcel",
+      "shape": "rect",
+      "x": 170,
+      "y": 490,
+      "w": 140,
+      "h": 44
+    },
+    {
+      "kind": "node",
+      "id": "pin_in",
+      "elementKind": "pin",
+      "name": "",
+      "shape": "rect",
+      "x": 234,
+      "y": 484,
+      "w": 12,
+      "h": 12
+    },
+    {
+      "kind": "node",
+      "id": "act_wait",
+      "elementKind": "action",
+      "name": "Await courier",
+      "shape": "rect",
+      "x": 490,
+      "y": 170,
+      "w": 130,
+      "h": 44
+    },
+    {
+      "kind": "node",
+      "id": "ae_cancel",
+      "elementKind": "acceptEvent",
+      "name": "Cancel request",
+      "shape": "rect",
+      "x": 640,
+      "y": 260,
+      "w": 130,
+      "h": 48
+    },
+    {
+      "kind": "node",
+      "id": "act_handover",
+      "elementKind": "action",
+      "name": "Hand over parcel",
+      "shape": "rect",
+      "x": 480,
+      "y": 420,
+      "w": 150,
+      "h": 44
+    },
+    {
+      "kind": "node",
+      "id": "af_1",
+      "elementKind": "activityFinal",
+      "name": "",
+      "shape": "rect",
+      "x": 543,
+      "y": 530,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "kind": "node",
+      "id": "act_refund",
+      "elementKind": "action",
+      "name": "Refund customer",
+      "shape": "rect",
+      "x": 660,
+      "y": 420,
+      "w": 140,
+      "h": 44
+    },
+    {
+      "kind": "node",
+      "id": "ff_1",
+      "elementKind": "flowFinal",
+      "name": "",
+      "shape": "rect",
+      "x": 718,
+      "y": 530,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 850,
+      "y": 150,
+      "w": 230,
+      "h": 64
+    },
+    {
+      "kind": "edge",
+      "id": "cf_01",
+      "relationKind": "controlFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 130
+        },
+        {
+          "x": 240,
+          "y": 160
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "of_01",
+      "relationKind": "objectFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 210
+        },
+        {
+          "x": 240,
+          "y": 264
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "of_02",
+      "relationKind": "objectFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 276
+        },
+        {
+          "x": 240,
+          "y": 324
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "of_03",
+      "relationKind": "objectFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 368
+        },
+        {
+          "x": 240,
+          "y": 414
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "of_04",
+      "relationKind": "objectFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 240,
+          "y": 426
+        },
+        {
+          "x": 240,
+          "y": 484
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "cf_02",
+      "relationKind": "controlFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 310,
+          "y": 512
+        },
+        {
+          "x": 400,
+          "y": 512
+        },
+        {
+          "x": 400,
+          "y": 110
+        },
+        {
+          "x": 555,
+          "y": 110
+        },
+        {
+          "x": 555,
+          "y": 170
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "cf_03",
+      "relationKind": "controlFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 555,
+          "y": 214
+        },
+        {
+          "x": 555,
+          "y": 420
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "cf_04",
+      "relationKind": "controlFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 555,
+          "y": 464
+        },
+        {
+          "x": 555,
+          "y": 530
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "cf_05",
+      "relationKind": "controlFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 719.8227848101266,
+          "y": 308
+        },
+        {
+          "x": 726.5189873417721,
+          "y": 420
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "cf_06",
+      "relationKind": "controlFlow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 730,
+          "y": 464
+        },
+        {
+          "x": 730,
+          "y": 530
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 850,
+          "y": 198.47761194029852
+        },
+        {
+          "x": 790,
+          "y": 207.07462686567163
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 1104,
+    "h": 728
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 1088,
+      "h": 712
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 130,
+      "h": 24,
+      "cut": 8,
+      "text": "act Ship order",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

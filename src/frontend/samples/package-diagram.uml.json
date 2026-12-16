@@ -1,0 +1,57 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Shop — Packages", "created": "2026-11-18T10:00:00Z", "modified": "2026-11-18T10:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "pkg_app", "kind": "package", "name": "app", "members": ["pkg_ui", "pkg_domain"] },
+      { "id": "pkg_ui", "kind": "package", "name": "ui" },
+      { "id": "pkg_domain", "kind": "package", "name": "domain" },
+      { "id": "pkg_infra", "kind": "package", "name": "infrastructure" },
+      { "id": "pkg_shared", "kind": "package", "name": "shared", "stereotypes": ["library"] },
+      { "id": "pkg_sdk", "kind": "package", "name": "payments-sdk", "stereotypes": ["external"] },
+      { "id": "pkg_legacy", "kind": "package", "name": "legacy" },
+      { "id": "n_1", "kind": "note", "text": "ui reaches storage only through domain." }
+    ],
+    "relations": [
+      { "id": "r_ui_domain", "kind": "packageImport", "source": "pkg_ui", "target": "pkg_domain" },
+      { "id": "r_domain_shared", "kind": "packageImport", "source": "pkg_domain", "target": "pkg_shared" },
+      { "id": "r_infra_shared", "kind": "packageMerge", "source": "pkg_infra", "target": "pkg_shared" },
+      { "id": "r_infra_sdk", "kind": "dependency", "source": "pkg_infra", "target": "pkg_sdk", "stereotypes": ["use"] },
+      { "id": "r_app_infra", "kind": "dependency", "source": "pkg_app", "target": "pkg_infra", "stereotypes": ["access"] },
+      { "id": "r_app_legacy", "kind": "containment", "source": "pkg_app", "target": "pkg_legacy" },
+      { "id": "r_note", "kind": "anchor", "source": "n_1", "target": "pkg_ui" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_pkg",
+      "type": "package",
+      "name": "Layers",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1200, "height": 600, "grid": 10 },
+      "nodes": [
+        { "ref": "pkg_app",    "x": 60,  "y": 60,  "w": 440, "h": 240, "z": 0 },
+        { "ref": "pkg_ui",     "x": 100, "y": 150, "w": 150, "h": 90 },
+        { "ref": "pkg_domain", "x": 310, "y": 150, "w": 150, "h": 90 },
+        { "ref": "pkg_infra",  "x": 620, "y": 80,  "w": 190, "h": 90 },
+        { "ref": "pkg_shared", "x": 620, "y": 290, "w": 190, "h": 90 },
+        { "ref": "pkg_sdk",    "x": 920, "y": 80,  "w": 190, "h": 90 },
+        { "ref": "pkg_legacy", "x": 60,  "y": 410, "w": 160, "h": 80 },
+        { "ref": "n_1",        "x": 300, "y": 420, "w": 240, "h": 50 }
+      ],
+      "edges": [
+        { "ref": "r_ui_domain", "routing": "straight" },
+        { "ref": "r_domain_shared", "routing": "orthogonal", "sourceAnchor": { "side": "bottom", "t": 0.7 }, "targetAnchor": { "side": "left", "t": 0.5 } },
+        { "ref": "r_infra_shared", "routing": "straight" },
+        { "ref": "r_infra_sdk", "routing": "straight" },
+        { "ref": "r_app_infra", "routing": "straight", "sourceAnchor": { "side": "right", "t": 0.25 } },
+        { "ref": "r_app_legacy", "routing": "straight", "sourceAnchor": { "side": "bottom", "t": 0.18 } },
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}

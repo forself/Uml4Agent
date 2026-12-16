@@ -1,0 +1,71 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Class — Connectors", "created": "2026-12-16T10:00:00Z", "modified": "2026-12-16T10:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "c_person", "kind": "class", "name": "Person", "isAbstract": true,
+        "attributes": [ { "visibility": "#", "name": "name", "type": "String" } ] },
+      { "id": "c_student", "kind": "class", "name": "Student",
+        "attributes": [ { "visibility": "-", "name": "studentNo", "type": "String" } ] },
+      { "id": "c_course", "kind": "class", "name": "Course",
+        "attributes": [ { "visibility": "-", "name": "title", "type": "String" }, { "visibility": "-", "name": "credits", "type": "int" } ] },
+      { "id": "c_teacher", "kind": "class", "name": "Teacher",
+        "attributes": [ { "visibility": "-", "name": "office", "type": "String" } ] },
+      { "id": "c_dept", "kind": "class", "name": "Department",
+        "attributes": [ { "visibility": "-", "name": "code", "type": "String" } ] },
+      { "id": "c_room", "kind": "class", "name": "Room",
+        "attributes": [ { "visibility": "-", "name": "number", "type": "String" }, { "visibility": "-", "name": "seats", "type": "int" } ] },
+      { "id": "n_entity", "kind": "note", "text": "Enrollment is the association itself:\nit has attributes and operations of its own." },
+      { "id": "n_route", "kind": "note", "text": "routing: auto goes around Department." }
+    ],
+    "relations": [
+      { "id": "r_enroll", "kind": "association", "source": "c_student", "target": "c_course", "name": "Enrollment",
+        "attributes": [
+          { "visibility": "+", "name": "grade", "type": "Grade", "multiplicity": "0..1" },
+          { "visibility": "+", "name": "enrolledAt", "type": "Date" }
+        ],
+        "operations": [ { "visibility": "+", "name": "withdraw", "params": [] } ],
+        "sourceEnd": { "role": "students", "multiplicity": "*" },
+        "targetEnd": { "role": "courses", "multiplicity": "*" } },
+      { "id": "g_student", "kind": "generalization", "source": "c_student", "target": "c_person" },
+      { "id": "g_teacher", "kind": "generalization", "source": "c_teacher", "target": "c_person" },
+      { "id": "r_teaches", "kind": "association", "source": "c_teacher", "target": "c_room", "name": "teaches in",
+        "targetEnd": { "role": "room", "multiplicity": "0..1", "navigable": true } },
+      { "id": "d_course_room", "kind": "dependency", "source": "c_course", "target": "c_room", "stereotypes": ["use"] },
+      { "id": "a_entity", "kind": "anchor", "source": "n_entity", "target": "r_enroll" },
+      { "id": "a_route", "kind": "anchor", "source": "n_route", "target": "r_teaches" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_connectors",
+      "type": "class",
+      "name": "Connectors",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1000, "height": 660, "grid": 10 },
+      "nodes": [
+        { "ref": "c_person",  "x": 340, "y": 40,  "w": 160, "h": 60 },
+        { "ref": "c_student", "x": 60,  "y": 190, "w": 160, "h": 60 },
+        { "ref": "c_course",  "x": 620, "y": 180, "w": 180, "h": 80 },
+        { "ref": "c_teacher", "x": 60,  "y": 470, "w": 160, "h": 60 },
+        { "ref": "c_dept",    "x": 340, "y": 460, "w": 160, "h": 80 },
+        { "ref": "c_room",    "x": 640, "y": 460, "w": 160, "h": 80 },
+        { "ref": "n_entity",  "x": 40,  "y": 300, "w": 270, "h": 50 },
+        { "ref": "n_route",   "x": 250, "y": 600, "w": 250, "h": 40 }
+      ],
+      "edges": [
+        { "ref": "r_enroll", "routing": "straight" },
+        { "ref": "g_student", "routing": "orthogonal", "sourceAnchor": { "side": "top", "t": 0.5 }, "targetAnchor": { "side": "bottom", "t": 0.25 } },
+        { "ref": "g_teacher", "routing": "auto", "targetAnchor": { "side": "bottom", "t": 0.75 } },
+        { "ref": "r_teaches", "routing": "auto", "sourceAnchor": { "side": "right", "t": 0.75 }, "labels": { "name": { "dx": 0, "dy": 26 }, "targetMultiplicity": { "dx": -14, "dy": 4 }, "targetRole": { "dx": -14, "dy": 0 } } },
+        { "ref": "d_course_room", "routing": "straight", "labels": { "stereotype": { "dx": 14, "dy": 0 } } },
+        { "ref": "a_entity", "routing": "straight" },
+        { "ref": "a_route", "routing": "straight" }
+      ]
+    }
+  ]
+}

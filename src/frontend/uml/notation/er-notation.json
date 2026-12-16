@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "family": "er",
+  "spec": "Entity-relationship model, crow's foot (Information Engineering) notation",
+  "description": "Legend of the ER family. It is merged into the notation table next to the UML legend (uml/notation/merge.js): a family adds its own element kinds, relation kinds, line ends and shape primitives and may not redefine an entry of another family. entity: a table — a header with the name, then one row per attribute in the columns keys / name / type (with its default value) / marks (marks.required = what is shown for an attribute that must have a value; a primary key says that already); a weak entity (isWeak) has rounded corners, the convention of IE / IDEF1X tools for an entity that depends on another. relationship: a line whose two ends show how many instances take part (cardinalityHeads: the end's cardinality → the line end drawn there); solid when identifying, dashed when not (lineBy).",
+
+  "frames": { "er": "er", "erChen": "er" },
+
+  "diagrams": {
+    "description": "A diagram type that draws kinds its own way: what is said here replaces the entry of elements / relations in diagrams of that type. erChen = Chen notation, the same entities and relationships as the crow's foot diagram. entity: a rectangle with the name (a weak entity: a double rectangle); its attributes are ellipses around it, joined by a line — a key attribute underlined, the partial key of a weak entity with a dashed underline, a derived attribute a dashed ellipse, an attribute of several values a double ellipse; an attribute that is a foreign key is not drawn (attributes.foreignKeys: hidden), the relationship says that. The ellipses are placed around the entity where no relationship leaves it (clearAngle = how far, in degrees, they stay from the direction of a relationship). relationship: a diamond with the name in the middle of the line (a double diamond when it identifies a weak entity); the half of the line at an entity is double when every instance of that entity takes part (total participation); ratio = what is written at an end for one / many — when both ends are many the source end shows manyOther.",
+    "erChen": {
+      "elements": {
+        "entity": { "shape": "chenEntity", "name": { "bold": true, "align": "center" }, "minWidth": 110, "minHeight": 44, "doubleGap": 4,
+                    "attributes": { "paddingX": 12, "paddingY": 6, "minWidth": 56, "gapX": 28, "gapY": 24, "spacing": 8, "clearAngle": 24, "doubleGap": 3, "foreignKeys": "hidden" } }
+      },
+      "relations": {
+        "relationship": { "line": "solid", "labels": [], "diamond": { "paddingX": 10, "minWidth": 76, "minHeight": 42, "doubleGap": 4 },
+                          "participation": { "doubleGap": 4 }, "ratio": { "one": "1", "many": "N", "manyOther": "M" } }
+      }
+    }
+  },
+
+  "elements": {
+    "entity": { "shape": "entityTable", "name": { "bold": true, "align": "center" }, "columns": ["keys", "name", "type", "marks"], "marks": { "required": "NN" }, "columnGap": 12, "primaryKeyBold": true, "weakRounded": true, "radius": 10 }
+  },
+
+  "relations": {
+    "relationship": { "line": "solid", "lineBy": { "property": "isIdentifying", "false": "dashed" }, "heads": "byCardinality", "labels": ["name"] }
+  },
+
+  "cardinalityHeads": { "one": "erOne", "zeroOrOne": "erZeroOrOne", "oneOrMany": "erOneOrMany", "zeroOrMany": "erZeroOrMany" },
+
+  "arrowheads": {
+    "erOne":        { "d": "M -8 -7 L -8 7 M -14 -7 L -14 7", "fill": "none", "lineInset": 0 },
+    "erZeroOrOne":  { "d": "M -8 -7 L -8 7 M -14 0 A 5 5 0 1 0 -24 0 A 5 5 0 1 0 -14 0 Z", "fill": "background", "lineInset": 0 },
+    "erOneOrMany":  { "d": "M -14 0 L 0 -7 M -14 0 L 0 7 M -19 -7 L -19 7", "fill": "none", "lineInset": 0 },
+    "erZeroOrMany": { "d": "M -14 0 L 0 -7 M -14 0 L 0 7 M -14 0 A 5 5 0 1 0 -24 0 A 5 5 0 1 0 -14 0 Z", "fill": "background", "lineInset": 0 }
+  },
+
+  "shapePrimitives": ["entityTable", "chenEntity"]
+}

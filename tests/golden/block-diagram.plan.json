@@ -1,0 +1,845 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 516,
+      "h": 702,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 124,
+          "y": -8
+        },
+        {
+          "x": 124,
+          "y": 8
+        },
+        {
+          "x": 116,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "block Kiosk",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 468,
+      "h": 360,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "g_kiosk",
+      "container": true
+    },
+    {
+      "op": "text",
+      "x": 274,
+      "y": 46,
+      "text": "Kiosk",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 70,
+      "y": 80,
+      "w": 103,
+      "h": 50,
+      "radius": 10,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "b_screen",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 121.5,
+      "y": 97,
+      "text": "Touch screen",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 210,
+      "y": 80,
+      "w": 125,
+      "h": 50,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "b_scanner",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 272.5,
+      "y": 97,
+      "text": "Barcode scanner",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 380,
+      "y": 80,
+      "w": 100,
+      "h": 50,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "b_card",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 430,
+      "y": 97,
+      "text": "Card reader",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 233.32,
+          "y": 200
+        },
+        {
+          "x": 317.68,
+          "y": 200
+        },
+        {
+          "x": 331,
+          "y": 225
+        },
+        {
+          "x": 317.68,
+          "y": 250
+        },
+        {
+          "x": 233.32,
+          "y": 250
+        },
+        {
+          "x": 220,
+          "y": 225
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "b_control",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 275.5,
+      "y": 217,
+      "text": "Controller",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 210,
+      "y": 320,
+      "w": 125,
+      "h": 50,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "b_printer",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 272.5,
+      "y": 337,
+      "text": "Receipt printer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "path",
+      "d": "M 30 60 C 10 62 0 44 14 34 C 6 16 30 4 44 14 C 54 -2 84 0 88 16 C 108 10 124 32 108 44 C 116 60 96 70 84 60 C 70 72 44 72 30 60 Z",
+      "x": 190,
+      "y": 470,
+      "rotate": 0,
+      "sx": 1.4333,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "b_system",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 276,
+      "y": 497,
+      "text": "Library system",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "path",
+      "d": "M 0 9 C 0 -3 100 -3 100 9 L 100 51 C 100 63 0 63 0 51 Z",
+      "x": 220,
+      "y": 610,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "b_loans",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 0 9 C 0 20.97 100 20.97 100 9",
+      "x": 220,
+      "y": 610,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 270,
+      "y": 638,
+      "text": "Loans",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 153.58333333333334,
+          "y": 130
+        },
+        {
+          "x": 243.41666666666666,
+          "y": 200
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "c_screen"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 153.58333333333334,
+      "y": 130,
+      "rotate": -2.479651012384285,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 243.41666666666666,
+      "y": 200,
+      "rotate": 0.661941641205508,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 273.125,
+          "y": 130
+        },
+        {
+          "x": 274.875,
+          "y": 200
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "c_scanner"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 274.875,
+      "y": 200,
+      "rotate": 1.5458015331759765,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 280.2,
+      "y": 157,
+      "text": "item number",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "c_scanner"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 397.8125,
+          "y": 130
+        },
+        {
+          "x": 307.6875,
+          "y": 200
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "c_card"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 307.6875,
+      "y": 200,
+      "rotate": 2.481221979594016,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 369.05,
+      "y": 157,
+      "text": "member number",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "c_card"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 274.875,
+          "y": 250
+        },
+        {
+          "x": 273.125,
+          "y": 320
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "c_printer"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 273.125,
+      "y": 320,
+      "rotate": 1.5957911204138169,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 220,
+          "y": 225
+        },
+        {
+          "x": 176,
+          "y": 225
+        },
+        {
+          "x": 176,
+          "y": 505
+        },
+        {
+          "x": 190,
+          "y": 505
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "c_system"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 220,
+      "y": 225,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 190,
+      "y": 505,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 182,
+      "y": 342,
+      "text": "network",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "c_system"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 274.44444444444446,
+          "y": 540
+        },
+        {
+          "x": 271.3333333333333,
+          "y": 610
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "c_loans"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 271.3333333333333,
+      "y": 610,
+      "rotate": 1.615211542041808,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "g_kiosk",
+      "elementKind": "boundary",
+      "name": "Kiosk",
+      "shape": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 468,
+      "h": 360
+    },
+    {
+      "kind": "node",
+      "id": "b_screen",
+      "elementKind": "block",
+      "name": "Touch screen",
+      "shape": "rect",
+      "x": 70,
+      "y": 80,
+      "w": 103,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "b_scanner",
+      "elementKind": "block",
+      "name": "Barcode scanner",
+      "shape": "rect",
+      "x": 210,
+      "y": 80,
+      "w": 125,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "b_card",
+      "elementKind": "block",
+      "name": "Card reader",
+      "shape": "rect",
+      "x": 380,
+      "y": 80,
+      "w": 100,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "b_control",
+      "elementKind": "block",
+      "name": "Controller",
+      "shape": "rect",
+      "x": 220,
+      "y": 200,
+      "w": 111,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "b_printer",
+      "elementKind": "block",
+      "name": "Receipt printer",
+      "shape": "rect",
+      "x": 210,
+      "y": 320,
+      "w": 125,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "b_system",
+      "elementKind": "block",
+      "name": "Library system",
+      "shape": "rect",
+      "x": 190,
+      "y": 470,
+      "w": 172,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "b_loans",
+      "elementKind": "block",
+      "name": "Loans",
+      "shape": "rect",
+      "x": 220,
+      "y": 610,
+      "w": 100,
+      "h": 60
+    },
+    {
+      "kind": "edge",
+      "id": "c_screen",
+      "relationKind": "connector",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 153.58333333333334,
+          "y": 130
+        },
+        {
+          "x": 243.41666666666666,
+          "y": 200
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "c_scanner",
+      "relationKind": "connector",
+      "name": "item number",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 273.125,
+          "y": 130
+        },
+        {
+          "x": 274.875,
+          "y": 200
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "c_card",
+      "relationKind": "connector",
+      "name": "member number",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 397.8125,
+          "y": 130
+        },
+        {
+          "x": 307.6875,
+          "y": 200
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "c_printer",
+      "relationKind": "connector",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 274.875,
+          "y": 250
+        },
+        {
+          "x": 273.125,
+          "y": 320
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "c_system",
+      "relationKind": "connector",
+      "name": "network",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 220,
+          "y": 225
+        },
+        {
+          "x": 176,
+          "y": 225
+        },
+        {
+          "x": 176,
+          "y": 505
+        },
+        {
+          "x": 190,
+          "y": 505
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "c_loans",
+      "relationKind": "connector",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 274.44444444444446,
+          "y": 540
+        },
+        {
+          "x": 271.3333333333333,
+          "y": 610
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 532,
+    "h": 718
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 516,
+      "h": 702
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 108,
+      "h": 24,
+      "cut": 8,
+      "text": "block Kiosk",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

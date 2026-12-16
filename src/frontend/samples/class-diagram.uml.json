@@ -1,0 +1,211 @@
+{
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": {
+    "name": "Order System",
+    "author": "",
+    "created": "2026-10-21T10:00:00Z",
+    "modified": "2026-10-21T10:00:00Z"
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  },
+  "model": {
+    "elements": [
+      {
+        "id": "c_order",
+        "kind": "class",
+        "name": "Order",
+        "stereotypes": ["entity"],
+        "isAbstract": false,
+        "attributes": [
+          { "visibility": "-", "name": "id", "type": "int" },
+          { "visibility": "-", "name": "createdAt", "type": "Date" },
+          { "visibility": "+", "name": "status", "type": "OrderStatus", "default": "OPEN" },
+          { "visibility": "-", "name": "count", "type": "int", "isStatic": true },
+          { "visibility": "+", "name": "total", "type": "Money", "isDerived": true, "isReadOnly": true }
+        ],
+        "operations": [
+          { "visibility": "+", "name": "addItem", "params": [ { "name": "p", "type": "Product" }, { "name": "qty", "type": "int", "default": "1" } ], "returnType": "void" },
+          { "visibility": "+", "name": "total", "params": [], "returnType": "Money", "isQuery": true },
+          { "visibility": "#", "name": "validate", "params": [], "returnType": "boolean" }
+        ]
+      },
+      {
+        "id": "c_item",
+        "kind": "class",
+        "name": "OrderItem",
+        "attributes": [
+          { "visibility": "-", "name": "quantity", "type": "int" },
+          { "visibility": "-", "name": "unitPrice", "type": "Money" }
+        ],
+        "operations": [
+          { "visibility": "+", "name": "subtotal", "params": [], "returnType": "Money" }
+        ]
+      },
+      {
+        "id": "c_product",
+        "kind": "class",
+        "name": "Product",
+        "attributes": [
+          { "visibility": "-", "name": "sku", "type": "String" },
+          { "visibility": "-", "name": "name", "type": "String" },
+          { "visibility": "-", "name": "price", "type": "Money" }
+        ],
+        "operations": []
+      },
+      {
+        "id": "c_customer",
+        "kind": "class",
+        "name": "Customer",
+        "attributes": [
+          { "visibility": "-", "name": "name", "type": "String" },
+          { "visibility": "-", "name": "email", "type": "String", "multiplicity": "0..1" }
+        ],
+        "operations": [
+          { "visibility": "+", "name": "placeOrder", "params": [], "returnType": "Order" }
+        ]
+      },
+      {
+        "id": "c_payment",
+        "kind": "class",
+        "name": "Payment",
+        "isAbstract": true,
+        "attributes": [
+          { "visibility": "#", "name": "amount", "type": "Money" }
+        ],
+        "operations": [
+          { "visibility": "+", "name": "authorize", "params": [], "returnType": "boolean", "isAbstract": true }
+        ]
+      },
+      {
+        "id": "c_card",
+        "kind": "class",
+        "name": "CardPayment",
+        "attributes": [
+          { "visibility": "-", "name": "cardNumber", "type": "String" }
+        ],
+        "operations": [
+          { "visibility": "+", "name": "authorize", "params": [], "returnType": "boolean" }
+        ]
+      },
+      {
+        "id": "i_discount",
+        "kind": "interface",
+        "name": "Discountable",
+        "operations": [
+          { "visibility": "+", "name": "applyDiscount", "params": [ { "name": "rate", "type": "double" } ], "returnType": "void" }
+        ]
+      },
+      {
+        "id": "e_status",
+        "kind": "enumeration",
+        "name": "OrderStatus",
+        "literals": ["OPEN", "PAID", "SHIPPED", "CANCELLED"]
+      },
+      {
+        "id": "n_1",
+        "kind": "note",
+        "text": "total 為衍生屬性，\n由所有 OrderItem.subtotal() 加總。"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r_order_item",
+        "kind": "association",
+        "source": "c_order",
+        "target": "c_item",
+        "sourceEnd": { "role": "", "multiplicity": "1", "navigable": false, "aggregation": "composite" },
+        "targetEnd": { "role": "items", "multiplicity": "1..*", "navigable": true, "aggregation": "none" }
+      },
+      {
+        "id": "r_item_product",
+        "kind": "association",
+        "source": "c_item",
+        "target": "c_product",
+        "sourceEnd": { "multiplicity": "*", "navigable": false, "aggregation": "none" },
+        "targetEnd": { "role": "product", "multiplicity": "1", "navigable": true, "aggregation": "none" }
+      },
+      {
+        "id": "r_customer_order",
+        "kind": "association",
+        "source": "c_customer",
+        "target": "c_order",
+        "name": "places",
+        "sourceEnd": { "role": "buyer", "multiplicity": "1", "navigable": true, "aggregation": "shared" },
+        "targetEnd": { "role": "orders", "multiplicity": "*", "navigable": true, "aggregation": "none" }
+      },
+      {
+        "id": "r_order_payment",
+        "kind": "association",
+        "source": "c_order",
+        "target": "c_payment",
+        "sourceEnd": { "multiplicity": "1", "navigable": false, "aggregation": "none" },
+        "targetEnd": { "role": "payment", "multiplicity": "0..1", "navigable": true, "aggregation": "none" }
+      },
+      {
+        "id": "r_card_gen",
+        "kind": "generalization",
+        "source": "c_card",
+        "target": "c_payment"
+      },
+      {
+        "id": "r_order_discount",
+        "kind": "realization",
+        "source": "c_order",
+        "target": "i_discount"
+      },
+      {
+        "id": "r_order_status",
+        "kind": "dependency",
+        "source": "c_order",
+        "target": "e_status",
+        "stereotypes": ["use"]
+      },
+      {
+        "id": "r_note",
+        "kind": "anchor",
+        "source": "n_1",
+        "target": "c_order"
+      }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_domain",
+      "type": "class",
+      "name": "Domain Model",
+      "frame": { "show": true },
+      "canvas": { "width": 1400, "height": 900, "grid": 10, "background": "#FFFFFF" },
+      "nodes": [
+        { "ref": "c_customer", "x": 60,  "y": 80,  "w": 200, "h": 110 },
+        { "ref": "c_order",    "x": 380, "y": 80,  "w": 260, "h": 190 },
+        { "ref": "c_item",     "x": 760, "y": 80,  "w": 200, "h": 110 },
+        { "ref": "c_product",  "x": 1080, "y": 80, "w": 200, "h": 120 },
+        { "ref": "c_payment",  "x": 380, "y": 400, "w": 200, "h": 100 },
+        { "ref": "c_card",     "x": 380, "y": 600, "w": 200, "h": 100 },
+        { "ref": "i_discount", "x": 760, "y": 400, "w": 220, "h": 90 },
+        { "ref": "e_status",   "x": 60,  "y": 400, "w": 180, "h": 120 },
+        { "ref": "n_1",        "x": 760, "y": 260, "w": 240, "h": 70 }
+      ],
+      "edges": [
+        { "ref": "r_customer_order", "routing": "straight",
+          "labels": { "name": { "dx": 0, "dy": -12 }, "sourceRole": { "dx": 8, "dy": -8 }, "sourceMultiplicity": { "dx": 8, "dy": 10 }, "targetRole": { "dx": -8, "dy": -8 }, "targetMultiplicity": { "dx": -8, "dy": 10 } } },
+        { "ref": "r_order_item", "routing": "straight" },
+        { "ref": "r_item_product", "routing": "straight" },
+        { "ref": "r_order_payment", "routing": "orthogonal", "waypoints": [] },
+        { "ref": "r_card_gen", "routing": "straight" },
+        { "ref": "r_order_discount", "routing": "orthogonal",
+          "sourceAnchor": { "side": "bottom", "t": 0.75 }, "targetAnchor": { "side": "top", "t": 0.5 } },
+        { "ref": "r_order_status", "routing": "orthogonal",
+          "sourceAnchor": { "side": "left", "t": 0.75 }, "targetAnchor": { "side": "top", "t": 0.5 } },
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}

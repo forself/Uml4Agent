@@ -1,0 +1,1558 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 908,
+      "h": 962,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 199,
+          "y": -8
+        },
+        {
+          "x": 199,
+          "y": 8
+        },
+        {
+          "x": 191,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "flow Return of a book",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 550,
+      "y": 40,
+      "w": 350,
+      "h": 890,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "l_system",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 550,
+      "y1": 68,
+      "x2": 900,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 725,
+      "y": 46,
+      "text": "Library system",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 260,
+      "y": 40,
+      "w": 290,
+      "h": 890,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "l_desk",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 260,
+      "y1": 68,
+      "x2": 550,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 405,
+      "y": 46,
+      "text": "Lending desk",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 220,
+      "h": 890,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "l_reader",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 68,
+      "x2": 260,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 150,
+      "y": 46,
+      "text": "Reader",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 70,
+      "y": 90,
+      "w": 160,
+      "h": 40,
+      "radius": 20,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_start",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 150,
+      "y": 102,
+      "text": "Book handed in",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 330,
+      "y": 180,
+      "w": 160,
+      "h": 50,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_scan",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 410,
+      "y": 197,
+      "text": "Scan the barcode",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "path",
+      "d": "M 0 9 C 0 -3 100 -3 100 9 L 100 51 C 100 63 0 63 0 51 Z",
+      "x": 670,
+      "y": 270,
+      "rotate": 0,
+      "sx": 1.2,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "s_record",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 0 9 C 0 20.97 100 20.97 100 9",
+      "x": 670,
+      "y": 270,
+      "rotate": 0,
+      "sx": 1.2,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 730,
+      "y": 298,
+      "text": "Loan record",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 730,
+          "y": 370
+        },
+        {
+          "x": 810,
+          "y": 400
+        },
+        {
+          "x": 730,
+          "y": 430
+        },
+        {
+          "x": 650,
+          "y": 400
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_late",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 730,
+      "y": 392,
+      "text": "Overdue?",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 330,
+          "y": 494
+        },
+        {
+          "x": 490,
+          "y": 480
+        },
+        {
+          "x": 490,
+          "y": 530
+        },
+        {
+          "x": 330,
+          "y": 530
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_fee",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 410,
+      "y": 502,
+      "text": "Take the late fee",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L 100 0 L 100 46 C 82 36 68 38 50 47 C 32 56 16 56 0 47 Z",
+      "x": 90,
+      "y": 570,
+      "rotate": 0,
+      "sx": 1.2,
+      "sy": 1.0714,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "s_receipt",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 150,
+      "y": 587.2,
+      "text": "Receipt",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 730,
+          "y": 570
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 730,
+          "y": 630
+        },
+        {
+          "x": 580,
+          "y": 600
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_reserved",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 730,
+      "y": 592,
+      "text": "Reserved by someone?",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 610,
+      "y": 680,
+      "w": 240,
+      "h": 50,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_notify",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 634,
+      "y1": 680,
+      "x2": 634,
+      "y2": 730,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 826,
+      "y1": 680,
+      "x2": 826,
+      "y2": 730,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 730,
+      "y": 697,
+      "text": "Notify the next reader",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 290,
+          "y": 770
+        },
+        {
+          "x": 530,
+          "y": 770
+        },
+        {
+          "x": 496.4,
+          "y": 820
+        },
+        {
+          "x": 323.6,
+          "y": 820
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_hold",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 410,
+      "y": 787,
+      "text": "Put on the hold shelf",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 310,
+          "y": 680
+        },
+        {
+          "x": 510,
+          "y": 680
+        },
+        {
+          "x": 482,
+          "y": 730
+        },
+        {
+          "x": 338,
+          "y": 730
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_shelve",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 410,
+      "y": 697,
+      "text": "Back to its shelf",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 350,
+      "y": 860,
+      "w": 120,
+      "h": 40,
+      "radius": 20,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_end",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 410,
+      "y": 872,
+      "text": "Done",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 110
+        },
+        {
+          "x": 280,
+          "y": 110
+        },
+        {
+          "x": 280,
+          "y": 205
+        },
+        {
+          "x": 319,
+          "y": 205
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_scan"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 330,
+      "y": 205,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 490,
+          "y": 205
+        },
+        {
+          "x": 580,
+          "y": 205
+        },
+        {
+          "x": 580,
+          "y": 300
+        },
+        {
+          "x": 659,
+          "y": 300
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_record"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 670,
+      "y": 300,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 730,
+          "y": 330
+        },
+        {
+          "x": 730,
+          "y": 359
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_late"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 730,
+      "y": 370,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 650,
+          "y": 400
+        },
+        {
+          "x": 570,
+          "y": 400
+        },
+        {
+          "x": 570,
+          "y": 505
+        },
+        {
+          "x": 501,
+          "y": 505
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_fee"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 490,
+      "y": 505,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 576,
+      "y": 444.5,
+      "text": "yes",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "f_fee"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 330,
+          "y": 505
+        },
+        {
+          "x": 270,
+          "y": 505
+        },
+        {
+          "x": 270,
+          "y": 600
+        },
+        {
+          "x": 221,
+          "y": 600
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_receipt"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 210,
+      "y": 600,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 490,
+          "y": 505
+        },
+        {
+          "x": 535,
+          "y": 505
+        },
+        {
+          "x": 535,
+          "y": 600
+        },
+        {
+          "x": 569,
+          "y": 600
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_paid"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 580,
+      "y": 600,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 730,
+          "y": 430
+        },
+        {
+          "x": 730,
+          "y": 559
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_ontime"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 730,
+      "y": 570,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 736,
+      "y": 492,
+      "text": "no",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "f_ontime"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 730,
+          "y": 630
+        },
+        {
+          "x": 730,
+          "y": 669
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_notify"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 730,
+      "y": 680,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 736,
+      "y": 647,
+      "text": "yes",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "f_notify"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 610,
+          "y": 705
+        },
+        {
+          "x": 570,
+          "y": 705
+        },
+        {
+          "x": 570,
+          "y": 795
+        },
+        {
+          "x": 524.2,
+          "y": 795
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_hold"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 513.2,
+      "y": 795,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 580,
+          "y": 600
+        },
+        {
+          "x": 545,
+          "y": 600
+        },
+        {
+          "x": 545,
+          "y": 705
+        },
+        {
+          "x": 507,
+          "y": 705
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_shelve"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 496,
+      "y": 705,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 551,
+      "y": 651.5,
+      "text": "no",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "f_shelve"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 410,
+          "y": 820
+        },
+        {
+          "x": 410,
+          "y": 849
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_end1"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 410,
+      "y": 860,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 324,
+          "y": 705
+        },
+        {
+          "x": 276,
+          "y": 705
+        },
+        {
+          "x": 276,
+          "y": 880
+        },
+        {
+          "x": 339,
+          "y": 880
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f_end2"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 350,
+      "y": 880,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "l_system",
+      "elementKind": "flowLane",
+      "name": "Library system",
+      "shape": "rect",
+      "x": 550,
+      "y": 40,
+      "w": 350,
+      "h": 890
+    },
+    {
+      "kind": "node",
+      "id": "l_desk",
+      "elementKind": "flowLane",
+      "name": "Lending desk",
+      "shape": "rect",
+      "x": 260,
+      "y": 40,
+      "w": 290,
+      "h": 890
+    },
+    {
+      "kind": "node",
+      "id": "l_reader",
+      "elementKind": "flowLane",
+      "name": "Reader",
+      "shape": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 220,
+      "h": 890
+    },
+    {
+      "kind": "node",
+      "id": "s_start",
+      "elementKind": "flowStep",
+      "name": "Book handed in",
+      "shape": "rect",
+      "x": 70,
+      "y": 90,
+      "w": 160,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "s_scan",
+      "elementKind": "flowStep",
+      "name": "Scan the barcode",
+      "shape": "rect",
+      "x": 330,
+      "y": 180,
+      "w": 160,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "s_record",
+      "elementKind": "flowStep",
+      "name": "Loan record",
+      "shape": "rect",
+      "x": 670,
+      "y": 270,
+      "w": 120,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "s_late",
+      "elementKind": "flowStep",
+      "name": "Overdue?",
+      "shape": "rect",
+      "x": 650,
+      "y": 370,
+      "w": 160,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "s_fee",
+      "elementKind": "flowStep",
+      "name": "Take the late fee",
+      "shape": "rect",
+      "x": 330,
+      "y": 480,
+      "w": 160,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "s_receipt",
+      "elementKind": "flowStep",
+      "name": "Receipt",
+      "shape": "rect",
+      "x": 90,
+      "y": 570,
+      "w": 120,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "s_reserved",
+      "elementKind": "flowStep",
+      "name": "Reserved by someone?",
+      "shape": "rect",
+      "x": 580,
+      "y": 570,
+      "w": 300,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "s_notify",
+      "elementKind": "flowStep",
+      "name": "Notify the next reader",
+      "shape": "rect",
+      "x": 610,
+      "y": 680,
+      "w": 240,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "s_hold",
+      "elementKind": "flowStep",
+      "name": "Put on the hold shelf",
+      "shape": "rect",
+      "x": 290,
+      "y": 770,
+      "w": 240,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "s_shelve",
+      "elementKind": "flowStep",
+      "name": "Back to its shelf",
+      "shape": "rect",
+      "x": 310,
+      "y": 680,
+      "w": 200,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "s_end",
+      "elementKind": "flowStep",
+      "name": "Done",
+      "shape": "rect",
+      "x": 350,
+      "y": 860,
+      "w": 120,
+      "h": 40
+    },
+    {
+      "kind": "edge",
+      "id": "f_scan",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 110
+        },
+        {
+          "x": 280,
+          "y": 110
+        },
+        {
+          "x": 280,
+          "y": 205
+        },
+        {
+          "x": 330,
+          "y": 205
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_record",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 490,
+          "y": 205
+        },
+        {
+          "x": 580,
+          "y": 205
+        },
+        {
+          "x": 580,
+          "y": 300
+        },
+        {
+          "x": 670,
+          "y": 300
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_late",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 730,
+          "y": 330
+        },
+        {
+          "x": 730,
+          "y": 370
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_fee",
+      "relationKind": "flow",
+      "name": "yes",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 650,
+          "y": 400
+        },
+        {
+          "x": 570,
+          "y": 400
+        },
+        {
+          "x": 570,
+          "y": 505
+        },
+        {
+          "x": 490,
+          "y": 505
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_receipt",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 330,
+          "y": 505
+        },
+        {
+          "x": 270,
+          "y": 505
+        },
+        {
+          "x": 270,
+          "y": 600
+        },
+        {
+          "x": 210,
+          "y": 600
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_paid",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 490,
+          "y": 505
+        },
+        {
+          "x": 535,
+          "y": 505
+        },
+        {
+          "x": 535,
+          "y": 600
+        },
+        {
+          "x": 580,
+          "y": 600
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_ontime",
+      "relationKind": "flow",
+      "name": "no",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 730,
+          "y": 430
+        },
+        {
+          "x": 730,
+          "y": 570
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_notify",
+      "relationKind": "flow",
+      "name": "yes",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 730,
+          "y": 630
+        },
+        {
+          "x": 730,
+          "y": 680
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_hold",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 610,
+          "y": 705
+        },
+        {
+          "x": 570,
+          "y": 705
+        },
+        {
+          "x": 570,
+          "y": 795
+        },
+        {
+          "x": 513.2,
+          "y": 795
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_shelve",
+      "relationKind": "flow",
+      "name": "no",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 580,
+          "y": 600
+        },
+        {
+          "x": 545,
+          "y": 600
+        },
+        {
+          "x": 545,
+          "y": 705
+        },
+        {
+          "x": 496,
+          "y": 705
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_end1",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 410,
+          "y": 820
+        },
+        {
+          "x": 410,
+          "y": 860
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f_end2",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 324,
+          "y": 705
+        },
+        {
+          "x": 276,
+          "y": 705
+        },
+        {
+          "x": 276,
+          "y": 880
+        },
+        {
+          "x": 350,
+          "y": 880
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 924,
+    "h": 978
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 908,
+      "h": 962
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 183,
+      "h": 24,
+      "cut": 8,
+      "text": "flow Return of a book",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

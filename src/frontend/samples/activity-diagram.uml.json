@@ -1,0 +1,108 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Order Fulfilment — Activity", "created": "2026-10-21T11:00:00Z", "modified": "2026-10-21T11:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "p_customer", "kind": "partition", "name": "Customer", "orientation": "vertical",
+        "members": ["i_1", "act_select", "act_checkout", "on_order", "ae_approved"] },
+      { "id": "p_system", "kind": "partition", "name": "System", "orientation": "vertical",
+        "members": ["d_1", "act_cancel", "ff_1", "act_pay", "ss_pay", "te_1", "f_1", "act_ship", "act_notify", "j_1", "mg_1", "af_1"] },
+
+      { "id": "i_1", "kind": "initial" },
+      { "id": "act_select", "kind": "action", "name": "Select items" },
+      { "id": "act_checkout", "kind": "action", "name": "Checkout" },
+      { "id": "on_order", "kind": "objectNode", "name": "Order [confirmed]" },
+      { "id": "d_1", "kind": "decision", "name": "cart empty?" },
+      { "id": "act_cancel", "kind": "action", "name": "Cancel order" },
+      { "id": "ff_1", "kind": "flowFinal" },
+      { "id": "act_pay", "kind": "action", "name": "Process payment" },
+      { "id": "ss_pay", "kind": "sendSignal", "name": "Payment request" },
+      { "id": "ae_approved", "kind": "acceptEvent", "name": "Payment approved" },
+      { "id": "te_1", "kind": "timeEvent", "name": "24h without approval" },
+      { "id": "f_1", "kind": "fork" },
+      { "id": "act_ship", "kind": "action", "name": "Ship order" },
+      { "id": "act_notify", "kind": "action", "name": "Send confirmation" },
+      { "id": "j_1", "kind": "join" },
+      { "id": "mg_1", "kind": "merge" },
+      { "id": "af_1", "kind": "activityFinal" },
+      { "id": "n_1", "kind": "note", "text": "Decision guards are mutually exclusive." }
+    ],
+    "relations": [
+      { "id": "cf_01", "kind": "controlFlow", "source": "i_1", "target": "act_select" },
+      { "id": "cf_02", "kind": "controlFlow", "source": "act_select", "target": "act_checkout" },
+      { "id": "of_01", "kind": "objectFlow", "source": "act_checkout", "target": "on_order" },
+      { "id": "of_02", "kind": "objectFlow", "source": "on_order", "target": "d_1" },
+      { "id": "cf_03", "kind": "controlFlow", "source": "d_1", "target": "act_cancel", "guard": "cart empty" },
+      { "id": "cf_04", "kind": "controlFlow", "source": "d_1", "target": "act_pay", "guard": "else" },
+      { "id": "cf_05", "kind": "controlFlow", "source": "act_cancel", "target": "ff_1" },
+      { "id": "cf_06", "kind": "controlFlow", "source": "act_pay", "target": "ss_pay" },
+      { "id": "cf_07", "kind": "controlFlow", "source": "ss_pay", "target": "ae_approved" },
+      { "id": "cf_08", "kind": "controlFlow", "source": "te_1", "target": "act_cancel" },
+      { "id": "cf_09", "kind": "controlFlow", "source": "ae_approved", "target": "f_1" },
+      { "id": "cf_10", "kind": "controlFlow", "source": "f_1", "target": "act_ship" },
+      { "id": "cf_11", "kind": "controlFlow", "source": "f_1", "target": "act_notify" },
+      { "id": "cf_12", "kind": "controlFlow", "source": "act_ship", "target": "j_1" },
+      { "id": "cf_13", "kind": "controlFlow", "source": "act_notify", "target": "j_1" },
+      { "id": "cf_14", "kind": "controlFlow", "source": "j_1", "target": "mg_1" },
+      { "id": "cf_15", "kind": "controlFlow", "source": "mg_1", "target": "af_1" },
+      { "id": "r_note", "kind": "anchor", "source": "n_1", "target": "d_1" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_act",
+      "type": "activity",
+      "name": "Fulfil order",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1100, "height": 1000, "grid": 10 },
+      "nodes": [
+        { "ref": "p_customer", "x": 40,  "y": 60, "w": 360, "h": 900, "z": 0 },
+        { "ref": "p_system",   "x": 400, "y": 60, "w": 640, "h": 900, "z": 0 },
+
+        { "ref": "i_1",          "x": 200, "y": 110, "w": 20,  "h": 20 },
+        { "ref": "act_select",   "x": 140, "y": 170, "w": 140, "h": 50 },
+        { "ref": "act_checkout", "x": 140, "y": 260, "w": 140, "h": 50 },
+        { "ref": "on_order",     "x": 130, "y": 350, "w": 160, "h": 44 },
+        { "ref": "ae_approved",  "x": 120, "y": 620, "w": 180, "h": 50 },
+
+        { "ref": "d_1",        "x": 500, "y": 352, "w": 40,  "h": 40 },
+        { "ref": "act_cancel", "x": 820, "y": 347, "w": 140, "h": 50 },
+        { "ref": "ff_1",       "x": 878, "y": 440, "w": 24,  "h": 24 },
+        { "ref": "act_pay",    "x": 450, "y": 440, "w": 140, "h": 50 },
+        { "ref": "ss_pay",     "x": 450, "y": 530, "w": 160, "h": 50 },
+        { "ref": "te_1",       "x": 876, "y": 240, "w": 28,  "h": 36 },
+        { "ref": "f_1",        "x": 440, "y": 700, "w": 200, "h": 5 },
+        { "ref": "act_ship",   "x": 430, "y": 750, "w": 120, "h": 50 },
+        { "ref": "act_notify", "x": 600, "y": 750, "w": 140, "h": 50 },
+        { "ref": "j_1",        "x": 440, "y": 840, "w": 200, "h": 5 },
+        { "ref": "mg_1",       "x": 760, "y": 822, "w": 40,  "h": 40 },
+        { "ref": "af_1",       "x": 868, "y": 830, "w": 24,  "h": 24 },
+        { "ref": "n_1",        "x": 600, "y": 240, "w": 200, "h": 50 }
+      ],
+      "edges": [
+        { "ref": "cf_01", "routing": "straight" },
+        { "ref": "cf_02", "routing": "straight" },
+        { "ref": "of_01", "routing": "straight" },
+        { "ref": "of_02", "routing": "orthogonal" },
+        { "ref": "cf_03", "routing": "straight", "labels": { "guard": { "dx": 0, "dy": -10 } } },
+        { "ref": "cf_04", "routing": "orthogonal", "labels": { "guard": { "dx": 8, "dy": 0 } } },
+        { "ref": "cf_05", "routing": "straight" },
+        { "ref": "cf_06", "routing": "straight" },
+        { "ref": "cf_07", "routing": "orthogonal" },
+        { "ref": "cf_08", "routing": "straight" },
+        { "ref": "cf_09", "routing": "orthogonal" },
+        { "ref": "cf_10", "routing": "straight" },
+        { "ref": "cf_11", "routing": "straight" },
+        { "ref": "cf_12", "routing": "straight" },
+        { "ref": "cf_13", "routing": "straight" },
+        { "ref": "cf_14", "routing": "orthogonal" },
+        { "ref": "cf_15", "routing": "straight" },
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}

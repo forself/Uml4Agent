@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "description": "The SQL dialects an ER diagram can be written as (uml/sql/emit-sql.js) and the file extensions read as SQL (uml/sql/parse-sql.js reads every dialect the same way). label = shown in the Studio; quote = the pair of characters around a name that cannot be written bare; defaultType = the type of a column whose attribute has none; alterForeignKeys = whether a foreign key that cannot be written inside CREATE TABLE (its table comes later: a cycle) may be added with ALTER TABLE afterwards — false keeps it inline. reserved = words that are quoted in every dialect when used as a name. The types of the attributes are written as they are: nothing translates a type from one dialect to another.",
+  "extensions": [".sql", ".ddl"],
+  "default": "ansi",
+  "dialects": {
+    "ansi":       { "label": "ANSI SQL",        "quote": ["\"", "\""], "defaultType": "varchar(255)",  "alterForeignKeys": true },
+    "postgresql": { "label": "PostgreSQL",      "quote": ["\"", "\""], "defaultType": "text",          "alterForeignKeys": true },
+    "mysql":      { "label": "MySQL / MariaDB", "quote": ["`", "`"],   "defaultType": "varchar(255)",  "alterForeignKeys": true },
+    "sqlite":     { "label": "SQLite",          "quote": ["\"", "\""], "defaultType": "TEXT",          "alterForeignKeys": false },
+    "sqlserver":  { "label": "SQL Server",      "quote": ["[", "]"],   "defaultType": "nvarchar(255)", "alterForeignKeys": true }
+  },
+  "reserved": [
+    "add", "all", "alter", "analyze", "and", "any", "as", "asc", "between", "both", "by", "case", "cast", "check", "collate", "column", "constraint",
+    "create", "cross", "current", "database", "default", "delete", "desc", "distinct", "drop", "else", "end", "except", "exists", "false", "fetch", "for",
+    "foreign", "from", "full", "function", "grant", "group", "having", "in", "index", "inner", "insert", "intersect", "into", "is", "join", "key",
+    "leading", "left", "like", "limit", "natural", "not", "null", "offset", "on", "only", "option", "or", "order", "outer", "primary", "procedure",
+    "range", "references", "revoke", "right", "rows", "schema", "select", "set", "some", "table", "then", "to", "trailing", "trigger", "true", "union",
+    "unique", "update", "user", "using", "values", "view", "when", "where", "with"
+  ]
+}

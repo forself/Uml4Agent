@@ -1,0 +1,2032 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 25.599999999999994,
+      "y": -8,
+      "w": 1628.4,
+      "h": 1018,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 25.599999999999994,
+          "y": -8
+        },
+        {
+          "x": 133.6,
+          "y": -8
+        },
+        {
+          "x": 133.6,
+          "y": 8
+        },
+        {
+          "x": 125.6,
+          "y": 16
+        },
+        {
+          "x": 25.599999999999994,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 33.599999999999994,
+      "y": -4,
+      "text": "sd Checkout",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "line",
+      "x1": 118,
+      "y1": 114,
+      "x2": 118,
+      "y2": 986,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_customer"
+    },
+    {
+      "op": "line",
+      "x1": 370,
+      "y1": 114,
+      "x2": 370,
+      "y2": 986,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_ui"
+    },
+    {
+      "op": "line",
+      "x1": 615,
+      "y1": 114,
+      "x2": 615,
+      "y2": 986,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_service"
+    },
+    {
+      "op": "line",
+      "x1": 840,
+      "y1": 304,
+      "x2": 840,
+      "y2": 790,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_order"
+    },
+    {
+      "op": "line",
+      "x1": 1075,
+      "y1": 114,
+      "x2": 1075,
+      "y2": 986,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_gateway"
+    },
+    {
+      "op": "line",
+      "x1": 1305,
+      "y1": 114,
+      "x2": 1305,
+      "y2": 986,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_repo"
+    },
+    {
+      "op": "rect",
+      "x": 1069,
+      "y": 372,
+      "w": 12,
+      "h": 40,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_gateway"
+    },
+    {
+      "op": "rect",
+      "x": 1299,
+      "y": 490,
+      "w": 12,
+      "h": 40,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_repo"
+    },
+    {
+      "op": "rect",
+      "x": 615,
+      "y": 750,
+      "w": 12,
+      "h": 18,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_service"
+    },
+    {
+      "op": "rect",
+      "x": 609,
+      "y": 246,
+      "w": 12,
+      "h": 584,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_service"
+    },
+    {
+      "op": "rect",
+      "x": 364,
+      "y": 206,
+      "w": 12,
+      "h": 664,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_ui"
+    },
+    {
+      "op": "rect",
+      "x": 364,
+      "y": 950,
+      "w": 12,
+      "h": 18,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_ui"
+    },
+    {
+      "op": "rect",
+      "x": 551,
+      "y": 312,
+      "w": 588,
+      "h": 110,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "fragment": "f_loop"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 551,
+          "y": 312
+        },
+        {
+          "x": 602,
+          "y": 312
+        },
+        {
+          "x": 602,
+          "y": 326
+        },
+        {
+          "x": 594,
+          "y": 334
+        },
+        {
+          "x": 551,
+          "y": 334
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "fragmentTab": "f_loop"
+    },
+    {
+      "op": "text",
+      "x": 557,
+      "y": 315,
+      "text": "loop",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "fragmentOperator": "f_loop"
+    },
+    {
+      "op": "text",
+      "x": 610,
+      "y": 315,
+      "text": "[retry < 3]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "guard": "f_loop"
+    },
+    {
+      "op": "rect",
+      "x": 306,
+      "y": 430,
+      "w": 1063,
+      "h": 252,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "fragment": "f_alt"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 306,
+          "y": 430
+        },
+        {
+          "x": 349,
+          "y": 430
+        },
+        {
+          "x": 349,
+          "y": 444
+        },
+        {
+          "x": 341,
+          "y": 452
+        },
+        {
+          "x": 306,
+          "y": 452
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "fragmentTab": "f_alt"
+    },
+    {
+      "op": "text",
+      "x": 312,
+      "y": 433,
+      "text": "alt",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "fragmentOperator": "f_alt"
+    },
+    {
+      "op": "line",
+      "x1": 306,
+      "y1": 616,
+      "x2": 1369,
+      "y2": 616,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "operandSeparator": "f_alt"
+    },
+    {
+      "op": "text",
+      "x": 357,
+      "y": 433,
+      "text": "[result.ok]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "guard": "f_alt"
+    },
+    {
+      "op": "text",
+      "x": 314,
+      "y": 620,
+      "text": "[else]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "guard": "f_alt"
+    },
+    {
+      "op": "rect",
+      "x": 54,
+      "y": 122,
+      "w": 380,
+      "h": 44,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "interactionUse": "iu_auth"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 54,
+          "y": 122
+        },
+        {
+          "x": 97,
+          "y": 122
+        },
+        {
+          "x": 97,
+          "y": 136
+        },
+        {
+          "x": 89,
+          "y": 144
+        },
+        {
+          "x": 54,
+          "y": 144
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 60,
+      "y": 125,
+      "text": "ref",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 244,
+      "y": 136,
+      "text": "Authentication",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 118,
+      "cy": 47.92,
+      "rx": 7.92,
+      "ry": 7.92,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "ll_customer",
+      "glyph": "stickFigure"
+    },
+    {
+      "op": "line",
+      "x1": 118,
+      "y1": 55.84,
+      "x2": 118,
+      "y2": 76.96000000000001,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 100,
+      "y1": 62.176,
+      "x2": 136,
+      "y2": 62.176,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 118,
+      "y1": 76.96000000000001,
+      "x2": 103.6,
+      "y2": 96,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 118,
+      "y1": 76.96000000000001,
+      "x2": 132.4,
+      "y2": 96,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 118,
+      "y": 98,
+      "text": "customer : Customer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_customer"
+    },
+    {
+      "op": "rect",
+      "x": 300,
+      "y": 78,
+      "w": 140,
+      "h": 36,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_ui",
+      "lifelineHead": true
+    },
+    {
+      "op": "text",
+      "x": 370,
+      "y": 88,
+      "text": ":CheckoutPage",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_ui"
+    },
+    {
+      "op": "rect",
+      "x": 540,
+      "y": 78,
+      "w": 150,
+      "h": 36,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_service",
+      "lifelineHead": true
+    },
+    {
+      "op": "text",
+      "x": 615,
+      "y": 88,
+      "text": "svc : OrderService",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_service"
+    },
+    {
+      "op": "rect",
+      "x": 780,
+      "y": 268,
+      "w": 120,
+      "h": 36,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_order",
+      "lifelineHead": true
+    },
+    {
+      "op": "text",
+      "x": 840,
+      "y": 278,
+      "text": "order : Order",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_order"
+    },
+    {
+      "op": "line",
+      "x1": 832,
+      "y1": 782,
+      "x2": 848,
+      "y2": 798,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "destroy": "ll_order"
+    },
+    {
+      "op": "line",
+      "x1": 832,
+      "y1": 798,
+      "x2": 848,
+      "y2": 782,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "destroy": "ll_order"
+    },
+    {
+      "op": "rect",
+      "x": 1000,
+      "y": 78,
+      "w": 150,
+      "h": 36,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_gateway",
+      "lifelineHead": true
+    },
+    {
+      "op": "text",
+      "x": 1075,
+      "y": 88,
+      "text": ":PaymentGateway",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_gateway"
+    },
+    {
+      "op": "rect",
+      "x": 1230,
+      "y": 78,
+      "w": 150,
+      "h": 36,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_repo",
+      "lifelineHead": true
+    },
+    {
+      "op": "text",
+      "x": 1305,
+      "y": 88,
+      "text": ":OrderRepository",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_repo"
+    },
+    {
+      "op": "roundRect",
+      "x": 774,
+      "y": 584,
+      "w": 132,
+      "h": 26,
+      "radius": 13,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "invariant": "si_paid"
+    },
+    {
+      "op": "text",
+      "x": 840,
+      "y": 589,
+      "text": "{status == Paid}",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 118,
+          "y": 206
+        },
+        {
+          "x": 353,
+          "y": 206
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m01",
+      "message": "sync"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 364,
+      "y": 206,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 241,
+      "y": 187,
+      "text": "placeOrder(cart)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m01"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 376,
+          "y": 246
+        },
+        {
+          "x": 598,
+          "y": 246
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m02",
+      "message": "sync"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 609,
+      "y": 246,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 492.5,
+      "y": 227,
+      "text": "submit(cart)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m02"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 286
+        },
+        {
+          "x": 780,
+          "y": 286
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "m03",
+      "message": "create"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 780,
+      "y": 286,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 700.5,
+      "y": 267,
+      "text": "new Order(cart)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m03"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 372
+        },
+        {
+          "x": 1058,
+          "y": 372
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m04",
+      "message": "sync"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1069,
+      "y": 372,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 845,
+      "y": 353,
+      "text": "authorize(card, total)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m04"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1069,
+          "y": 412
+        },
+        {
+          "x": 621,
+          "y": 412
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "m05",
+      "message": "reply"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 621,
+      "y": 412,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 845,
+      "y": 393,
+      "text": "result",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m05"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 490
+        },
+        {
+          "x": 1288,
+          "y": 490
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m06",
+      "message": "sync"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1299,
+      "y": 490,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 960,
+      "y": 471,
+      "text": "save(order)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m06"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1299,
+          "y": 530
+        },
+        {
+          "x": 621,
+          "y": 530
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "m07",
+      "message": "reply"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 621,
+      "y": 530,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 960,
+      "y": 511,
+      "text": "id",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m07"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 609,
+          "y": 570
+        },
+        {
+          "x": 376,
+          "y": 570
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m08",
+      "message": "async"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 376,
+      "y": 570,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 492.5,
+      "y": 551,
+      "text": "orderConfirmed(id)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m08"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 609,
+          "y": 672
+        },
+        {
+          "x": 376,
+          "y": 672
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m09",
+      "message": "async"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 376,
+      "y": 672,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 492.5,
+      "y": 653,
+      "text": "paymentFailed(reason)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m09"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 726
+        },
+        {
+          "x": 657,
+          "y": 726
+        },
+        {
+          "x": 657,
+          "y": 750
+        },
+        {
+          "x": 638,
+          "y": 750
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m10",
+      "message": "sync"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 627,
+      "y": 750,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 663,
+      "y": 730,
+      "text": "audit()",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m10"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 790
+        },
+        {
+          "x": 821,
+          "y": 790
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m11",
+      "message": "delete"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 832,
+      "y": 790,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 726.5,
+      "y": 771,
+      "text": "dispose()",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m11"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 609,
+          "y": 830
+        },
+        {
+          "x": 376,
+          "y": 830
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "m12",
+      "message": "reply"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 376,
+      "y": 830,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 492.5,
+      "y": 811,
+      "text": "status",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m12"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 364,
+          "y": 870
+        },
+        {
+          "x": 118,
+          "y": 870
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "m13",
+      "message": "reply"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 118,
+      "y": 870,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 241,
+      "y": 851,
+      "text": "receipt",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m13"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1075,
+          "y": 910
+        },
+        {
+          "x": 1156,
+          "y": 910
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m14",
+      "message": "lost"
+    },
+    {
+      "op": "path",
+      "d": "M -9 0 A 4.5 4.5 0 1 0 0 0 A 4.5 4.5 0 1 0 -9 0 Z",
+      "x": 1165,
+      "y": 910,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledCircle"
+    },
+    {
+      "op": "text",
+      "x": 1120,
+      "y": 891,
+      "text": "webhook(timeout)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m14"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 289,
+          "y": 950
+        },
+        {
+          "x": 364,
+          "y": 950
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m15",
+      "message": "found"
+    },
+    {
+      "op": "path",
+      "d": "M -9 0 A 4.5 4.5 0 1 0 0 0 A 4.5 4.5 0 1 0 -9 0 Z",
+      "x": 280,
+      "y": 950,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledCircle"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 364,
+      "y": 950,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 322,
+      "y": 931,
+      "text": "sessionRestored",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m15"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 1440,
+          "y": 220
+        },
+        {
+          "x": 1618,
+          "y": 220
+        },
+        {
+          "x": 1630,
+          "y": 232
+        },
+        {
+          "x": 1630,
+          "y": 284
+        },
+        {
+          "x": 1440,
+          "y": 284
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1618,
+          "y": 220
+        },
+        {
+          "x": 1618,
+          "y": 232
+        },
+        {
+          "x": 1630,
+          "y": 232
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 1448,
+      "y": 228,
+      "text": "Gateway retries are",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1448,
+      "y": 244,
+      "text": "bounded (loop retry <",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1448,
+      "y": 260,
+      "text": "3).",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1440,
+          "y": 267.8333333333333
+        },
+        {
+          "x": 1139,
+          "y": 318
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "f_loop",
+      "elementKind": "fragment",
+      "name": "loop",
+      "shape": "rect",
+      "x": 551,
+      "y": 312,
+      "w": 588,
+      "h": 110
+    },
+    {
+      "kind": "node",
+      "id": "f_alt",
+      "elementKind": "fragment",
+      "name": "alt",
+      "shape": "rect",
+      "x": 306,
+      "y": 430,
+      "w": 1063,
+      "h": 252
+    },
+    {
+      "kind": "node",
+      "id": "iu_auth",
+      "elementKind": "interactionUse",
+      "name": "Authentication",
+      "shape": "rect",
+      "x": 54,
+      "y": 122,
+      "w": 380,
+      "h": 44
+    },
+    {
+      "kind": "node",
+      "id": "ll_customer",
+      "elementKind": "lifeline",
+      "name": "customer : Customer",
+      "shape": "rect",
+      "x": 49.599999999999994,
+      "y": 40,
+      "w": 136.8,
+      "h": 74
+    },
+    {
+      "kind": "node",
+      "id": "ll_ui",
+      "elementKind": "lifeline",
+      "name": ":CheckoutPage",
+      "shape": "rect",
+      "x": 300,
+      "y": 78,
+      "w": 140,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "ll_service",
+      "elementKind": "lifeline",
+      "name": "svc : OrderService",
+      "shape": "rect",
+      "x": 540,
+      "y": 78,
+      "w": 150,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "ll_order",
+      "elementKind": "lifeline",
+      "name": "order : Order",
+      "shape": "rect",
+      "x": 780,
+      "y": 268,
+      "w": 120,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "ll_gateway",
+      "elementKind": "lifeline",
+      "name": ":PaymentGateway",
+      "shape": "rect",
+      "x": 1000,
+      "y": 78,
+      "w": 150,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "ll_repo",
+      "elementKind": "lifeline",
+      "name": ":OrderRepository",
+      "shape": "rect",
+      "x": 1230,
+      "y": 78,
+      "w": 150,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "si_paid",
+      "elementKind": "stateInvariant",
+      "name": "{status == Paid}",
+      "shape": "rect",
+      "x": 774,
+      "y": 584,
+      "w": 132,
+      "h": 26
+    },
+    {
+      "kind": "node",
+      "id": "m01",
+      "elementKind": "message",
+      "name": "placeOrder(cart)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 118,
+          "y": 206
+        },
+        {
+          "x": 364,
+          "y": 206
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m02",
+      "elementKind": "message",
+      "name": "submit(cart)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 376,
+          "y": 246
+        },
+        {
+          "x": 609,
+          "y": 246
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m03",
+      "elementKind": "message",
+      "name": "new Order(cart)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 286
+        },
+        {
+          "x": 780,
+          "y": 286
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m04",
+      "elementKind": "message",
+      "name": "authorize(card, total)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 372
+        },
+        {
+          "x": 1069,
+          "y": 372
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m05",
+      "elementKind": "message",
+      "name": "result",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1069,
+          "y": 412
+        },
+        {
+          "x": 621,
+          "y": 412
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m06",
+      "elementKind": "message",
+      "name": "save(order)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 490
+        },
+        {
+          "x": 1299,
+          "y": 490
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m07",
+      "elementKind": "message",
+      "name": "id",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1299,
+          "y": 530
+        },
+        {
+          "x": 621,
+          "y": 530
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m08",
+      "elementKind": "message",
+      "name": "orderConfirmed(id)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 609,
+          "y": 570
+        },
+        {
+          "x": 376,
+          "y": 570
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m09",
+      "elementKind": "message",
+      "name": "paymentFailed(reason)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 609,
+          "y": 672
+        },
+        {
+          "x": 376,
+          "y": 672
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m10",
+      "elementKind": "message",
+      "name": "audit()",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 726
+        },
+        {
+          "x": 657,
+          "y": 726
+        },
+        {
+          "x": 657,
+          "y": 750
+        },
+        {
+          "x": 627,
+          "y": 750
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m11",
+      "elementKind": "message",
+      "name": "dispose()",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 621,
+          "y": 790
+        },
+        {
+          "x": 832,
+          "y": 790
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m12",
+      "elementKind": "message",
+      "name": "status",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 609,
+          "y": 830
+        },
+        {
+          "x": 376,
+          "y": 830
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m13",
+      "elementKind": "message",
+      "name": "receipt",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 364,
+          "y": 870
+        },
+        {
+          "x": 118,
+          "y": 870
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m14",
+      "elementKind": "message",
+      "name": "webhook(timeout)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1075,
+          "y": 910
+        },
+        {
+          "x": 1165,
+          "y": 910
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m15",
+      "elementKind": "message",
+      "name": "sessionRestored",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 280,
+          "y": 950
+        },
+        {
+          "x": 364,
+          "y": 950
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 1440,
+      "y": 220,
+      "w": 190,
+      "h": 64
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1440,
+          "y": 267.8333333333333
+        },
+        {
+          "x": 1139,
+          "y": 318
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 17.599999999999994,
+    "y": -16,
+    "w": 1644.4,
+    "h": 1034
+  },
+  "frame": {
+    "rect": {
+      "x": 25.599999999999994,
+      "y": -8,
+      "w": 1628.4,
+      "h": 1018
+    },
+    "tab": {
+      "x": 25.599999999999994,
+      "y": -8,
+      "w": 108,
+      "h": 24,
+      "cut": 8,
+      "text": "sd Checkout",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

@@ -1,0 +1,24 @@
+@startuml
+package "Front end" {
+  [Web UI] as UI
+  [Mobile App]
+}
+package "Back end" {
+  component "Order Service" as Orders
+  component Billing <<service>>
+  interface "Payments API" as IPay
+  () REST
+}
+database "PostgreSQL" as DB
+cloud "Payment Provider" as PSP
+queue "Event Bus" as Bus
+UI --> REST
+[Mobile App] --> REST
+REST - Orders
+Orders ..> IPay : uses
+Billing - IPay
+Orders --> DB
+Billing --> PSP : HTTPS
+Orders -> Bus : publishes
+note left of Orders : owns the order lifecycle
+@enduml

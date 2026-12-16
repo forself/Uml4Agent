@@ -1,0 +1,19 @@
+flowchart TD
+    A([Start]) --> B[Read order]
+    B --> C{In stock?}
+    C -->|yes| D[Reserve items]
+    C -- no --> E[/Ask supplier/]
+    E -.-> F[(Back orders)]
+    D --> G[[Charge card]] & H[Print label]
+    G --> I{{Pack}}
+    H --> I
+    subgraph ship [Shipping]
+        I --> J(Hand over)
+        J ==> K((Done))
+    end
+    K --> L>Notify]
+    C --> X["Text with (brackets) and {braces}"]; X --> B
+    classDef hot fill:#f96
+    class C hot
+    linkStyle 0 stroke:#333
+    ship --> B

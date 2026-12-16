@@ -1,0 +1,84 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Class — Advanced Notation", "created": "2026-11-18T10:00:00Z", "modified": "2026-11-18T10:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "c_list", "kind": "class", "name": "List", "templateParams": ["T"],
+        "attributes": [ { "visibility": "-", "name": "items", "type": "T", "multiplicity": "*" } ],
+        "operations": [
+          { "visibility": "+", "name": "add", "params": [ { "name": "item", "type": "T" } ] },
+          { "visibility": "+", "name": "get", "params": [ { "name": "index", "type": "int" } ], "returnType": "T" }
+        ] },
+      { "id": "i_printable", "kind": "interface", "name": "Printable",
+        "operations": [ { "visibility": "+", "name": "print", "params": [] } ] },
+      { "id": "c_bank", "kind": "class", "name": "Bank" },
+      { "id": "c_account", "kind": "class", "name": "Account",
+        "attributes": [ { "visibility": "-", "name": "balance", "type": "Money" } ] },
+      { "id": "i_comparable", "kind": "interface", "name": "Comparable" },
+      { "id": "c_student", "kind": "class", "name": "Student" },
+      { "id": "c_course", "kind": "class", "name": "Course" },
+      { "id": "c_enroll", "kind": "class", "name": "Enrollment",
+        "attributes": [
+          { "visibility": "+", "name": "grade", "type": "Grade" },
+          { "visibility": "+", "name": "enrolledAt", "type": "Date" }
+        ] },
+      { "id": "c_team", "kind": "class", "name": "Team" },
+      { "id": "c_player", "kind": "class", "name": "Player" },
+      { "id": "c_season", "kind": "class", "name": "Season" },
+      { "id": "na_plays", "kind": "naryAssociation", "name": "plays in" },
+      { "id": "n_1", "kind": "note", "text": "T is a template parameter:\nList<Order> binds it." }
+    ],
+    "relations": [
+      { "id": "r_list_printable", "kind": "realization", "source": "c_list", "target": "i_printable" },
+      { "id": "r_bank_account", "kind": "association", "source": "c_bank", "target": "c_account",
+        "sourceEnd": { "qualifier": "accountNo" },
+        "targetEnd": { "role": "account", "multiplicity": "0..1", "navigable": true } },
+      { "id": "r_account_comparable", "kind": "realization", "source": "c_account", "target": "i_comparable" },
+      { "id": "r_student_course", "kind": "association", "source": "c_student", "target": "c_course", "associationClass": "c_enroll",
+        "sourceEnd": { "role": "students", "multiplicity": "*" },
+        "targetEnd": { "role": "courses", "multiplicity": "*" } },
+      { "id": "r_na_team", "kind": "association", "source": "na_plays", "target": "c_team", "targetEnd": { "multiplicity": "*" } },
+      { "id": "r_na_player", "kind": "association", "source": "na_plays", "target": "c_player", "targetEnd": { "role": "goalie", "multiplicity": "*" } },
+      { "id": "r_na_season", "kind": "association", "source": "na_plays", "target": "c_season", "targetEnd": { "multiplicity": "0..1" } },
+      { "id": "r_note", "kind": "anchor", "source": "n_1", "target": "c_list" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_advanced",
+      "type": "class",
+      "name": "Advanced notation",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1200, "height": 600, "grid": 10 },
+      "nodes": [
+        { "ref": "c_list",       "x": 60,  "y": 90,  "w": 220, "h": 110 },
+        { "ref": "i_printable",  "x": 70,  "y": 300, "w": 200, "h": 70 },
+        { "ref": "c_bank",       "x": 400, "y": 80,  "w": 120, "h": 60 },
+        { "ref": "c_account",    "x": 720, "y": 70,  "w": 170, "h": 80 },
+        { "ref": "i_comparable", "x": 990, "y": 102, "variant": "alternate" },
+        { "ref": "c_student",    "x": 400, "y": 250, "w": 140, "h": 60 },
+        { "ref": "c_course",     "x": 780, "y": 250, "w": 140, "h": 60 },
+        { "ref": "c_enroll",     "x": 560, "y": 380, "w": 200, "h": 90 },
+        { "ref": "c_team",       "x": 790, "y": 480, "w": 110, "h": 40 },
+        { "ref": "c_player",     "x": 1060, "y": 480, "w": 110, "h": 40 },
+        { "ref": "c_season",     "x": 925, "y": 380, "w": 110, "h": 40 },
+        { "ref": "na_plays",     "x": 958, "y": 486 },
+        { "ref": "n_1",          "x": 300, "y": 430, "w": 230, "h": 60 }
+      ],
+      "edges": [
+        { "ref": "r_list_printable", "routing": "straight" },
+        { "ref": "r_bank_account", "routing": "straight" },
+        { "ref": "r_account_comparable", "routing": "straight" },
+        { "ref": "r_student_course", "routing": "straight" },
+        { "ref": "r_na_team", "routing": "straight" },
+        { "ref": "r_na_player", "routing": "straight" },
+        { "ref": "r_na_season", "routing": "straight" },
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}

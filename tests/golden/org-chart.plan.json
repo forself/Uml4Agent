@@ -1,0 +1,1350 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 1028,
+      "h": 365,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 161,
+          "y": -8
+        },
+        {
+          "x": 161,
+          "y": 8
+        },
+        {
+          "x": 153,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "org Organisation",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 470,
+      "y": 40,
+      "w": 137,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_director"
+    },
+    {
+      "op": "text",
+      "x": 538.5,
+      "y": 48,
+      "text": "R. Lin",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 538.5,
+      "y": 64,
+      "text": "Director",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 538.5,
+      "y": 80,
+      "text": "Municipal Library",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "rect",
+      "x": 120,
+      "y": 150,
+      "w": 133,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_lending"
+    },
+    {
+      "op": "text",
+      "x": 186.5,
+      "y": 158,
+      "text": "S. Okafor",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 186.5,
+      "y": 174,
+      "text": "Head of Lending",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 186.5,
+      "y": 190,
+      "text": "Lending",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "rect",
+      "x": 450,
+      "y": 150,
+      "w": 161,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_collections"
+    },
+    {
+      "op": "text",
+      "x": 530.5,
+      "y": 158,
+      "text": "M. Haddad",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 530.5,
+      "y": 174,
+      "text": "Head of Collections",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 530.5,
+      "y": 190,
+      "text": "Collections",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "rect",
+      "x": 810,
+      "y": 150,
+      "w": 133,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_systems"
+    },
+    {
+      "op": "text",
+      "x": 876.5,
+      "y": 158,
+      "text": "J. Novak",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 876.5,
+      "y": 174,
+      "text": "Head of Systems",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 876.5,
+      "y": 190,
+      "text": "Systems",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 270,
+      "w": 133,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_desk"
+    },
+    {
+      "op": "text",
+      "x": 106.5,
+      "y": 278,
+      "text": "T. Nguyen",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 106.5,
+      "y": 294,
+      "text": "Desk Supervisor",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 106.5,
+      "y": 310,
+      "text": "Lending",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "rect",
+      "x": 200,
+      "y": 270,
+      "w": 154,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_outreach"
+    },
+    {
+      "op": "text",
+      "x": 277,
+      "y": 278,
+      "text": "A. Silva",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 277,
+      "y": 294,
+      "text": "Outreach Librarian",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 277,
+      "y": 310,
+      "text": "Lending",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "rect",
+      "x": 380,
+      "y": 270,
+      "w": 130,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_cataloguer"
+    },
+    {
+      "op": "text",
+      "x": 445,
+      "y": 278,
+      "text": "P. Ivanova",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 445,
+      "y": 294,
+      "text": "Cataloguer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 445,
+      "y": 310,
+      "text": "Collections",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "rect",
+      "x": 530,
+      "y": 270,
+      "w": 183,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "o_acquisitions"
+    },
+    {
+      "op": "text",
+      "x": 621.5,
+      "y": 278,
+      "text": "(vacant)",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 621.5,
+      "y": 294,
+      "text": "Acquisitions Librarian",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 621.5,
+      "y": 310,
+      "text": "Collections",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "rect",
+      "x": 740,
+      "y": 270,
+      "w": 130,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_developer"
+    },
+    {
+      "op": "text",
+      "x": 805,
+      "y": 278,
+      "text": "K. Mbeki",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 805,
+      "y": 294,
+      "text": "Developer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 805,
+      "y": 310,
+      "text": "Systems",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "rect",
+      "x": 890,
+      "y": 270,
+      "w": 130,
+      "h": 63,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_analyst"
+    },
+    {
+      "op": "text",
+      "x": 955,
+      "y": 278,
+      "text": "L. Rossi",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 955,
+      "y": 294,
+      "text": "Data Analyst",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "title"
+    },
+    {
+      "op": "text",
+      "x": 955,
+      "y": 310,
+      "text": "Systems",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "unit"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 538.5,
+          "y": 103
+        },
+        {
+          "x": 538.5,
+          "y": 126.5
+        },
+        {
+          "x": 186.5,
+          "y": 126.5
+        },
+        {
+          "x": 186.5,
+          "y": 150
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_lending"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 538.5,
+          "y": 103
+        },
+        {
+          "x": 538.5,
+          "y": 126.5
+        },
+        {
+          "x": 530.5,
+          "y": 126.5
+        },
+        {
+          "x": 530.5,
+          "y": 150
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_collections"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 538.5,
+          "y": 103
+        },
+        {
+          "x": 538.5,
+          "y": 126.5
+        },
+        {
+          "x": 876.5,
+          "y": 126.5
+        },
+        {
+          "x": 876.5,
+          "y": 150
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_systems"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 186.5,
+          "y": 213
+        },
+        {
+          "x": 186.5,
+          "y": 241.5
+        },
+        {
+          "x": 106.5,
+          "y": 241.5
+        },
+        {
+          "x": 106.5,
+          "y": 270
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_desk"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 186.5,
+          "y": 213
+        },
+        {
+          "x": 186.5,
+          "y": 241.5
+        },
+        {
+          "x": 277,
+          "y": 241.5
+        },
+        {
+          "x": 277,
+          "y": 270
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_outreach"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 530.5,
+          "y": 213
+        },
+        {
+          "x": 530.5,
+          "y": 241.5
+        },
+        {
+          "x": 445,
+          "y": 241.5
+        },
+        {
+          "x": 445,
+          "y": 270
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_cataloguer"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 530.5,
+          "y": 213
+        },
+        {
+          "x": 530.5,
+          "y": 241.5
+        },
+        {
+          "x": 621.5,
+          "y": 241.5
+        },
+        {
+          "x": 621.5,
+          "y": 270
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_acquisitions"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 876.5,
+          "y": 213
+        },
+        {
+          "x": 876.5,
+          "y": 241.5
+        },
+        {
+          "x": 805,
+          "y": 241.5
+        },
+        {
+          "x": 805,
+          "y": 270
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_developer"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 876.5,
+          "y": 213
+        },
+        {
+          "x": 876.5,
+          "y": 241.5
+        },
+        {
+          "x": 955,
+          "y": 241.5
+        },
+        {
+          "x": 955,
+          "y": 270
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_analyst"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 890,
+          "y": 283.12544169611306
+        },
+        {
+          "x": 611,
+          "y": 204.25618374558303
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_statistics"
+    },
+    {
+      "op": "text",
+      "x": 750.5,
+      "y": 200.3197879858657,
+      "text": "collection statistics",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "r_statistics"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "o_director",
+      "elementKind": "orgPosition",
+      "name": "R. Lin",
+      "shape": "rect",
+      "x": 470,
+      "y": 40,
+      "w": 137,
+      "h": 63
+    },
+    {
+      "kind": "node",
+      "id": "o_lending",
+      "elementKind": "orgPosition",
+      "name": "S. Okafor",
+      "shape": "rect",
+      "x": 120,
+      "y": 150,
+      "w": 133,
+      "h": 63
+    },
+    {
+      "kind": "node",
+      "id": "o_collections",
+      "elementKind": "orgPosition",
+      "name": "M. Haddad",
+      "shape": "rect",
+      "x": 450,
+      "y": 150,
+      "w": 161,
+      "h": 63
+    },
+    {
+      "kind": "node",
+      "id": "o_systems",
+      "elementKind": "orgPosition",
+      "name": "J. Novak",
+      "shape": "rect",
+      "x": 810,
+      "y": 150,
+      "w": 133,
+      "h": 63
+    },
+    {
+      "kind": "node",
+      "id": "o_desk",
+      "elementKind": "orgPosition",
+      "name": "T. Nguyen",
+      "shape": "rect",
+      "x": 40,
+      "y": 270,
+      "w": 133,
+      "h": 63
+    },
+    {
+      "kind": "node",
+      "id": "o_outreach",
+      "elementKind": "orgPosition",
+      "name": "A. Silva",
+      "shape": "rect",
+      "x": 200,
+      "y": 270,
+      "w": 154,
+      "h": 63
+    },
+    {
+      "kind": "node",
+      "id": "o_cataloguer",
+      "elementKind": "orgPosition",
+      "name": "P. Ivanova",
+      "shape": "rect",
+      "x": 380,
+      "y": 270,
+      "w": 130,
+      "h": 63
+    },
+    {
+      "kind": "node",
+      "id": "o_acquisitions",
+      "elementKind": "orgPosition",
+      "name": "(vacant)",
+      "shape": "rect",
+      "x": 530,
+      "y": 270,
+      "w": 183,
+      "h": 63
+    },
+    {
+      "kind": "node",
+      "id": "o_developer",
+      "elementKind": "orgPosition",
+      "name": "K. Mbeki",
+      "shape": "rect",
+      "x": 740,
+      "y": 270,
+      "w": 130,
+      "h": 63
+    },
+    {
+      "kind": "node",
+      "id": "o_analyst",
+      "elementKind": "orgPosition",
+      "name": "L. Rossi",
+      "shape": "rect",
+      "x": 890,
+      "y": 270,
+      "w": 130,
+      "h": 63
+    },
+    {
+      "kind": "edge",
+      "id": "p_lending",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 538.5,
+          "y": 103
+        },
+        {
+          "x": 538.5,
+          "y": 126.5
+        },
+        {
+          "x": 186.5,
+          "y": 126.5
+        },
+        {
+          "x": 186.5,
+          "y": 150
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_collections",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 538.5,
+          "y": 103
+        },
+        {
+          "x": 538.5,
+          "y": 126.5
+        },
+        {
+          "x": 530.5,
+          "y": 126.5
+        },
+        {
+          "x": 530.5,
+          "y": 150
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_systems",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 538.5,
+          "y": 103
+        },
+        {
+          "x": 538.5,
+          "y": 126.5
+        },
+        {
+          "x": 876.5,
+          "y": 126.5
+        },
+        {
+          "x": 876.5,
+          "y": 150
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_desk",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 186.5,
+          "y": 213
+        },
+        {
+          "x": 186.5,
+          "y": 241.5
+        },
+        {
+          "x": 106.5,
+          "y": 241.5
+        },
+        {
+          "x": 106.5,
+          "y": 270
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_outreach",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 186.5,
+          "y": 213
+        },
+        {
+          "x": 186.5,
+          "y": 241.5
+        },
+        {
+          "x": 277,
+          "y": 241.5
+        },
+        {
+          "x": 277,
+          "y": 270
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_cataloguer",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 530.5,
+          "y": 213
+        },
+        {
+          "x": 530.5,
+          "y": 241.5
+        },
+        {
+          "x": 445,
+          "y": 241.5
+        },
+        {
+          "x": 445,
+          "y": 270
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_acquisitions",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 530.5,
+          "y": 213
+        },
+        {
+          "x": 530.5,
+          "y": 241.5
+        },
+        {
+          "x": 621.5,
+          "y": 241.5
+        },
+        {
+          "x": 621.5,
+          "y": 270
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_developer",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 876.5,
+          "y": 213
+        },
+        {
+          "x": 876.5,
+          "y": 241.5
+        },
+        {
+          "x": 805,
+          "y": 241.5
+        },
+        {
+          "x": 805,
+          "y": 270
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_analyst",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 876.5,
+          "y": 213
+        },
+        {
+          "x": 876.5,
+          "y": 241.5
+        },
+        {
+          "x": 955,
+          "y": 241.5
+        },
+        {
+          "x": 955,
+          "y": 270
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_statistics",
+      "relationKind": "reportsDotted",
+      "name": "collection statistics",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 890,
+          "y": 283.12544169611306
+        },
+        {
+          "x": 611,
+          "y": 204.25618374558303
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 1044,
+    "h": 381
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 1028,
+      "h": 365
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 145,
+      "h": 24,
+      "cut": 8,
+      "text": "org Organisation",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

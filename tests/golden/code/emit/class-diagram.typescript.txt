@@ -1,0 +1,93 @@
+// ── Order.ts ──
+import { Customer } from './Customer';
+import { Discountable } from './Discountable';
+import { OrderItem } from './OrderItem';
+import { OrderStatus } from './OrderStatus';
+import { Payment } from './Payment';
+import { Product } from './Product';
+
+export class Order implements Discountable {
+  private id: number;
+  private createdAt: Date;
+  status: OrderStatus = OPEN;
+  private static count: number;
+  private items: OrderItem[];
+  private buyer: Customer;
+  private payment?: Payment;
+
+  addItem(p: Product, qty: number = 1): void {
+    throw new Error('Not implemented');
+  }
+
+  total(): Money {
+    throw new Error('Not implemented');
+  }
+
+  protected validate(): boolean {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── OrderItem.ts ──
+import { Product } from './Product';
+
+export class OrderItem {
+  private quantity: number;
+  private unitPrice: Money;
+  private product: Product;
+
+  subtotal(): Money {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── Product.ts ──
+export class Product {
+  private sku: string;
+  private name: string;
+  private price: Money;
+}
+
+// ── Customer.ts ──
+import { Order } from './Order';
+
+export class Customer {
+  private name: string;
+  private email?: string;
+  private orders: Order[];
+
+  placeOrder(): Order {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── Payment.ts ──
+export abstract class Payment {
+  protected amount: Money;
+
+  abstract authorize(): boolean;
+}
+
+// ── CardPayment.ts ──
+import { Payment } from './Payment';
+
+export class CardPayment extends Payment {
+  private cardNumber: string;
+
+  authorize(): boolean {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── Discountable.ts ──
+export interface Discountable {
+  applyDiscount(rate: number): void;
+}
+
+// ── OrderStatus.ts ──
+export enum OrderStatus {
+  OPEN,
+  PAID,
+  SHIPPED,
+  CANCELLED,
+}

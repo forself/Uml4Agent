@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "legend": "gantt",
+  "spec": "Gantt chart: rows of tasks against a calendar, bars for their duration, arrows for what waits for what. The common convention",
+  "description": "Legend of the Gantt chart. The chart is laid out from the dates of the model, not from positions: layout.gantt gives the sizes — rowHeight and barHeight, the height of one tier of the header, the indent of a row under a summary task, the width of a day per unit of the scale (dayWidth; a diagram may set its own), how many days of room are left before and after the tasks (lead / trail), and the paints (theme tokens) of the bars, their done part, weekends, grid lines and the status date. task: a bar from its start to its end with the part that is done filled in; a summary task (one that has tasks under it) is a bracket over what it holds. milestone: a diamond on its day. precedes: an arrow from the end (or start) of one row to the start (or end) of the row that waits for it.",
+
+  "frames": { "gantt": "gantt" },
+
+  "layout": {
+    "gantt": {
+      "origin": { "x": 40, "y": 50 }, "rowHeight": 30, "barHeight": 16, "tierHeight": 22, "indent": 16, "labelPadding": 10, "minLabelWidth": 120,
+      "dayWidth": { "day": 24, "week": 8, "month": 2.5 }, "lead": 2, "trail": 4, "emptyDays": 21, "link": 8,
+      "paint": { "bar": "--cl-bg-secondary", "progress": "--cl-primary", "weekend": "--cl-bg-secondary", "grid": "--cl-border-light", "status": "--cl-primary" }
+    }
+  },
+
+  "elements": {
+    "task":      { "shape": "ganttBar", "radius": 3 },
+    "milestone": { "shape": "ganttBar" }
+  },
+
+  "relations": {
+    "precedes": { "line": "solid", "targetHead": "ganttArrow", "labels": [], "ganttLink": true }
+  },
+
+  "arrowheads": {
+    "ganttArrow": { "d": "M 0 0 L -7 -4 L -7 4 Z", "fill": "stroke", "lineInset": 6 }
+  },
+
+  "shapePrimitives": ["ganttBar"]
+}

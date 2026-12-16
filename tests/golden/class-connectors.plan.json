@@ -1,0 +1,1375 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 808,
+      "h": 680,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 161,
+          "y": -8
+        },
+        {
+          "x": 161,
+          "y": 8
+        },
+        {
+          "x": 153,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "class Connectors",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 340,
+      "y": 40,
+      "w": 160,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_person"
+    },
+    {
+      "op": "text",
+      "x": 420,
+      "y": 46,
+      "text": "Person",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 340,
+      "y1": 68,
+      "x2": 500,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 348,
+      "y": 74,
+      "text": "#name : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 190,
+      "w": 160,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_student"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 196,
+      "text": "Student",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 218,
+      "x2": 220,
+      "y2": 218,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 224,
+      "text": "-studentNo : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 620,
+      "y": 180,
+      "w": 180,
+      "h": 80,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_course"
+    },
+    {
+      "op": "text",
+      "x": 710,
+      "y": 186,
+      "text": "Course",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 620,
+      "y1": 208,
+      "x2": 800,
+      "y2": 208,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 628,
+      "y": 214,
+      "text": "-title : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 628,
+      "y": 230,
+      "text": "-credits : int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 470,
+      "w": 160,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_teacher"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 476,
+      "text": "Teacher",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 498,
+      "x2": 220,
+      "y2": 498,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 504,
+      "text": "-office : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 340,
+      "y": 460,
+      "w": 160,
+      "h": 80,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_dept"
+    },
+    {
+      "op": "text",
+      "x": 420,
+      "y": 466,
+      "text": "Department",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 340,
+      "y1": 488,
+      "x2": 500,
+      "y2": 488,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 348,
+      "y": 494,
+      "text": "-code : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 640,
+      "y": 460,
+      "w": 160,
+      "h": 80,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_room"
+    },
+    {
+      "op": "text",
+      "x": 720,
+      "y": 466,
+      "text": "Room",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 640,
+      "y1": 488,
+      "x2": 800,
+      "y2": 488,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 648,
+      "y": 494,
+      "text": "-number : String",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 648,
+      "y": 510,
+      "text": "-seats : int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 40,
+          "y": 300
+        },
+        {
+          "x": 298,
+          "y": 300
+        },
+        {
+          "x": 310,
+          "y": 312
+        },
+        {
+          "x": 310,
+          "y": 380
+        },
+        {
+          "x": 40,
+          "y": 380
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_entity"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 298,
+          "y": 300
+        },
+        {
+          "x": 298,
+          "y": 312
+        },
+        {
+          "x": 310,
+          "y": 312
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 308,
+      "text": "Enrollment is the association",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 324,
+      "text": "itself:",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 340,
+      "text": "it has attributes and operations",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 356,
+      "text": "of its own.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 250,
+          "y": 600
+        },
+        {
+          "x": 488,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 612
+        },
+        {
+          "x": 500,
+          "y": 648
+        },
+        {
+          "x": 250,
+          "y": 648
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_route"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 488,
+          "y": 600
+        },
+        {
+          "x": 488,
+          "y": 612
+        },
+        {
+          "x": 500,
+          "y": 612
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 258,
+      "y": 608,
+      "text": "routing: auto goes around",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 258,
+      "y": 624,
+      "text": "Department.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 220,
+          "y": 220
+        },
+        {
+          "x": 620,
+          "y": 220
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_enroll"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 420,
+          "y": 220
+        },
+        {
+          "x": 420,
+          "y": 256
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "associationClassLink": "r_enroll"
+    },
+    {
+      "op": "rect",
+      "x": 336,
+      "y": 256,
+      "w": 168,
+      "h": 100,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "r_enroll",
+      "classBox": "r_enroll"
+    },
+    {
+      "op": "text",
+      "x": 420,
+      "y": 262,
+      "text": "Enrollment",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "classBox": "r_enroll"
+    },
+    {
+      "op": "line",
+      "x1": 336,
+      "y1": 284,
+      "x2": 504,
+      "y2": 284,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "classBox": "r_enroll"
+    },
+    {
+      "op": "text",
+      "x": 344,
+      "y": 290,
+      "text": "+grade : Grade [0..1]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "classBox": "r_enroll"
+    },
+    {
+      "op": "text",
+      "x": 344,
+      "y": 306,
+      "text": "+enrolledAt : Date",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "classBox": "r_enroll"
+    },
+    {
+      "op": "line",
+      "x1": 336,
+      "y1": 328,
+      "x2": 504,
+      "y2": 328,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "classBox": "r_enroll"
+    },
+    {
+      "op": "text",
+      "x": 344,
+      "y": 334,
+      "text": "+withdraw()",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "classBox": "r_enroll"
+    },
+    {
+      "op": "text",
+      "x": 238,
+      "y": 198,
+      "text": "students",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceRole",
+      "edgeId": "r_enroll"
+    },
+    {
+      "op": "text",
+      "x": 238,
+      "y": 226,
+      "text": "*",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceMultiplicity",
+      "edgeId": "r_enroll"
+    },
+    {
+      "op": "text",
+      "x": 602,
+      "y": 198,
+      "text": "courses",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "r_enroll"
+    },
+    {
+      "op": "text",
+      "x": 602,
+      "y": 226,
+      "text": "*",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_enroll"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 140,
+          "y": 145
+        },
+        {
+          "x": 380,
+          "y": 145
+        },
+        {
+          "x": 380,
+          "y": 114
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "g_student"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -14 -8 L -14 8 Z",
+      "x": 380,
+      "y": 100,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "hollowTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 220,
+          "y": 500
+        },
+        {
+          "x": 326,
+          "y": 500
+        },
+        {
+          "x": 326,
+          "y": 114
+        },
+        {
+          "x": 460,
+          "y": 114
+        },
+        {
+          "x": 460,
+          "y": 113
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "g_teacher"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -14 -8 L -14 8 Z",
+      "x": 460,
+      "y": 100,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "hollowTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 220,
+          "y": 515
+        },
+        {
+          "x": 326,
+          "y": 515
+        },
+        {
+          "x": 326,
+          "y": 554
+        },
+        {
+          "x": 626,
+          "y": 554
+        },
+        {
+          "x": 626,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 500
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_teaches"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 640,
+      "y": 500,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 619,
+      "y": 478,
+      "text": "room",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "r_teaches"
+    },
+    {
+      "op": "text",
+      "x": 619,
+      "y": 510,
+      "text": "0..1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_teaches"
+    },
+    {
+      "op": "text",
+      "x": 437.5,
+      "y": 558,
+      "text": "teaches in",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "r_teaches"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 711.4285714285714,
+          "y": 260
+        },
+        {
+          "x": 718.5714285714286,
+          "y": 460
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "d_course_room"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 718.5714285714286,
+      "y": 460,
+      "rotate": 1.5350972141155728,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 735.2857142857143,
+      "y": 352,
+      "text": "«use»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "d_course_room"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 256.66666666666663,
+          "y": 300
+        },
+        {
+          "x": 420,
+          "y": 220
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "a_entity"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 396.42857142857144,
+          "y": 600
+        },
+        {
+          "x": 437.5,
+          "y": 554
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "a_route"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "c_person",
+      "elementKind": "class",
+      "name": "Person",
+      "shape": "rect",
+      "x": 340,
+      "y": 40,
+      "w": 160,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "c_student",
+      "elementKind": "class",
+      "name": "Student",
+      "shape": "rect",
+      "x": 60,
+      "y": 190,
+      "w": 160,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "c_course",
+      "elementKind": "class",
+      "name": "Course",
+      "shape": "rect",
+      "x": 620,
+      "y": 180,
+      "w": 180,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "c_teacher",
+      "elementKind": "class",
+      "name": "Teacher",
+      "shape": "rect",
+      "x": 60,
+      "y": 470,
+      "w": 160,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "c_dept",
+      "elementKind": "class",
+      "name": "Department",
+      "shape": "rect",
+      "x": 340,
+      "y": 460,
+      "w": 160,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "c_room",
+      "elementKind": "class",
+      "name": "Room",
+      "shape": "rect",
+      "x": 640,
+      "y": 460,
+      "w": 160,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "n_entity",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 40,
+      "y": 300,
+      "w": 270,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "n_route",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 250,
+      "y": 600,
+      "w": 250,
+      "h": 48
+    },
+    {
+      "kind": "edge",
+      "id": "r_enroll",
+      "relationKind": "association",
+      "name": "Enrollment",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 220,
+          "y": 220
+        },
+        {
+          "x": 620,
+          "y": 220
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_enroll",
+      "relationKind": "association",
+      "name": "Enrollment",
+      "shape": "rect",
+      "x": 336,
+      "y": 256,
+      "w": 168,
+      "h": 100,
+      "part": "classBox"
+    },
+    {
+      "kind": "edge",
+      "id": "g_student",
+      "relationKind": "generalization",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 140,
+          "y": 145
+        },
+        {
+          "x": 380,
+          "y": 145
+        },
+        {
+          "x": 380,
+          "y": 100
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "g_teacher",
+      "relationKind": "generalization",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 220,
+          "y": 500
+        },
+        {
+          "x": 326,
+          "y": 500
+        },
+        {
+          "x": 326,
+          "y": 114
+        },
+        {
+          "x": 460,
+          "y": 114
+        },
+        {
+          "x": 460,
+          "y": 100
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_teaches",
+      "relationKind": "association",
+      "name": "teaches in",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 220,
+          "y": 515
+        },
+        {
+          "x": 326,
+          "y": 515
+        },
+        {
+          "x": 326,
+          "y": 554
+        },
+        {
+          "x": 626,
+          "y": 554
+        },
+        {
+          "x": 626,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 500
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "d_course_room",
+      "relationKind": "dependency",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 711.4285714285714,
+          "y": 260
+        },
+        {
+          "x": 718.5714285714286,
+          "y": 460
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "a_entity",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 256.66666666666663,
+          "y": 300
+        },
+        {
+          "x": 420,
+          "y": 220
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "a_route",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 396.42857142857144,
+          "y": 600
+        },
+        {
+          "x": 437.5,
+          "y": 554
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 824,
+    "h": 696
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 808,
+      "h": 680
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 145,
+      "h": 24,
+      "cut": 8,
+      "text": "class Connectors",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

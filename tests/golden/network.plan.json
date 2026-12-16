@@ -1,0 +1,1682 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 917,
+      "h": 758,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 177,
+          "y": -8
+        },
+        {
+          "x": 177,
+          "y": 8
+        },
+        {
+          "x": 169,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "net Branch network",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 580,
+      "w": 566,
+      "h": 146,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "z_staff",
+      "container": true
+    },
+    {
+      "op": "text",
+      "x": 323,
+      "y": 586,
+      "text": "Staff network",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 650,
+      "y": 580,
+      "w": 259,
+      "h": 144,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "z_public",
+      "container": true
+    },
+    {
+      "op": "text",
+      "x": 779.5,
+      "y": 586,
+      "text": "Public wireless network",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "path",
+      "d": "M 30 60 C 10 62 0 44 14 34 C 6 16 30 4 44 14 C 54 -2 84 0 88 16 C 108 10 124 32 108 44 C 116 60 96 70 84 60 C 70 72 44 72 30 60 Z",
+      "x": 40,
+      "y": 40,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "n_internet",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 100,
+      "y": 67,
+      "text": "Internet",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 70,
+      "y": 180,
+      "w": 56,
+      "h": 44,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_firewall",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 70,
+      "y1": 191,
+      "x2": 126,
+      "y2": 191,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 70,
+      "y1": 202,
+      "x2": 126,
+      "y2": 202,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 70,
+      "y1": 213,
+      "x2": 126,
+      "y2": 213,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 84,
+      "y1": 180,
+      "x2": 84,
+      "y2": 191,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 112,
+      "y1": 180,
+      "x2": 112,
+      "y2": 191,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 98,
+      "y1": 191,
+      "x2": 98,
+      "y2": 202,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 84,
+      "y1": 202,
+      "x2": 84,
+      "y2": 213,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 112,
+      "y1": 202,
+      "x2": 112,
+      "y2": 213,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 98,
+      "y1": 213,
+      "x2": 98,
+      "y2": 224,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 98,
+      "y": 228,
+      "text": "Firewall",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "ellipse",
+      "cx": 98,
+      "cy": 330,
+      "rx": 28,
+      "ry": 20,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_router",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 84,
+      "y1": 322,
+      "x2": 112,
+      "y2": 338,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 112,
+      "y1": 322,
+      "x2": 84,
+      "y2": 338,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 106,
+          "y": 338
+        },
+        {
+          "x": 112,
+          "y": 338
+        },
+        {
+          "x": 111,
+          "y": 332
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 90,
+          "y": 322
+        },
+        {
+          "x": 84,
+          "y": 322
+        },
+        {
+          "x": 85,
+          "y": 328
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 106,
+          "y": 322
+        },
+        {
+          "x": 112,
+          "y": 322
+        },
+        {
+          "x": 111,
+          "y": 328
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 90,
+          "y": 338
+        },
+        {
+          "x": 84,
+          "y": 338
+        },
+        {
+          "x": 85,
+          "y": 332
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 98,
+      "y": 354,
+      "text": "Router",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 70,
+      "y": 456,
+      "w": 60,
+      "h": 28,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_switch",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 82,
+      "y1": 465,
+      "x2": 118,
+      "y2": 465,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 112,
+          "y": 461
+        },
+        {
+          "x": 118,
+          "y": 465
+        },
+        {
+          "x": 112,
+          "y": 469
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 118,
+      "y1": 475,
+      "x2": 82,
+      "y2": 475,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 88,
+          "y": 471
+        },
+        {
+          "x": 82,
+          "y": 475
+        },
+        {
+          "x": 88,
+          "y": 479
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 100,
+      "y": 494,
+      "text": "Switch",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 110,
+      "y": 620,
+      "w": 40,
+      "h": 56,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_server",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 110,
+      "y1": 634,
+      "x2": 150,
+      "y2": 634,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 110,
+      "y1": 648,
+      "x2": 150,
+      "y2": 648,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 118,
+      "y1": 627,
+      "x2": 130,
+      "y2": 627,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 118,
+      "y1": 641,
+      "x2": 130,
+      "y2": 641,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "ellipse",
+      "cx": 142,
+      "cy": 627,
+      "rx": 2,
+      "ry": 2,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null
+    },
+    {
+      "op": "ellipse",
+      "cx": 142,
+      "cy": 641,
+      "rx": 2,
+      "ry": 2,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null
+    },
+    {
+      "op": "text",
+      "x": 130,
+      "y": 680,
+      "text": "Catalogue server",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "path",
+      "d": "M 0 8 C 0 -2.6666666666666665 50 -2.6666666666666665 50 8 L 50 48 C 50 58.666666666666664 0 58.666666666666664 0 48 Z",
+      "x": 230,
+      "y": 620,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "n_backup",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 0 8 C 0 18.64 50 18.64 50 8",
+      "x": 230,
+      "y": 620,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "path",
+      "d": "M 0 26 C 0 36.6 50 36.6 50 26",
+      "x": 230,
+      "y": 620,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 255,
+      "y": 680,
+      "text": "Backup",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 324,
+      "y": 620,
+      "w": 52,
+      "h": 34,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_desk1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 350,
+      "y1": 654,
+      "x2": 350,
+      "y2": 662,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 334,
+      "y": 662,
+      "w": 32,
+      "h": 8,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "text",
+      "x": 350,
+      "y": 674,
+      "text": "Desk 1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 424,
+      "y": 620,
+      "w": 52,
+      "h": 34,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_desk2",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 450,
+      "y1": 654,
+      "x2": 450,
+      "y2": 662,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 434,
+      "y": 662,
+      "w": 32,
+      "h": 8,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "text",
+      "x": 450,
+      "y": 674,
+      "text": "Desk 2",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 534,
+      "y": 620,
+      "w": 32,
+      "h": 14,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_printer",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "rect",
+      "x": 520,
+      "y": 634,
+      "w": 60,
+      "h": 22,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "rect",
+      "x": 532,
+      "y": 650,
+      "w": 36,
+      "h": 20,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "line",
+      "x1": 538,
+      "y1": 660,
+      "x2": 562,
+      "y2": 660,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 550,
+      "y": 674,
+      "text": "Printer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 198,
+      "y": 474,
+      "w": 40,
+      "h": 14,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_ap",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 218,
+      "y1": 474,
+      "x2": 218,
+      "y2": 462,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "path",
+      "d": "M 18 20 C 22 12 34 12 38 20",
+      "x": 190,
+      "y": 440,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "path",
+      "d": "M 10 14 C 18 0 38 0 46 14",
+      "x": 190,
+      "y": 440,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 218,
+      "y": 492,
+      "text": "Access point",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 720,
+      "y": 620,
+      "w": 44,
+      "h": 30,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_laptop",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 720,
+          "y": 650
+        },
+        {
+          "x": 764,
+          "y": 650
+        },
+        {
+          "x": 774,
+          "y": 664
+        },
+        {
+          "x": 710,
+          "y": 664
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "text",
+      "x": 742,
+      "y": 668,
+      "text": "Readers' laptops",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "roundRect",
+      "x": 840,
+      "y": 620,
+      "w": 30,
+      "h": 54,
+      "radius": 5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "n_phone",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 850,
+      "y1": 626,
+      "x2": 860,
+      "y2": 626,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "ellipse",
+      "cx": 855,
+      "cy": 667,
+      "rx": 2.5,
+      "ry": 2.5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null
+    },
+    {
+      "op": "text",
+      "x": 855,
+      "y": 678,
+      "text": "Phones",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 110
+        },
+        {
+          "x": 100,
+          "y": 180
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_uplink"
+    },
+    {
+      "op": "text",
+      "x": 106,
+      "y": 137,
+      "text": "fibre",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_uplink"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 98,
+          "y": 244
+        },
+        {
+          "x": 98,
+          "y": 310
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_router"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 98,
+          "y": 370
+        },
+        {
+          "x": 98,
+          "y": 450
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_switch"
+    },
+    {
+      "op": "text",
+      "x": 104,
+      "y": 402,
+      "text": "1 Gbit/s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_switch"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 565
+        },
+        {
+          "x": 130,
+          "y": 565
+        },
+        {
+          "x": 130,
+          "y": 620
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_server"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 565
+        },
+        {
+          "x": 255,
+          "y": 565
+        },
+        {
+          "x": 255,
+          "y": 620
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_backup"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 606
+        },
+        {
+          "x": 350,
+          "y": 606
+        },
+        {
+          "x": 350,
+          "y": 620
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_desk1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 606
+        },
+        {
+          "x": 450,
+          "y": 606
+        },
+        {
+          "x": 450,
+          "y": 620
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_desk2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 606
+        },
+        {
+          "x": 550,
+          "y": 606
+        },
+        {
+          "x": 550,
+          "y": 620
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_printer"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 98,
+          "y": 370
+        },
+        {
+          "x": 98,
+          "y": 405
+        },
+        {
+          "x": 218,
+          "y": 405
+        },
+        {
+          "x": 218,
+          "y": 440
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_ap"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 261.2,
+          "y": 474
+        },
+        {
+          "x": 742,
+          "y": 474
+        },
+        {
+          "x": 742,
+          "y": 620
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "k_laptop"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 261.2,
+          "y": 474
+        },
+        {
+          "x": 855,
+          "y": 474
+        },
+        {
+          "x": 855,
+          "y": 620
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "k_phone"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "z_staff",
+      "elementKind": "boundary",
+      "name": "Staff network",
+      "shape": "rect",
+      "x": 40,
+      "y": 580,
+      "w": 566,
+      "h": 146
+    },
+    {
+      "kind": "node",
+      "id": "z_public",
+      "elementKind": "boundary",
+      "name": "Public wireless network",
+      "shape": "rect",
+      "x": 650,
+      "y": 580,
+      "w": 259,
+      "h": 144
+    },
+    {
+      "kind": "node",
+      "id": "n_internet",
+      "elementKind": "netDevice",
+      "name": "Internet",
+      "shape": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 120,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "n_firewall",
+      "elementKind": "netDevice",
+      "name": "Firewall",
+      "shape": "rect",
+      "x": 70,
+      "y": 180,
+      "w": 56,
+      "h": 44
+    },
+    {
+      "kind": "node",
+      "id": "n_router",
+      "elementKind": "netDevice",
+      "name": "Router",
+      "shape": "rect",
+      "x": 70,
+      "y": 310,
+      "w": 56,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "n_switch",
+      "elementKind": "netDevice",
+      "name": "Switch",
+      "shape": "rect",
+      "x": 70,
+      "y": 450,
+      "w": 60,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "n_server",
+      "elementKind": "netDevice",
+      "name": "Catalogue server",
+      "shape": "rect",
+      "x": 110,
+      "y": 620,
+      "w": 40,
+      "h": 56
+    },
+    {
+      "kind": "node",
+      "id": "n_backup",
+      "elementKind": "netDevice",
+      "name": "Backup",
+      "shape": "rect",
+      "x": 230,
+      "y": 620,
+      "w": 50,
+      "h": 56
+    },
+    {
+      "kind": "node",
+      "id": "n_desk1",
+      "elementKind": "netDevice",
+      "name": "Desk 1",
+      "shape": "rect",
+      "x": 320,
+      "y": 620,
+      "w": 60,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "n_desk2",
+      "elementKind": "netDevice",
+      "name": "Desk 2",
+      "shape": "rect",
+      "x": 420,
+      "y": 620,
+      "w": 60,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "n_printer",
+      "elementKind": "netDevice",
+      "name": "Printer",
+      "shape": "rect",
+      "x": 520,
+      "y": 620,
+      "w": 60,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "n_ap",
+      "elementKind": "netDevice",
+      "name": "Access point",
+      "shape": "rect",
+      "x": 190,
+      "y": 440,
+      "w": 56,
+      "h": 48
+    },
+    {
+      "kind": "node",
+      "id": "n_laptop",
+      "elementKind": "netDevice",
+      "name": "Readers' laptops",
+      "shape": "rect",
+      "x": 710,
+      "y": 620,
+      "w": 64,
+      "h": 44
+    },
+    {
+      "kind": "node",
+      "id": "n_phone",
+      "elementKind": "netDevice",
+      "name": "Phones",
+      "shape": "rect",
+      "x": 840,
+      "y": 620,
+      "w": 30,
+      "h": 54
+    },
+    {
+      "kind": "edge",
+      "id": "k_uplink",
+      "relationKind": "netLink",
+      "name": "fibre",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 110
+        },
+        {
+          "x": 100,
+          "y": 180
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_router",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 98,
+          "y": 244
+        },
+        {
+          "x": 98,
+          "y": 310
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_switch",
+      "relationKind": "netLink",
+      "name": "1 Gbit/s",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 98,
+          "y": 370
+        },
+        {
+          "x": 98,
+          "y": 450
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_server",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 565
+        },
+        {
+          "x": 130,
+          "y": 565
+        },
+        {
+          "x": 130,
+          "y": 620
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_backup",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 565
+        },
+        {
+          "x": 255,
+          "y": 565
+        },
+        {
+          "x": 255,
+          "y": 620
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_desk1",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 606
+        },
+        {
+          "x": 350,
+          "y": 606
+        },
+        {
+          "x": 350,
+          "y": 620
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_desk2",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 606
+        },
+        {
+          "x": 450,
+          "y": 606
+        },
+        {
+          "x": 450,
+          "y": 620
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_printer",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 100,
+          "y": 606
+        },
+        {
+          "x": 550,
+          "y": 606
+        },
+        {
+          "x": 550,
+          "y": 620
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_ap",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 98,
+          "y": 370
+        },
+        {
+          "x": 98,
+          "y": 405
+        },
+        {
+          "x": 218,
+          "y": 405
+        },
+        {
+          "x": 218,
+          "y": 440
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_laptop",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 261.2,
+          "y": 474
+        },
+        {
+          "x": 742,
+          "y": 474
+        },
+        {
+          "x": 742,
+          "y": 620
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_phone",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 261.2,
+          "y": 474
+        },
+        {
+          "x": 855,
+          "y": 474
+        },
+        {
+          "x": 855,
+          "y": 620
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 933,
+    "h": 774
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 917,
+      "h": 758
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 161,
+      "h": 24,
+      "cut": 8,
+      "text": "net Branch network",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

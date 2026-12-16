@@ -1,0 +1,81 @@
+// ── List.js ──
+/**
+ * @implements {Printable}
+ * @template T
+ */
+export class List {
+  /** @type {T[]} */
+  #items;
+
+  /** @param {T} item */
+  add(item) {
+    throw new Error('Not implemented');
+  }
+
+  /**
+   * @param {number} index
+   * @returns {T}
+   */
+  get(index) {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── Printable.js ──
+/** @interface */
+export class Printable {
+  print() {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── Bank.js ──
+export class Bank {
+  /** @type {Account | null} */
+  #account;
+}
+
+// ── Account.js ──
+/** @implements {Comparable} */
+export class Account {
+  /** @type {Money} */
+  #balance;
+}
+
+// ── Comparable.js ──
+/** @interface */
+export class Comparable {
+}
+
+// ── Student.js ──
+export class Student {
+  /** @type {Course[]} */
+  #courses;
+}
+
+// ── Course.js ──
+export class Course {
+  /** @type {Student[]} */
+  #students;
+}
+
+// ── Enrollment.js ──
+export class Enrollment {
+  /** @type {Grade} */
+  grade;
+
+  /** @type {Date} */
+  enrolledAt;
+}
+
+// ── Team.js ──
+export class Team {
+}
+
+// ── Player.js ──
+export class Player {
+}
+
+// ── Season.js ──
+export class Season {
+}

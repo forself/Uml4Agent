@@ -1,0 +1,43 @@
+// UML engine barrel (pure modules; the Canvas component lives in ./components/UmlDiagram/).
+export * from './model/document.js';
+export { validateDocument, validateTables, semanticIssues } from './model/validate.js';
+export { validateAgainstSchema } from './model/mini-schema.js';
+export * from './layout/geometry.js';
+export { font, createMeasurer, createFixedMeasurer, wrapText } from './layout/text.js';
+export { layoutDiagram, resolveHeads, edgeLabels, specFor } from './layout/layout.js';
+export { layoutSequence } from './layout/sequence-layout.js';
+export { layoutTiming } from './layout/timing-layout.js';
+export { emitTiming } from './render/timing.js';
+export { emitSequence } from './render/sequence.js';
+export { routeEdge, routePath, nodeBorderPoint } from './layout/edge-router.js';
+export { applyLineJumps, jumpLine } from './layout/line-jumps.js';
+export { layoutNodeContent, layoutCompartmentBox, layoutNote, layoutLabelBox, layoutEntityTable, layoutChenEntity, spreadAngles, layoutCard, layoutLogicGate, layoutLogicTerminal, layoutLogicBlock } from './layout/measure.js';
+export { pinsOf, isNegated, freeInput, wireIssues } from './model/logic.js';
+export { layoutForest, layoutBalanced } from './layout/tree-layout.js';
+export { layoutGantt, ganttLinkPath } from './layout/gantt-layout.js';
+export { taskRows, spanOf, progressOf, ganttIssues } from './model/gantt.js';
+export { dayNumber, dateOf, addDays, weekdayOf } from './model/dates.js';
+export { mergeNotation, legendFiles } from './notation/merge.js';
+export { parseSql, tokenizeSql, tablesFromModel, resolveForeignKeys, emitSql, createDialect, dialectIds, quoteName, importSql } from './sql/index.js';
+export { buildRenderPlan } from './render/render-plan.js';
+export { shapeOps } from './render/custom-shape.js';
+export { captureShape, shapeFromPlan } from './render/capture.js';
+export * from './model/stencil.js';
+export { findText, replaceText, queryPattern, textsOf, snippet } from './model/find.js';
+export { paintPlan, fontString, collectTokens } from './render/painter-canvas.js';
+export * from './render/text-format.js';
+export * from './render/text-parse.js';
+export * from './model/edit.js';
+export { autoLayout, canAutoLayout, layoutGroup, rerouteBlocked } from './layout/auto-layout.js';
+export { arrowheadOp, headInset, headSpec } from './render/arrowheads.js';
+// code ⇄ model (Java, C#, TypeScript, JavaScript)
+export { createLanguage, languageIds, languageOfPath, typeShape, renderType, mapTypeText, sameType } from './code/types.js';
+export { tokenize } from './code/tokenizer.js';
+export { parseSource, parseFiles } from './code/parse.js';
+export { specsFromModel, specsFromCode, resolveBases } from './code/spec.js';
+export { emitFiles, memberLines } from './code/emit.js';
+export { importCode, arrangeImported } from './code/to-uml.js';
+export { planSync, applyEdits } from './code/sync.js';
+export { diffLines, unifiedDiff, diffStat } from './code/diff.js';
+// PlantUML / Mermaid → diagrams
+export { importDiagramText, parseDiagramText, importFormatOf, IMPORT_EXTENSIONS, parsePlantUml, parseMermaid, buildDiagram } from './import/index.js';

@@ -1,0 +1,1000 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 36,
+      "y": 12,
+      "w": 1098,
+      "h": 502,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 36,
+          "y": 12
+        },
+        {
+          "x": 136,
+          "y": 12
+        },
+        {
+          "x": 136,
+          "y": 28
+        },
+        {
+          "x": 128,
+          "y": 36
+        },
+        {
+          "x": 36,
+          "y": 36
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 44,
+      "y": 16,
+      "text": "pkg Layers",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 60,
+      "w": 39,
+      "h": 22,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "packageTab"
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 82,
+      "w": 440,
+      "h": 218,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pkg_app"
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 63,
+      "text": "app",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 100,
+      "y": 150,
+      "w": 40,
+      "h": 16,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "packageTab"
+    },
+    {
+      "op": "rect",
+      "x": 100,
+      "y": 166,
+      "w": 150,
+      "h": 74,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pkg_ui"
+    },
+    {
+      "op": "text",
+      "x": 175,
+      "y": 195,
+      "text": "ui",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 310,
+      "y": 150,
+      "w": 40,
+      "h": 16,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "packageTab"
+    },
+    {
+      "op": "rect",
+      "x": 310,
+      "y": 166,
+      "w": 150,
+      "h": 74,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pkg_domain"
+    },
+    {
+      "op": "text",
+      "x": 385,
+      "y": 195,
+      "text": "domain",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 620,
+      "y": 80,
+      "w": 40,
+      "h": 16,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "packageTab"
+    },
+    {
+      "op": "rect",
+      "x": 620,
+      "y": 96,
+      "w": 190,
+      "h": 74,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pkg_infra"
+    },
+    {
+      "op": "text",
+      "x": 715,
+      "y": 125,
+      "text": "infrastructure",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 620,
+      "y": 290,
+      "w": 40,
+      "h": 16,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "packageTab"
+    },
+    {
+      "op": "rect",
+      "x": 620,
+      "y": 306,
+      "w": 190,
+      "h": 74,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pkg_shared"
+    },
+    {
+      "op": "text",
+      "x": 715,
+      "y": 327,
+      "text": "«library»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 715,
+      "y": 343,
+      "text": "shared",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 920,
+      "y": 80,
+      "w": 40,
+      "h": 16,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "packageTab"
+    },
+    {
+      "op": "rect",
+      "x": 920,
+      "y": 96,
+      "w": 190,
+      "h": 74,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pkg_sdk"
+    },
+    {
+      "op": "text",
+      "x": 1015,
+      "y": 117,
+      "text": "«external»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1015,
+      "y": 133,
+      "text": "payments-sdk",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 410,
+      "w": 40,
+      "h": 16,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "glyph": "packageTab"
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 426,
+      "w": 160,
+      "h": 64,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pkg_legacy"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 450,
+      "text": "legacy",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 300,
+          "y": 420
+        },
+        {
+          "x": 528,
+          "y": 420
+        },
+        {
+          "x": 540,
+          "y": 432
+        },
+        {
+          "x": 540,
+          "y": 470
+        },
+        {
+          "x": 300,
+          "y": 470
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 528,
+          "y": 420
+        },
+        {
+          "x": 528,
+          "y": 432
+        },
+        {
+          "x": 540,
+          "y": 432
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 308,
+      "y": 428,
+      "text": "ui reaches storage only",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 308,
+      "y": 444,
+      "text": "through domain.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 250,
+          "y": 195
+        },
+        {
+          "x": 310,
+          "y": 195
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_ui_domain"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 310,
+      "y": 195,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 280,
+      "y": 173,
+      "text": "«import»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "r_ui_domain"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 415,
+          "y": 240
+        },
+        {
+          "x": 415,
+          "y": 335
+        },
+        {
+          "x": 620,
+          "y": 335
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_domain_shared"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 620,
+      "y": 335,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 313,
+      "text": "«import»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "r_domain_shared"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 715,
+          "y": 170
+        },
+        {
+          "x": 715,
+          "y": 290
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_infra_shared"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 715,
+      "y": 290,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 721,
+      "y": 222,
+      "text": "«merge»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "r_infra_shared"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 810,
+          "y": 125
+        },
+        {
+          "x": 920,
+          "y": 125
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_infra_sdk"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 920,
+      "y": 125,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 865,
+      "y": 103,
+      "text": "«use»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "r_infra_sdk"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 500,
+          "y": 120
+        },
+        {
+          "x": 620,
+          "y": 137.01149425287358
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_app_infra"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 620,
+      "y": 137.01149425287358,
+      "rotate": 0.14082409364252071,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 560,
+      "y": 102.42298850574714,
+      "text": "«access»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "r_app_infra"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 142.2747980133164,
+          "y": 315.7017711477815
+        },
+        {
+          "x": 160.74074074074073,
+          "y": 410
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_app_legacy"
+    },
+    {
+      "op": "path",
+      "d": "M -16 0 A 8 8 0 1 0 0 0 A 8 8 0 1 0 -16 0 Z M -8 -5 L -8 5 M -13 0 L -3 0",
+      "x": 139.2,
+      "y": 300,
+      "rotate": -1.7641741784098095,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "circlePlus"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 395.5,
+          "y": 420
+        },
+        {
+          "x": 219.1,
+          "y": 240
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "pkg_app",
+      "elementKind": "package",
+      "name": "app",
+      "shape": "rect",
+      "x": 60,
+      "y": 60,
+      "w": 440,
+      "h": 240
+    },
+    {
+      "kind": "node",
+      "id": "pkg_ui",
+      "elementKind": "package",
+      "name": "ui",
+      "shape": "rect",
+      "x": 100,
+      "y": 150,
+      "w": 150,
+      "h": 90
+    },
+    {
+      "kind": "node",
+      "id": "pkg_domain",
+      "elementKind": "package",
+      "name": "domain",
+      "shape": "rect",
+      "x": 310,
+      "y": 150,
+      "w": 150,
+      "h": 90
+    },
+    {
+      "kind": "node",
+      "id": "pkg_infra",
+      "elementKind": "package",
+      "name": "infrastructure",
+      "shape": "rect",
+      "x": 620,
+      "y": 80,
+      "w": 190,
+      "h": 90
+    },
+    {
+      "kind": "node",
+      "id": "pkg_shared",
+      "elementKind": "package",
+      "name": "shared",
+      "shape": "rect",
+      "x": 620,
+      "y": 290,
+      "w": 190,
+      "h": 90
+    },
+    {
+      "kind": "node",
+      "id": "pkg_sdk",
+      "elementKind": "package",
+      "name": "payments-sdk",
+      "shape": "rect",
+      "x": 920,
+      "y": 80,
+      "w": 190,
+      "h": 90
+    },
+    {
+      "kind": "node",
+      "id": "pkg_legacy",
+      "elementKind": "package",
+      "name": "legacy",
+      "shape": "rect",
+      "x": 60,
+      "y": 410,
+      "w": 160,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 300,
+      "y": 420,
+      "w": 240,
+      "h": 50
+    },
+    {
+      "kind": "edge",
+      "id": "r_ui_domain",
+      "relationKind": "packageImport",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 250,
+          "y": 195
+        },
+        {
+          "x": 310,
+          "y": 195
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_domain_shared",
+      "relationKind": "packageImport",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 415,
+          "y": 240
+        },
+        {
+          "x": 415,
+          "y": 335
+        },
+        {
+          "x": 620,
+          "y": 335
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_infra_shared",
+      "relationKind": "packageMerge",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 715,
+          "y": 170
+        },
+        {
+          "x": 715,
+          "y": 290
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_infra_sdk",
+      "relationKind": "dependency",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 810,
+          "y": 125
+        },
+        {
+          "x": 920,
+          "y": 125
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_app_infra",
+      "relationKind": "dependency",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 500,
+          "y": 120
+        },
+        {
+          "x": 620,
+          "y": 137.01149425287358
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_app_legacy",
+      "relationKind": "containment",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 139.2,
+          "y": 300
+        },
+        {
+          "x": 160.74074074074073,
+          "y": 410
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 395.5,
+          "y": 420
+        },
+        {
+          "x": 219.1,
+          "y": 240
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 28,
+    "y": 4,
+    "w": 1114,
+    "h": 518
+  },
+  "frame": {
+    "rect": {
+      "x": 36,
+      "y": 12,
+      "w": 1098,
+      "h": 502
+    },
+    "tab": {
+      "x": 36,
+      "y": 12,
+      "w": 100,
+      "h": 24,
+      "cut": 8,
+      "text": "pkg Layers",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

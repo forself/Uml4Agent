@@ -1,0 +1,50 @@
+@startuml Login flow
+' sequence diagram with the usual constructs
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #EEF
+}
+title Login with two-factor code
+autonumber
+actor User as U
+participant "Web App" as Web <<SPA>>
+participant AuthService as Auth #lightblue
+database "User DB" as DB
+queue Events
+
+== Credentials ==
+U -> Web : open login page
+U -> Web ++ : submit(email, password)
+Web -> Auth ++ : POST /login
+Auth -> DB : findUser(email)
+DB --> Auth : user row
+alt password matches
+    Auth ->> Events : publish LoginAttempt
+    Auth --> Web : 200 challenge
+else wrong password
+    Auth --> Web : 401
+    note right of Auth : attempts are rate limited
+end
+return login result
+...
+== Second factor ==
+loop up to 3 times
+    U -> Web : enter code
+    Web -> Auth : verify(code)
+    opt code expired
+        Auth -> Auth : issue new code
+    end
+    Auth --> Web : ok / retry
+end
+ref over Web, Auth : Session setup
+note over U, Web
+  The session cookie is
+  HttpOnly and SameSite
+end note
+Web -> U : dashboard
+[-> Web : health probe
+Web ->] : metrics
+create Audit
+Auth -> Audit : new
+Auth -> Audit !! : close
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Library lending: containers
+Person(reader, "Reader", "Borrows and returns books")
+System_Boundary(library, "Lending Service") {
+    Container(portal, "Reader Portal", "TypeScript", "Search, reserve and renew")
+    Container(api, "Lending API", "C#, ASP.NET Core")
+    ContainerDb(db, "Catalogue", "SQLite", "Titles, copies and loans")
+}
+System_Ext(notify, "Notification Gateway", "Sends due-date reminders")
+Rel(reader, portal, "Uses", "HTTPS")
+Rel(portal, api, "Calls", "JSON/HTTPS")
+Rel_Back(db, api, "Reads from and writes to", "SQL")
+Rel(api, notify, "Sends reminders using", $tags="async")
+@enduml

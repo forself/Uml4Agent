@@ -1,0 +1,43 @@
+class Shop.Model.Order extends BaseEntity implements IPayable, IComparable
+  +MaxItems : int = 100 {static, readOnly}
+  -count : int {static}
+  -id : long {readOnly}
+  -items : OrderItem [*]
+  -index : Dictionary<string, List<int>>
+  +Note : string
+  +Path : string {readOnly}
+  +Customer : Customer [0..1]
+  +/Total : Money {readOnly}
+  ~Status : OrderStatus
+  #Weight : int
+  -debug : string = "}"
+  +Order(id : long, customer : Customer [0..1]) {constructor}
+  +Add(item : OrderItem, quantities : int [*])
+  +TryGet(index : int, out item : OrderItem [0..1], inout hits : int) : bool
+  +Max(values : T [*]) : T
+  -CompareTo(other : Order [0..1]) : int
+class Shop.Model.Order.Builder <TB : Builder<TB>> {abstract}
+  #name : string = ""
+  +Self() : TB {abstract}
+enumeration Shop.Model.Order.Priority = Low | High
+interface Shop.Model.IPayable
+  +Total : Money {readOnly}
+  +IsFree() : bool
+datatype Shop.Model.Money implements IComparable
+  +Cents : long {readOnly}
+  +Currency : string {readOnly}
+  +Money(cents : long, currency : string) {constructor}
+  +CompareTo(other : Money) : int
+class Shop.Model.Customer «record»
+  +Name : string {readOnly}
+  +Email : string [0..1] {readOnly}
+class Shop.Model.Extensions «utility»
+  +IsEmpty(order : Order) : bool {static}
+class Shop.Model.BaseEntity {abstract}
+  #BaseEntity(id : long) {constructor}
+class Shop.Model.OrderItem
+  -quantity : int
+class Shop.Model.Order
+  -reason : string [0..1]
+  +Cancel(reason : string)
+enumeration Shop.Model.OrderStatus = Open | Paid | Shipped

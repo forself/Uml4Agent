@@ -1,0 +1,1682 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 105.6,
+      "y": -8,
+      "w": 1198.4,
+      "h": 816,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 105.6,
+          "y": -8
+        },
+        {
+          "x": 220.6,
+          "y": -8
+        },
+        {
+          "x": 220.6,
+          "y": 8
+        },
+        {
+          "x": 212.6,
+          "y": 16
+        },
+        {
+          "x": 105.6,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 113.6,
+      "y": -4,
+      "text": "sd Authorize",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "line",
+      "x1": 216,
+      "y1": 76,
+      "x2": 216,
+      "y2": 784,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_client"
+    },
+    {
+      "op": "line",
+      "x1": 455,
+      "y1": 76,
+      "x2": 455,
+      "y2": 784,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_api"
+    },
+    {
+      "op": "line",
+      "x1": 695,
+      "y1": 76,
+      "x2": 695,
+      "y2": 784,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_auth"
+    },
+    {
+      "op": "line",
+      "x1": 930,
+      "y1": 76,
+      "x2": 930,
+      "y2": 784,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "lifelineTail": "ll_db"
+    },
+    {
+      "op": "rect",
+      "x": 210,
+      "y": 110,
+      "w": 12,
+      "h": 18,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_client"
+    },
+    {
+      "op": "rect",
+      "x": 924,
+      "y": 278,
+      "w": 12,
+      "h": 40,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_db"
+    },
+    {
+      "op": "rect",
+      "x": 689,
+      "y": 214,
+      "w": 12,
+      "h": 158,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_auth"
+    },
+    {
+      "op": "rect",
+      "x": 689,
+      "y": 474,
+      "w": 12,
+      "h": 18,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_auth"
+    },
+    {
+      "op": "rect",
+      "x": 449,
+      "y": 150,
+      "w": 12,
+      "h": 558,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "execution": "ll_api"
+    },
+    {
+      "op": "rect",
+      "x": 391,
+      "y": 154,
+      "w": 603,
+      "h": 370,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "fragment": "f_alt"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 391,
+          "y": 154
+        },
+        {
+          "x": 434,
+          "y": 154
+        },
+        {
+          "x": 434,
+          "y": 168
+        },
+        {
+          "x": 426,
+          "y": 176
+        },
+        {
+          "x": 391,
+          "y": 176
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "fragmentTab": "f_alt"
+    },
+    {
+      "op": "text",
+      "x": 397,
+      "y": 157,
+      "text": "alt",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "fragmentOperator": "f_alt"
+    },
+    {
+      "op": "line",
+      "x1": 391,
+      "y1": 418,
+      "x2": 994,
+      "y2": 418,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "operandSeparator": "f_alt"
+    },
+    {
+      "op": "text",
+      "x": 442,
+      "y": 157,
+      "text": "[token valid]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "guard": "f_alt"
+    },
+    {
+      "op": "text",
+      "x": 399,
+      "y": 422,
+      "text": "[else]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "guard": "f_alt"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 444,
+          "y": 547
+        },
+        {
+          "x": 444,
+          "y": 540
+        },
+        {
+          "x": 466,
+          "y": 540
+        },
+        {
+          "x": 466,
+          "y": 547
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "coregion": "f_co"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 444,
+          "y": 653
+        },
+        {
+          "x": 444,
+          "y": 660
+        },
+        {
+          "x": 466,
+          "y": 660
+        },
+        {
+          "x": 466,
+          "y": 653
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "coregion": "f_co"
+    },
+    {
+      "op": "rect",
+      "x": 641,
+      "y": 218,
+      "w": 343,
+      "h": 110,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "fragment": "f_loop"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 641,
+          "y": 218
+        },
+        {
+          "x": 692,
+          "y": 218
+        },
+        {
+          "x": 692,
+          "y": 232
+        },
+        {
+          "x": 684,
+          "y": 240
+        },
+        {
+          "x": 641,
+          "y": 240
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "fragmentTab": "f_loop"
+    },
+    {
+      "op": "text",
+      "x": 647,
+      "y": 221,
+      "text": "loop",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "fragmentOperator": "f_loop"
+    },
+    {
+      "op": "text",
+      "x": 700,
+      "y": 221,
+      "text": "[for each scope]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "guard": "f_loop"
+    },
+    {
+      "op": "rect",
+      "x": 150,
+      "y": 40,
+      "w": 132,
+      "h": 36,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_client",
+      "lifelineHead": true
+    },
+    {
+      "op": "text",
+      "x": 216,
+      "y": 50,
+      "text": "client : Browser",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_client"
+    },
+    {
+      "op": "rect",
+      "x": 390,
+      "y": 40,
+      "w": 130,
+      "h": 36,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_api",
+      "lifelineHead": true
+    },
+    {
+      "op": "text",
+      "x": 455,
+      "y": 50,
+      "text": ":ApiGateway",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_api"
+    },
+    {
+      "op": "rect",
+      "x": 630,
+      "y": 40,
+      "w": 130,
+      "h": 36,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_auth",
+      "lifelineHead": true
+    },
+    {
+      "op": "text",
+      "x": 695,
+      "y": 50,
+      "text": ":AuthService",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_auth"
+    },
+    {
+      "op": "rect",
+      "x": 870,
+      "y": 40,
+      "w": 120,
+      "h": 36,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_db",
+      "lifelineHead": true
+    },
+    {
+      "op": "text",
+      "x": 930,
+      "y": 50,
+      "text": ":Database",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_db"
+    },
+    {
+      "op": "roundRect",
+      "x": 391,
+      "y": 386,
+      "w": 368,
+      "h": 26,
+      "radius": 13,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "continuation": "c_ok"
+    },
+    {
+      "op": "text",
+      "x": 575,
+      "y": 391,
+      "text": "granted",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 391,
+      "y": 488,
+      "w": 368,
+      "h": 26,
+      "radius": 13,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "continuation": "c_no"
+    },
+    {
+      "op": "text",
+      "x": 575,
+      "y": 493,
+      "text": "denied",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 105.6,
+          "y": 110
+        },
+        {
+          "x": 210,
+          "y": 110
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "g_in",
+      "message": "async"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 210,
+      "y": 110,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 157.8,
+      "y": 91,
+      "text": "open()",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "g_in"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 216,
+          "y": 150
+        },
+        {
+          "x": 438,
+          "y": 150
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m1",
+      "message": "sync"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 449,
+      "y": 150,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 332.5,
+      "y": 131,
+      "text": "request(token)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 461,
+          "y": 214
+        },
+        {
+          "x": 678,
+          "y": 214
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m2",
+      "message": "sync"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 689,
+      "y": 214,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 575,
+      "y": 195,
+      "text": "verify(token)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 701,
+          "y": 278
+        },
+        {
+          "x": 913,
+          "y": 278
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m3",
+      "message": "sync"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 924,
+      "y": 278,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 812.5,
+      "y": 259,
+      "text": "lookup(scope)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m3"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 924,
+          "y": 318
+        },
+        {
+          "x": 701,
+          "y": 318
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "m4",
+      "message": "reply"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 701,
+      "y": 318,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 812.5,
+      "y": 299,
+      "text": "row",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m4"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 689,
+          "y": 372
+        },
+        {
+          "x": 461,
+          "y": 372
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "m5",
+      "message": "reply"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 461,
+      "y": 372,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 575,
+      "y": 353,
+      "text": "ok",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m5"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 461,
+          "y": 474
+        },
+        {
+          "x": 689,
+          "y": 474
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m6",
+      "message": "async"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 689,
+      "y": 474,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 575,
+      "y": 455,
+      "text": "refresh()",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m6"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 930,
+          "y": 592
+        },
+        {
+          "x": 461,
+          "y": 592
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m7",
+      "message": "async"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 461,
+      "y": 592,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 695.5,
+      "y": 573,
+      "text": "audit(a)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m7"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 695,
+          "y": 654
+        },
+        {
+          "x": 461,
+          "y": 654
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "m8",
+      "message": "async"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 461,
+      "y": 654,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 578,
+      "y": 635,
+      "text": "audit(b)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m8"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 449,
+          "y": 708
+        },
+        {
+          "x": 216,
+          "y": 708
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "m9",
+      "message": "reply"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 216,
+      "y": 708,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 332.5,
+      "y": 689,
+      "text": "response",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m9"
+    },
+    {
+      "op": "text",
+      "x": 224,
+      "y": 711,
+      "text": "{t..t+3}",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "timeConstraint": "m9"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 216,
+          "y": 748
+        },
+        {
+          "x": 105.6,
+          "y": 748
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "g_out",
+      "message": "async"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 105.6,
+      "y": 748,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 160.8,
+      "y": 729,
+      "text": "done",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "g_out"
+    },
+    {
+      "op": "line",
+      "x1": 216,
+      "y1": 150,
+      "x2": 182,
+      "y2": 150,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "durationTick": "dc_1"
+    },
+    {
+      "op": "line",
+      "x1": 216,
+      "y1": 708,
+      "x2": 182,
+      "y2": 708,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "durationTick": "dc_1"
+    },
+    {
+      "op": "line",
+      "x1": 186,
+      "y1": 150,
+      "x2": 186,
+      "y2": 708,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "duration": "dc_1"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 186,
+      "y": 150,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open",
+      "scale": 0.7
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 186,
+      "y": 708,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open",
+      "scale": 0.7
+    },
+    {
+      "op": "text",
+      "x": 180,
+      "y": 421,
+      "text": "{0..3s}",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "durationLabel": "dc_1"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 1060,
+          "y": 588
+        },
+        {
+          "x": 1268,
+          "y": 588
+        },
+        {
+          "x": 1280,
+          "y": 600
+        },
+        {
+          "x": 1280,
+          "y": 652
+        },
+        {
+          "x": 1060,
+          "y": 652
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1268,
+          "y": 588
+        },
+        {
+          "x": 1268,
+          "y": 600
+        },
+        {
+          "x": 1280,
+          "y": 600
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 1068,
+      "y": 596,
+      "text": "Coregion: the two audit",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1068,
+      "y": 612,
+      "text": "messages may arrive in any",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1068,
+      "y": 628,
+      "text": "order.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1060,
+          "y": 616.9230769230769
+        },
+        {
+          "x": 466,
+          "y": 600.3076923076923
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "f_alt",
+      "elementKind": "fragment",
+      "name": "alt",
+      "shape": "rect",
+      "x": 391,
+      "y": 154,
+      "w": 603,
+      "h": 370
+    },
+    {
+      "kind": "node",
+      "id": "f_co",
+      "elementKind": "fragment",
+      "name": "coregion",
+      "shape": "rect",
+      "x": 444,
+      "y": 540,
+      "w": 22,
+      "h": 120
+    },
+    {
+      "kind": "node",
+      "id": "f_loop",
+      "elementKind": "fragment",
+      "name": "loop",
+      "shape": "rect",
+      "x": 641,
+      "y": 218,
+      "w": 343,
+      "h": 110
+    },
+    {
+      "kind": "node",
+      "id": "ll_client",
+      "elementKind": "lifeline",
+      "name": "client : Browser",
+      "shape": "rect",
+      "x": 150,
+      "y": 40,
+      "w": 132,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "ll_api",
+      "elementKind": "lifeline",
+      "name": ":ApiGateway",
+      "shape": "rect",
+      "x": 390,
+      "y": 40,
+      "w": 130,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "ll_auth",
+      "elementKind": "lifeline",
+      "name": ":AuthService",
+      "shape": "rect",
+      "x": 630,
+      "y": 40,
+      "w": 130,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "ll_db",
+      "elementKind": "lifeline",
+      "name": ":Database",
+      "shape": "rect",
+      "x": 870,
+      "y": 40,
+      "w": 120,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "c_ok",
+      "elementKind": "continuation",
+      "name": "granted",
+      "shape": "rect",
+      "x": 391,
+      "y": 386,
+      "w": 368,
+      "h": 26
+    },
+    {
+      "kind": "node",
+      "id": "c_no",
+      "elementKind": "continuation",
+      "name": "denied",
+      "shape": "rect",
+      "x": 391,
+      "y": 488,
+      "w": 368,
+      "h": 26
+    },
+    {
+      "kind": "node",
+      "id": "g_in",
+      "elementKind": "message",
+      "name": "open()",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 105.6,
+          "y": 110
+        },
+        {
+          "x": 210,
+          "y": 110
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m1",
+      "elementKind": "message",
+      "name": "request(token)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 216,
+          "y": 150
+        },
+        {
+          "x": 449,
+          "y": 150
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m2",
+      "elementKind": "message",
+      "name": "verify(token)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 461,
+          "y": 214
+        },
+        {
+          "x": 689,
+          "y": 214
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m3",
+      "elementKind": "message",
+      "name": "lookup(scope)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 701,
+          "y": 278
+        },
+        {
+          "x": 924,
+          "y": 278
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m4",
+      "elementKind": "message",
+      "name": "row",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 924,
+          "y": 318
+        },
+        {
+          "x": 701,
+          "y": 318
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m5",
+      "elementKind": "message",
+      "name": "ok",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 689,
+          "y": 372
+        },
+        {
+          "x": 461,
+          "y": 372
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m6",
+      "elementKind": "message",
+      "name": "refresh()",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 461,
+          "y": 474
+        },
+        {
+          "x": 689,
+          "y": 474
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m7",
+      "elementKind": "message",
+      "name": "audit(a)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 930,
+          "y": 592
+        },
+        {
+          "x": 461,
+          "y": 592
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m8",
+      "elementKind": "message",
+      "name": "audit(b)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 695,
+          "y": 654
+        },
+        {
+          "x": 461,
+          "y": 654
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m9",
+      "elementKind": "message",
+      "name": "response",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 449,
+          "y": 708
+        },
+        {
+          "x": 216,
+          "y": 708
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "g_out",
+      "elementKind": "message",
+      "name": "done",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 216,
+          "y": 748
+        },
+        {
+          "x": 105.6,
+          "y": 748
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "dc_1",
+      "elementKind": "durationConstraint",
+      "name": "{0..3s}",
+      "shape": "rect",
+      "x": 129.6,
+      "y": 150,
+      "w": 86.4,
+      "h": 558
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 1060,
+      "y": 588,
+      "w": 220,
+      "h": 64
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1060,
+          "y": 616.9230769230769
+        },
+        {
+          "x": 466,
+          "y": 600.3076923076923
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 97.6,
+    "y": -16,
+    "w": 1214.4,
+    "h": 832
+  },
+  "frame": {
+    "rect": {
+      "x": 105.6,
+      "y": -8,
+      "w": 1198.4,
+      "h": 816
+    },
+    "tab": {
+      "x": 105.6,
+      "y": -8,
+      "w": 115,
+      "h": 24,
+      "cut": 8,
+      "text": "sd Authorize",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

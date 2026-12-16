@@ -1,0 +1,74 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Library web site — pages", "created": "2026-12-16T14:00:00Z", "modified": "2026-12-16T14:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "t_home", "kind": "treeNode", "name": "Home" },
+      { "id": "t_catalogue", "kind": "treeNode", "name": "Catalogue" },
+      { "id": "t_members", "kind": "treeNode", "name": "Members" },
+      { "id": "t_branches", "kind": "treeNode", "name": "Branches" },
+      { "id": "t_about", "kind": "treeNode", "name": "About" },
+      { "id": "t_search", "kind": "treeNode", "name": "Search" },
+      { "id": "t_title", "kind": "treeNode", "name": "Title page" },
+      { "id": "t_reserve", "kind": "treeNode", "name": "Reserve a copy" },
+      { "id": "t_join", "kind": "treeNode", "name": "Join" },
+      { "id": "t_loans", "kind": "treeNode", "name": "My loans" },
+      { "id": "t_renew", "kind": "treeNode", "name": "Renew" },
+      { "id": "t_hours", "kind": "treeNode", "name": "Opening hours" },
+      { "id": "t_events", "kind": "treeNode", "name": "Events" },
+      { "id": "n_public", "kind": "note", "text": "Pages a visitor reaches\nwithout signing in: all\nbut \"My loans\" and below." }
+    ],
+    "relations": [
+      { "id": "p_catalogue", "kind": "parentOf", "source": "t_home", "target": "t_catalogue" },
+      { "id": "p_members", "kind": "parentOf", "source": "t_home", "target": "t_members" },
+      { "id": "p_branches", "kind": "parentOf", "source": "t_home", "target": "t_branches" },
+      { "id": "p_about", "kind": "parentOf", "source": "t_home", "target": "t_about" },
+      { "id": "p_search", "kind": "parentOf", "source": "t_catalogue", "target": "t_search" },
+      { "id": "p_title", "kind": "parentOf", "source": "t_catalogue", "target": "t_title" },
+      { "id": "p_reserve", "kind": "parentOf", "source": "t_title", "target": "t_reserve" },
+      { "id": "p_join", "kind": "parentOf", "source": "t_members", "target": "t_join" },
+      { "id": "p_loans", "kind": "parentOf", "source": "t_members", "target": "t_loans" },
+      { "id": "p_renew", "kind": "parentOf", "source": "t_loans", "target": "t_renew" },
+      { "id": "p_hours", "kind": "parentOf", "source": "t_branches", "target": "t_hours" },
+      { "id": "p_events", "kind": "parentOf", "source": "t_branches", "target": "t_events" },
+      { "id": "a_public", "kind": "anchor", "source": "n_public", "target": "t_loans" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_site", "type": "hierarchy", "name": "Site map", "editable": true, "frame": {"show": true},
+      "nodes": [
+        { "ref": "t_home", "x": 450, "y": 40 },
+        { "ref": "t_catalogue", "x": 110, "y": 200 },
+        { "ref": "t_members", "x": 360, "y": 200 },
+        { "ref": "t_branches", "x": 610, "y": 200 },
+        { "ref": "t_about", "x": 790, "y": 200 },
+        { "ref": "t_search", "x": 40, "y": 290 },
+        { "ref": "t_title", "x": 170, "y": 290 },
+        { "ref": "t_reserve", "x": 150, "y": 370 },
+        { "ref": "t_join", "x": 300, "y": 290 },
+        { "ref": "t_loans", "x": 420, "y": 290 },
+        { "ref": "t_renew", "x": 420, "y": 370 },
+        { "ref": "t_hours", "x": 530, "y": 290 },
+        { "ref": "t_events", "x": 670, "y": 290 },
+        { "ref": "n_public", "x": 940, "y": 40, "w": 170, "h": 60 }
+      ],
+      "edges": [
+        { "ref": "p_catalogue", "routing": "orthogonal" },
+        { "ref": "p_members", "routing": "orthogonal" },
+        { "ref": "p_branches", "routing": "orthogonal" },
+        { "ref": "p_about", "routing": "orthogonal" },
+        { "ref": "p_search", "routing": "orthogonal" },
+        { "ref": "p_title", "routing": "orthogonal" },
+        { "ref": "p_reserve", "routing": "orthogonal" },
+        { "ref": "p_join", "routing": "orthogonal" },
+        { "ref": "p_loans", "routing": "orthogonal" },
+        { "ref": "p_renew", "routing": "orthogonal" },
+        { "ref": "p_hours", "routing": "orthogonal" },
+        { "ref": "p_events", "routing": "orthogonal" },
+        { "ref": "a_public", "routing": "straight" }
+      ] }
+  ]
+}

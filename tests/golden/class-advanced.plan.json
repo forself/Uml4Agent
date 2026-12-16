@@ -1,0 +1,1407 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 36,
+      "y": 22,
+      "w": 1158,
+      "h": 536,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 36,
+          "y": 22
+        },
+        {
+          "x": 234,
+          "y": 22
+        },
+        {
+          "x": 234,
+          "y": 38
+        },
+        {
+          "x": 226,
+          "y": 46
+        },
+        {
+          "x": 36,
+          "y": 46
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 44,
+      "y": 26,
+      "text": "class Advanced notation",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 90,
+      "w": 220,
+      "h": 110,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_list"
+    },
+    {
+      "op": "text",
+      "x": 170,
+      "y": 96,
+      "text": "List",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 118,
+      "x2": 280,
+      "y2": 118,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 124,
+      "text": "-items : T [*]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 146,
+      "x2": 280,
+      "y2": 146,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 152,
+      "text": "+add(item : T)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 168,
+      "text": "+get(index : int) : T",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 269,
+      "y": 79,
+      "w": 18,
+      "h": 22,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1,
+      "dash": [
+        4,
+        3
+      ],
+      "templateBox": true
+    },
+    {
+      "op": "text",
+      "x": 274,
+      "y": 82,
+      "text": "T",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 70,
+      "y": 300,
+      "w": 200,
+      "h": 72,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "i_printable"
+    },
+    {
+      "op": "text",
+      "x": 170,
+      "y": 306,
+      "text": "«interface»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 170,
+      "y": 322,
+      "text": "Printable",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 70,
+      "y1": 344,
+      "x2": 270,
+      "y2": 344,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 78,
+      "y": 350,
+      "text": "+print()",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 400,
+      "y": 80,
+      "w": 120,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_bank"
+    },
+    {
+      "op": "text",
+      "x": 460,
+      "y": 102,
+      "text": "Bank",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 720,
+      "y": 70,
+      "w": 170,
+      "h": 80,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_account"
+    },
+    {
+      "op": "text",
+      "x": 805,
+      "y": 76,
+      "text": "Account",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 720,
+      "y1": 98,
+      "x2": 890,
+      "y2": 98,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 728,
+      "y": 104,
+      "text": "-balance : Money",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 998,
+      "cy": 110,
+      "rx": 8,
+      "ry": 8,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "i_comparable",
+      "glyph": "ball"
+    },
+    {
+      "op": "text",
+      "x": 998,
+      "y": 122,
+      "text": "Comparable",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 400,
+      "y": 250,
+      "w": 140,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_student"
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 272,
+      "text": "Student",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 780,
+      "y": 250,
+      "w": 140,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_course"
+    },
+    {
+      "op": "text",
+      "x": 850,
+      "y": 272,
+      "text": "Course",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 560,
+      "y": 380,
+      "w": 200,
+      "h": 90,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_enroll"
+    },
+    {
+      "op": "text",
+      "x": 660,
+      "y": 386,
+      "text": "Enrollment",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 560,
+      "y1": 408,
+      "x2": 760,
+      "y2": 408,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 568,
+      "y": 414,
+      "text": "+grade : Grade",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 568,
+      "y": 430,
+      "text": "+enrolledAt : Date",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 790,
+      "y": 480,
+      "w": 110,
+      "h": 40,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_team"
+    },
+    {
+      "op": "text",
+      "x": 845,
+      "y": 492,
+      "text": "Team",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 1060,
+      "y": 480,
+      "w": 110,
+      "h": 40,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_player"
+    },
+    {
+      "op": "text",
+      "x": 1115,
+      "y": 492,
+      "text": "Player",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 925,
+      "y": 380,
+      "w": 110,
+      "h": 40,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_season"
+    },
+    {
+      "op": "text",
+      "x": 980,
+      "y": 392,
+      "text": "Season",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 980,
+          "y": 486
+        },
+        {
+          "x": 1002,
+          "y": 500
+        },
+        {
+          "x": 980,
+          "y": 514
+        },
+        {
+          "x": 958,
+          "y": 500
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "na_plays",
+      "glyph": "diamond"
+    },
+    {
+      "op": "text",
+      "x": 980,
+      "y": 518,
+      "text": "plays in",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 300,
+          "y": 430
+        },
+        {
+          "x": 518,
+          "y": 430
+        },
+        {
+          "x": 530,
+          "y": 442
+        },
+        {
+          "x": 530,
+          "y": 490
+        },
+        {
+          "x": 300,
+          "y": 490
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 518,
+          "y": 430
+        },
+        {
+          "x": 518,
+          "y": 442
+        },
+        {
+          "x": 530,
+          "y": 442
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 308,
+      "y": 438,
+      "text": "T is a template parameter:",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 308,
+      "y": 454,
+      "text": "List<Order> binds it.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 170,
+          "y": 200
+        },
+        {
+          "x": 170,
+          "y": 286
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_list_printable"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -14 -8 L -14 8 Z",
+      "x": 170,
+      "y": 300,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "hollowTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 595,
+          "y": 110
+        },
+        {
+          "x": 720,
+          "y": 110
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_bank_account"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 720,
+      "y": 110,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "rect",
+      "x": 520,
+      "y": 100,
+      "w": 75,
+      "h": 20,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "qualifier": "r_bank_account"
+    },
+    {
+      "op": "text",
+      "x": 557.5,
+      "y": 102,
+      "text": "accountNo",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 702,
+      "y": 88,
+      "text": "account",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "r_bank_account"
+    },
+    {
+      "op": "text",
+      "x": 702,
+      "y": 116,
+      "text": "0..1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_bank_account"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 890,
+          "y": 114.4041450777202
+        },
+        {
+          "x": 990,
+          "y": 110
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_account_comparable"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 540,
+          "y": 280
+        },
+        {
+          "x": 780,
+          "y": 280
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_student_course"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 660,
+          "y": 280
+        },
+        {
+          "x": 660,
+          "y": 380
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "associationClassLink": "r_student_course"
+    },
+    {
+      "op": "text",
+      "x": 558,
+      "y": 258,
+      "text": "students",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceRole",
+      "edgeId": "r_student_course"
+    },
+    {
+      "op": "text",
+      "x": 558,
+      "y": 286,
+      "text": "*",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceMultiplicity",
+      "edgeId": "r_student_course"
+    },
+    {
+      "op": "text",
+      "x": 762,
+      "y": 258,
+      "text": "courses",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "r_student_course"
+    },
+    {
+      "op": "text",
+      "x": 762,
+      "y": 286,
+      "text": "*",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_student_course"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 958,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 504.0740740740741
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_na_team"
+    },
+    {
+      "op": "text",
+      "x": 918.9367374518419,
+      "y": 508.7784030480897,
+      "text": "*",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_na_team"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1002,
+          "y": 500
+        },
+        {
+          "x": 1060,
+          "y": 504.0740740740741
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_na_player"
+    },
+    {
+      "op": "text",
+      "x": 1043.0252226985776,
+      "y": 480.847224906662,
+      "text": "goalie",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "r_na_player"
+    },
+    {
+      "op": "text",
+      "x": 1041.063262548158,
+      "y": 508.7784030480897,
+      "text": "*",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_na_player"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 980,
+          "y": 486
+        },
+        {
+          "x": 980,
+          "y": 420
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_na_season"
+    },
+    {
+      "op": "text",
+      "x": 974,
+      "y": 430,
+      "text": "0..1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetMultiplicity",
+      "edgeId": "r_na_season"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 391.6666666666667,
+          "y": 430
+        },
+        {
+          "x": 212.77777777777777,
+          "y": 200
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "c_list",
+      "elementKind": "class",
+      "name": "List",
+      "shape": "rect",
+      "x": 60,
+      "y": 90,
+      "w": 220,
+      "h": 110
+    },
+    {
+      "kind": "node",
+      "id": "i_printable",
+      "elementKind": "interface",
+      "name": "Printable",
+      "shape": "rect",
+      "x": 70,
+      "y": 300,
+      "w": 200,
+      "h": 72
+    },
+    {
+      "kind": "node",
+      "id": "c_bank",
+      "elementKind": "class",
+      "name": "Bank",
+      "shape": "rect",
+      "x": 400,
+      "y": 80,
+      "w": 120,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "c_account",
+      "elementKind": "class",
+      "name": "Account",
+      "shape": "rect",
+      "x": 720,
+      "y": 70,
+      "w": 170,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "i_comparable",
+      "elementKind": "interface",
+      "name": "Comparable",
+      "shape": "rect",
+      "x": 990,
+      "y": 102,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "c_student",
+      "elementKind": "class",
+      "name": "Student",
+      "shape": "rect",
+      "x": 400,
+      "y": 250,
+      "w": 140,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "c_course",
+      "elementKind": "class",
+      "name": "Course",
+      "shape": "rect",
+      "x": 780,
+      "y": 250,
+      "w": 140,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "c_enroll",
+      "elementKind": "class",
+      "name": "Enrollment",
+      "shape": "rect",
+      "x": 560,
+      "y": 380,
+      "w": 200,
+      "h": 90
+    },
+    {
+      "kind": "node",
+      "id": "c_team",
+      "elementKind": "class",
+      "name": "Team",
+      "shape": "rect",
+      "x": 790,
+      "y": 480,
+      "w": 110,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "c_player",
+      "elementKind": "class",
+      "name": "Player",
+      "shape": "rect",
+      "x": 1060,
+      "y": 480,
+      "w": 110,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "c_season",
+      "elementKind": "class",
+      "name": "Season",
+      "shape": "rect",
+      "x": 925,
+      "y": 380,
+      "w": 110,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "na_plays",
+      "elementKind": "naryAssociation",
+      "name": "plays in",
+      "shape": "rect",
+      "x": 958,
+      "y": 486,
+      "w": 44,
+      "h": 28
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 300,
+      "y": 430,
+      "w": 230,
+      "h": 60
+    },
+    {
+      "kind": "edge",
+      "id": "r_list_printable",
+      "relationKind": "realization",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 170,
+          "y": 200
+        },
+        {
+          "x": 170,
+          "y": 300
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_bank_account",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 595,
+          "y": 110
+        },
+        {
+          "x": 720,
+          "y": 110
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_account_comparable",
+      "relationKind": "realization",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 890,
+          "y": 114.4041450777202
+        },
+        {
+          "x": 990,
+          "y": 110
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_student_course",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 540,
+          "y": 280
+        },
+        {
+          "x": 780,
+          "y": 280
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_na_team",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 958,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 504.0740740740741
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_na_player",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1002,
+          "y": 500
+        },
+        {
+          "x": 1060,
+          "y": 504.0740740740741
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_na_season",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 980,
+          "y": 486
+        },
+        {
+          "x": 980,
+          "y": 420
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 391.6666666666667,
+          "y": 430
+        },
+        {
+          "x": 212.77777777777777,
+          "y": 200
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 28,
+    "y": 14,
+    "w": 1174,
+    "h": 552
+  },
+  "frame": {
+    "rect": {
+      "x": 36,
+      "y": 22,
+      "w": 1158,
+      "h": 536
+    },
+    "tab": {
+      "x": 36,
+      "y": 22,
+      "w": 198,
+      "h": 24,
+      "cut": 8,
+      "text": "class Advanced notation",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

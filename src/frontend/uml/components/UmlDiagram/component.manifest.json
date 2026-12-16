@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "component_id": "viz.uml_diagram",
+  "registry_name": "UmlDiagram",
+  "display_name": "UmlDiagram",
+  "category": "viz",
+  "kind": "visualizer",
+  "source_path": "uml/components/UmlDiagram/UmlDiagram.js",
+  "docs_path": "",
+  "maturity": "beta",
+  "generator": {
+    "usable": false,
+    "usage_mode": "manual_only",
+    "supported_field_types": [],
+    "supported_page_types": [],
+    "definition_runtime": false
+  },
+  "composition": {
+    "role": "visualizer",
+    "requires_form_field_wrapper": false,
+    "manual_only": true
+  },
+  "binding": {
+    "value_io": true,
+    "listener_events": ["select", "change", "beforeChange", "toolChange", "activate", "reject", "viewChange"],
+    "target_actions": ["setValue", "setDiagramId", "setSelection", "setTool", "deleteSelection", "fitToContent", "zoomBy", "setShowGrid", "setSnap", "setShowFrame"]
+  },
+  "styling": {
+    "theme_token_only": true,
+    "style_knobs": ["height", "showFrame", "showGrid", "snap", "tooltip", "editable"]
+  }
+}

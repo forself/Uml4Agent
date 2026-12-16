@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UMLMaker 使用指南</title>
+<style>
+:root { color-scheme: light dark; --bg:#f6f8fb; --card:#fff; --text:#172033; --muted:#526078; --line:#d9e0ea; --accent:#1769e0; --code:#eef2f7; }
+@media (prefers-color-scheme:dark) { :root { --bg:#10141c; --card:#171d28; --text:#edf2fa; --muted:#abb7ca; --line:#303a4b; --accent:#72a8ff; --code:#202838; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif; }
+main { width:min(1080px,calc(100% - 32px)); margin:40px auto; padding:48px; background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:0 12px 36px rgb(0 0 0 / 8%); }
+h1 { margin-top:0; font-size:2.25rem; line-height:1.2; } h2 { margin-top:2.2rem; padding-bottom:.35rem; border-bottom:1px solid var(--line); }
+p,li { color:var(--muted); } a { color:var(--accent); } code { padding:.15em .35em; background:var(--code); border-radius:5px; color:var(--text); }
+pre { overflow:auto; padding:16px 18px; background:var(--code); border:1px solid var(--line); border-radius:10px; } pre code { padding:0; background:none; }
+table { display:block; overflow:auto; width:max-content; max-width:100%; border-collapse:collapse; } th,td { padding:8px 12px; border:1px solid var(--line); text-align:left; }
+img { max-width:100%; height:auto; } blockquote { margin-left:0; padding-left:1rem; border-left:4px solid var(--line); }
+@media (max-width:640px) { main { margin:0; width:100%; padding:24px 18px; border:0; border-radius:0; } h1 { font-size:1.8rem; } }
+</style>
+</head>
+<body>
+<main>
+<h1 id="umlmaker-使用指南">UMLMaker 使用指南</h1>
+<p>UMLMaker 是一個遵守 UML 2.0 記法的繪圖工具。<strong>圖是從 JSON 畫出來的，存檔也是 JSON</strong>——畫面上看到的每個形狀都對應文件（<code>*.uml.json</code>）裡的一個元素或關係，沒有任何「只存在畫面上」的東西。</p>
+<ul><li>啟動：<code>npm run dev</code>（純前端，<code>http://127.0.0.1:8123</code>）或 <code>npm run backend:run</code>（前端 + SQLite 後端，<code>http://127.0.0.1:5080</code>）</li><li>支援 13 種 UML 2.0 圖：類別、物件、套件、元件、複合結構、部署、使用案例、活動、狀態機、循序、通訊、互動總覽、時序</li><li>記法對照表：<a href="NOTATION.html">NOTATION.md</a>；架構與 JSON 格式：<a href="PLAN.html">PLAN.md</a></li></ul>
+<h2 id="1-畫面">1. 畫面</h2>
+<table><thead><tr><th>區域</th><th>內容</th></tr></thead><tbody><tr><td>第一列工具列</td><td>文件名稱（● = 有未儲存的變更）、新文件、開啟檔案、匯入 PlantUML／Mermaid 圖檔（見第 10 節）、儲存、存成檔案、範例文件、切換圖、新增圖、刪除圖、語言</td></tr><tr><td>第二列工具列</td><td>復原／重做／刪除、複製／貼上、排列（對齊、等距分佈、上下層順序、群組、連接線的反轉與重設）、自動排版、符合視窗、縮放、格線／貼齊／圖框／深色、匯出（JSON、PNG、複製圖片、PDF、ZIP）、匯出選項、狀態列</td></tr><tr><td>左側工具盤</td><td>這種圖<strong>可以放</strong>的元素與關係（由 <code>diagram-rules.json</code> 決定，換一種圖內容就不同），以及<strong>自訂圖形</strong>與「圖形庫…」（見第 9 節）</td></tr><tr><td>中間畫布</td><td>圖本身（Canvas）</td></tr><tr><td>右側分頁</td><td><strong>屬性</strong>（選取項目的表單）、<strong>大綱</strong>（圖／元素／關係樹）、<strong>圖層</strong>、<strong>尋找</strong>（尋找與取代）、<strong>JSON</strong>（可直接編輯的文件）、<strong>程式碼</strong>（與 Java／C#／TypeScript／JavaScript 互轉，見第 8 節）、<strong>問題</strong>（驗證結果）、<strong>文件</strong>（已儲存的文件）</td></tr></tbody></table>
+<h2 id="2-畫布操作">2. 畫布操作</h2>
+<table><thead><tr><th>操作</th><th>作法</th></tr></thead><tbody><tr><td>選取</td><td>點一下；<code>Shift</code>／<code>Ctrl</code> + 點 = 加選／取消；<code>Shift</code> + 在空白處拖曳 = 框選；<code>Ctrl+A</code> 全選；<code>Esc</code> 取消選取</td></tr><tr><td>移動</td><td>拖曳（貼齊格線）；方向鍵 = 移動一格，<code>Shift</code> + 方向鍵 = 1 px。選了多個時拖其中一個 = 一起移動；只點不拖 = 只選那一個</td></tr><tr><td>複製／貼上</td><td><code>Ctrl+C</code>、<code>Ctrl+X</code>、<code>Ctrl+V</code>，或工具列「複製」「貼上」；<code>Ctrl+D</code> = 就地再製一份</td></tr><tr><td>對齊／分佈</td><td>選取兩個以上的圖形，工具列「排列…」選靠左／置中／靠右／靠上／置中／靠下；三個以上可等距分佈</td></tr><tr><td>群組</td><td><code>Ctrl+G</code> 群組、<code>Ctrl+Shift+G</code> 取消群組；點一下選整組，再點一下選其中一個</td></tr><tr><td>上下層順序</td><td><code>Ctrl+]</code>／<code>Ctrl+[</code> 上移／下移一層，加 <code>Shift</code> 移到最上／最下層；或「排列…」選單</td></tr><tr><td>尋找與取代</td><td><code>Ctrl+F</code>（或右側「尋找」分頁）</td></tr><tr><td>調整大小</td><td>選取單一節點後拖曳 8 個控制點（不會小於內容需要的大小）</td></tr><tr><td>改名</td><td>雙擊（或選取後按 <code>Enter</code>／<code>F2</code>）就地編輯；<code>Enter</code> 確認、<code>Esc</code> 放棄。便條用 <code>Ctrl+Enter</code> 確認</td></tr><tr><td>刪除</td><td><code>Delete</code>／<code>Backspace</code>，或工具列「刪除」。相連的關係、訊息、錨線會一併刪除</td></tr><tr><td>平移</td><td>拖曳空白處、按住滑鼠中鍵拖曳，或按住 <code>Space</code> 拖曳</td></tr><tr><td>縮放</td><td>滾輪（以游標為中心）；工具列 <code>−</code>／<code>+</code>／符合視窗</td></tr><tr><td>復原／重做</td><td><code>Ctrl+Z</code>／<code>Ctrl+Y</code>（或 <code>Ctrl+Shift+Z</code>），最多 100 步</td></tr><tr><td>儲存</td><td><code>Ctrl+S</code></td></tr></tbody></table>
+<h3 id="新增元素">新增元素</h3>
+<ol><li>在工具盤點一種元素（游標變十字）。</li><li>在畫布上點一下，元素就放在那裡，並自動命名（Class1、Class2…）。</li><li>放完後工具回到「選取」；打開工具盤上方的「連續放置」可以連續放同一種。</li></ol>
+<p>放進容器（套件、系統邊界、分區、節點、複合狀態…）範圍內的元素會成為它的成員：移動容器時一起移動；拖出去就解除。</p>
+<h3 id="連線">連線</h3>
+<ol><li>在工具盤「關係」點一種關係。</li><li>從來源元素<strong>拖曳</strong>到目標元素。拖曳時目標外框是綠色表示允許、紅色表示規則不允許（例如「實現」的目標必須是介面）。</li><li>不合規則的連線不會建立，畫面下方會說明原因。</li></ol>
+<p>選取一條線後：拖曳線段中點的空心圓 = 加一個轉折點；拖曳實心圓 = 移動轉折點；雙擊實心圓 = 移除。</p>
+<h3 id="複製-貼上-對齊">複製、貼上、對齊</h3>
+<ul><li><strong>複製</strong>帶走所選的圖形、容器裡的成員，以及兩端都被複製到的關係（含關係上的角色、多重性與它自己的成員）。只選一條線不會複製任何東西。</li><li><strong>貼上</strong>放在原位置的右下方兩格，再貼一次再往外一格。貼上的是新元素（新的 id），名稱相同。</li><li>剪貼簿存在這個瀏覽器，所以可以貼到另一份文件或另一個分頁。貼到別種圖時，只貼那種圖能放的東西。</li><li>循序圖與時序圖的項目位置由語意決定，不能複製。</li><li><strong>對齊</strong>以所選圖形的外框為準（靠左 = 對齊最左邊的那條邊）；<strong>等距分佈</strong>固定最外側的兩個，讓中間的間距相等。容器與它的成員同時被選到時，成員跟著容器走，不會被單獨對齊。</li><li><strong>對齊輔助線</strong>：拖曳時，圖形的邊或中線與其他圖形對齊就會出現紅線。「貼齊」打開時落點由格線決定，紅線只是提示；「貼齊」關掉時可以自由移動，靠近其他圖形的邊或中線（約 6 px）會被吸過去。</li></ul>
+<h3 id="連接線是獨立的項目">連接線是獨立的項目</h3>
+<p>每一條連接線都可以單獨選取、有自己的屬性表單，也可以單獨調整：</p>
+<table><thead><tr><th>要做的事</th><th>作法</th></tr></thead><tbody><tr><td>選取</td><td>點線、點線上的任何文字，或點關聯自己的類別方塊</td></tr><tr><td>移動文字</td><td>直接拖曳線上的名稱、角色、多重性、構造型</td></tr><tr><td>固定連接點</td><td>選取後拖曳端點的菱形控制點，沿著圖形的邊移動；雙擊菱形 = 交還給系統自動決定</td></tr><tr><td>改接到別的圖形</td><td>把端點的菱形拖到另一個圖形上放開。目標外框是綠色表示規則允許，紅色表示不允許</td></tr><tr><td>線條走法</td><td>屬性「線條走法」：直線、直角、<strong>自動</strong>（直角並繞過擋在中間的圖形；圖形移動後會重新找路），或<strong>曲線</strong>（見「曲線與跳線」）</td></tr><tr><td>外觀</td><td>屬性「線條顏色」「線條粗細」；起點／終點的連接邊也可以在屬性裡選</td></tr><tr><td>反轉方向</td><td>工具列「排列…」→「反轉連線方向」（兩端的角色、多重性一起對調；規則不允許的方向會被拒絕）</td></tr><tr><td>還原</td><td>「排列…」→「重設連線」：清除轉折點、固定的連接點與搬動過的文字位置</td></tr></tbody></table>
+<p>手動加的轉折點優先於「直角」與「自動」；清掉轉折點就回到自動計算的路徑。</p>
+<h3 id="關聯本身也是實體-關聯類別">關聯本身也是實體（關聯類別）</h3>
+<p>關聯可以有<strong>自己的屬性與操作</strong>。選取一條關聯，在它的屬性表單填「屬性」「操作」（語法與類別相同，見第 3 節），這條關聯就成為 UML 的關聯類別：線的中點以虛線接出一個類別方塊，方塊裡是關聯的名稱、屬性與操作。</p>
+<ul><li>方塊屬於這條線：點方塊就是選取關聯，拖曳方塊只改變它擺放的位置。</li><li>把屬性與操作都清空，方塊就消失，回到一般的關聯。</li><li>只有「關聯」可以這樣做（UML 2.0 的規定）；一般化、相依、流程等連接線有名稱、構造型與外觀，但沒有成員。</li><li>轉成程式碼時，它是一個類別，內含指向兩端類別的欄位與它自己的成員（見第 8 節）。</li><li>範例「類別圖（連接線）」示範了關聯實體、自動繞線與固定連接點。</li></ul>
+<p>如果關聯類別還需要自己的關係（例如被別的類別繼承），改用另一種寫法：畫一個獨立的類別，在 JSON 的關聯上以 <code>associationClass</code> 指向它（範例「類別圖（進階記法）」的 Enrollment）。</p>
+<h3 id="群組">群組</h3>
+<p>把幾個圖形綁成一組，之後當成一個來選取與移動。</p>
+<table><thead><tr><th>要做的事</th><th>作法</th></tr></thead><tbody><tr><td>建立群組</td><td>選取兩個以上的圖形，按 <code>Ctrl+G</code>，或工具列「排列…」→「群組」</td></tr><tr><td>選取整組</td><td>點組裡任何一個圖形（外面多一圈細虛線表示整組被選取）</td></tr><tr><td>只選組裡的一個</td><td>整組已選取時，再點一下那個圖形</td></tr><tr><td>取消群組</td><td><code>Ctrl+Shift+G</code>，或「排列…」→「取消群組」</td></tr></tbody></table>
+<ul><li>群組可以包住另一個群組：把已經成組的圖形和別的圖形再群組一次，原本的那一組會整組放進新的群組；取消群組一次拆一層。</li><li>對齊與等距分佈把整組被選到的群組當成一個圖形，組裡的相對位置不變。</li><li>複製整組時，貼上的也是一組；刪掉成員後只剩一個圖形的群組會自動解散。</li><li>群組是這張圖的排列方式，不是 UML 模型的一部分：存在 <code>diagram.groups</code>，不影響元素之間的關係，也不影響程式碼轉換。</li><li>群組沒有自己的大小控制點；要縮放請選組裡的單一圖形。</li></ul>
+<h3 id="圖層">圖層</h3>
+<p>右側「圖層」分頁管理這張圖的圖層。清單<strong>由上到下就是由前到後</strong>：上面的圖層畫在下面的圖層之上。</p>
+<table><thead><tr><th>要做的事</th><th>作法</th></tr></thead><tbody><tr><td>開始分層</td><td>「新增圖層」。第一次按會同時建立底層（裝著目前所有的圖形）和一個新圖層</td></tr><tr><td>指定使用中的圖層</td><td>點清單的一列。之後新增、貼上的圖形與連接線都放在這一層</td></tr><tr><td>把圖形移到某一層</td><td>選取圖形或連接線，點那個圖層，按「選取項目移到此圖層」</td></tr><tr><td>隱藏／顯示</td><td>「顯示」開關。隱藏的圖層不會畫出來，<strong>匯出的圖片與 PDF 也沒有它</strong></td></tr><tr><td>鎖定／解鎖</td><td>「鎖定」開關。鎖定的圖層照常顯示，但上面的東西點不到、框選不到，<code>Ctrl+A</code> 也不會選到</td></tr><tr><td>改名、調整前後</td><td>「圖層名稱」填好後按「套用名稱」；「上移」「下移」調整圖層的前後順序</td></tr><tr><td>選取一層的所有項目</td><td>「選取此圖層的項目」</td></tr><tr><td>刪除圖層</td><td>「刪除圖層」。上面的項目不會被刪掉，而是移到剩下的最底層</td></tr></tbody></table>
+<ul><li>圖層適用於圖形（節點）與連接線。循序圖與時序圖的生命線、訊息、片段位置由語意決定，不分圖層。</li><li>連接線有自己的圖層，不一定和兩端相同。兩端有一端被隱藏時，那條線也不會畫（沒有地方可以接）。</li><li>使用中的圖層如果是隱藏或鎖定的，不能在上面新增或移入圖形，系統會說明原因。</li><li>有鎖定的圖層時，「自動排版」會被拒絕（它會移動所有圖形）；請先解除鎖定。</li><li>在大綱或問題清單點到隱藏／鎖定圖層上的項目，會提示它在哪個圖層，而不是默默沒反應。</li></ul>
+<h3 id="上下層順序">上下層順序</h3>
+<p>同一個圖層裡，圖形與連接線各自依照「誰後畫」決定誰在上面。</p>
+<table><thead><tr><th>要做的事</th><th>選單（排列…）</th><th>快速鍵</th></tr></thead><tbody><tr><td>移到最上層</td><td>移到最上層</td><td><code>Ctrl+Shift+]</code></td></tr><tr><td>上移一層</td><td>上移一層</td><td><code>Ctrl+]</code></td></tr><tr><td>下移一層</td><td>下移一層</td><td><code>Ctrl+[</code></td></tr><tr><td>移到最下層</td><td>移到最下層</td><td><code>Ctrl+Shift+[</code></td></tr></tbody></table>
+<ul><li>重疊的地方，點到的是畫在上面的那一個。</li><li>容器（套件、分割區、系統邊界、部署節點…）永遠畫在它裝的圖形後面，調整順序不會讓容器蓋住成員。</li><li>跨圖層的前後由圖層決定；「上移一層」是越過同一個圖層裡的下一個項目。</li><li>連接線的順序也決定交叉時誰跨過誰（見下一段）。</li></ul>
+<h3 id="曲線與跳線">曲線與跳線</h3>
+<ul><li><strong>曲線</strong>：連接線的屬性「線條走法」選「曲線」。線會以直角離開兩端的圖形，中間是平滑的曲線；有固定連接點時從那個點出發。選取後拖曳線中間的小圓點可以加轉折點，曲線會<strong>通過</strong>每個轉折點；雙擊轉折點把它移除。箭頭、文字與點選範圍都跟著曲線走。</li><li><strong>跳線</strong>：沒有選取任何東西時，屬性分頁顯示這張圖的屬性，其中「連接線交叉處（跳線）」有三個選項：不處理（預設）、圓弧跳線、留缺口。兩條線交叉時，<strong>後畫的那條</strong>讓位——橫線向上拱、直線向右拱。想換成另一條線跳過去，選取它再「移到最上層」。曲線可以被跨過，但自己不會跳。太靠近轉角或線的端點的交叉處沒有空間，不會畫跳線。</li></ul>
+<h3 id="尋找與取代">尋找與取代</h3>
+<p>右側「尋找」分頁，或按 <code>Ctrl+F</code>（<code>Ctrl+H</code> 相同）。</p>
+<ul><li>輸入文字就開始找。找的是<strong>人寫的文字</strong>：名稱、屬性與操作（含型別與參數）、便條內容、角色與多重性、守衛條件、觸發事件、構造型、說明、圖的名稱…；不會找 id、種類這類識別用的欄位，所以取代不會弄壞元素之間的參照。</li><li>結果清單每一列是一段文字：上面是內容，下面是它屬於哪個項目的哪個欄位。點一列會跳到那個項目（在別張圖上就切換過去）。</li><li>選項：「區分大小寫」「全字相符」（<code>Order</code> 不會找到 <code>OrderItem</code>）「只找這張圖」。</li><li>「取代」只改選取的那一列；「全部取代」改清單裡的全部，算<strong>一步</strong>復原。取代後文件如果不合法（例如把屬性名稱取代成空白），整個動作會被退回並說明原因。</li><li>唯讀的圖不能取代。</li></ul>
+<h3 id="循序圖-語意排版">循序圖（語意排版）</h3>
+<p>循序圖的位置由意義決定，不能任意擺放：</p>
+<ul><li><strong>生命線</strong>只能左右移動；在工具盤選「生命線」後點畫布新增。</li><li><strong>訊息</strong>：選一種訊息（同步、非同步、回覆、建立、刪除、遺失、尋獲），從來源生命線<strong>拖到</strong>目標生命線；落點的高度決定它排在哪兩則訊息之間。拖回同一條生命線 = 自我呼叫。「遺失」可以放在空白處結束，「尋獲」可以從空白處開始。</li><li>上下拖曳訊息 = 改變時間順序。執行規格（生命線上的長條）、建立時的生命線下移、刪除的 × 都是自動推導的。</li><li><strong>複合片段</strong>：選「複合片段」後點一則訊息，就會把它包起來；要包多則，先選取那些訊息再放。運算子與各運算元在「屬性」分頁修改。</li><li><strong>狀態不變式／互動使用／接續</strong>：點在生命線上要放的高度。接續（continuation）要跨多條生命線時，在「屬性」的「涵蓋的生命線」補上其他生命線的 id。</li><li><strong>期間限制</strong>：先選取兩則訊息（<code>Shift</code> + 點），再選「期間限制」點在要標示的生命線上；沒有選取時，取點擊位置上下最近的兩則。訊息本身的<strong>時間限制</strong>（例如 <code>{t..t+3}</code>）填在訊息的屬性裡，會標在接收端。</li><li><strong>閘門（gate）</strong>：訊息從圖框邊進出。先用「遺失訊息」或「尋獲訊息」畫出只有一端的訊息，再在屬性打開「終點是閘門」或「起點是閘門」，那一端就會貼到圖框上；訊息種類可以再改成同步、非同步或回覆。</li><li><strong>共區（coregion）</strong>：把只涵蓋一條生命線的 <code>par</code> 片段在屬性打開「以共區表示」，就改畫成生命線上的一對方括號。</li><li>複合片段可以巢狀：內層片段的訊息同時列在外層的運算元裡，內層就會畫在外層之內。</li></ul>
+<h3 id="活動圖的進階記法">活動圖的進階記法</h3>
+<ul><li><strong>接腳（pin）</strong>：選「接腳」後點在動作的邊上，它就屬於那個動作、跟著動作移動。物件流從接腳拉到接腳。</li><li><strong>展開區</strong>與<strong>可中斷區</strong>是虛線圓角的容器，放進去的節點成為成員；展開區的模式（iterative／parallel／stream）在屬性裡選。 <strong>展開節點</strong>放在展開區的邊上。</li><li><strong>中斷邊</strong>：選取從可中斷區拉出去的控制流，在屬性打開「中斷邊」，線就畫成閃電。</li><li><strong>呼叫行為</strong>：動作的屬性打開「呼叫行為」，右下角出現耙子符號。</li><li><strong>巢狀泳道</strong>：把分區放進另一個分區，外層就成為橫跨子泳道的標頭；自動排版會把它們排成多層欄位。</li></ul>
+<h3 id="類別圖的-n-元關聯">類別圖的 n 元關聯</h3>
+<p>放一個「n 元關聯」菱形，再用「關聯」從菱形分別拉到每個參與的類別；各端的角色與多重性照一般關聯在屬性裡填。</p>
+<h3 id="時序圖與通訊圖">時序圖與通訊圖</h3>
+<ul><li>時序圖：每條生命線是一列，狀態與變化在「屬性」分頁以文字編輯（見下）；訊息從一列拖到另一列，橫向位置就是時間。時間軸的「畫法」可切成<strong>值生命線</strong>（單一帶狀，值寫在交叉之間，適合匯流排的值）。「期間限制」點在某一列的某個時間，會從那裡標出一段區間，起點、長度與文字在屬性裡調整。</li><li>通訊圖：訊息從一個生命線拖到另一個，若兩者之間還沒有連結會自動建立，並自動編序號。</li></ul>
+<h3 id="自動排版">自動排版</h3>
+<p>工具列「自動排版」會依關係分層排列目前這張圖：父類別在子類別上方、使用案例圖由左到右、活動圖的分區變成泳道、容器會包住成員。循序圖與時序圖本來就是語意排版，不需要也不會被重排。整個排版是一步復原。</p>
+<h2 id="3-屬性表單">3. 屬性表單</h2>
+<p>選取一個項目，「屬性」分頁顯示它的表單；沒有選取時顯示<strong>這張圖與文件</strong>的屬性（名稱、是否可編輯、圖框、格線、字級、線寬…）。修改後按「儲存」套用，「取消」還原成目前的值。表單欄位由 <code>studio/uml-element-forms.json</code> 定義。</p>
+<p>成員以 <strong>UML 文字語法</strong>編輯，每行一個：</p>
+<table><thead><tr><th>欄位</th><th>語法</th><th>範例</th></tr></thead><tbody><tr><td>屬性</td><td><code>可見度 /名稱 : 型別 [多重性] = 預設值 {特性}</code></td><td><code>- id : UUID {readOnly}</code>、<code>+ /total : Money = 0</code>、<code># count : int {static}</code></td></tr><tr><td>操作</td><td><code>可見度 名稱(方向 參數 : 型別 = 預設值, …) : 回傳型別 {特性}</code></td><td><code>+ add(item : T)</code>、<code># validate(strict : Boolean = true) : Result {abstract}</code></td></tr><tr><td>欄位值（物件圖）</td><td><code>名稱 = 值</code></td><td><code>id = 1042</code></td></tr><tr><td>內部轉移（狀態）</td><td><code>觸發 [條件] / 動作</code></td><td><code>tick [enabled] / count()</code></td></tr><tr><td>區域（複合狀態）</td><td><code>名稱: 成員 id, …</code></td><td><code>payment: st_pending, st_paid</code></td></tr><tr><td>運算元（複合片段）</td><td><code>[條件] 訊息 id, …</code></td><td><code>[x &gt; 0] m_1, m_2</code></td></tr><tr><td>狀態變化（時序圖）</td><td><code>時間: 狀態 / 事件</code></td><td><code>4: Waiting / placeOrder</code></td></tr></tbody></table>
+<p>可見度：<code>+</code> 公開、<code>-</code> 私有、<code>#</code> 保護、<code>~</code> 套件。<code>/</code> 開頭 = 衍生屬性。 <code>{static}</code> 會畫成底線、<code>{abstract}</code> 畫成斜體、<code>{readOnly}</code>／<code>{query}</code> 與其他特性照原樣顯示在大括號裡。某一行無法解析時整個欄位不會套用，並指出是第幾行。</p>
+<p>關聯的兩端各有角色、多重性（<code>1</code>、<code>0..1</code>、<code>*</code>、<code>1..*</code>）、可導覽性、聚合（聚合＝空心菱形、組合＝實心菱形）與限定詞。介面、行動者、互動使用可以在「表示法」切換標準／替代記法（介面的球形、行動者的 «actor» 方塊…）。</p>
+<h2 id="4-唯讀的圖">4. 唯讀的圖</h2>
+<p>「可編輯」是<strong>每張圖自己的屬性</strong>（<code>diagram.editable</code>，預設可編輯）。關掉後這張圖只能檢視、縮放與匯出：工具盤只剩「選取」，拖曳變成平移，游標移到元素上會顯示種類與名稱。要再編輯，在圖的屬性表單把它打開即可。</p>
+<h2 id="5-json-分頁與問題分頁">5. JSON 分頁與問題分頁</h2>
+<ul><li><strong>JSON</strong>：顯示整份文件。可以直接修改後按「套用 JSON」；語法錯誤或不符合 schema／圖規則的內容會被拒絕並說明原因。</li><li><strong>問題</strong>：即時驗證結果（結構 = JSON Schema，語意 = 參照是否存在、這種圖能不能放這種元素…）。點一筆會跳到對應的項目。分頁標籤上的數字是問題總數。</li></ul>
+<p>任何編輯（畫布、表單、JSON）若會讓文件比原本多出驗證錯誤，就不會套用。</p>
+<h2 id="6-儲存與開啟">6. 儲存與開啟</h2>
+<ul><li><strong>儲存</strong>把文件存到「文件」分頁選定的位置：<ul><li><strong>這個瀏覽器</strong>（localStorage）——純前端就能用；</li><li><strong>後端資料庫（SQLite）</strong>——以 <code>npm run backend:run</code> 啟動時可選。存檔帶版本號，若文件已在別處被改過會拒絕覆寫並提示。</li></ul></li><li>「另存新檔」建立新的一筆；點清單中的文件即開啟；「刪除所選」會先確認。</li><li>每次變更都會自動備份到瀏覽器；重新整理或不小心關掉分頁後，會還原上次未儲存的工作。</li><li>「開啟檔案」讀入 <code>.uml.json</code> 檔；「新文件」建立一份空白的類別圖。有未儲存的變更時會先詢問。</li><li><strong>存成檔案</strong>把文件寫成電腦上的 <code>.uml.json</code> 檔。第一次會問要存在哪裡，之後再按就直接寫回同一個檔案（Edge／Chrome 的 File System Access API）；不支援的瀏覽器改成下載。開啟另一份文件後會重新詢問。</li></ul>
+<h2 id="7-匯出">7. 匯出</h2>
+<table><thead><tr><th>格式</th><th>內容</th></tr></thead><tbody><tr><td>JSON</td><td>文件本身（<code>名稱.uml.json</code>），可再開啟、可放進版控</td></tr><tr><td>PNG</td><td>目前這張圖，2 倍解析度，不含選取框與格線</td></tr><tr><td>複製圖片</td><td>同一張 PNG 放進剪貼簿，可直接貼到簡報或文件</td></tr><tr><td>PDF</td><td>開啟瀏覽器列印對話框（選「另存為 PDF」），A4 單頁，方向依圖的長寬自動決定</td></tr><tr><td>ZIP</td><td>文件 JSON + 每張圖各一張 PNG</td></tr></tbody></table>
+<p>圖片一律由 JSON 重新渲染，所以匯出的圖與畫面完全一致。SVG 不提供（腳手架政策：視覺一律 Canvas）。</p>
+<p>「匯出選項」可以調整：圖片倍率（1x～4x）、PNG／複製圖片的範圍（整張圖或目前畫面）、圖片主題（預設一律亮色，深色模式下匯出也不會是黑底；可改成與畫面相同）、PDF 的紙張（A4／A3／Letter／Legal）、方向與邊界。設定存在這個瀏覽器，下次開啟仍然有效。PDF 與 ZIP 一律輸出整張圖。</p>
+<h2 id="8-程式碼與類別圖互轉">8. 程式碼與類別圖互轉</h2>
+<p>類別圖可以轉成 Java、C#、TypeScript、JavaScript 的程式骨架，也可以從這四種語言的原始碼讀回類別圖。功能都在右側的「<strong>程式碼</strong>」分頁；其他種類的 UML 圖（循序圖、活動圖…）不參與轉換。目前的圖是 ER 圖時，這個分頁改為顯示 <strong>SQL</strong>（見第 13 節「ER 圖與 SQL 互轉」）。</p>
+<table><thead><tr><th>控制項</th><th>作用</th></tr></thead><tbody><tr><td>程式語言</td><td>預覽、匯出、寫回所用的語言；匯入時會自動切到檔案所用的語言</td></tr><tr><td>上傳圖示</td><td><strong>匯入程式碼檔案</strong>，可多選（<code>.java</code> <code>.cs</code> <code>.ts</code> <code>.mts</code> <code>.cts</code> <code>.js</code> <code>.mjs</code> <code>.cjs</code>）</td></tr><tr><td>匯入資料夾</td><td>讀取一個資料夾底下的所有原始檔（略過 <code>node_modules</code>、<code>bin</code>、<code>obj</code>、<code>dist</code>、<code>target</code> 等）</td></tr><tr><td>寫回資料夾</td><td>把圖的變更寫進既有的原始檔：先顯示差異，按「寫入檔案」才動手</td></tr><tr><td>匯出</td><td>下載由圖產生的全部原始檔（ZIP）</td></tr><tr><td>選項</td><td>轉換範圍、匯入時欄位是否畫成關聯、寫回時是否刪除圖上沒有的成員</td></tr></tbody></table>
+<p>分頁下半部是即時預覽：沒有選取時列出所有檔案；選取一個類別時只顯示它的檔案。圖一改，預覽就跟著變。</p>
+<h3 id="圖-程式碼">圖 → 程式碼</h3>
+<ul><li>每個類別、介面、列舉、資料型別各成一個檔案。放在套件裡的類別會寫出 <code>package</code>／<code>namespace</code>，檔案放進對應的資料夾。名稱寫成 <code>Outer.Inner</code> 的類別是巢狀型別。</li><li>屬性與操作照它們的 UML 文字對應到宣告：可見性、<code>{static}</code>、<code>{abstract}</code>、<code>{readOnly}</code>、多重性（<code>*</code> 寫成集合、<code>0..1</code> 寫成可為空）、預設值、參數方向（C# 的 <code>out</code>／<code>ref</code>）。沒寫可見性的屬性視為私有，操作視為公開。</li><li>一般化寫成 <code>extends</code>，實現寫成 <code>implements</code>（C# 是同一份基底清單）。</li><li>關聯：有角色名稱、而且沒有標成「不可導覽」的一端，會在<strong>另一端的類別</strong>產生一個欄位——名稱是角色、型別是這一端的類別、多重性照端點。標成可導覽但沒有角色名稱的一端，用類別名稱（小寫開頭）當欄位名稱。</li><li>導出屬性（<code>/total</code>）寫成唯讀的存取子。方法本體一律是丟出「尚未實作」例外的空殼：圖說明方法是什麼，不說明它怎麼做。</li><li>型別名稱會換成該語言的寫法（<code>String</code> 在 C# 與 TypeScript 是 <code>string</code>，<code>Integer</code> 是 <code>int</code>／<code>number</code>…）。對照表在 <code>src/frontend/uml/code/code-languages.json</code>；表上沒有的名稱原樣輸出。</li></ul>
+<h3 id="程式碼-圖">程式碼 → 圖</h3>
+<p>只讀宣告、不讀方法本體，所以不需要編譯環境，原始檔有語法錯誤也不會中斷。</p>
+<ul><li>匯入的型別顯示在<strong>目前這張類別圖</strong>上；目前的圖不是類別圖（或是唯讀）時，會新增一張類別圖。</li><li>模型裡已經有的類別（同套件同名；或這個名稱在模型與程式碼裡都只出現一次）<strong>就地更新</strong>，位置、顏色、說明都不動。其餘的新增，並排在現有內容的下方；空白的圖則整張自動排版。</li><li>對於被匯入的型別，程式碼說了算：程式碼裡沒有的屬性、操作、繼承關係會從模型移除。沒被匯入的型別不受影響。</li><li>程式碼表達不了的資訊會保留：聚合／組合的菱形、<code>1..*</code> 這類較精確的多重性、<code>{ordered}</code>、Java 寫不出來的預設引數…</li><li>型別是「模型裡的類別或介面」的欄位，畫成一條可導覽的關聯（角色 = 欄位名稱）；其餘欄位是屬性。這個行為可在「選項」關掉。</li><li>整個匯入是一個復原步驟。同一份程式碼匯入第二次不會有任何變更。</li><li>帶有自己成員的關聯（關聯類別）在程式碼裡是一個類別；程式碼裡宣告了這個類別時，匯入會更新那條關聯，不會另外新增一個類別。</li></ul>
+<table><thead><tr><th>語言</th><th>讀得到什麼</th></tr></thead><tbody><tr><td>Java</td><td>類別、介面、列舉、record、巢狀型別、泛型與界限、可變參數；<code>List&lt;T&gt;</code> 與陣列是 <code>[*]</code>，<code>Optional&lt;T&gt;</code> 是 <code>[0..1]</code></td></tr><tr><td>C#</td><td>類別、介面、struct（資料型別）、列舉、record、partial 類別（合併成一個）、屬性（只有 get 是唯讀，運算式主體是導出屬性）、<code>out</code>／<code>ref</code> 參數、<code>T?</code> 是 <code>[0..1]</code>、static 類別（«utility»）</td></tr><tr><td>TypeScript</td><td>類別、介面、列舉、namespace（當作套件）、建構子參數屬性、getter／setter、多載簽章；<code>T[]</code> 是 <code>[*]</code>，<code>T | null</code> 與 <code>?</code> 是 <code>[0..1]</code></td></tr><tr><td>JavaScript</td><td>類別與 <code>#私有</code> 成員；型別來自 JSDoc（<code>@type</code>、<code>@param</code>、<code>@returns</code>、<code>@implements</code>、<code>@interface</code>、<code>@abstract</code>…）與建構子裡的 <code>this.x = …</code>；<code>Object.freeze({…})</code> 的常數物件讀成列舉</td></tr></tbody></table>
+<h3 id="寫回資料夾-保留方法本體">寫回資料夾（保留方法本體）</h3>
+<p>「寫回資料夾」請你選一個資料夾（需要 Edge 或 Chrome），把裡面所選語言的原始檔與圖逐一比對，然後列出<strong>會變更的檔案與差異</strong>。按「寫入檔案」之前什麼都不會改。</p>
+<ul><li>只改有差異的宣告片段：修飾詞、型別、參數列、繼承清單。方法本體、初始值、註解、標註（annotation）與排版原封不動。</li><li>圖上有而程式碼沒有的成員，補上空殼；程式碼沒有的類別，在同套件的其他檔案旁邊建立新檔，並補上需要的 <code>import</code>／<code>using</code>。</li><li>程式碼有而圖上沒有的成員<strong>預設保留</strong>，因為圖通常只畫重點。在「選項」打開「刪除圖上沒有的成員」才會刪；建構子與存取子永遠不刪。</li><li>圖把某個方法標成抽象、但程式碼裡它有本體時，不會替你刪掉本體，只在對話框下方提醒。</li><li>剛由程式碼匯入的圖，馬上寫回同一個資料夾不會產生任何變更。</li></ul>
+<h3 id="限制">限制</h3>
+<ul><li>只處理類別圖的內容。方法裡面的邏輯不在圖上，所以產生的方法都是空殼。</li><li>程式碼分不出聚合與組合，也分不出一個欄位該畫成屬性還是關聯——後者用上面的規則判斷。</li><li>改名無法追蹤：圖上改了名稱的成員，寫回時是新增一個新名稱的成員，舊的留在程式碼裡。</li><li>JavaScript 沒有型別語法：寫回時不會改 JSDoc，只會新增成員，以及調整 <code>static</code>、參數名稱與 <code>extends</code>。</li><li>TypeScript／JavaScript 沒有套件，資料夾不會被當成套件；JSX（<code>.tsx</code>、<code>.jsx</code>）不支援。巢狀型別在這兩種語言寫在外層型別之後（<code>export namespace Outer { … }</code>、<code>Outer.Inner = class … { }</code>），讀回時同樣認得。</li><li>沒有資料夾讀寫 API 的瀏覽器，改用「匯入程式碼檔案」與「匯出 ZIP」。</li></ul>
+<h2 id="9-自訂圖形與圖形庫">9. 自訂圖形與圖形庫</h2>
+<p>UML 沒有的圖形（資料庫、雲、佇列、人物、文件…）可以自己定義。<strong>一個圖形就是一份 JSON 定義</strong>：在 <code>w × h</code> 的框裡的一串繪圖步驟。放到圖上時依節點的大小縮放；用到的定義會存進文件（<code>shapes</code>），所以文件拿到任何地方都畫得出來。</p>
+<h3 id="使用">使用</h3>
+<ul><li>左側工具盤最下面的「自訂圖形」列出圖形庫裡的圖形，點一個再點畫布就放上去。放上去的是種類為 <code>shape</code> 的元素，可以改名（雙擊）、改填色與線條顏色、調整大小，也可以複製、群組、分圖層。</li><li><strong>一般連接線</strong>（工具盤「關係」裡的「一般連接線」）把自訂圖形接到任何圖形。它的線條樣式（實線、虛線、點線）、兩端的箭頭與走法都在屬性表單裡選。</li><li>一般連接線<strong>至少要有一端是自訂圖形</strong>；兩個 UML 元素之間仍然只能用 UML 的關係。這是刻意的：自訂圖形是附註性質的圖案，不會讓 UML 的部分變得不合規範。循序圖與時序圖沒有一般連接線。</li><li>自訂圖形不參與程式碼轉換。</li></ul>
+<h3 id="圖形庫">圖形庫</h3>
+<p>工具盤的「圖形庫…」打開圖形庫：左邊是圖形清單，右邊是選取圖形的預覽（由畫圖的同一個元件畫出來）與它的 JSON 定義。</p>
+<table><thead><tr><th>按鈕</th><th>作用</th></tr></thead><tbody><tr><td>由選取項目建立</td><td>把畫布上選取的圖形（含它們之間的連接線）做成一個新圖形。先選好再開圖形庫</td></tr><tr><td>新增空白圖形</td><td>加一個圓角方塊當起點，再改它的定義</td></tr><tr><td>套用定義</td><td>把右邊編輯過的 JSON 存回圖形庫。定義裡的 <code>id</code> 和既有圖形相同就取代它，不同就是另一個新圖形</td></tr><tr><td>刪除圖形</td><td>從圖形庫移除（已經放在文件裡的不受影響）</td></tr><tr><td>匯入圖形庫檔案</td><td>讀入 <code>*.stencil.json</code>（或單一圖形的定義）。同 <code>id</code> 的取代，其他的新增</td></tr><tr><td>匯出圖形庫</td><td>下載 <code>umlmaker-shapes.stencil.json</code>，可以交給別人或放進版本控制</td></tr><tr><td>還原內建圖形</td><td>回到內建的那一組圖形</td></tr></tbody></table>
+<ul><li>圖形庫存在這個瀏覽器（各份文件共用）；內建的圖形來自 <code>src/frontend/stencils/basic.stencil.json</code>。</li><li>文件保存的是<strong>放上去當時</strong>的定義。之後在圖形庫修改同一個圖形，不會改到已經畫好的圖；再放一次時，文件裡會多一份新的定義（<code>id</code> 後面加 <code>_2</code>），兩者並存。</li><li>「由選取項目建立」不是截圖：它把選取範圍單獨排版一次，把畫布實際使用的繪圖指令平移到 0,0 後存成定義，所以放大不會糊。</li><li>定義不合格（缺欄位、未知的步驟、不是合法的顏色…）會被拒絕並指出哪一個步驟有問題。</li></ul>
+<h3 id="定義的寫法">定義的寫法</h3>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;database&quot;, &quot;name&quot;: &quot;Database&quot;, &quot;w&quot;: 80, &quot;h&quot;: 90, &quot;label&quot;: &quot;below&quot;, &quot;outline&quot;: &quot;rect&quot;,
+  &quot;ops&quot;: [
+    { &quot;op&quot;: &quot;path&quot;, &quot;d&quot;: &quot;M 0 12 L 0 78 C 0 94 80 94 80 78 L 80 12 C 80 -4 0 -4 0 12 Z&quot;, &quot;fill&quot;: &quot;@fill&quot; },
+    { &quot;op&quot;: &quot;path&quot;, &quot;d&quot;: &quot;M 0 12 C 0 28 80 28 80 12&quot; }
+  ]
+}
+</code></pre>
+<table><thead><tr><th>欄位</th><th>意義</th></tr></thead><tbody><tr><td><code>id</code>、<code>name</code></td><td>識別名稱與顯示名稱</td></tr><tr><td><code>w</code>、<code>h</code></td><td>定義用的框；<code>ops</code> 裡的座標都在 0…w、0…h 之內</td></tr><tr><td><code>label</code></td><td>元素名稱放哪裡：<code>center</code>（圖形中央，預設）、<code>below</code>（圖形下方）、<code>none</code>（不顯示）</td></tr><tr><td><code>outline</code></td><td>連接線接在哪種外框上：<code>rect</code>（預設）、<code>ellipse</code>、<code>diamond</code></td></tr><tr><td><code>ops</code></td><td>繪圖步驟，依序畫</td></tr></tbody></table>
+<table><thead><tr><th>步驟 <code>op</code></th><th>需要的欄位</th></tr></thead><tbody><tr><td><code>rect</code>、<code>roundRect</code></td><td><code>x</code> <code>y</code> <code>w</code> <code>h</code>（<code>roundRect</code> 另有 <code>radius</code>）</td></tr><tr><td><code>ellipse</code></td><td><code>cx</code> <code>cy</code> <code>rx</code> <code>ry</code></td></tr><tr><td><code>line</code></td><td><code>x1</code> <code>y1</code> <code>x2</code> <code>y2</code></td></tr><tr><td><code>polyline</code>、<code>polygon</code></td><td><code>points</code>：<code>[{ &quot;x&quot;: …, &quot;y&quot;: … }, …]</code></td></tr><tr><td><code>path</code></td><td><code>d</code>：路徑資料（<code>M L H V C S Q T A Z</code>），座標同樣在框裡。可加 <code>x</code> <code>y</code> <code>rotate</code> <code>scale</code>；<code>fixed: true</code> 表示縮放圖形時這段路徑不變形、只跟著移動（箭頭用）</td></tr><tr><td><code>text</code></td><td><code>x</code> <code>y</code> <code>text</code>，可加 <code>size</code> <code>bold</code> <code>italic</code> <code>align</code></td></tr></tbody></table>
+<p>每個步驟都可以有 <code>stroke</code>（線條顏色，預設 <code>@stroke</code>）、<code>fill</code>（填色，預設不填）、<code>lineWidth</code>、<code>dash</code>；<code>text</code> 用 <code>color</code>。顏色可以是：</p>
+<ul><li><code>@stroke</code>、<code>@fill</code>、<code>@text</code>：用<strong>這個節點</strong>的線條、填色、文字顏色——圖形會跟著主題與節點自己的樣式走，建議優先使用；</li><li>主題色票，例如 <code>--cl-primary-light</code>；</li><li>十六進位色碼，例如 <code>#336699</code>；</li><li><code>none</code>。</li></ul>
+<p>圖形庫檔案（模具）的格式：</p>
+<pre><code class="language-json">{ &quot;format&quot;: &quot;umlmaker-stencil&quot;, &quot;formatVersion&quot;: 1, &quot;name&quot;: &quot;My shapes&quot;, &quot;shapes&quot;: [ { &quot;id&quot;: &quot;…&quot;, &quot;w&quot;: 100, &quot;h&quot;: 60, &quot;ops&quot;: [ … ] } ] }
+</code></pre>
+<p>範例「部署圖（圖層、群組、曲線、跳線、自訂圖形）」把這一節和第 2 節的群組、圖層、曲線、跳線放在同一張圖上。</p>
+<h2 id="10-匯入-plantuml-與-mermaid">10. 匯入 PlantUML 與 Mermaid</h2>
+<p>第一列工具列的「TXT」上傳按鈕（提示文字「匯入 PlantUML／Mermaid 圖檔」）可以一次選多個檔案。每一張讀得懂的圖都會成為<strong>這份文件的一張新圖</strong> （原有的圖不會被改動），整次匯入算一步復原。匯入後會跳到第一張新圖，並顯示匯入結果：匯入了哪些圖、哪些沒有匯入、哪幾行被略過。</p>
+<table><thead><tr><th>檔案</th><th>讀什麼</th></tr></thead><tbody><tr><td>PlantUML：<code>.puml</code> <code>.plantuml</code> <code>.pu</code> <code>.iuml</code> <code>.wsd</code></td><td>檔案裡每一段 <code>@startuml … @enduml</code></td></tr><tr><td>Mermaid：<code>.mmd</code> <code>.mermaid</code></td><td>整個檔案是一張圖</td></tr><tr><td>Markdown：<code>.md</code> <code>.markdown</code></td><td>裡面的 <code> </code>`<code>mermaid </code> 與 <code> </code>`<code>plantuml </code> 區塊</td></tr></tbody></table>
+<table><thead><tr><th>來源</th><th>變成</th></tr></thead><tbody><tr><td>PlantUML 循序圖、Mermaid <code>sequenceDiagram</code></td><td>循序圖：生命線、同步／非同步／回覆／建立／刪除／遺失／尋獲訊息、<code>alt</code> <code>opt</code> <code>loop</code> <code>par</code> 等片段與各運算元、<code>ref</code></td></tr><tr><td>PlantUML 類別圖、Mermaid <code>classDiagram</code></td><td>類別圖：類別、介面、列舉、套件、成員、一般化、實現、關聯（含角色、多重性、聚合／組合、可導覽性）、相依、便條</td></tr><tr><td>Mermaid <code>erDiagram</code>；PlantUML 用 <code>entity</code> 與 <code>||--o{</code> 這類端點寫的圖</td><td>ER 圖：實體與屬性（含主鍵、外鍵、唯一鍵）、兩端帶數量的關係、非識別關係（虛線）。見第 13 節</td></tr><tr><td>PlantUML 狀態圖、Mermaid <code>stateDiagram</code></td><td>狀態機圖：狀態、複合狀態與區域、初始／終止／選擇、轉移的觸發／條件／動作</td></tr><tr><td>PlantUML 活動圖</td><td>活動圖：動作、決策、合併、分岔／會合、分割區、控制流</td></tr><tr><td>Mermaid <code>flowchart</code>／<code>graph</code></td><td>流程圖：每個節點依括號成為對應種類的步驟（處理、判斷、開始／結束、資料、資料庫、子流程…），子圖是群組框，線的文字、虛線、箭頭都保留。見第 15 節</td></tr><tr><td>Mermaid <code>mindmap</code>、PlantUML <code>@startmindmap</code></td><td>心智圖：縮排（PlantUML 是 <code>*</code> 的個數）決定誰在誰底下</td></tr><tr><td>PlantUML <code>@startwbs</code></td><td>階層圖：寫法同上</td></tr><tr><td>Mermaid <code>timeline</code></td><td>時間軸：每個時期一欄，底下是它的事件（<code>section</code> 不保留）</td></tr><tr><td>Mermaid <code>kanban</code></td><td>看板：欄與卡片，卡片的負責人（<code>assigned</code>）、工單（<code>ticket</code>）、優先度（<code>priority</code>）</td></tr><tr><td>PlantUML 使用案例圖、元件圖、部署圖、物件圖</td><td>對應的 UML 圖</td></tr><tr><td>SQL：<code>.sql</code> <code>.ddl</code>（<code>CREATE TABLE</code>、<code>ALTER TABLE … ADD</code>）</td><td>每個檔案一張新的 ER 圖：資料表是實體，外鍵是關係。見第 13 節</td></tr><tr><td>PlantUML 的 C4 巨集（<code>Person</code>、<code>System</code>、<code>Container</code>、<code>Component</code>、<code>Rel</code>、<code>…_Boundary</code>）</td><td>元件圖：人物與資料庫用自訂圖形，系統／容器是帶構造型的元件，邊界是套件</td></tr></tbody></table>
+<p>需要知道的事：</p>
+<ul><li><strong>位置不會匯入</strong>（這兩種格式本來就沒有座標）：循序圖由語意排版，其他圖用自動排版；直線會穿過別的圖形的連接線自動改成「自動繞線」。</li><li>PlantUML 檔案不會寫明自己是哪一種圖，系統從內容判斷；判斷不出來的會列在結果裡。</li><li>決策菱形在 UML 不顯示名稱，所以 PlantUML 活動圖菱形裡的問題會放進分支的守衛條件（例如 <code>[In stock? yes]</code>），同時保留為決策節點的名稱。</li><li>Mermaid 的 <code>flowchart</code> 匯入成流程圖（不是活動圖）；節點如果在子圖裡被提到，就屬於那個子圖。</li><li>資料庫、雲、佇列、資料夾、人物等 UML 沒有的圖形，用圖形庫的自訂圖形畫（見第 9 節）；圖形庫裡沒有時，改成帶構造型的 UML 元素。</li><li>循序圖的便條放在圖的右側，不會留在原本的訊息旁邊。</li><li>樣式（<code>skinparam</code>、顏色、<code>classDef</code>、<code>style</code>）一律略過。</li><li>還沒有對應圖種的（甘特圖、圓餅圖、Git 圖、使用者旅程…）不匯入，結果裡會說明。</li><li>每種圖只能放規則允許的元素與關係；放不進去的會列出來，不會硬塞。</li></ul>
+<h3 id="大量測試">大量測試</h3>
+<p>不用開瀏覽器就能把整個資料夾跑一遍：每張圖都經過匯入、驗證（結構與圖規則）、排版與繪製計畫，最後印出統計。</p>
+<pre><code>npm run import:corpus -- &lt;檔案或資料夾&gt; [更多…] [--out &lt;資料夾&gt;] [--report &lt;報告.json&gt;] [--quiet]
+</code></pre>
+<ul><li>報告包含：匯入了幾張圖、各種圖的數量、哪些沒有匯入與原因、各類「略過／近似」的次數、排版耗時（中位數、95%、最慢）、最大的幾張圖。</li><li><code>--out</code> 把每個檔案匯入後的文件存成 <code>.uml.json</code>，可以用 Studio 開啟來看。</li><li>有檔案讓程式出錯、產生不合法的文件或無法排版時，結束代碼是 1，並列出檔名與錯誤。</li></ul>
+<h2 id="11-語言與主題">11. 語言與主題</h2>
+<p>工具列可切換繁體中文／English（會重新載入頁面，未儲存的工作由自動備份還原）；「深色」切換深色主題，圖會以主題色重畫。元素的填色與線條顏色可在屬性表單選擇主題色票（token），因此換主題時顏色會跟著變。</p>
+<h2 id="12-把圖嵌到別的頁面">12. 把圖嵌到別的頁面</h2>
+<p><code>UmlDiagram</code> 是一個獨立的 Bricks4Agent 元件，給它文件 JSON 就能畫：</p>
+<pre><code class="language-js">import { UmlDiagram } from './uml/components/UmlDiagram/index.js';
+
+new UmlDiagram({
+    document: doc,            // *.uml.json 物件
+    diagramId: 'd_domain',    // 省略 = 第一張圖
+    notation,                 // uml/notation/uml2-notation.json
+    rules,                    // uml/model/diagram-rules.json
+    editable: false,          // 只檢視
+}).mount('#host');
+</code></pre>
+<p>在 JSON 頁面定義（ToolPageDefinition）裡則是 <code>{ &quot;type&quot;: &quot;component&quot;, &quot;component&quot;: &quot;UmlDiagram&quot;, &quot;options&quot;: { … } }</code>，先以 <code>ComponentFactory.register('UmlDiagram', UmlDiagram)</code> 註冊。</p>
+<h2 id="13-圖的種類-uml-以外的家族與-er-圖">13. 圖的種類：UML 以外的家族與 ER 圖</h2>
+<p>UMLMaker 以 UML 2.0 為核心，另外收錄其他有明確記法規範的圖。圖種用兩種方式分類：</p>
+<ul><li><strong>標準家族</strong>：UML、ER 模型。家族有標記（UML、ER），表示這種圖依該標準的規則驗證、依該標準的圖例繪製。</li><li><strong>功能分類</strong>：結構與資料、架構與部署、流程與狀態、互動、需求、組織與階層、規劃與時程、電路與邏輯。</li></ul>
+<p>不是每種圖都屬於某個標準家族：階層圖、組織圖、甘特圖、邏輯電路圖沒有家族，只列在功能分類底下，也沒有標記（見第 14 節）。</p>
+<p>工具列的「新增圖…」選單先列各家族（<code>UML › 類別圖</code>、<code>ER 模型 › ER 圖（鳥爪記號）</code>、<code>ER 模型 › ER 圖（Chen 記法）</code>），再列各功能分類（<code>結構與資料 › 類別圖 · UML</code>、<code>結構與資料 › ER 圖（鳥爪記號） · ER</code>）。同一種圖從哪一邊選都一樣，後面的標記告訴你它屬於哪個家族。</p>
+<p>標記也出現在：</p>
+<ul><li>圖的清單：<code>Lending · ER 圖（鳥爪記號） · ER</code>。</li><li>工具盤：每個項目名稱後面的小字。便條與便條錨線是每個家族都有的，跟著所在的圖；自訂圖形與一般連接線不屬於任何家族，沒有標記。</li><li>狀態列：一張圖裡放了家族以外的項目（自訂圖形、一般連接線）時，顯示「含 N 個非 UML 項目」。圖仍然合法，只是提醒它不是純粹的該家族的圖。</li></ul>
+<p>標記只在介面上，不會畫進圖裡，也不會出現在匯出的圖檔。</p>
+<h3 id="er-圖-鳥爪記號">ER 圖（鳥爪記號）</h3>
+<p>範例：「範例文件…」裡的「ER 圖 — 圖書館借閱」。</p>
+<table><thead><tr><th>項目</th><th>畫法</th><th>屬性表單</th></tr></thead><tbody><tr><td>實體</td><td>表格：上面是名稱，下面每個屬性一列，各欄對齊——所屬的鍵、名稱、型別（含預設值）、<code>NN</code>（必填）；主鍵的名稱是粗體</td><td>「欄位」每行一個，鍵寫在最前面</td></tr><tr><td>弱實體</td><td>同上，圓角</td><td>打開「弱實體」</td></tr><tr><td>關係</td><td>兩個實體之間的線，兩端各畫出數量；線上的文字是關係的名稱</td><td>「起點端的數量」「終點端的數量」</td></tr><tr><td>非識別關係</td><td>虛線（識別關係是實線）</td><td>關閉「識別關係」</td></tr></tbody></table>
+<p>欄位的寫法：</p>
+<pre><code>PK id : int
+FK memberId : int
+PK,FK loanId : int
+UK cardNumber : char(10) not null
+name : varchar(80) not null
+takenOn : date = CURRENT_DATE not null
+</code></pre>
+<p>鍵是 <code>PK</code>（主鍵）、<code>FK</code>（外鍵）、<code>UK</code>（唯一鍵），可以用逗號寫多個；型別可以省略。後面可以加 <code>= 預設值</code> 與 <code>not null</code>（必填，圖上標 <code>NN</code>；主鍵本來就必填，不必寫）。</p>
+<p>兩端的數量：</p>
+<table><thead><tr><th>選項</th><th>畫在端點的記號</th></tr></thead><tbody><tr><td>恰好一個</td><td>兩道短線</td></tr><tr><td>零或一個</td><td>圓圈加一道短線</td></tr><tr><td>一個或多個</td><td>一道短線加鳥爪</td></tr><tr><td>零或多個</td><td>圓圈加鳥爪</td></tr><tr><td>不標示</td><td>沒有記號</td></tr></tbody></table>
+<p>新拉的關係是「恰好一個」對「零或多個」（一對多）。關係只能接兩個實體，也可以接回自己（例如員工的主管也是員工）。 ER 圖裡沒有 UML 的關係（關聯、一般化…），類別圖裡也沒有實體：兩個家族的規則不混用。要在 ER 圖上加註解用便條；要放資料庫、雲之類的圖案用自訂圖形。</p>
+<p>欄位前面加 <code>/</code> 是衍生屬性（由別的資料算出來，例如 <code>/age : int</code>）；型別後面加 <code>[*]</code> 是多值屬性（例如 <code>phones : varchar(20) [*]</code>）。</p>
+<h3 id="er-圖-chen-記法">ER 圖（Chen 記法）</h3>
+<p>ER 家族的第二種圖，是<strong>可選的另一種畫法</strong>：模型完全相同（同樣的實體、屬性、關係、數量），只是畫出來不一樣。範例：「範例文件…」裡的「ER 圖（Chen 記法）— 圖書館借閱」。</p>
+<table><thead><tr><th>項目</th><th>Chen 記法的畫法</th></tr></thead><tbody><tr><td>實體</td><td>方框，裡面是名稱</td></tr><tr><td>弱實體</td><td>雙框</td></tr><tr><td>屬性</td><td>橢圓，用線連到實體；自動排在實體周圍，避開關係線的方向</td></tr><tr><td>鍵屬性（PK）</td><td>名稱加底線；弱實體的部分鍵是虛線底線</td></tr><tr><td>衍生屬性（<code>/名稱</code>）</td><td>虛線橢圓</td></tr><tr><td>多值屬性（<code>[*]</code>）</td><td>雙橢圓</td></tr><tr><td>外鍵屬性（FK）</td><td><strong>不畫</strong>——關係本身已經表達了</td></tr><tr><td>關係</td><td>線的中間一個菱形，名稱寫在裡面</td></tr><tr><td>識別關係（連到弱實體）</td><td>雙菱形</td></tr><tr><td>數量</td><td>兩端寫 <code>1</code> 或 <code>N</code>；兩端都是多時起點寫 <code>M</code></td></tr><tr><td>完全參與</td><td>實體到菱形的那一段畫雙線：表示那個實體的每一筆都參與這個關係（另一端的數量是「恰好一個」或「一個或多個」時）</td></tr></tbody></table>
+<p>怎麼得到一張 Chen 記法的圖：</p>
+<ul><li><strong>新增</strong>：「新增圖…」選 <code>ER 模型 › ER 圖（Chen 記法）</code>。工具盤與鳥爪記號的圖相同（實體、便條、關係…），放上去就是 Chen 的畫法。</li><li><strong>切換</strong>：沒有選取任何東西時，屬性表單是圖的屬性，其中「記法」可以在「鳥爪記號」與「Chen 記法」之間切換。模型、位置、連線的走法都不變；只有實體的大小會重設（表格與方框的大小不同）。切換後通常需要按一次「自動排版」，因為屬性橢圓需要更多空間。</li><li><strong>並存</strong>：同一個實體可以同時出現在一張鳥爪記號的圖與一張 Chen 記法的圖上，改了其中一邊，另一邊也跟著變。</li></ul>
+<p>操作上的差別：屬性橢圓不能個別拖曳，位置由程式決定（移動實體或改變關係後會重新安排）；點橢圓等於點它的實體，點菱形等於點那條關係。關係兩端的 <code>1</code>／<code>N</code> 可以拖到別的位置。</p>
+<h3 id="er-圖與-sql-互轉">ER 圖與 SQL 互轉</h3>
+<p>目前的圖是 ER 圖時，右側「<strong>程式碼</strong>」分頁顯示這張圖寫成 SQL 的樣子：每個實體一個 <code>CREATE TABLE</code>。</p>
+<table><thead><tr><th>控制項</th><th>在 ER 圖時的作用</th></tr></thead><tbody><tr><td>程式語言／SQL 方言</td><td>ANSI SQL、PostgreSQL、MySQL／MariaDB、SQLite、SQL Server。差別在名稱怎麼加引號、沒有型別的欄位用什麼型別、互相參考的資料表怎麼寫外鍵</td></tr><tr><td>上傳圖示</td><td><strong>匯入 <code>.sql</code>／<code>.ddl</code> 檔</strong>，可多選；合併進目前的 ER 圖</td></tr><tr><td>匯出</td><td>下載一個 <code>.sql</code> 檔</td></tr><tr><td>選項</td><td>轉換範圍：整份文件的實體，或只有目前這張圖上的</td></tr><tr><td>匯入資料夾、寫回資料夾</td><td>SQL 不提供</td></tr></tbody></table>
+<p>沒有選取時預覽是整份指令碼；選取一個實體時只顯示它的資料表。圖一改，預覽就跟著變。</p>
+<p><strong>圖 → SQL</strong></p>
+<ul><li>屬性成為欄位：型別照圖上寫的原樣輸出（不做方言之間的型別轉換）；沒有型別的用該方言的預設型別，並在指令碼最後加註。</li><li><code>PK</code> 成為 <code>PRIMARY KEY</code>，<code>UK</code> 成為 <code>UNIQUE</code>，必填（以及主鍵）成為 <code>NOT NULL</code>，預設值成為 <code>DEFAULT</code>。</li><li>關係成為 <code>FOREIGN KEY</code>，放在「多」那一端的實體。<strong>是哪幾個欄位，依名稱找</strong>：對方主鍵叫 <code>id</code>、對方實體叫 <code>Member</code>，就找 <code>memberId</code>（或 <code>member_id</code>）；找不到再找與主鍵同名的欄位（<code>isbn</code>），再找以它們結尾的欄位（<code>homeBranchId</code>）。標了 <code>FK</code> 的欄位優先，一個欄位只屬於一條關係。名稱看不出來時，在關係的表單填「外鍵欄位」：<code>origin -&gt; code</code>（多欄用逗號分隔）。</li><li>關係在父端是「恰好一個」時，外鍵欄位自動 <code>NOT NULL</code>——子端一定要有父端。</li><li><strong>實體裡完全沒有對應的欄位時</strong>（概念模型常見，Chen 記法的圖本來就不畫外鍵），關係會自己帶出欄位：用對方的主鍵，以對方實體的名稱命名（<code>Member_id</code>），並在指令碼最後加註 <code>-- column added:</code>。如果是識別關係而子端是弱實體，這個欄位會成為子端主鍵的第一部分。只有在實體裡<strong>有</strong>標了 <code>FK</code> 的欄位、卻沒有一個對得上時才不會自動帶出——那表示其中一個是對的，只是名稱看不出來，要你在關係上指定。</li><li>兩端都是「多」的關係沒有欄位可以放：會多產生一個資料表，由兩邊的主鍵組成。</li><li>多值屬性同樣多產生一個資料表（實體的主鍵加上那個值）；衍生屬性不寫進資料表（它是算出來的），在最後加註。</li><li>資料表依參考順序輸出（被參考的在前）。兩個資料表互相參考時，其中一個外鍵改用 <code>ALTER TABLE</code> 加在最後（SQLite 不支援，維持寫在資料表裡）。</li><li>寫不出來的東西（對方沒有主鍵、找不到外鍵欄位…）不會硬湊：指令碼最後有 <code>-- not written:</code> 註解，分頁上方也會提示有幾處。</li><li>名稱只在必要時加引號（含空白、是保留字、以數字開頭）。</li></ul>
+<p><strong>SQL → 圖</strong></p>
+<p>讀 <code>CREATE TABLE</code>（欄位、型別、<code>NOT NULL</code>、<code>DEFAULT</code>，以及寫在欄位上或資料表層級的主鍵、唯一鍵、外鍵）與 <code>ALTER TABLE … ADD</code>（鍵或欄位）。各家方言一樣讀：名稱可以用 <code>&quot;…&quot;</code>、`<code> </code>…<code> </code><code>、</code>[…]`；資料表名稱前面的結構描述（schema）會去掉。</p>
+<ul><li>資料表名稱與既有實體相同時<strong>更新那個實體</strong>，否則新增；指令碼沒提到的實體與關係不會被動到，也不會刪除任何東西。整次匯入是一步復原。</li><li>外鍵成為關係，由被參考的資料表畫向持有外鍵的資料表：外鍵 <code>NOT NULL</code> 時父端是「恰好一個」，否則「零或一個」；外鍵本身唯一時子端是「零或一個」，否則「零或多個」；外鍵全部在主鍵裡時是識別關係（實線），子端標為弱實體。</li><li><strong>讀回自己寫出去的 SQL 不會改動任何東西</strong>。只有指令碼與「圖會被寫成的樣子」不同的地方才會變：欄位照樣沒變就保留原屬性；關係的一端只在外鍵變成必填／非必填、唯一／不唯一時才變（SQL 分不出「一個或多個」與「零或多個」，所以不會把你畫的「一個或多個」改掉）。圖自己帶出來的東西——關係帶出的外鍵欄位、多對多與多值屬性的資料表——讀回來時會被認出來，不會變成新的屬性或實體；衍生屬性與多值屬性也不會因為 SQL 裡沒有而被刪掉。</li><li>其餘的語句（<code>INSERT</code>、<code>CREATE INDEX</code>、<code>SET</code>、檢查條件、自動編號…）與資料表結構無關，不會讀；匯入結果會依種類列出略過了幾個。</li></ul>
+<p>用工具列的「TXT」上傳按鈕匯入 <code>.sql</code> 則是另一種用法：每個檔案成為<strong>一張新的 ER 圖</strong>，不碰既有的實體（見第 10 節）。</p>
+<p>限制：多欄的唯一鍵、檢查條件、索引、<code>ON DELETE</code> 動作、自動編號在圖上沒有對應的位置，匯入時略過（會列出）；外鍵的限制名稱不保留，輸出時一律是 <code>fk_資料表_欄位</code>；沒有比對兩份結構並產生 <code>ALTER TABLE</code> 遷移指令碼的功能。</p>
+<h2 id="14-其他功能的圖-階層圖-組織圖-邏輯電路圖-甘特圖">14. 其他功能的圖：階層圖、組織圖、邏輯電路圖、甘特圖</h2>
+<p>這四種圖不屬於任何標準家族，在「新增圖…」選單裡只出現在功能分類底下：<code>組織與階層 › 階層圖</code>、<code>組織與階層 › 組織圖</code>、 <code>電路與邏輯 › 邏輯電路圖</code>、<code>規劃與時程 › 甘特圖</code>。它們的元素與線都是有種類的（項目、職位、邏輯閘、任務…），不是隨意的圖形，所以有自己的規則、表單與自動排版。各有一份範例文件。</p>
+<h3 id="階層圖">階層圖</h3>
+<p>用途：網站地圖、工作分解、分類、任何「上下層」的結構。</p>
+<ul><li>「項目」是一個圓角方框；「上下層」的線由上層拉到下層，沒有箭頭。</li><li><strong>一個項目只能有一個上層</strong>，也不能繞成一圈——違反時會拒絕並說明原因。</li><li>同一個上層的下層共用一條橫桿（線的走法預設是直角）。</li><li><strong>用鍵盤長出樹</strong>：選一個項目按 <code>Tab</code>，在它底下新增一個項目，整棵樹自動排整齊，並直接進入命名；<code>Shift+Tab</code> 是在旁邊加一個同層的。</li><li>「自動排版」把整張圖排成整齊的樹：每一層一排，上層在下層的正中間上方。</li></ul>
+<h3 id="組織圖">組織圖</h3>
+<p>與階層圖相同，但每個方框是一個「職位」：姓名（粗體）、職稱、部門／單位三行，空白的不佔位置。</p>
+<ul><li>「出缺」打開時方框是虛線。</li><li>除了上下層，還有「虛線匯報」：第二條匯報線，畫成虛線，可以有說明文字；它不算在樹的結構裡，所以不受「只能有一個上層」限制。</li></ul>
+<h3 id="邏輯電路圖">邏輯電路圖</h3>
+<table><thead><tr><th>工具</th><th>畫法</th></tr></thead><tbody><tr><td>AND／OR／NOT／NAND／NOR／XOR／XNOR 閘、緩衝器</td><td>各自的形狀；會反相的（NOT、NAND、NOR、XNOR）在輸出端有小圓圈</td></tr><tr><td>輸入端、輸出端</td><td>帶尖端的標籤，尖端指向電路／由電路進入</td></tr><tr><td>D、JK、T、SR 正反器</td><td>方框，腳位名稱寫在裡面；時脈腳位有小三角，反相輸出（Q̄）名稱上有橫線</td></tr><tr><td>功能方塊</td><td>自訂腳位的方框（多工器、解碼器…）：表單裡填輸入、輸出腳位，逗號分隔；名稱以 <code>/</code> 開頭的是反相腳位</td></tr><tr><td>導線</td><td>由輸出腳位到輸入腳位</td></tr></tbody></table>
+<ul><li><strong>導線接在腳位上</strong>：用導線工具由一個元件拖到另一個，會從來源的輸出接到目標「下一個空的輸入」。一個輸入只能接一條線；輸入都接滿時會拒絕。要換腳位，拖曳導線的端點沿著元件的邊移動，或在導線的表單裡改「起點腳位／終點腳位」。</li><li>邏輯閘的輸入數在表單裡改（2 到 8；反相器與緩衝器固定 1）。</li><li>導線自動走直角並繞過其他元件；同一個輸出分岔的地方有圓點，不同輸出的線交叉時沒有圓點（表示沒有相接）。</li><li>「自動排版」由左到右排列：每個元件在驅動它的元件右邊。</li></ul>
+<p>目前只是畫電路，不會計算邏輯值，也沒有真值表。</p>
+<h3 id="甘特圖">甘特圖</h3>
+<p>甘特圖的位置<strong>由日期決定</strong>，不是自由擺放：每個任務一列，長條的左邊是開始日、長度是天數。所以它沒有「自動排版」。</p>
+<table><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td>任務</td><td>開始日、結束日（含當天）、完成度（%）、負責人。長條裡填色的部分是完成度，負責人寫在長條後面</td></tr><tr><td>里程碑</td><td>只有一個日期，畫成菱形</td></tr><tr><td>摘要任務</td><td>底下有子任務的任務：畫成一個括弧，範圍由子任務決定（它自己的日期不算），完成度是子任務依長度加權的平均</td></tr><tr><td>先後關係</td><td>由一列拉到另一列，表示後者要等前者。種類：完成後開始（FS，預設）、同時開始（SS）、同時完成（FF）、開始後完成（SF）；可以加延遲天數</td></tr></tbody></table>
+<p>操作：</p>
+<ul><li><strong>新增</strong>：點「任務」或「里程碑」工具後，在圖上點一下——點在哪一天，就從那一天開始；點在哪一列上，就插在那一列前面。</li><li><strong>改日期</strong>：左右拖曳長條（以整天為單位）；拖曳長條的左右邊緣改長短；或用方向鍵 <code>←</code> <code>→</code> 一次一天；也可以直接在表單填日期（<code>YYYY-MM-DD</code>）。</li><li><strong>改順序</strong>：方向鍵 <code>↑</code> <code>↓</code> 在同一層裡上下移。</li><li><strong>子任務</strong>：選一列按 <code>Tab</code>，它會成為上面那個任務的子任務；<code>Shift+Tab</code> 移出來。拖曳摘要任務會帶著底下的任務一起移動。</li><li><strong>刻度</strong>：沒有選取任何東西時，表單是圖的屬性——時間刻度（日／週／月）、一天的寬度、是否標示週末、狀態日（在那一天之後畫一條線）。</li></ul>
+<p>「問題」分頁會提醒：結束日早於開始日（錯誤，會被擋下）；日期沒有遵守先後關係（警告，不會擋——計畫本來就可能暫時不一致）。</p>
+<p>目前沒有：依先後關係自動推算日期、工作日曆（假日）、資源負荷、匯入 Mermaid／PlantUML 的甘特圖。</p>
+<h2 id="15-日常用的圖-流程圖-方塊圖-心智圖-時間軸-看板-網路圖">15. 日常用的圖：流程圖、方塊圖、心智圖、時間軸、看板、網路圖</h2>
+<p>這六種是 Visio 與 Mermaid 都常見、UML 沒有的圖。它們不屬於任何標準家族，在「新增圖…」選單裡列在功能分類底下： <code>流程與狀態 › 流程圖</code>、<code>一般與方塊 › 方塊圖</code>、<code>構想與整理 › 心智圖</code>、<code>規劃與時程 › 時間軸</code>、<code>規劃與時程 › 看板</code>、<code>架構與部署 › 網路圖</code>。各有一份範例文件。</p>
+<h3 id="流程圖">流程圖</h3>
+<table><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td>流程步驟</td><td>工具盤上每種步驟一個工具：處理、判斷、開始／結束、資料（輸入／輸出）、文件、子流程、資料庫、連接點、準備、人工輸入、人工作業</td></tr><tr><td>流向</td><td>兩個步驟之間的箭頭；預設走直角。線型、兩端的箭頭、線上的文字都在表單裡改</td></tr><tr><td>泳道</td><td>一欄（或一列）代表一個角色或部門；步驟放在哪條泳道上就屬於它</td></tr><tr><td>群組框</td><td>虛線框，把幾個步驟圈在一起</td></tr></tbody></table>
+<ul><li><strong>步驟的種類是屬性</strong>：放下之後可以在表單的「步驟的種類」改成別的形狀，連線不受影響。</li><li>步驟的大小隨名稱調整；名稱長就自動換行。</li><li><strong>自動排版</strong>：沒有泳道時由上到下分層；有泳道時，每個步驟排在「流程走到第幾步」的那一列、自己泳道的那一欄，泳道彼此相鄰、與整個流程一樣長。泳道的「方向」改成橫向時，流程改成由左到右。會穿過其他步驟的線自動改成繞線。</li></ul>
+<h3 id="方塊圖">方塊圖</h3>
+<p>方塊（矩形、圓角矩形、橢圓、菱形、三角形、六邊形、圓柱、雲、四個方向的箭頭）加上一般連接線。方塊之間可以直接用「一般連接線」相連（線型、箭頭、文字自選），不需要自訂圖形。形狀同樣可以事後在表單改。</p>
+<h3 id="心智圖">心智圖</h3>
+<ul><li>用的是階層圖的「項目」與「上下層」，畫法不同：圓角的主題、曲線的分支，往中心主題的左右兩側展開。</li><li>選一個主題按 <code>Tab</code> 長出子主題並直接命名；<code>Shift+Tab</code> 長出同層的主題。每次都會重新整理位置。</li><li>「自動排版」把中心主題的分支平均分到左右兩側。</li></ul>
+<h3 id="時間軸與看板">時間軸與看板</h3>
+<p>兩者都是「一欄一欄」的圖：時間軸的欄是<strong>時期</strong>，欄裡是<strong>事件</strong>；看板的欄是<strong>看板欄</strong>，欄裡是<strong>卡片</strong>（名稱、工單、負責人、優先度）。</p>
+<ul><li>把卡片（或事件）拖到另一欄，它就屬於那一欄；拖到兩張卡片之間，就排在它們中間。放下之後整個板子會自己整理：卡片與欄同寬、間距一致、每一欄一樣高。</li><li>欄的左右順序就是它們在圖上的左右順序：把一欄拖到另一欄的另一側，順序就換了。</li><li>文字太長會換行，卡片變高，不會變寬。</li></ul>
+<h3 id="網路圖">網路圖</h3>
+<ul><li><strong>網路設備</strong>：路由器、交換器、防火牆、伺服器、桌上型電腦、筆記型電腦、印表機、雲端／網際網路、儲存設備、無線基地台、手機。圖示大小固定，名稱在下方。</li><li><strong>網路連線</strong>：設備之間的線，預設走直角、沒有箭頭；線型可以改（例如無線用虛線），線上可以寫頻寬之類的文字。</li><li><strong>群組框</strong>：用虛線框出一個網段或區域，放在裡面的設備屬於它。</li></ul>
+<p>這些圖示是本工具自己畫的簡圖，不是任何廠商的圖示集。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "legend": "general",
+  "spec": "Flowcharts, block diagrams, mind maps, boards, timelines and network diagrams. No formal standard is claimed — the common conventions (the flowchart symbols are the ones ISO 5807 describes)",
+  "description": "Legend of the diagram types of everyday use. flowStep, block and netDevice are drawn shapes (shape \"drawn\"): one drawing for each value of the property named by `by`, written in the step language of custom shapes (uml/render/custom-shape.js) in a box of w × h — a point may be a pair [x, y], @fill is the fill of the node; outline = how a line meets the shape (rect, ellipse, diamond, or polygon: the first polygon of the drawing); inset = the part of the width / height on each side that the text keeps out of; textAt = where the middle of the text is; label = center (inside, the node grows with its text), below, none; square = as wide as tall. flowLane, kanbanColumn and period are bands with a heading that hold what is dropped on them; boundary is a dashed box with its name at the top. kanbanCard and periodEvent are cards whose text wraps. flow and netLink choose their own line style and arrowheads, like a plain connector. diagrams.mindmap: an item of a mind map is a rounded card and its branches leave on the side they grow to.",
+
+  "frames": { "flowchart": "flow", "block": "block", "mindmap": "mind", "timeline": "time", "kanban": "board", "network": "net" },
+
+  "elements": {
+    "flowStep": { "shape": "drawn", "by": "stepType", "drawings": {
+      "process": { "w": 100, "h": 50, "ops": [{ "op": "rect", "x": 0, "y": 0, "w": 100, "h": 50, "fill": "@fill" }] },
+      "decision": { "w": 100, "h": 60, "outline": "diamond", "inset": { "x": 0.22, "y": 0.22 }, "ops": [{ "op": "polygon", "points": [[50, 0], [100, 30], [50, 60], [0, 30]], "fill": "@fill" }] },
+      "terminator": { "w": 100, "h": 40, "inset": { "x": 0.08, "y": 0 }, "ops": [{ "op": "roundRect", "x": 0, "y": 0, "w": 100, "h": 40, "radius": "half", "fill": "@fill" }] },
+      "data": { "w": 100, "h": 50, "outline": "polygon", "inset": { "x": 0.12, "y": 0 }, "ops": [{ "op": "polygon", "points": [[14, 0], [100, 0], [86, 50], [0, 50]], "fill": "@fill" }] },
+      "document": { "w": 100, "h": 56, "textAt": 0.42, "ops": [{ "op": "path", "d": "M 0 0 L 100 0 L 100 46 C 82 36 68 38 50 47 C 32 56 16 56 0 47 Z", "fill": "@fill" }] },
+      "subprocess": { "w": 100, "h": 50, "inset": { "x": 0.1, "y": 0 }, "ops": [{ "op": "rect", "x": 0, "y": 0, "w": 100, "h": 50, "fill": "@fill" }, { "op": "line", "x1": 10, "y1": 0, "x2": 10, "y2": 50 }, { "op": "line", "x1": 90, "y1": 0, "x2": 90, "y2": 50 }] },
+      "database": { "w": 100, "h": 60, "textAt": 0.6, "ops": [{ "op": "path", "d": "M 0 9 C 0 -3 100 -3 100 9 L 100 51 C 100 63 0 63 0 51 Z", "fill": "@fill" }, { "op": "path", "d": "M 0 9 C 0 20.97 100 20.97 100 9" }] },
+      "connector": { "w": 44, "h": 44, "square": true, "outline": "ellipse", "inset": { "x": 0.12, "y": 0.12 }, "ops": [{ "op": "ellipse", "cx": 22, "cy": 22, "rx": 22, "ry": 22, "fill": "@fill" }] },
+      "preparation": { "w": 100, "h": 50, "outline": "polygon", "inset": { "x": 0.1, "y": 0 }, "ops": [{ "op": "polygon", "points": [[12, 0], [88, 0], [100, 25], [88, 50], [12, 50], [0, 25]], "fill": "@fill" }] },
+      "manualInput": { "w": 100, "h": 50, "outline": "polygon", "textAt": 0.6, "ops": [{ "op": "polygon", "points": [[0, 14], [100, 0], [100, 50], [0, 50]], "fill": "@fill" }] },
+      "manualOperation": { "w": 100, "h": 50, "outline": "polygon", "inset": { "x": 0.12, "y": 0 }, "ops": [{ "op": "polygon", "points": [[0, 0], [100, 0], [86, 50], [14, 50]], "fill": "@fill" }] }
+    } },
+    "flowLane": { "shape": "swimlane", "header": { "h": 28, "bold": true }, "container": true },
+    "boundary": { "shape": "rect", "name": { "position": "topInside", "bold": true }, "container": true, "line": "dashed" },
+    "block": { "shape": "drawn", "by": "blockType", "drawings": {
+      "box": { "w": 100, "h": 50, "ops": [{ "op": "rect", "x": 0, "y": 0, "w": 100, "h": 50, "fill": "@fill" }] },
+      "rounded": { "w": 100, "h": 50, "ops": [{ "op": "roundRect", "x": 0, "y": 0, "w": 100, "h": 50, "radius": 10, "fill": "@fill" }] },
+      "ellipse": { "w": 100, "h": 56, "outline": "ellipse", "inset": { "x": 0.14, "y": 0.14 }, "ops": [{ "op": "ellipse", "cx": 50, "cy": 28, "rx": 50, "ry": 28, "fill": "@fill" }] },
+      "diamond": { "w": 100, "h": 60, "outline": "diamond", "inset": { "x": 0.22, "y": 0.22 }, "ops": [{ "op": "polygon", "points": [[50, 0], [100, 30], [50, 60], [0, 30]], "fill": "@fill" }] },
+      "triangle": { "w": 100, "h": 80, "outline": "polygon", "textAt": 0.68, "inset": { "x": 0.24, "y": 0 }, "ops": [{ "op": "polygon", "points": [[50, 0], [100, 80], [0, 80]], "fill": "@fill" }] },
+      "hexagon": { "w": 100, "h": 50, "outline": "polygon", "inset": { "x": 0.1, "y": 0 }, "ops": [{ "op": "polygon", "points": [[12, 0], [88, 0], [100, 25], [88, 50], [12, 50], [0, 25]], "fill": "@fill" }] },
+      "cylinder": { "w": 100, "h": 60, "textAt": 0.6, "ops": [{ "op": "path", "d": "M 0 9 C 0 -3 100 -3 100 9 L 100 51 C 100 63 0 63 0 51 Z", "fill": "@fill" }, { "op": "path", "d": "M 0 9 C 0 20.97 100 20.97 100 9" }] },
+      "cloud": { "w": 120, "h": 70, "inset": { "x": 0.16, "y": 0.16 }, "ops": [{ "op": "path", "d": "M 30 60 C 10 62 0 44 14 34 C 6 16 30 4 44 14 C 54 -2 84 0 88 16 C 108 10 124 32 108 44 C 116 60 96 70 84 60 C 70 72 44 72 30 60 Z", "fill": "@fill" }] },
+      "arrowRight": { "w": 110, "h": 50, "outline": "polygon", "inset": { "x": 0.1, "y": 0.2 }, "ops": [{ "op": "polygon", "points": [[0, 12], [74, 12], [74, 0], [110, 25], [74, 50], [74, 38], [0, 38]], "fill": "@fill" }] },
+      "arrowLeft": { "w": 110, "h": 50, "outline": "polygon", "inset": { "x": 0.1, "y": 0.2 }, "ops": [{ "op": "polygon", "points": [[110, 12], [36, 12], [36, 0], [0, 25], [36, 50], [36, 38], [110, 38]], "fill": "@fill" }] },
+      "arrowUp": { "w": 50, "h": 100, "outline": "polygon", "label": "below", "ops": [{ "op": "polygon", "points": [[12, 100], [12, 36], [0, 36], [25, 0], [50, 36], [38, 36], [38, 100]], "fill": "@fill" }] },
+      "arrowDown": { "w": 50, "h": 100, "outline": "polygon", "label": "below", "ops": [{ "op": "polygon", "points": [[12, 0], [38, 0], [38, 64], [50, 64], [25, 100], [0, 64], [12, 64]], "fill": "@fill" }] }
+    } },
+    "netDevice": { "shape": "drawn", "by": "deviceType", "label": "below", "drawings": {
+      "router": { "w": 56, "h": 40, "outline": "ellipse", "ops": [{ "op": "ellipse", "cx": 28, "cy": 20, "rx": 28, "ry": 20, "fill": "@fill" }, { "op": "line", "x1": 14, "y1": 12, "x2": 42, "y2": 28 }, { "op": "line", "x1": 42, "y1": 12, "x2": 14, "y2": 28 }, { "op": "polyline", "points": [[36, 28], [42, 28], [41, 22]] }, { "op": "polyline", "points": [[20, 12], [14, 12], [15, 18]] }, { "op": "polyline", "points": [[36, 12], [42, 12], [41, 18]] }, { "op": "polyline", "points": [[20, 28], [14, 28], [15, 22]] }] },
+      "switch": { "w": 60, "h": 40, "ops": [{ "op": "rect", "x": 0, "y": 6, "w": 60, "h": 28, "fill": "@fill" }, { "op": "line", "x1": 12, "y1": 15, "x2": 48, "y2": 15 }, { "op": "polyline", "points": [[42, 11], [48, 15], [42, 19]] }, { "op": "line", "x1": 48, "y1": 25, "x2": 12, "y2": 25 }, { "op": "polyline", "points": [[18, 21], [12, 25], [18, 29]] }] },
+      "firewall": { "w": 56, "h": 44, "ops": [{ "op": "rect", "x": 0, "y": 0, "w": 56, "h": 44, "fill": "@fill" }, { "op": "line", "x1": 0, "y1": 11, "x2": 56, "y2": 11 }, { "op": "line", "x1": 0, "y1": 22, "x2": 56, "y2": 22 }, { "op": "line", "x1": 0, "y1": 33, "x2": 56, "y2": 33 }, { "op": "line", "x1": 14, "y1": 0, "x2": 14, "y2": 11 }, { "op": "line", "x1": 42, "y1": 0, "x2": 42, "y2": 11 }, { "op": "line", "x1": 28, "y1": 11, "x2": 28, "y2": 22 }, { "op": "line", "x1": 14, "y1": 22, "x2": 14, "y2": 33 }, { "op": "line", "x1": 42, "y1": 22, "x2": 42, "y2": 33 }, { "op": "line", "x1": 28, "y1": 33, "x2": 28, "y2": 44 }] },
+      "server": { "w": 40, "h": 56, "ops": [{ "op": "rect", "x": 0, "y": 0, "w": 40, "h": 56, "fill": "@fill" }, { "op": "line", "x1": 0, "y1": 14, "x2": 40, "y2": 14 }, { "op": "line", "x1": 0, "y1": 28, "x2": 40, "y2": 28 }, { "op": "line", "x1": 8, "y1": 7, "x2": 20, "y2": 7 }, { "op": "line", "x1": 8, "y1": 21, "x2": 20, "y2": 21 }, { "op": "ellipse", "cx": 32, "cy": 7, "rx": 2, "ry": 2 }, { "op": "ellipse", "cx": 32, "cy": 21, "rx": 2, "ry": 2 }] },
+      "workstation": { "w": 60, "h": 50, "ops": [{ "op": "rect", "x": 4, "y": 0, "w": 52, "h": 34, "fill": "@fill" }, { "op": "line", "x1": 30, "y1": 34, "x2": 30, "y2": 42 }, { "op": "rect", "x": 14, "y": 42, "w": 32, "h": 8, "fill": "@fill" }] },
+      "laptop": { "w": 64, "h": 44, "ops": [{ "op": "rect", "x": 10, "y": 0, "w": 44, "h": 30, "fill": "@fill" }, { "op": "polygon", "points": [[10, 30], [54, 30], [64, 44], [0, 44]], "fill": "@fill" }] },
+      "printer": { "w": 60, "h": 50, "ops": [{ "op": "rect", "x": 14, "y": 0, "w": 32, "h": 14, "fill": "@fill" }, { "op": "rect", "x": 0, "y": 14, "w": 60, "h": 22, "fill": "@fill" }, { "op": "rect", "x": 12, "y": 30, "w": 36, "h": 20, "fill": "@fill" }, { "op": "line", "x1": 18, "y1": 40, "x2": 42, "y2": 40 }] },
+      "cloud": { "w": 120, "h": 70, "label": "center", "inset": { "x": 0.16, "y": 0.16 }, "ops": [{ "op": "path", "d": "M 30 60 C 10 62 0 44 14 34 C 6 16 30 4 44 14 C 54 -2 84 0 88 16 C 108 10 124 32 108 44 C 116 60 96 70 84 60 C 70 72 44 72 30 60 Z", "fill": "@fill" }] },
+      "storage": { "w": 50, "h": 56, "ops": [{ "op": "path", "d": "M 0 8 C 0 -2.6666666666666665 50 -2.6666666666666665 50 8 L 50 48 C 50 58.666666666666664 0 58.666666666666664 0 48 Z", "fill": "@fill" }, { "op": "path", "d": "M 0 8 C 0 18.64 50 18.64 50 8" }, { "op": "path", "d": "M 0 26 C 0 36.6 50 36.6 50 26" }] },
+      "accessPoint": { "w": 56, "h": 48, "ops": [{ "op": "rect", "x": 8, "y": 34, "w": 40, "h": 14, "fill": "@fill" }, { "op": "line", "x1": 28, "y1": 34, "x2": 28, "y2": 22 }, { "op": "path", "d": "M 18 20 C 22 12 34 12 38 20" }, { "op": "path", "d": "M 10 14 C 18 0 38 0 46 14" }] },
+      "phone": { "w": 30, "h": 54, "ops": [{ "op": "roundRect", "x": 0, "y": 0, "w": 30, "h": 54, "radius": 5, "fill": "@fill" }, { "op": "line", "x1": 10, "y1": 6, "x2": 20, "y2": 6 }, { "op": "ellipse", "cx": 15, "cy": 47, "rx": 2.5, "ry": 2.5 }] }
+    } },
+    "kanbanColumn": { "shape": "swimlane", "header": { "h": 28, "bold": true }, "container": true },
+    "kanbanCard": { "shape": "card", "rounded": true, "radius": 6, "wrap": true, "minWidth": 140, "minHeight": 40, "lines": [{ "field": "name", "bold": true }, { "field": "ticket", "size": -1 }, { "field": "assignee", "italic": true, "size": -1 }, { "field": "priority", "size": -1 }] },
+    "period": { "shape": "swimlane", "header": { "h": 28, "bold": true }, "container": true },
+    "periodEvent": { "shape": "card", "rounded": true, "radius": 6, "wrap": true, "minWidth": 140, "minHeight": 36, "lines": [{ "field": "name" }] }
+  },
+
+  "relations": {
+    "flow": { "line": "solid", "heads": "byRelation", "labels": ["name"] },
+    "netLink": { "line": "solid", "heads": "byRelation", "labels": ["name"] }
+  },
+
+  "diagrams": { "mindmap": { "elements": { "treeNode": { "shape": "card", "rounded": true, "radius": 16, "minWidth": 70, "minHeight": 32, "lines": [{ "field": "name" }] } }, "relations": { "parentOf": { "line": "solid", "labels": [], "levelSides": "both" } } } },
+
+  "shapePrimitives": ["drawn"]
+}

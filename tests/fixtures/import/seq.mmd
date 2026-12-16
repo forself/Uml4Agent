@@ -1,0 +1,34 @@
+---
+title: Checkout
+---
+%%{init: {'theme': 'neutral'}}%%
+sequenceDiagram
+    autonumber
+    actor C as Customer
+    participant W as Web shop
+    participant P as Payment
+    C->>W: place order
+    activate W
+    W->>+P: charge(amount)
+    alt approved
+        P-->>-W: receipt
+        W-)C: confirmation e-mail
+    else declined
+        P-->>W: error
+        W--xC: sorry
+    end
+    loop every minute
+        W->>W: poll shipment
+    end
+    par notify warehouse
+        W->>P: settle
+    and notify customer
+        W-->>C: status
+    end
+    rect rgb(240, 240, 255)
+        Note over C,W: Customer can cancel until shipped
+        C->>W: cancel
+    end
+    deactivate W
+    create participant A as Audit
+    W->>A: record

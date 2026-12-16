@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    BaseOrm comes from Bricks4Agent in one of two modes (both documented in B4A's BaseOrm README):
+
+      copy mode (DEFAULT)  — compiles backend/Data/BaseOrm.cs (a copy of B4A's net10/BaseOrm.cs) and references
+                             only the SQLite provider packages. No SqlClient / MySqlConnector / Npgsql transitive
+                             packages, so the NuGet vulnerability audit stays clean under TreatWarningsAsErrors.
+      package mode         — dotnet build -p:UseBaseOrmProject=true
+                             references B4A's BaseOrm.csproj (all four providers). Needs the scaffold, located via
+                             env B4A_ROOT or <project>/.b4a-root (same resolution as scripts/resolve-b4a.mjs).
+  -->
+  <PropertyGroup>
+    <B4ARootFile>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '..', '.b4a-root'))</B4ARootFile>
+    <B4ARoot Condition="'$(B4A_ROOT)' != ''">$(B4A_ROOT)</B4ARoot>
+    <B4ARoot Condition="'$(B4ARoot)' == '' And Exists('$(B4ARootFile)')">$([System.IO.File]::ReadAllText('$(B4ARootFile)').Trim())</B4ARoot>
+    <BaseOrmProject Condition="'$(B4ARoot)' != ''">$([MSBuild]::NormalizePath('$(B4ARoot)', 'packages', 'csharp', 'database', 'BaseOrm', 'net10', 'BaseOrm.csproj'))</BaseOrmProject>
+    <UseBaseOrmProject Condition="'$(UseBaseOrmProject)' == ''">false</UseBaseOrmProject>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,158 @@
+// ── shop/Order.js ──
+/**
+ * @abstract
+ * @implements {Payable}
+ * @template T
+ */
+export class Order {
+  /**
+   * @type {number}
+   * @readonly
+   */
+  #id;
+
+  /** @type {string | null} */
+  note;
+
+  /**
+   * @type {string[]}
+   * @protected
+   */
+  tags;
+
+  /**
+   * @type {number}
+   * @package
+   */
+  weight = 1.5;
+
+  /** @type {number} */
+  static count = 0;
+
+  /** @type {*} */
+  #plain;
+
+  /** @type {Money | null} */
+  #price;
+
+  /** @type {Strings} */
+  #strings;
+
+  /** @param {number} id */
+  constructor(id) {
+  }
+
+  /** @returns {Money} */
+  get total() {
+    throw new Error('Not implemented');
+  }
+
+  /**
+   * @param {T} item
+   * @param {number} [qty=1]
+   * @returns {boolean}
+   */
+  add(item, qty = 1) {
+    throw new Error('Not implemented');
+  }
+
+  /**
+   * @param {string} key
+   * @param {T} found
+   * @param {number} hits
+   * @returns {T}
+   * @protected
+   */
+  find(key, found, hits) {
+    throw new Error('Not implemented');
+  }
+
+  /**
+   * @returns {boolean}
+   * @abstract
+   */
+  validate() {
+    throw new Error('Not implemented');
+  }
+
+  static #reset() {
+    throw new Error('Not implemented');
+  }
+
+  /**
+   * @param {number[]} ids
+   * @returns {T[]}
+   */
+  all(ids) {
+    throw new Error('Not implemented');
+  }
+}
+
+Order.Builder = class Builder {
+  /** @returns {Order} */
+  build() {
+    throw new Error('Not implemented');
+  }
+};
+
+// ── shop/Payable.js ──
+/** @interface */
+export class Payable {
+  /** @type {number} */
+  RETRIES = 3;
+
+  /** @type {string} */
+  currency;
+
+  /**
+   * @param {Money} amount
+   * @returns {boolean}
+   */
+  pay(amount) {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── shop/Status.js ──
+export const Status = Object.freeze({
+  OPEN: 'OPEN',
+  PAID: 'PAID',
+});
+
+// ── shop/Money.js ──
+export class Money {
+  /** @type {number} */
+  #cents;
+
+  /** @type {string} */
+  #currency;
+}
+
+// ── shop/util/Strings.js ──
+export class Strings {
+  /** @type {Order[]} */
+  #orders;
+
+  /**
+   * @param {string} s
+   * @returns {string}
+   */
+  static trim(s) {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── shop/util/Point.js ──
+export class Point {
+  /** @type {number} */
+  x;
+
+  /** @type {number} */
+  y;
+}
+
+// ── SpecialOrder.js ──
+import { Order } from './shop/Order.js';
+
+export class SpecialOrder extends Order {
+}

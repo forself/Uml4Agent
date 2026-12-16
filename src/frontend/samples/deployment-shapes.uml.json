@@ -1,0 +1,103 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "UMLMaker — Shop deployment", "created": "2026-12-16T10:00:00Z", "modified": "2026-12-16T10:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "shapes": [
+    {
+      "id": "person", "name": "Person", "w": 48, "h": 60, "label": "below",
+      "ops": [
+        { "op": "path", "d": "M 2 60 C 2 38 12 28 24 28 C 36 28 46 38 46 60 Z", "fill": "@fill" },
+        { "op": "ellipse", "cx": 24, "cy": 13, "rx": 11, "ry": 11, "fill": "@fill" }
+      ]
+    },
+    {
+      "id": "cloud", "name": "Cloud", "w": 130, "h": 80, "label": "center", "outline": "ellipse",
+      "ops": [
+        { "op": "path", "d": "M 36 70 C 16 74 2 62 4 46 C 0 30 14 14 36 20 C 46 2 84 0 94 18 C 116 12 130 30 126 46 C 132 62 112 78 92 70 C 80 80 50 80 36 70 Z", "fill": "@fill" }
+      ]
+    },
+    {
+      "id": "database", "name": "Database", "w": 80, "h": 90, "label": "below",
+      "ops": [
+        { "op": "path", "d": "M 0 12 L 0 78 C 0 94 80 94 80 78 L 80 12 C 80 -4 0 -4 0 12 Z", "fill": "@fill" },
+        { "op": "path", "d": "M 0 12 C 0 28 80 28 80 12" }
+      ]
+    },
+    {
+      "id": "queue", "name": "Queue", "w": 110, "h": 50, "label": "below",
+      "ops": [
+        { "op": "path", "d": "M 12 0 L 98 0 C 114 0 114 50 98 50 L 12 50 C -4 50 -4 0 12 0 Z", "fill": "@fill" },
+        { "op": "path", "d": "M 98 0 C 82 0 82 50 98 50" }
+      ]
+    }
+  ],
+  "model": {
+    "elements": [
+      { "id": "s_user", "kind": "shape", "shape": "person", "name": "Customer" },
+      { "id": "s_net", "kind": "shape", "shape": "cloud", "name": "Internet" },
+      { "id": "n_lb", "kind": "device", "name": "Load balancer" },
+      { "id": "n_app1", "kind": "node", "name": "App server 1" },
+      { "id": "n_app2", "kind": "node", "name": "App server 2" },
+      { "id": "s_db", "kind": "shape", "shape": "database", "name": "Orders DB", "style": { "fill": "--cl-primary-light" } },
+      { "id": "s_queue", "kind": "shape", "shape": "queue", "name": "Events", "style": { "fill": "--cl-warning-light" } },
+      { "id": "n_layers", "kind": "note", "text": "Three layers: Infrastructure, Data, Annotations.\nHide or lock one in the Layers tab." },
+      { "id": "n_group", "kind": "note", "text": "The two app servers are a group: one click\nselects both, a second click one of them." }
+    ],
+    "relations": [
+      { "id": "c_user_net", "kind": "connector", "source": "s_user", "target": "s_net", "targetHead": "open" },
+      { "id": "c_net_lb", "kind": "connector", "source": "s_net", "target": "n_lb", "name": "HTTPS", "targetHead": "open" },
+      { "id": "p_lb_app1", "kind": "communicationPath", "source": "n_lb", "target": "n_app1" },
+      { "id": "p_lb_app2", "kind": "communicationPath", "source": "n_lb", "target": "n_app2" },
+      { "id": "c_app1_db", "kind": "connector", "source": "n_app1", "target": "s_db", "targetHead": "filledTriangle" },
+      { "id": "c_app2_queue", "kind": "connector", "source": "n_app2", "target": "s_queue", "lineStyle": "dashed", "targetHead": "open" },
+      { "id": "c_app1_queue", "kind": "connector", "source": "n_app1", "target": "s_queue", "lineStyle": "dashed", "targetHead": "open" },
+      { "id": "c_app2_db", "kind": "connector", "source": "n_app2", "target": "s_db", "targetHead": "filledTriangle" },
+      { "id": "a_layers", "kind": "anchor", "source": "n_layers", "target": "s_queue" },
+      { "id": "a_group", "kind": "anchor", "source": "n_group", "target": "n_app2" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_shapes",
+      "type": "deployment",
+      "name": "Shop",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "grid": 10 },
+      "lineJumps": "arc",
+      "layers": [
+        { "id": "layer_1", "name": "Infrastructure" },
+        { "id": "layer_2", "name": "Data" },
+        { "id": "layer_3", "name": "Annotations" }
+      ],
+      "groups": [
+        { "id": "group_1", "name": "App tier", "members": ["n_app1", "n_app2"] }
+      ],
+      "nodes": [
+        { "ref": "s_user", "x": 60, "y": 190, "w": 48, "h": 60 },
+        { "ref": "s_net", "x": 190, "y": 80, "w": 130, "h": 80 },
+        { "ref": "n_lb", "x": 400, "y": 170, "w": 170, "h": 80 },
+        { "ref": "n_app1", "x": 670, "y": 60, "w": 180, "h": 90 },
+        { "ref": "n_app2", "x": 670, "y": 250, "w": 180, "h": 90 },
+        { "ref": "s_db", "x": 990, "y": 40, "w": 80, "h": 90, "layer": "layer_2" },
+        { "ref": "s_queue", "x": 975, "y": 280, "w": 110, "h": 50, "layer": "layer_2" },
+        { "ref": "n_layers", "x": 880, "y": 420, "w": 300, "h": 50, "layer": "layer_3" },
+        { "ref": "n_group", "x": 520, "y": 420, "w": 290, "h": 50, "layer": "layer_3" }
+      ],
+      "edges": [
+        { "ref": "c_user_net", "routing": "curved", "sourceAnchor": { "side": "top", "t": 0.5 }, "targetAnchor": { "side": "left", "t": 0.5 } },
+        { "ref": "c_net_lb", "routing": "curved", "sourceAnchor": { "side": "right", "t": 0.5 }, "targetAnchor": { "side": "top", "t": 0.5 } },
+        { "ref": "p_lb_app1", "routing": "curved" },
+        { "ref": "p_lb_app2", "routing": "curved" },
+        { "ref": "c_app1_db", "routing": "straight", "layer": "layer_2" },
+        { "ref": "c_app2_queue", "routing": "straight", "layer": "layer_2" },
+        { "ref": "c_app1_queue", "routing": "straight", "layer": "layer_2" },
+        { "ref": "c_app2_db", "routing": "straight", "layer": "layer_2" },
+        { "ref": "a_layers", "routing": "straight", "layer": "layer_3" },
+        { "ref": "a_group", "routing": "straight", "layer": "layer_3" }
+      ]
+    }
+  ]
+}

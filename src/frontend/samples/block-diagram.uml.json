@@ -1,0 +1,48 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Self-service lending kiosk", "created": "2026-12-16T14:00:00Z", "modified": "2026-12-16T14:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "g_kiosk", "kind": "boundary", "name": "Kiosk", "members": ["b_screen", "b_scanner", "b_card", "b_control", "b_printer"] },
+      { "id": "b_screen", "kind": "block", "name": "Touch screen", "blockType": "rounded" },
+      { "id": "b_scanner", "kind": "block", "name": "Barcode scanner", "blockType": "box" },
+      { "id": "b_card", "kind": "block", "name": "Card reader", "blockType": "box" },
+      { "id": "b_control", "kind": "block", "name": "Controller", "blockType": "hexagon" },
+      { "id": "b_printer", "kind": "block", "name": "Receipt printer", "blockType": "box" },
+      { "id": "b_system", "kind": "block", "name": "Library system", "blockType": "cloud" },
+      { "id": "b_loans", "kind": "block", "name": "Loans", "blockType": "cylinder" }
+    ],
+    "relations": [
+      { "id": "c_screen", "kind": "connector", "source": "b_screen", "target": "b_control", "sourceHead": "open", "targetHead": "open" },
+      { "id": "c_scanner", "kind": "connector", "source": "b_scanner", "target": "b_control", "targetHead": "open", "name": "item number" },
+      { "id": "c_card", "kind": "connector", "source": "b_card", "target": "b_control", "targetHead": "open", "name": "member number" },
+      { "id": "c_printer", "kind": "connector", "source": "b_control", "target": "b_printer", "targetHead": "open" },
+      { "id": "c_system", "kind": "connector", "source": "b_control", "target": "b_system", "sourceHead": "open", "targetHead": "open", "lineStyle": "dashed", "name": "network" },
+      { "id": "c_loans", "kind": "connector", "source": "b_system", "target": "b_loans", "targetHead": "open" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_kiosk", "type": "block", "name": "Kiosk", "editable": true, "frame": {"show": true},
+      "nodes": [
+        { "ref": "g_kiosk", "x": 40, "y": 40, "w": 468, "h": 360 },
+        { "ref": "b_screen", "x": 70, "y": 80 },
+        { "ref": "b_scanner", "x": 210, "y": 80 },
+        { "ref": "b_card", "x": 380, "y": 80 },
+        { "ref": "b_control", "x": 220, "y": 200 },
+        { "ref": "b_printer", "x": 210, "y": 320 },
+        { "ref": "b_system", "x": 190, "y": 470 },
+        { "ref": "b_loans", "x": 220, "y": 610 }
+      ],
+      "edges": [
+        { "ref": "c_screen", "routing": "straight" },
+        { "ref": "c_scanner", "routing": "straight" },
+        { "ref": "c_card", "routing": "straight" },
+        { "ref": "c_printer", "routing": "straight" },
+        { "ref": "c_system", "routing": "auto" },
+        { "ref": "c_loans", "routing": "straight" }
+      ] }
+  ]
+}

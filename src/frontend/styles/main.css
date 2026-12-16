@@ -1,0 +1,456 @@
+/* UMLMaker 應用層樣式 — 一律用 var(--cl-*) token，不硬編色碼（稽核規則同上游）。
+   theme.css 已於 index.html 引入；此檔只放版面。所有 UI 結構來自 uml-studio.page.json。 */
+html, body {
+    margin: 0;
+    height: 100%;
+    font-family: var(--cl-font-family-cjk), var(--cl-font-family);
+    background: var(--cl-bg);
+    color: var(--cl-text);
+}
+
+#app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#app > .dynamic-tool,
+.uml-shell {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+}
+
+/* ── 工具列（兩列：文件／圖，編輯／檢視／匯出） ── */
+.uml-toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--cl-border);
+    background: var(--cl-bg-secondary);
+}
+
+.uml-toolbar--edit {
+    background: var(--cl-bg);
+}
+
+.uml-toolbar h1 {
+    margin: 0 4px 0 0;
+    font-size: var(--cl-font-size-xl);
+}
+
+.uml-toolbar .dynamic-tool__component {
+    display: flex;
+    align-items: center;
+}
+
+.uml-toolbar [data-tool-node="doc-title"] {
+    /* a long document name is cut short instead of pushing the last controls onto a second row
+       (a second row moves the whole page down while one is working in it) */
+    flex: 1 1 120px;
+    min-width: 120px;
+    max-width: 260px;
+    margin-right: 4px;
+    font-weight: 600;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.uml-toolbar [data-tool-node="status"] {
+    margin-left: auto;
+    color: var(--cl-text-secondary);
+    white-space: nowrap;
+}
+
+/* ── 主體：工具盤｜畫布｜側欄 ── */
+.uml-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.uml-palette {
+    flex: 0 0 188px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0 8px 8px;
+    overflow-y: auto;
+    border-right: 1px solid var(--cl-border);
+    background: var(--cl-bg-secondary);
+}
+
+.uml-palette > .dynamic-tool__component {
+    flex: 0 0 auto;
+    padding-right: 8px;
+}
+
+.uml-palette [data-tool-node$="-title"] {
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--cl-text-secondary);
+}
+
+.uml-palette ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--cl-border-light);
+    border-radius: var(--cl-radius-md);
+    background: var(--cl-bg);
+    overflow: hidden;
+}
+
+.uml-palette li button {
+    padding: 5px 10px;
+}
+
+.uml-canvas-host {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.uml-canvas-host > .dynamic-tool__component {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.uml-canvas-host .cl-canvas-chart {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.uml-canvas-host canvas {
+    touch-action: none;
+    outline: none;
+}
+
+.uml-canvas-host canvas:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--cl-primary);
+}
+
+/* 側欄是 TabContainer（它會覆寫宿主的 class），所以用 data-tool-node 定位 */
+[data-tool-node="side"] {
+    flex: 0 0 420px;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--cl-border);
+    background: var(--cl-bg);
+}
+
+[data-tool-node="side"] .tab-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+[data-tool-node="side"] .tab-list {
+    flex-wrap: nowrap;
+}
+
+/* 六個分頁（英文標籤較長，「問題」還會帶數字徽章）要排進 420px：收窄按鈕的內距與字級 */
+[data-tool-node="side"] .tab-button {
+    gap: 4px;
+    padding: 8px 5px;
+    font-size: var(--cl-font-size-md);
+}
+
+[data-tool-node="side"] .tab-badge {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+}
+
+.uml-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px 16px;
+    min-width: 0;
+}
+
+.uml-panel [data-tool-node="props-title"] {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.uml-panel [data-tool-node="props-hint"],
+.uml-panel [data-tool-node="issues-summary"] {
+    color: var(--cl-text-secondary);
+}
+
+.uml-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* 表單下方留白，並讓捲動時避開固定在底部的按鈕列：最後幾個欄位的下拉選單才捲得到、點得到
+   （選單往下展開，原本會被視窗底部或按鈕列蓋住） */
+.uml-props-form {
+    padding-bottom: 220px;
+}
+
+[data-tool-node="side"] .tab-content {
+    scroll-padding-bottom: 72px;
+}
+
+.uml-props-form .dynamic-form__footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--cl-bg);
+}
+
+.uml-panel textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.uml-panel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 程式碼分頁：預覽區自己捲動，長行不撐寬側欄 */
+.uml-panel [data-tool-node="code-hint"] {
+    color: var(--cl-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.uml-panel [data-tool-node="code-preview"] {
+    min-width: 0;
+}
+
+.uml-panel [data-tool-node="code-preview"] .cl-code {
+    max-height: 62vh;
+}
+
+.uml-actions--wrap {
+    align-items: center;
+}
+
+/* 選項對話框與「寫回資料夾」預覽對話框 */
+.uml-code-options {
+    min-width: min(460px, 80vw);
+}
+
+.uml-sync {
+    width: min(1040px, 86vw);
+}
+
+.uml-sync-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.uml-sync-body {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    min-height: 0;
+}
+
+.uml-sync-files {
+    flex: 0 0 300px;
+    max-height: 56vh;
+    overflow-y: auto;
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius-md);
+}
+
+.uml-sync-files ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uml-sync-diff {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.uml-sync-diff .cl-code {
+    height: 56vh;
+}
+
+.uml-sync [data-tool-node="sync-notes"] {
+    color: var(--cl-text-secondary);
+    white-space: pre-line;
+}
+
+/* 清單項目的第二段文字（List 的 secondary）：側欄與工具盤另起一行，圖形庫清單接在名稱後面 */
+.uml-panel .cl-list-item__action .cl-text--caption,
+.uml-sync-files .cl-list-item__action .cl-text--caption {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+/* 工具盤：第二段文字是標準家族的標記（UML、ER…），小字接在名稱後面 */
+.uml-palette .cl-list-item__action .cl-text--caption {
+    padding-left: 6px;
+    color: var(--cl-text-secondary);
+    font-size: var(--cl-font-size-xs);
+    letter-spacing: 0.04em;
+}
+
+.uml-lib-list .cl-list-item__action .cl-text--caption {
+    padding-left: 8px;      /* 元件以行內樣式把 margin 設為 0，所以用 padding 留間距 */
+}
+
+/* 圖層與尋找分頁 */
+.uml-panel [data-tool-node="layers-hint"],
+.uml-panel [data-tool-node="find-summary"] {
+    color: var(--cl-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.uml-panel [data-tool-node="layers-list"] ul,
+.uml-panel [data-tool-node="find-results"] ul {
+    border: 1px solid var(--cl-border-light);
+    border-radius: var(--cl-radius-md);
+    overflow: hidden;
+}
+
+.uml-panel [data-tool-node="find-results"] ul {
+    max-height: 46vh;
+    overflow-y: auto;
+}
+
+.uml-panel [data-tool-node="layers-list"] ul:empty,
+.uml-panel [data-tool-node="find-results"] ul:empty {
+    display: none;
+}
+
+/* 工具盤的圖形庫按鈕 */
+.uml-palette [data-tool-node="shape-library"] {
+    margin-top: 4px;
+}
+
+/* 圖形庫對話框 */
+.uml-lib {
+    width: min(920px, 86vw);
+}
+
+.uml-lib-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.uml-lib-body {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    min-height: 0;
+}
+
+.uml-lib-list {
+    flex: 0 0 230px;
+    max-height: 58vh;
+    overflow-y: auto;
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius-md);
+}
+
+.uml-lib-list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uml-lib-edit {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.uml-lib-edit [data-tool-node="lib-preview"] {
+    border: 1px solid var(--cl-border-light);
+    border-radius: var(--cl-radius-md);
+    overflow: hidden;
+}
+
+.uml-lib-edit textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.uml-lib [data-tool-node="lib-summary"],
+.uml-lib [data-tool-node="lib-status"] {
+    color: var(--cl-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+/* 匯入結果對話框 */
+.uml-report {
+    width: min(860px, 86vw);
+}
+
+.uml-report-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.uml-report-list {
+    max-height: 32vh;
+    overflow-y: auto;
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius-md);
+}
+
+.uml-report-list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uml-report-list .cl-list-item__action .cl-text--caption {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.uml-report [data-tool-node="report-summary"] {
+    color: var(--cl-text-secondary);
+}
+
+.uml-report [data-tool-node="report-notes"] .cl-code {
+    max-height: 30vh;
+}
+
+/* 「新增圖」選單：先列各標準家族、再列各功能分類，項目多，讓清單高一些，少捲動。
+   Dropdown 元件把清單高度寫在行內樣式（240px），樣式表只能用 !important 蓋過——全專案只有這一處。 */
+[data-tool-node="add-diagram"] .dropdown__menu {
+    max-height: min(70vh, 620px) !important;
+}
+
+/* 列印版面的宿主：螢幕上不顯示，列印時由 PrintLayout.css 接手 */
+@media screen {
+    .uml-print-slot {
+        display: none;
+    }
+}

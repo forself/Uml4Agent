@@ -1,0 +1,93 @@
+// ── shop/Order.ts ──
+import { Money } from './Money';
+import { Payable } from './Payable';
+import { Strings } from './util/Strings';
+
+export abstract class Order<T extends Comparable<T>> implements Payable {
+  private readonly id: number;
+  note?: string;
+  protected tags: string[];
+  weight: number = 1.5;
+  static count: number = 0;
+  private plain: unknown;
+  private price?: Money;
+  private strings: Strings;
+
+  constructor(id: number) {
+  }
+
+  get total(): Money {
+    throw new Error('Not implemented');
+  }
+
+  add(item: T, qty: number = 1): boolean {
+    throw new Error('Not implemented');
+  }
+
+  protected find(key: string, found: T, hits: number): T {
+    throw new Error('Not implemented');
+  }
+
+  abstract validate(): boolean;
+
+  private static reset(): void {
+    throw new Error('Not implemented');
+  }
+
+  all(ids: number[]): T[] {
+    throw new Error('Not implemented');
+  }
+}
+
+export namespace Order {
+  export class Builder {
+    build(): Order {
+      throw new Error('Not implemented');
+    }
+  }
+}
+
+// ── shop/Payable.ts ──
+import { Money } from './Money';
+
+export interface Payable {
+  RETRIES: number;
+  currency: string;
+
+  pay(amount: Money): boolean;
+}
+
+// ── shop/Status.ts ──
+export enum Status {
+  OPEN,
+  PAID,
+}
+
+// ── shop/Money.ts ──
+export class Money {
+  private cents: number;
+  private currency: string;
+}
+
+// ── shop/util/Strings.ts ──
+import { Order } from '../Order';
+
+export class Strings {
+  private orders: Order[];
+
+  static trim(s: string): string {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── shop/util/Point.ts ──
+export class Point {
+  x: number;
+  y: number;
+}
+
+// ── SpecialOrder.ts ──
+import { Order } from './shop/Order';
+
+export class SpecialOrder extends Order {
+}

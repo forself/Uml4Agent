@@ -1,0 +1,82 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Full adder with a register", "created": "2026-12-16T14:00:00Z", "modified": "2026-12-16T14:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "in_a", "kind": "logicInput", "name": "A" },
+      { "id": "in_b", "kind": "logicInput", "name": "B" },
+      { "id": "in_cin", "kind": "logicInput", "name": "Cin" },
+      { "id": "in_clk", "kind": "logicInput", "name": "CLK" },
+      { "id": "g_xor1", "kind": "gate", "gateType": "xor", "name": "U1" },
+      { "id": "g_xor2", "kind": "gate", "gateType": "xor", "name": "U2" },
+      { "id": "g_and1", "kind": "gate", "gateType": "and", "name": "U3" },
+      { "id": "g_and2", "kind": "gate", "gateType": "and", "name": "U4" },
+      { "id": "g_or", "kind": "gate", "gateType": "or", "name": "U5" },
+      { "id": "ff_sum", "kind": "flipFlop", "ffType": "d", "name": "Sum register" },
+      { "id": "g_not", "kind": "gate", "gateType": "not", "name": "U6" },
+      { "id": "out_sum", "kind": "logicOutput", "name": "Sum" },
+      { "id": "out_cout", "kind": "logicOutput", "name": "Cout" },
+      { "id": "out_nsum", "kind": "logicOutput", "name": "/Sum" },
+      { "id": "n_formula", "kind": "note", "text": "Sum = A xor B xor Cin\nCout = A·B + Cin·(A xor B)" }
+    ],
+    "relations": [
+      { "id": "w_a_xor", "kind": "wire", "source": "in_a", "target": "g_xor1", "sourcePin": "out", "targetPin": "in1" },
+      { "id": "w_b_xor", "kind": "wire", "source": "in_b", "target": "g_xor1", "sourcePin": "out", "targetPin": "in2" },
+      { "id": "w_a_and", "kind": "wire", "source": "in_a", "target": "g_and1", "sourcePin": "out", "targetPin": "in1" },
+      { "id": "w_b_and", "kind": "wire", "source": "in_b", "target": "g_and1", "sourcePin": "out", "targetPin": "in2" },
+      { "id": "w_x_xor2", "kind": "wire", "source": "g_xor1", "target": "g_xor2", "sourcePin": "out", "targetPin": "in1" },
+      { "id": "w_c_xor2", "kind": "wire", "source": "in_cin", "target": "g_xor2", "sourcePin": "out", "targetPin": "in2" },
+      { "id": "w_x_and2", "kind": "wire", "source": "g_xor1", "target": "g_and2", "sourcePin": "out", "targetPin": "in1" },
+      { "id": "w_c_and2", "kind": "wire", "source": "in_cin", "target": "g_and2", "sourcePin": "out", "targetPin": "in2" },
+      { "id": "w_and2_or", "kind": "wire", "source": "g_and2", "target": "g_or", "sourcePin": "out", "targetPin": "in1" },
+      { "id": "w_and1_or", "kind": "wire", "source": "g_and1", "target": "g_or", "sourcePin": "out", "targetPin": "in2" },
+      { "id": "w_sum_d", "kind": "wire", "source": "g_xor2", "target": "ff_sum", "targetPin": "D", "sourcePin": "out" },
+      { "id": "w_clk", "kind": "wire", "source": "in_clk", "target": "ff_sum", "targetPin": "CLK", "sourcePin": "out" },
+      { "id": "w_q", "kind": "wire", "source": "ff_sum", "target": "out_sum", "sourcePin": "Q", "targetPin": "in" },
+      { "id": "w_q_not", "kind": "wire", "source": "ff_sum", "target": "g_not", "sourcePin": "Q", "targetPin": "in1" },
+      { "id": "w_not_out", "kind": "wire", "source": "g_not", "target": "out_nsum", "sourcePin": "out", "targetPin": "in" },
+      { "id": "w_cout", "kind": "wire", "source": "g_or", "target": "out_cout", "sourcePin": "out", "targetPin": "in" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_adder", "type": "logic", "name": "Full adder", "editable": true, "frame": {"show": true},
+      "nodes": [
+        { "ref": "in_a", "x": 50, "y": 40 },
+        { "ref": "in_b", "x": 50, "y": 100 },
+        { "ref": "in_cin", "x": 40, "y": 170 },
+        { "ref": "in_clk", "x": 40, "y": 230 },
+        { "ref": "g_xor1", "x": 180, "y": 150 },
+        { "ref": "g_xor2", "x": 340, "y": 250 },
+        { "ref": "g_and1", "x": 180, "y": 50 },
+        { "ref": "g_and2", "x": 340, "y": 150 },
+        { "ref": "g_or", "x": 520, "y": 100 },
+        { "ref": "ff_sum", "x": 490, "y": 220 },
+        { "ref": "g_not", "x": 700, "y": 230 },
+        { "ref": "out_sum", "x": 710, "y": 330 },
+        { "ref": "out_cout", "x": 700, "y": 120 },
+        { "ref": "out_nsum", "x": 850, "y": 250 },
+        { "ref": "n_formula", "x": 970, "y": 40, "w": 170, "h": 60 }
+      ],
+      "edges": [
+        { "ref": "w_a_xor", "routing": "straight" },
+        { "ref": "w_b_xor", "routing": "straight" },
+        { "ref": "w_a_and", "routing": "straight" },
+        { "ref": "w_b_and", "routing": "straight" },
+        { "ref": "w_x_xor2", "routing": "straight" },
+        { "ref": "w_c_xor2", "routing": "straight" },
+        { "ref": "w_x_and2", "routing": "straight" },
+        { "ref": "w_c_and2", "routing": "straight" },
+        { "ref": "w_and2_or", "routing": "straight" },
+        { "ref": "w_and1_or", "routing": "straight" },
+        { "ref": "w_sum_d", "routing": "straight" },
+        { "ref": "w_clk", "routing": "straight" },
+        { "ref": "w_q", "routing": "straight" },
+        { "ref": "w_q_not", "routing": "straight" },
+        { "ref": "w_not_out", "routing": "straight" },
+        { "ref": "w_cout", "routing": "straight" }
+      ] }
+  ]
+}

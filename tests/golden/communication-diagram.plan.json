@@ -1,0 +1,883 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 5.599999999999994,
+      "y": 12,
+      "w": 1178.4,
+      "h": 412,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 5.599999999999994,
+          "y": 12
+        },
+        {
+          "x": 113.6,
+          "y": 12
+        },
+        {
+          "x": 113.6,
+          "y": 28
+        },
+        {
+          "x": 105.6,
+          "y": 36
+        },
+        {
+          "x": 5.599999999999994,
+          "y": 36
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 13.599999999999994,
+      "y": 16,
+      "text": "sd Checkout",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "ellipse",
+      "cx": 98,
+      "cy": 177.92,
+      "rx": 7.92,
+      "ry": 7.92,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "ll_c",
+      "glyph": "stickFigure"
+    },
+    {
+      "op": "line",
+      "x1": 98,
+      "y1": 185.83999999999997,
+      "x2": 98,
+      "y2": 206.96,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 80,
+      "y1": 192.176,
+      "x2": 116,
+      "y2": 192.176,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 98,
+      "y1": 206.96,
+      "x2": 83.6,
+      "y2": 226,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 98,
+      "y1": 206.96,
+      "x2": 112.4,
+      "y2": 226,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 98,
+      "y": 230,
+      "text": "customer : Customer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 300,
+      "y": 180,
+      "w": 150,
+      "h": 50,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_ui"
+    },
+    {
+      "op": "text",
+      "x": 375,
+      "y": 197,
+      "text": ":CheckoutPage",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 640,
+      "y": 180,
+      "w": 180,
+      "h": 50,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_svc"
+    },
+    {
+      "op": "text",
+      "x": 730,
+      "y": 197,
+      "text": "svc : OrderService",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 980,
+      "y": 60,
+      "w": 170,
+      "h": 50,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_gw"
+    },
+    {
+      "op": "text",
+      "x": 1065,
+      "y": 77,
+      "text": ":PaymentGateway",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 980,
+      "y": 300,
+      "w": 180,
+      "h": 50,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_repo"
+    },
+    {
+      "op": "text",
+      "x": 1070,
+      "y": 317,
+      "text": ":OrderRepository",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 600,
+          "y": 340
+        },
+        {
+          "x": 818,
+          "y": 340
+        },
+        {
+          "x": 830,
+          "y": 352
+        },
+        {
+          "x": 830,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 400
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 818,
+          "y": 340
+        },
+        {
+          "x": 818,
+          "y": 352
+        },
+        {
+          "x": 830,
+          "y": 352
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 608,
+      "y": 348,
+      "text": "Numbers give the nesting:",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 608,
+      "y": 364,
+      "text": "1.1.2 runs inside 1.1.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 166.4,
+          "y": 207.25920577617327
+        },
+        {
+          "x": 300,
+          "y": 205.81227436823104
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "lk_c_ui"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 151.80064507090947,
+          "y": 191.7732782122284
+        },
+        {
+          "x": 173.7993549290905,
+          "y": 191.53502503686903
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "messageArrow": "m1"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 173.7993549290905,
+      "y": 191.53502503686903,
+      "rotate": -0.01082990148850774,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open",
+      "scale": 0.6
+    },
+    {
+      "op": "text",
+      "x": 177.79999999999998,
+      "y": 183.65415162454872,
+      "text": "1: placeOrder(cart)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 450,
+          "y": 205
+        },
+        {
+          "x": 640,
+          "y": 205
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "lk_ui_svc"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 470.79999999999995,
+          "y": 173
+        },
+        {
+          "x": 492.79999999999995,
+          "y": 173
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "messageArrow": "m2"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 492.79999999999995,
+      "y": 173,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open",
+      "scale": 0.6
+    },
+    {
+      "op": "text",
+      "x": 496.79999999999995,
+      "y": 165,
+      "text": "1.1: submit(cart)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 489.2,
+          "y": 191
+        },
+        {
+          "x": 467.2,
+          "y": 191
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "messageArrow": "m5"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 467.2,
+      "y": 191,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open",
+      "scale": 0.6
+    },
+    {
+      "op": "text",
+      "x": 493.2,
+      "y": 183,
+      "text": "1.2: confirmed(id)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m5"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 799.7916666666666,
+          "y": 180
+        },
+        {
+          "x": 995.2083333333334,
+          "y": 110
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "lk_svc_gw"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 802.3443404793991,
+          "y": 100.39307206708098
+        },
+        {
+          "x": 823.055659520601,
+          "y": 92.97409211202354
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "messageArrow": "m3"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 823.055659520601,
+      "y": 92.97409211202354,
+      "rotate": -0.34396911972336114,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open",
+      "scale": 0.6
+    },
+    {
+      "op": "text",
+      "x": 827.7,
+      "y": 88.68358208955226,
+      "text": "1.1.1: authorize(total)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m3"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 800.8333333333334,
+          "y": 230
+        },
+        {
+          "x": 999.1666666666666,
+          "y": 300
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "lk_svc_repo"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 822.8271063305882,
+          "y": 219.88015517550173
+        },
+        {
+          "x": 843.5728936694119,
+          "y": 227.20219776567473
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "messageArrow": "m4"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 843.5728936694119,
+      "y": 227.20219776567473,
+      "rotate": 0.3392926144540448,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open",
+      "scale": 0.6
+    },
+    {
+      "op": "text",
+      "x": 848.2,
+      "y": 215.54117647058823,
+      "text": "1.1.2: save(order)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m4"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 717.7272727272727,
+          "y": 340
+        },
+        {
+          "x": 727.7272727272727,
+          "y": 230
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "ll_c",
+      "elementKind": "lifeline",
+      "name": "customer",
+      "shape": "rect",
+      "x": 80,
+      "y": 170,
+      "w": 36,
+      "h": 56
+    },
+    {
+      "kind": "node",
+      "id": "ll_ui",
+      "elementKind": "lifeline",
+      "name": "",
+      "shape": "rect",
+      "x": 300,
+      "y": 180,
+      "w": 150,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "ll_svc",
+      "elementKind": "lifeline",
+      "name": "svc",
+      "shape": "rect",
+      "x": 640,
+      "y": 180,
+      "w": 180,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "ll_gw",
+      "elementKind": "lifeline",
+      "name": "",
+      "shape": "rect",
+      "x": 980,
+      "y": 60,
+      "w": 170,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "ll_repo",
+      "elementKind": "lifeline",
+      "name": "",
+      "shape": "rect",
+      "x": 980,
+      "y": 300,
+      "w": 180,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 600,
+      "y": 340,
+      "w": 230,
+      "h": 60
+    },
+    {
+      "kind": "edge",
+      "id": "lk_c_ui",
+      "relationKind": "link",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 166.4,
+          "y": 207.25920577617327
+        },
+        {
+          "x": 300,
+          "y": 205.81227436823104
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m1",
+      "elementKind": "message",
+      "name": "1: placeOrder(cart)",
+      "shape": "rect",
+      "x": 151.79999999999998,
+      "y": 183.65415162454872,
+      "w": 162.8,
+      "h": 16
+    },
+    {
+      "kind": "edge",
+      "id": "lk_ui_svc",
+      "relationKind": "link",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 450,
+          "y": 205
+        },
+        {
+          "x": 640,
+          "y": 205
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m2",
+      "elementKind": "message",
+      "name": "1.1: submit(cart)",
+      "shape": "rect",
+      "x": 470.79999999999995,
+      "y": 165,
+      "w": 148.40000000000003,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "m5",
+      "elementKind": "message",
+      "name": "1.2: confirmed(id)",
+      "shape": "rect",
+      "x": 467.2,
+      "y": 183,
+      "w": 155.60000000000002,
+      "h": 16
+    },
+    {
+      "kind": "edge",
+      "id": "lk_svc_gw",
+      "relationKind": "link",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 799.7916666666666,
+          "y": 180
+        },
+        {
+          "x": 995.2083333333334,
+          "y": 110
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m3",
+      "elementKind": "message",
+      "name": "1.1.1: authorize(total)",
+      "shape": "rect",
+      "x": 801.7,
+      "y": 88.68358208955226,
+      "w": 191.59999999999997,
+      "h": 16
+    },
+    {
+      "kind": "edge",
+      "id": "lk_svc_repo",
+      "relationKind": "link",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 800.8333333333334,
+          "y": 230
+        },
+        {
+          "x": 999.1666666666666,
+          "y": 300
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m4",
+      "elementKind": "message",
+      "name": "1.1.2: save(order)",
+      "shape": "rect",
+      "x": 822.2,
+      "y": 215.54117647058823,
+      "w": 155.60000000000002,
+      "h": 16
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 717.7272727272727,
+          "y": 340
+        },
+        {
+          "x": 727.7272727272727,
+          "y": 230
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": -2.4000000000000057,
+    "y": 4,
+    "w": 1194.4,
+    "h": 428
+  },
+  "frame": {
+    "rect": {
+      "x": 5.599999999999994,
+      "y": 12,
+      "w": 1178.4,
+      "h": 412
+    },
+    "tab": {
+      "x": 5.599999999999994,
+      "y": 12,
+      "w": 108,
+      "h": 24,
+      "cut": 8,
+      "text": "sd Checkout",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Shopping — Interaction Overview", "created": "2026-11-18T10:00:00Z", "modified": "2026-11-18T10:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "i_1", "kind": "initial" },
+      { "id": "iu_login", "kind": "interactionUse", "name": "Log In", "ref": "LogIn" },
+      { "id": "d_1", "kind": "decision" },
+      { "id": "iu_browse", "kind": "interactionUse", "name": "Browse Catalog", "ref": "BrowseCatalog" },
+      { "id": "iu_checkout", "kind": "interactionUse", "name": "Checkout", "ref": "Checkout" },
+      { "id": "f_1", "kind": "fork" },
+      { "id": "iu_notify", "kind": "interactionUse", "name": "Send Confirmation", "ref": "SendConfirmation" },
+      { "id": "iu_ship", "kind": "interactionUse", "name": "Ship Order", "ref": "ShipOrder" },
+      { "id": "j_1", "kind": "join" },
+      { "id": "mg_1", "kind": "merge" },
+      { "id": "af_1", "kind": "activityFinal" },
+      { "id": "n_1", "kind": "note", "text": "Checkout is shown inline (sd);\nthe others are references (ref)." }
+    ],
+    "relations": [
+      { "id": "cf_01", "kind": "controlFlow", "source": "i_1", "target": "iu_login" },
+      { "id": "cf_02", "kind": "controlFlow", "source": "iu_login", "target": "d_1" },
+      { "id": "cf_03", "kind": "controlFlow", "source": "d_1", "target": "iu_browse", "guard": "just looking" },
+      { "id": "cf_04", "kind": "controlFlow", "source": "d_1", "target": "iu_checkout", "guard": "cart not empty" },
+      { "id": "cf_05", "kind": "controlFlow", "source": "iu_checkout", "target": "f_1" },
+      { "id": "cf_06", "kind": "controlFlow", "source": "f_1", "target": "iu_notify" },
+      { "id": "cf_07", "kind": "controlFlow", "source": "f_1", "target": "iu_ship" },
+      { "id": "cf_08", "kind": "controlFlow", "source": "iu_notify", "target": "j_1" },
+      { "id": "cf_09", "kind": "controlFlow", "source": "iu_ship", "target": "j_1" },
+      { "id": "cf_10", "kind": "controlFlow", "source": "j_1", "target": "mg_1" },
+      { "id": "cf_11", "kind": "controlFlow", "source": "iu_browse", "target": "mg_1" },
+      { "id": "cf_12", "kind": "controlFlow", "source": "mg_1", "target": "af_1" },
+      { "id": "r_note", "kind": "anchor", "source": "n_1", "target": "iu_checkout" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_io",
+      "type": "interactionOverview",
+      "name": "Shopping",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1000, "height": 800, "grid": 10 },
+      "nodes": [
+        { "ref": "i_1",         "x": 390, "y": 60,  "w": 20,  "h": 20 },
+        { "ref": "iu_login",    "x": 310, "y": 110, "w": 180, "h": 60 },
+        { "ref": "d_1",         "x": 380, "y": 210, "w": 40,  "h": 40 },
+        { "ref": "iu_browse",   "x": 80,  "y": 290, "w": 190, "h": 60 },
+        { "ref": "iu_checkout", "x": 480, "y": 290, "w": 200, "h": 70, "variant": "alternate" },
+        { "ref": "f_1",         "x": 450, "y": 400, "w": 260, "h": 5 },
+        { "ref": "iu_notify",   "x": 400, "y": 440, "w": 180, "h": 60 },
+        { "ref": "iu_ship",     "x": 610, "y": 440, "w": 150, "h": 60 },
+        { "ref": "j_1",         "x": 450, "y": 540, "w": 260, "h": 5 },
+        { "ref": "mg_1",        "x": 380, "y": 600, "w": 40,  "h": 40 },
+        { "ref": "af_1",        "x": 388, "y": 690, "w": 24,  "h": 24 },
+        { "ref": "n_1",         "x": 740, "y": 200, "w": 240, "h": 60 }
+      ],
+      "edges": [
+        { "ref": "cf_01", "routing": "straight" },
+        { "ref": "cf_02", "routing": "straight" },
+        { "ref": "cf_03", "routing": "orthogonal", "sourceAnchor": { "side": "left", "t": 0.5 }, "targetAnchor": { "side": "top", "t": 0.5 } },
+        { "ref": "cf_04", "routing": "orthogonal", "sourceAnchor": { "side": "right", "t": 0.5 }, "targetAnchor": { "side": "top", "t": 0.5 } },
+        { "ref": "cf_05", "routing": "straight" },
+        { "ref": "cf_06", "routing": "straight" },
+        { "ref": "cf_07", "routing": "straight" },
+        { "ref": "cf_08", "routing": "straight" },
+        { "ref": "cf_09", "routing": "straight" },
+        { "ref": "cf_10", "routing": "orthogonal", "sourceAnchor": { "side": "bottom", "t": 0.5 }, "targetAnchor": { "side": "right", "t": 0.5 } },
+        { "ref": "cf_11", "routing": "orthogonal", "sourceAnchor": { "side": "bottom", "t": 0.5 }, "targetAnchor": { "side": "left", "t": 0.5 } },
+        { "ref": "cf_12", "routing": "straight" },
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}

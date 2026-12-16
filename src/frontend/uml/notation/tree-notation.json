@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "legend": "tree",
+  "spec": "Hierarchy and organisation charts: boxes joined by right-angled lines. No formal standard — the common convention",
+  "description": "Legend of the hierarchy chart and the organisation chart. treeNode: a rounded box with its name. orgPosition: a box with the name, the title and the unit, one under the other; a vacant position (isVacant) has a dashed outline. Both are cards: `lines` says which properties are shown, in which order and how (bold, italic, size = points added to the font size); a property that is empty takes no line. parentOf: the line from an item to what is under it — no arrowhead, the order of the levels says the direction; levelSides: it leaves the parent on the side the next level is on and enters the child on the side that faces back (unless an end was fixed by hand), so with right-angled routing the children of one parent share a bar. reportsDotted: a second, dashed reporting line of an organisation chart.",
+
+  "frames": { "hierarchy": "tree", "orgChart": "org" },
+
+  "elements": {
+    "treeNode":    { "shape": "card", "rounded": true, "radius": 8, "minWidth": 90, "minHeight": 36, "lines": [ { "field": "name" } ] },
+    "orgPosition": { "shape": "card", "minWidth": 130, "minHeight": 48, "dashedBy": "isVacant",
+                     "lines": [ { "field": "name", "bold": true }, { "field": "title" }, { "field": "unit", "italic": true, "size": -1 } ] }
+  },
+
+  "relations": {
+    "parentOf":      { "line": "solid", "labels": [], "levelSides": true },
+    "reportsDotted": { "line": "dashed", "labels": ["name"] }
+  },
+
+  "shapePrimitives": ["card"]
+}

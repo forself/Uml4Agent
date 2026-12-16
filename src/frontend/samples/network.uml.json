@@ -1,0 +1,70 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Network of the branch library", "created": "2026-12-16T14:00:00Z", "modified": "2026-12-16T14:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "z_staff", "kind": "boundary", "name": "Staff network", "members": ["n_server", "n_backup", "n_desk1", "n_desk2", "n_printer"] },
+      { "id": "z_public", "kind": "boundary", "name": "Public wireless network", "members": ["n_laptop", "n_phone"] },
+      { "id": "n_internet", "kind": "netDevice", "name": "Internet", "deviceType": "cloud" },
+      { "id": "n_firewall", "kind": "netDevice", "name": "Firewall", "deviceType": "firewall" },
+      { "id": "n_router", "kind": "netDevice", "name": "Router", "deviceType": "router" },
+      { "id": "n_switch", "kind": "netDevice", "name": "Switch", "deviceType": "switch" },
+      { "id": "n_server", "kind": "netDevice", "name": "Catalogue server", "deviceType": "server" },
+      { "id": "n_backup", "kind": "netDevice", "name": "Backup", "deviceType": "storage" },
+      { "id": "n_desk1", "kind": "netDevice", "name": "Desk 1", "deviceType": "workstation" },
+      { "id": "n_desk2", "kind": "netDevice", "name": "Desk 2", "deviceType": "workstation" },
+      { "id": "n_printer", "kind": "netDevice", "name": "Printer", "deviceType": "printer" },
+      { "id": "n_ap", "kind": "netDevice", "name": "Access point", "deviceType": "accessPoint" },
+      { "id": "n_laptop", "kind": "netDevice", "name": "Readers' laptops", "deviceType": "laptop" },
+      { "id": "n_phone", "kind": "netDevice", "name": "Phones", "deviceType": "phone" }
+    ],
+    "relations": [
+      { "id": "k_uplink", "kind": "netLink", "source": "n_internet", "target": "n_firewall", "name": "fibre" },
+      { "id": "k_router", "kind": "netLink", "source": "n_firewall", "target": "n_router" },
+      { "id": "k_switch", "kind": "netLink", "source": "n_router", "target": "n_switch", "name": "1 Gbit/s" },
+      { "id": "k_server", "kind": "netLink", "source": "n_switch", "target": "n_server" },
+      { "id": "k_backup", "kind": "netLink", "source": "n_switch", "target": "n_backup" },
+      { "id": "k_desk1", "kind": "netLink", "source": "n_switch", "target": "n_desk1" },
+      { "id": "k_desk2", "kind": "netLink", "source": "n_switch", "target": "n_desk2" },
+      { "id": "k_printer", "kind": "netLink", "source": "n_switch", "target": "n_printer" },
+      { "id": "k_ap", "kind": "netLink", "source": "n_router", "target": "n_ap" },
+      { "id": "k_laptop", "kind": "netLink", "source": "n_ap", "target": "n_laptop", "lineStyle": "dashed" },
+      { "id": "k_phone", "kind": "netLink", "source": "n_ap", "target": "n_phone", "lineStyle": "dashed" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_branch", "type": "network", "name": "Branch network", "editable": true, "frame": {"show": true},
+      "nodes": [
+        { "ref": "z_staff", "x": 40, "y": 580, "w": 566, "h": 146 },
+        { "ref": "z_public", "x": 650, "y": 580, "w": 259, "h": 144 },
+        { "ref": "n_internet", "x": 40, "y": 40 },
+        { "ref": "n_firewall", "x": 70, "y": 180 },
+        { "ref": "n_router", "x": 70, "y": 310 },
+        { "ref": "n_switch", "x": 70, "y": 450 },
+        { "ref": "n_server", "x": 110, "y": 620 },
+        { "ref": "n_backup", "x": 230, "y": 620 },
+        { "ref": "n_desk1", "x": 320, "y": 620 },
+        { "ref": "n_desk2", "x": 420, "y": 620 },
+        { "ref": "n_printer", "x": 520, "y": 620 },
+        { "ref": "n_ap", "x": 190, "y": 440 },
+        { "ref": "n_laptop", "x": 710, "y": 620 },
+        { "ref": "n_phone", "x": 840, "y": 620 }
+      ],
+      "edges": [
+        { "ref": "k_uplink", "routing": "orthogonal" },
+        { "ref": "k_router", "routing": "orthogonal" },
+        { "ref": "k_switch", "routing": "orthogonal" },
+        { "ref": "k_server", "routing": "orthogonal" },
+        { "ref": "k_backup", "routing": "orthogonal" },
+        { "ref": "k_desk1", "routing": "auto" },
+        { "ref": "k_desk2", "routing": "auto" },
+        { "ref": "k_printer", "routing": "auto" },
+        { "ref": "k_ap", "routing": "orthogonal" },
+        { "ref": "k_laptop", "routing": "auto" },
+        { "ref": "k_phone", "routing": "auto" }
+      ] }
+  ]
+}

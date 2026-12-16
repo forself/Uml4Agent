@@ -1,0 +1,61 @@
+// ── List.java ──
+public class List<T> implements Printable {
+    private List<T> items;
+
+    public void add(T item) {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+
+    public T get(int index) {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+}
+
+// ── Printable.java ──
+public interface Printable {
+    void print();
+}
+
+// ── Bank.java ──
+public class Bank {
+    private Account account;
+}
+
+// ── Account.java ──
+public class Account implements Comparable {
+    private Money balance;
+}
+
+// ── Comparable.java ──
+public interface Comparable {
+}
+
+// ── Student.java ──
+public class Student {
+    private List<Course> courses;
+}
+
+// ── Course.java ──
+public class Course {
+    private List<Student> students;
+}
+
+// ── Enrollment.java ──
+import java.util.Date;
+
+public class Enrollment {
+    public Grade grade;
+    public Date enrolledAt;
+}
+
+// ── Team.java ──
+public class Team {
+}
+
+// ── Player.java ──
+public class Player {
+}
+
+// ── Season.java ──
+public class Season {
+}

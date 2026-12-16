@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "legend": "logic",
+  "spec": "Logic circuits: gates in the distinctive-shape style, terminals, flip-flops and blocks, joined by wires. Drawn after the common convention; no conformance to a symbol standard is claimed",
+  "description": "Legend of the logic circuit diagram. gate: the body named in `bodies` for its type — and (flat back, round front), or (curved back, pointed front), xor (an or with a second curve behind it), triangle (buffer / inverter) — with a small circle at the output of a negating type; its inputs are evenly spaced down the left, each on a short line (stub), its output is in the middle of the right. logicInput / logicOutput: a tag with the name that points into, or is entered from, the circuit. flipFlop / logicBlock: a box with the names of its pins inside along both edges; a clock pin (clockPins) has a small triangle, a pin whose name starts with / a bar over the name. wire: a line from an output pin to an input pin, at right angles and round the other parts; it keeps a distance of lead from them, plus trackGap for each further output (tracks of them, then round again), so the wires of different outputs seldom lie on each other; where the wires of one output part, a dot (junction = its radius).",
+
+  "frames": { "logic": "logic" },
+
+  "elements": {
+    "gate":        { "shape": "logicGate", "width": 56, "height": 40, "pinPitch": 16, "stub": 14, "bubble": 4, "xorGap": 6,
+                     "bodies": { "and": "and", "nand": "and", "or": "or", "nor": "or", "xor": "xor", "xnor": "xor", "not": "triangle", "buffer": "triangle" } },
+    "logicInput":  { "shape": "logicTerminal", "direction": "out", "height": 24, "minWidth": 40 },
+    "logicOutput": { "shape": "logicTerminal", "direction": "in", "height": 24, "minWidth": 40 },
+    "flipFlop":    { "shape": "logicBlock", "minWidth": 72, "pinPitch": 24, "stub": 14, "clockPins": ["CLK"] },
+    "logicBlock":  { "shape": "logicBlock", "minWidth": 72, "pinPitch": 24, "stub": 14, "clockPins": ["CLK", "CK", "CLOCK"] }
+  },
+
+  "relations": {
+    "wire": { "line": "solid", "labels": ["name"], "pins": true, "lead": 8, "trackGap": 5, "tracks": 5, "detour": 24, "junction": 3 }
+  },
+
+  "shapePrimitives": ["logicGate", "logicTerminal", "logicBlock"]
+}

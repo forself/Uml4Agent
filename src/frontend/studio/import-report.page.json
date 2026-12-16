@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "name": "UmlImportReportPage",
+  "type": "tool",
+  "description": "What an import of PlantUML / Mermaid files did. The controller shows it in a ModalPanel with its own state (report.*) and command registry: the diagrams that were added (choosing one shows it on the canvas), and what was left out or approximated, file by file and line by line.",
+  "root": {
+    "type": "group",
+    "id": "report-shell",
+    "class_names": ["uml-report-shell"],
+    "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+    "children": [
+      { "type": "component", "id": "report-summary", "component": "Text", "options": { "tag": "div", "variant": "body", "text": "" }, "bindings": { "text": "report.summary" } },
+      {
+        "type": "group",
+        "id": "report-list-pane",
+        "class_names": ["uml-report-list"],
+        "aria_label": "i18n:umlStudio.import.diagrams",
+        "layout": { "mode": "stack", "gap": "xs", "align": "stretch" },
+        "children": [
+          { "type": "component", "id": "report-diagrams", "component": "List", "options": { "items": [] }, "bindings": { "items": "report.diagrams", "activeId": "report.active" }, "events": { "onItemClick": "report.pick" } }
+        ]
+      },
+      { "type": "component", "id": "report-notes", "component": "CodeBlock", "options": { "code": "" }, "bindings": { "code": "report.notes" } },
+      {
+        "type": "group",
+        "id": "report-actions",
+        "class_names": ["uml-actions"],
+        "layout": { "mode": "row", "gap": "sm", "align": "center" },
+        "children": [
+          { "type": "component", "id": "report-close", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.import.close", "variant": "primary", "size": "small" }, "events": { "onClick": "report.close" } }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2110 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 36,
+      "y": 32,
+      "w": 1024,
+      "h": 612,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 36,
+          "y": 32
+        },
+        {
+          "x": 136,
+          "y": 32
+        },
+        {
+          "x": 136,
+          "y": 48
+        },
+        {
+          "x": 128,
+          "y": 56
+        },
+        {
+          "x": 36,
+          "y": 56
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 44,
+      "y": 36,
+      "text": "er Lending",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 90,
+      "w": 189,
+      "h": 88,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_branch"
+    },
+    {
+      "op": "text",
+      "x": 154.5,
+      "y": 96,
+      "text": "Branch",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 118,
+      "x2": 249,
+      "y2": 118,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 124,
+      "text": "PK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 94.4,
+      "y": 124,
+      "text": "id",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 135.2,
+      "y": 124,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 140,
+      "text": "UK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 94.4,
+      "y": 140,
+      "text": "name",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 135.2,
+      "y": 140,
+      "text": "varchar(80)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 226.4,
+      "y": 140,
+      "text": "NN",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "marks"
+    },
+    {
+      "op": "text",
+      "x": 94.4,
+      "y": 156,
+      "text": "city",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 135.2,
+      "y": 156,
+      "text": "varchar(60)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "rect",
+      "x": 400,
+      "y": 80,
+      "w": 247,
+      "h": 104,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_member"
+    },
+    {
+      "op": "text",
+      "x": 523.5,
+      "y": 86,
+      "text": "Member",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 400,
+      "y1": 108,
+      "x2": 647,
+      "y2": 108,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 408,
+      "y": 114,
+      "text": "PK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 434.4,
+      "y": 114,
+      "text": "id",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 532.8,
+      "y": 114,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 408,
+      "y": 130,
+      "text": "UK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 434.4,
+      "y": 130,
+      "text": "cardNumber",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 532.8,
+      "y": 130,
+      "text": "char(10)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 624,
+      "y": 130,
+      "text": "NN",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "marks"
+    },
+    {
+      "op": "text",
+      "x": 434.4,
+      "y": 146,
+      "text": "name",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 532.8,
+      "y": 146,
+      "text": "varchar(80)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 624,
+      "y": 146,
+      "text": "NN",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "marks"
+    },
+    {
+      "op": "text",
+      "x": 408,
+      "y": 162,
+      "text": "FK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 434.4,
+      "y": 162,
+      "text": "homeBranchId",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 532.8,
+      "y": 162,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "rect",
+      "x": 760,
+      "y": 80,
+      "w": 276,
+      "h": 104,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_loan"
+    },
+    {
+      "op": "text",
+      "x": 898,
+      "y": 86,
+      "text": "Loan",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 760,
+      "y1": 108,
+      "x2": 1036,
+      "y2": 108,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 114,
+      "text": "PK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 794.4,
+      "y": 114,
+      "text": "id",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 864,
+      "y": 114,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 130,
+      "text": "FK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 794.4,
+      "y": 130,
+      "text": "memberId",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 864,
+      "y": 130,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 794.4,
+      "y": 146,
+      "text": "takenOn",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 864,
+      "y": 146,
+      "text": "date = CURRENT_DATE",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 1012.8,
+      "y": 146,
+      "text": "NN",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "marks"
+    },
+    {
+      "op": "text",
+      "x": 794.4,
+      "y": 162,
+      "text": "dueOn",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 864,
+      "y": 162,
+      "text": "date",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 1012.8,
+      "y": 162,
+      "text": "NN",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "marks"
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 400,
+      "w": 211,
+      "h": 88,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_title"
+    },
+    {
+      "op": "text",
+      "x": 165.5,
+      "y": 406,
+      "text": "Title",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 428,
+      "x2": 271,
+      "y2": 428,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 434,
+      "text": "PK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 94.4,
+      "y": 434,
+      "text": "isbn",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 149.6,
+      "y": 434,
+      "text": "char(13)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 94.4,
+      "y": 450,
+      "text": "name",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 149.6,
+      "y": 450,
+      "text": "varchar(200)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 248,
+      "y": 450,
+      "text": "NN",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "marks"
+    },
+    {
+      "op": "text",
+      "x": 94.4,
+      "y": 466,
+      "text": "author",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 149.6,
+      "y": 466,
+      "text": "varchar(120)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "rect",
+      "x": 400,
+      "y": 390,
+      "w": 192,
+      "h": 104,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_copy"
+    },
+    {
+      "op": "text",
+      "x": 496,
+      "y": 396,
+      "text": "Copy",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 400,
+      "y1": 418,
+      "x2": 592,
+      "y2": 418,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 408,
+      "y": 424,
+      "text": "PK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 434.4,
+      "y": 424,
+      "text": "id",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 504,
+      "y": 424,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 408,
+      "y": 440,
+      "text": "FK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 434.4,
+      "y": 440,
+      "text": "isbn",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 504,
+      "y": 440,
+      "text": "char(13)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 408,
+      "y": 456,
+      "text": "FK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 434.4,
+      "y": 456,
+      "text": "branchId",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 504,
+      "y": 456,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 434.4,
+      "y": 472,
+      "text": "shelf",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 504,
+      "y": 472,
+      "text": "varchar(20)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "roundRect",
+      "x": 760,
+      "y": 390,
+      "w": 177,
+      "h": 104,
+      "radius": 10,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_item"
+    },
+    {
+      "op": "text",
+      "x": 848.5,
+      "y": 396,
+      "text": "LoanItem",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 760,
+      "y1": 418,
+      "x2": 937,
+      "y2": 418,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 424,
+      "text": "PK,FK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 816,
+      "y": 424,
+      "text": "loanId",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 900,
+      "y": 424,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 440,
+      "text": "PK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 816,
+      "y": 440,
+      "text": "lineNo",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 900,
+      "y": 440,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 456,
+      "text": "FK",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "keys"
+    },
+    {
+      "op": "text",
+      "x": 816,
+      "y": 456,
+      "text": "copyId",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 900,
+      "y": 456,
+      "text": "int",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "text",
+      "x": 816,
+      "y": 472,
+      "text": "returnedOn",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "name"
+    },
+    {
+      "op": "text",
+      "x": 900,
+      "y": 472,
+      "text": "date",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "column": "type"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 780,
+          "y": 540
+        },
+        {
+          "x": 955,
+          "y": 540
+        },
+        {
+          "x": 967,
+          "y": 552
+        },
+        {
+          "x": 967,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 620
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_weak"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 955,
+          "y": 540
+        },
+        {
+          "x": 955,
+          "y": 552
+        },
+        {
+          "x": 967,
+          "y": 552
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 788,
+      "y": 548,
+      "text": "Weak entity: a line of",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 788,
+      "y": 564,
+      "text": "a loan",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 788,
+      "y": 580,
+      "text": "is identified through",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 788,
+      "y": 596,
+      "text": "its loan.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 249,
+          "y": 133.4878048780488
+        },
+        {
+          "x": 400,
+          "y": 132.66937669376694
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_home"
+    },
+    {
+      "op": "path",
+      "d": "M -8 -7 L -8 7 M -14 0 A 5 5 0 1 0 -24 0 A 5 5 0 1 0 -14 0 Z",
+      "x": 249,
+      "y": 133.4878048780488,
+      "rotate": 3.1361726524632707,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erZeroOrOne"
+    },
+    {
+      "op": "path",
+      "d": "M -14 0 L 0 -7 M -14 0 L 0 7 M -14 0 A 5 5 0 1 0 -24 0 A 5 5 0 1 0 -14 0 Z",
+      "x": 400,
+      "y": 132.66937669376694,
+      "rotate": -0.005420001126522686,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erZeroOrMany"
+    },
+    {
+      "op": "text",
+      "x": 324.5,
+      "y": 110.9420054200542,
+      "text": "home of",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "r_home"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 647,
+          "y": 132
+        },
+        {
+          "x": 760,
+          "y": 132
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_takes"
+    },
+    {
+      "op": "path",
+      "d": "M -8 -7 L -8 7 M -14 -7 L -14 7",
+      "x": 647,
+      "y": 132,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erOne"
+    },
+    {
+      "op": "path",
+      "d": "M -14 0 L 0 -7 M -14 0 L 0 7 M -14 0 A 5 5 0 1 0 -24 0 A 5 5 0 1 0 -14 0 Z",
+      "x": 760,
+      "y": 132,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erZeroOrMany"
+    },
+    {
+      "op": "text",
+      "x": 703.5,
+      "y": 110,
+      "text": "takes",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "r_takes"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 889.6967741935484,
+          "y": 184
+        },
+        {
+          "x": 856.8032258064516,
+          "y": 390
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "r_lists"
+    },
+    {
+      "op": "path",
+      "d": "M -8 -7 L -8 7 M -14 -7 L -14 7",
+      "x": 889.6967741935484,
+      "y": 184,
+      "rotate": -1.4124556091376281,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erOne"
+    },
+    {
+      "op": "path",
+      "d": "M -14 0 L 0 -7 M -14 0 L 0 7 M -19 -7 L -19 7",
+      "x": 856.8032258064516,
+      "y": 390,
+      "rotate": 1.7291370444521652,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erOneOrMany"
+    },
+    {
+      "op": "text",
+      "x": 880.5274193548387,
+      "y": 279,
+      "text": "lists",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "r_lists"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 271,
+          "y": 443.36157337367626
+        },
+        {
+          "x": 400,
+          "y": 442.58093797276854
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_has"
+    },
+    {
+      "op": "path",
+      "d": "M -8 -7 L -8 7 M -14 -7 L -14 7",
+      "x": 271,
+      "y": 443.36157337367626,
+      "rotate": 3.135541290239491,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erOne"
+    },
+    {
+      "op": "path",
+      "d": "M -14 0 L 0 -7 M -14 0 L 0 7 M -19 -7 L -19 7",
+      "x": 400,
+      "y": 442.58093797276854,
+      "rotate": -0.006051363350302065,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erOneOrMany"
+    },
+    {
+      "op": "text",
+      "x": 335.5,
+      "y": 420.90590015128595,
+      "text": "has",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "r_has"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 203.28571428571428,
+          "y": 178
+        },
+        {
+          "x": 438.34415584415586,
+          "y": 390
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_holds"
+    },
+    {
+      "op": "path",
+      "d": "M -8 -7 L -8 7 M -14 -7 L -14 7",
+      "x": 203.28571428571428,
+      "y": 178,
+      "rotate": -2.40772696224315,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erOne"
+    },
+    {
+      "op": "path",
+      "d": "M -14 0 L 0 -7 M -14 0 L 0 7 M -14 0 A 5 5 0 1 0 -24 0 A 5 5 0 1 0 -14 0 Z",
+      "x": 438.34415584415586,
+      "y": 390,
+      "rotate": 0.7338656913466434,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erZeroOrMany"
+    },
+    {
+      "op": "text",
+      "x": 335.68506493506493,
+      "y": 276,
+      "text": "holds",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "r_holds"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 592,
+          "y": 442
+        },
+        {
+          "x": 760,
+          "y": 442
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_lent"
+    },
+    {
+      "op": "path",
+      "d": "M -8 -7 L -8 7 M -14 -7 L -14 7",
+      "x": 592,
+      "y": 442,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erOne"
+    },
+    {
+      "op": "path",
+      "d": "M -14 0 L 0 -7 M -14 0 L 0 7 M -14 0 A 5 5 0 1 0 -24 0 A 5 5 0 1 0 -14 0 Z",
+      "x": 760,
+      "y": 442,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "erZeroOrMany"
+    },
+    {
+      "op": "text",
+      "x": 676,
+      "y": 420,
+      "text": "lent as",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "r_lent"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 866.2536231884058,
+          "y": 540
+        },
+        {
+          "x": 857.9202898550725,
+          "y": 494
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "a_weak"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "e_branch",
+      "elementKind": "entity",
+      "name": "Branch",
+      "shape": "rect",
+      "x": 60,
+      "y": 90,
+      "w": 189,
+      "h": 88
+    },
+    {
+      "kind": "node",
+      "id": "e_member",
+      "elementKind": "entity",
+      "name": "Member",
+      "shape": "rect",
+      "x": 400,
+      "y": 80,
+      "w": 247,
+      "h": 104
+    },
+    {
+      "kind": "node",
+      "id": "e_loan",
+      "elementKind": "entity",
+      "name": "Loan",
+      "shape": "rect",
+      "x": 760,
+      "y": 80,
+      "w": 276,
+      "h": 104
+    },
+    {
+      "kind": "node",
+      "id": "e_title",
+      "elementKind": "entity",
+      "name": "Title",
+      "shape": "rect",
+      "x": 60,
+      "y": 400,
+      "w": 211,
+      "h": 88
+    },
+    {
+      "kind": "node",
+      "id": "e_copy",
+      "elementKind": "entity",
+      "name": "Copy",
+      "shape": "rect",
+      "x": 400,
+      "y": 390,
+      "w": 192,
+      "h": 104
+    },
+    {
+      "kind": "node",
+      "id": "e_item",
+      "elementKind": "entity",
+      "name": "LoanItem",
+      "shape": "rect",
+      "x": 760,
+      "y": 390,
+      "w": 177,
+      "h": 104
+    },
+    {
+      "kind": "node",
+      "id": "n_weak",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 780,
+      "y": 540,
+      "w": 187,
+      "h": 80
+    },
+    {
+      "kind": "edge",
+      "id": "r_home",
+      "relationKind": "relationship",
+      "name": "home of",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 249,
+          "y": 133.4878048780488
+        },
+        {
+          "x": 400,
+          "y": 132.66937669376694
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_takes",
+      "relationKind": "relationship",
+      "name": "takes",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 647,
+          "y": 132
+        },
+        {
+          "x": 760,
+          "y": 132
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_lists",
+      "relationKind": "relationship",
+      "name": "lists",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 889.6967741935484,
+          "y": 184
+        },
+        {
+          "x": 856.8032258064516,
+          "y": 390
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_has",
+      "relationKind": "relationship",
+      "name": "has",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 271,
+          "y": 443.36157337367626
+        },
+        {
+          "x": 400,
+          "y": 442.58093797276854
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_holds",
+      "relationKind": "relationship",
+      "name": "holds",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 203.28571428571428,
+          "y": 178
+        },
+        {
+          "x": 438.34415584415586,
+          "y": 390
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_lent",
+      "relationKind": "relationship",
+      "name": "lent as",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 592,
+          "y": 442
+        },
+        {
+          "x": 760,
+          "y": 442
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "a_weak",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 866.2536231884058,
+          "y": 540
+        },
+        {
+          "x": 857.9202898550725,
+          "y": 494
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 28,
+    "y": 24,
+    "w": 1040,
+    "h": 628
+  },
+  "frame": {
+    "rect": {
+      "x": 36,
+      "y": 32,
+      "w": 1024,
+      "h": 612
+    },
+    "tab": {
+      "x": 36,
+      "y": 32,
+      "w": 100,
+      "h": 24,
+      "cut": 8,
+      "text": "er Lending",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

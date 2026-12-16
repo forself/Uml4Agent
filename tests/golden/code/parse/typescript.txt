@@ -1,0 +1,40 @@
+class Order <T extends OrderItem = OrderItem> {abstract} extends BaseEntity implements Payable, Comparable
+  +MAX_ITEMS : number = 100 {static, readOnly}
+  -count : number = 0 {static}
+  +id : number {readOnly}
+  -items : T [*]
+  #customer : Customer [0..1]
+  +note : string [0..1]
+  +status : OrderStatus = OrderStatus.Open
+  -index : Map<string, number[]>
+  -secret : string = 'x'
+  +handler
+  +pattern : RegExp
+  +meta : Record<string, unknown>
+  +callback : (item: T, done: (ok: boolean) => void) => void
+  -repo : Repository<Order> {readOnly}
+  +label : string
+  +/total : Money {readOnly}
+  +name : string
+  +Order(id : number, repo : Repository<Order>, label : string = 'order') {constructor}
+  +add(item : T, quantities : number [*])
+  +add(item : T, quantity : number [0..1])
+  +validate() : boolean {abstract}
+  #create(data : Partial<K>) : K | undefined {static}
+  +load() : Promise<void>
+  +isItem(x : unknown) : boolean
+interface Payable extends Identified, Timestamped
+  +total : Money {readOnly}
+  +note : string [0..1]
+  +pay(amount : Money, method : PaymentMethod [0..1]) : Promise<boolean>
+enumeration OrderStatus = Open | Paid | Shipped
+enumeration Flag = A | B
+class Shop.Util.Helper
+  +of() : Helper {static}
+class OrderItem
+  +quantity : number = 1
+class Customer
+  +name : string = ''
+class BaseEntity
+class SpecialOrder extends Order
+  +validate() : boolean

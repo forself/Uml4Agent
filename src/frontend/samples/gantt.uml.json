@@ -1,0 +1,62 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Library web site relaunch — plan", "created": "2026-12-16T14:00:00Z", "modified": "2026-12-16T14:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "k_planning", "kind": "task", "name": "Planning", "start": "2026-03-02", "end": "2026-03-13", "members": ["k_interviews", "k_requirements", "m_scope"] },
+      { "id": "k_interviews", "kind": "task", "name": "Interviews with staff", "start": "2026-03-02", "end": "2026-03-06", "progress": 100, "assignee": "S. Okafor" },
+      { "id": "k_requirements", "kind": "task", "name": "Requirements", "start": "2026-03-09", "end": "2026-03-13", "progress": 100, "assignee": "M. Haddad" },
+      { "id": "m_scope", "kind": "milestone", "name": "Scope agreed", "start": "2026-03-13" },
+      { "id": "k_design", "kind": "task", "name": "Design", "start": "2026-03-16", "end": "2026-03-27", "members": ["k_sitemap", "k_pages"] },
+      { "id": "k_sitemap", "kind": "task", "name": "Site map", "start": "2026-03-16", "end": "2026-03-18", "progress": 100, "assignee": "A. Silva" },
+      { "id": "k_pages", "kind": "task", "name": "Page designs", "start": "2026-03-18", "end": "2026-03-27", "progress": 40, "assignee": "A. Silva" },
+      { "id": "k_build", "kind": "task", "name": "Build", "start": "2026-03-30", "end": "2026-04-22", "members": ["k_search", "k_members", "k_migration"] },
+      { "id": "k_search", "kind": "task", "name": "Catalogue search", "start": "2026-03-30", "end": "2026-04-10", "assignee": "K. Mbeki" },
+      { "id": "k_members", "kind": "task", "name": "Member pages", "start": "2026-04-06", "end": "2026-04-17", "assignee": "K. Mbeki" },
+      { "id": "k_migration", "kind": "task", "name": "Content migration", "start": "2026-04-13", "end": "2026-04-22", "assignee": "P. Ivanova" },
+      { "id": "k_testing", "kind": "task", "name": "Testing", "start": "2026-04-20", "end": "2026-04-28", "assignee": "L. Rossi" },
+      { "id": "m_launch", "kind": "milestone", "name": "Launch", "start": "2026-04-30" }
+    ],
+    "relations": [
+      { "id": "p_requirements", "kind": "precedes", "source": "k_interviews", "target": "k_requirements" },
+      { "id": "p_scope", "kind": "precedes", "source": "k_requirements", "target": "m_scope" },
+      { "id": "p_sitemap", "kind": "precedes", "source": "m_scope", "target": "k_sitemap" },
+      { "id": "p_pages", "kind": "precedes", "source": "k_sitemap", "target": "k_pages", "dependencyType": "SS", "lag": 2 },
+      { "id": "p_search", "kind": "precedes", "source": "k_pages", "target": "k_search" },
+      { "id": "p_members", "kind": "precedes", "source": "k_search", "target": "k_members", "dependencyType": "SS", "lag": 5 },
+      { "id": "p_testing", "kind": "precedes", "source": "k_migration", "target": "k_testing", "dependencyType": "FF", "lag": 4 },
+      { "id": "p_launch", "kind": "precedes", "source": "k_testing", "target": "m_launch" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_plan", "type": "gantt", "name": "Relaunch", "editable": true, "frame": {"show": true}, "gantt": {"unit": "week", "dayWidth": 12, "statusDate": "2026-03-24"},
+      "nodes": [
+        { "ref": "k_planning", "x": 0, "y": 0 },
+        { "ref": "k_interviews", "x": 0, "y": 0 },
+        { "ref": "k_requirements", "x": 0, "y": 0 },
+        { "ref": "m_scope", "x": 0, "y": 0 },
+        { "ref": "k_design", "x": 0, "y": 0 },
+        { "ref": "k_sitemap", "x": 0, "y": 0 },
+        { "ref": "k_pages", "x": 0, "y": 0 },
+        { "ref": "k_build", "x": 0, "y": 0 },
+        { "ref": "k_search", "x": 0, "y": 0 },
+        { "ref": "k_members", "x": 0, "y": 0 },
+        { "ref": "k_migration", "x": 0, "y": 0 },
+        { "ref": "k_testing", "x": 0, "y": 0 },
+        { "ref": "m_launch", "x": 0, "y": 0 }
+      ],
+      "edges": [
+        { "ref": "p_requirements", "routing": "straight" },
+        { "ref": "p_scope", "routing": "straight" },
+        { "ref": "p_sitemap", "routing": "straight" },
+        { "ref": "p_pages", "routing": "straight" },
+        { "ref": "p_search", "routing": "straight" },
+        { "ref": "p_members", "routing": "straight" },
+        { "ref": "p_testing", "routing": "straight" },
+        { "ref": "p_launch", "routing": "straight" }
+      ] }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "mechanismVersion": "2.1.0",
+  "customized": ["scripts/dev.mjs", "scripts/verify-sealed.mjs"]
+}

@@ -1,0 +1,853 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 36,
+      "y": 12,
+      "w": 1228,
+      "h": 332,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 36,
+          "y": 12
+        },
+        {
+          "x": 204,
+          "y": 12
+        },
+        {
+          "x": 204,
+          "y": 28
+        },
+        {
+          "x": 196,
+          "y": 36
+        },
+        {
+          "x": 36,
+          "y": 36
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 44,
+      "y": 16,
+      "text": "class After payment",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 90,
+      "w": 190,
+      "h": 80,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_alice"
+    },
+    {
+      "op": "text",
+      "x": 155,
+      "y": 96,
+      "text": "alice : Customer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": true
+    },
+    {
+      "op": "line",
+      "x1": 60,
+      "y1": 118,
+      "x2": 250,
+      "y2": 118,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 124,
+      "text": "name = \"Alice\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 68,
+      "y": 140,
+      "text": "email = null",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 400,
+      "y": 80,
+      "w": 190,
+      "h": 100,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_order"
+    },
+    {
+      "op": "text",
+      "x": 495,
+      "y": 86,
+      "text": "order1 : Order",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": true
+    },
+    {
+      "op": "line",
+      "x1": 400,
+      "y1": 108,
+      "x2": 590,
+      "y2": 108,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 408,
+      "y": 114,
+      "text": "id = 1042",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 408,
+      "y": 130,
+      "text": "status = PAID",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 408,
+      "y": 146,
+      "text": "total = 59.80",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 760,
+      "y": 60,
+      "w": 190,
+      "h": 80,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_item1"
+    },
+    {
+      "op": "text",
+      "x": 855,
+      "y": 66,
+      "text": ":OrderItem",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": true
+    },
+    {
+      "op": "line",
+      "x1": 760,
+      "y1": 88,
+      "x2": 950,
+      "y2": 88,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 94,
+      "text": "quantity = 2",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 110,
+      "text": "unitPrice = 19.90",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 760,
+      "y": 230,
+      "w": 190,
+      "h": 80,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_item2"
+    },
+    {
+      "op": "text",
+      "x": 855,
+      "y": 236,
+      "text": "item2 : OrderItem",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": true
+    },
+    {
+      "op": "line",
+      "x1": 760,
+      "y1": 258,
+      "x2": 950,
+      "y2": 258,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 264,
+      "text": "quantity = 1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 768,
+      "y": 280,
+      "text": "unitPrice = 20.00",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 1060,
+      "y": 60,
+      "w": 180,
+      "h": 80,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "o_prod"
+    },
+    {
+      "op": "text",
+      "x": 1150,
+      "y": 66,
+      "text": "p : Product",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": true
+    },
+    {
+      "op": "line",
+      "x1": 1060,
+      "y1": 88,
+      "x2": 1240,
+      "y2": 88,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 1068,
+      "y": 94,
+      "text": "sku = \"SKU-9\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1068,
+      "y": 110,
+      "text": "price = 19.90",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 380,
+          "y": 270
+        },
+        {
+          "x": 608,
+          "y": 270
+        },
+        {
+          "x": 620,
+          "y": 282
+        },
+        {
+          "x": 620,
+          "y": 320
+        },
+        {
+          "x": 380,
+          "y": 320
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 608,
+          "y": 270
+        },
+        {
+          "x": 608,
+          "y": 282
+        },
+        {
+          "x": 620,
+          "y": 282
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 278,
+      "text": "Snapshot taken right after",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 388,
+      "y": 294,
+      "text": "payment.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 250,
+          "y": 130
+        },
+        {
+          "x": 400,
+          "y": 130
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_alice_order"
+    },
+    {
+      "op": "text",
+      "x": 268,
+      "y": 108,
+      "text": "buyer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "sourceRole",
+      "edgeId": "l_alice_order"
+    },
+    {
+      "op": "text",
+      "x": 325,
+      "y": 92,
+      "text": "places",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_alice_order"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 590,
+          "y": 122.08333333333333
+        },
+        {
+          "x": 760,
+          "y": 107.91666666666667
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_order_item1"
+    },
+    {
+      "op": "text",
+      "x": 740.8995396336397,
+      "y": 87.45984468860567,
+      "text": "items",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "l_order_item1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 590,
+          "y": 166.94444444444446
+        },
+        {
+          "x": 760,
+          "y": 233.05555555555554
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_order_item2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 950,
+          "y": 100
+        },
+        {
+          "x": 1060,
+          "y": 100
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_item1_prod"
+    },
+    {
+      "op": "text",
+      "x": 1042,
+      "y": 78,
+      "text": "product",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "targetRole",
+      "edgeId": "l_item1_prod"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 499.24242424242425,
+          "y": 270
+        },
+        {
+          "x": 496.5151515151515,
+          "y": 180
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "o_alice",
+      "elementKind": "instance",
+      "name": "alice",
+      "shape": "rect",
+      "x": 60,
+      "y": 90,
+      "w": 190,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "o_order",
+      "elementKind": "instance",
+      "name": "order1",
+      "shape": "rect",
+      "x": 400,
+      "y": 80,
+      "w": 190,
+      "h": 100
+    },
+    {
+      "kind": "node",
+      "id": "o_item1",
+      "elementKind": "instance",
+      "name": "",
+      "shape": "rect",
+      "x": 760,
+      "y": 60,
+      "w": 190,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "o_item2",
+      "elementKind": "instance",
+      "name": "item2",
+      "shape": "rect",
+      "x": 760,
+      "y": 230,
+      "w": 190,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "o_prod",
+      "elementKind": "instance",
+      "name": "p",
+      "shape": "rect",
+      "x": 1060,
+      "y": 60,
+      "w": 180,
+      "h": 80
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 380,
+      "y": 270,
+      "w": 240,
+      "h": 50
+    },
+    {
+      "kind": "edge",
+      "id": "l_alice_order",
+      "relationKind": "link",
+      "name": "places",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 250,
+          "y": 130
+        },
+        {
+          "x": 400,
+          "y": 130
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_order_item1",
+      "relationKind": "link",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 590,
+          "y": 122.08333333333333
+        },
+        {
+          "x": 760,
+          "y": 107.91666666666667
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_order_item2",
+      "relationKind": "link",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 590,
+          "y": 166.94444444444446
+        },
+        {
+          "x": 760,
+          "y": 233.05555555555554
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_item1_prod",
+      "relationKind": "link",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 950,
+          "y": 100
+        },
+        {
+          "x": 1060,
+          "y": 100
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 499.24242424242425,
+          "y": 270
+        },
+        {
+          "x": 496.5151515151515,
+          "y": 180
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 28,
+    "y": 4,
+    "w": 1244,
+    "h": 348
+  },
+  "frame": {
+    "rect": {
+      "x": 36,
+      "y": 12,
+      "w": 1228,
+      "h": 332
+    },
+    "tab": {
+      "x": 36,
+      "y": 12,
+      "w": 168,
+      "h": 24,
+      "cut": 8,
+      "text": "class After payment",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Checkout — Communication", "created": "2026-11-18T10:00:00Z", "modified": "2026-11-18T10:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "ll_c", "kind": "lifeline", "name": "customer", "classifier": "Customer", "isActor": true },
+      { "id": "ll_ui", "kind": "lifeline", "name": "", "classifier": "CheckoutPage" },
+      { "id": "ll_svc", "kind": "lifeline", "name": "svc", "classifier": "OrderService" },
+      { "id": "ll_gw", "kind": "lifeline", "name": "", "classifier": "PaymentGateway" },
+      { "id": "ll_repo", "kind": "lifeline", "name": "", "classifier": "OrderRepository" },
+      { "id": "m1", "kind": "message", "messageKind": "sync", "source": "ll_c", "target": "ll_ui", "label": "placeOrder(cart)", "order": 1, "sequenceNumber": "1" },
+      { "id": "m2", "kind": "message", "messageKind": "sync", "source": "ll_ui", "target": "ll_svc", "label": "submit(cart)", "order": 2, "sequenceNumber": "1.1" },
+      { "id": "m3", "kind": "message", "messageKind": "sync", "source": "ll_svc", "target": "ll_gw", "label": "authorize(total)", "order": 3, "sequenceNumber": "1.1.1" },
+      { "id": "m4", "kind": "message", "messageKind": "sync", "source": "ll_svc", "target": "ll_repo", "label": "save(order)", "order": 4, "sequenceNumber": "1.1.2" },
+      { "id": "m5", "kind": "message", "messageKind": "async", "source": "ll_svc", "target": "ll_ui", "label": "confirmed(id)", "order": 5, "sequenceNumber": "1.2" },
+      { "id": "n_1", "kind": "note", "text": "Numbers give the nesting:\n1.1.2 runs inside 1.1." }
+    ],
+    "relations": [
+      { "id": "lk_c_ui", "kind": "link", "source": "ll_c", "target": "ll_ui" },
+      { "id": "lk_ui_svc", "kind": "link", "source": "ll_ui", "target": "ll_svc" },
+      { "id": "lk_svc_gw", "kind": "link", "source": "ll_svc", "target": "ll_gw" },
+      { "id": "lk_svc_repo", "kind": "link", "source": "ll_svc", "target": "ll_repo" },
+      { "id": "r_note", "kind": "anchor", "source": "n_1", "target": "ll_svc" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_com",
+      "type": "communication",
+      "name": "Checkout",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1300, "height": 600, "grid": 10 },
+      "nodes": [
+        { "ref": "ll_c",    "x": 80,  "y": 170 },
+        { "ref": "ll_ui",   "x": 300, "y": 180, "w": 150, "h": 50 },
+        { "ref": "ll_svc",  "x": 640, "y": 180, "w": 180, "h": 50 },
+        { "ref": "ll_gw",   "x": 980, "y": 60,  "w": 170, "h": 50 },
+        { "ref": "ll_repo", "x": 980, "y": 300, "w": 180, "h": 50 },
+        { "ref": "n_1",     "x": 600, "y": 340, "w": 230, "h": 60 }
+      ],
+      "edges": [
+        { "ref": "lk_c_ui", "routing": "straight" },
+        { "ref": "lk_ui_svc", "routing": "straight" },
+        { "ref": "lk_svc_gw", "routing": "straight" },
+        { "ref": "lk_svc_repo", "routing": "straight" },
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}

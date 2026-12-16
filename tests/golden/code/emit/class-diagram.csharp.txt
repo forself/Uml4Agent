@@ -1,0 +1,104 @@
+// ── Order.cs ──
+using System;
+using System.Collections.Generic;
+
+public class Order : Discountable
+{
+    private int id;
+    private DateTime createdAt;
+    public OrderStatus status { get; set; } = OPEN;
+    private static int count;
+    private List<OrderItem> items;
+    private Customer buyer;
+    private Payment? payment;
+
+    public void addItem(Product p, int qty = 1)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Money total()
+    {
+        throw new NotImplementedException();
+    }
+
+    protected bool validate()
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// ── OrderItem.cs ──
+using System;
+
+public class OrderItem
+{
+    private int quantity;
+    private Money unitPrice;
+    private Product product;
+
+    public Money subtotal()
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// ── Product.cs ──
+public class Product
+{
+    private string sku;
+    private string name;
+    private Money price;
+}
+
+// ── Customer.cs ──
+using System;
+using System.Collections.Generic;
+
+public class Customer
+{
+    private string name;
+    private string? email;
+    private List<Order> orders;
+
+    public Order placeOrder()
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// ── Payment.cs ──
+public abstract class Payment
+{
+    protected Money amount { get; set; }
+
+    public abstract bool authorize();
+}
+
+// ── CardPayment.cs ──
+using System;
+
+public class CardPayment : Payment
+{
+    private string cardNumber;
+
+    public bool authorize()
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// ── Discountable.cs ──
+public interface Discountable
+{
+    void applyDiscount(double rate);
+}
+
+// ── OrderStatus.cs ──
+public enum OrderStatus
+{
+    OPEN,
+    PAID,
+    SHIPPED,
+    CANCELLED
+}

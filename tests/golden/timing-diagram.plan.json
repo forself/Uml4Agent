@@ -1,0 +1,1187 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": 2,
+      "w": 1158,
+      "h": 370,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 192,
+          "y": 2
+        },
+        {
+          "x": 192,
+          "y": 18
+        },
+        {
+          "x": 184,
+          "y": 26
+        },
+        {
+          "x": 16,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": 6,
+      "text": "sd Authorize payment",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 50,
+      "w": 810,
+      "h": 136,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_ui",
+      "timingRow": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 50,
+      "x2": 230,
+      "y2": 186,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 55,
+      "text": ":CheckoutPage",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_ui"
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 71,
+      "text": "Idle",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "stateLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 79,
+      "x2": 830,
+      "y2": 79,
+      "stroke": "--cl-text",
+      "lineWidth": 0.5,
+      "dash": [
+        2,
+        3
+      ],
+      "stateGuide": true
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 97,
+      "text": "Validating",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "stateLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 105,
+      "x2": 830,
+      "y2": 105,
+      "stroke": "--cl-text",
+      "lineWidth": 0.5,
+      "dash": [
+        2,
+        3
+      ],
+      "stateGuide": true
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 123,
+      "text": "Waiting",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "stateLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 131,
+      "x2": 830,
+      "y2": 131,
+      "stroke": "--cl-text",
+      "lineWidth": 0.5,
+      "dash": [
+        2,
+        3
+      ],
+      "stateGuide": true
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 149,
+      "text": "Done",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "stateLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 157,
+      "x2": 830,
+      "y2": 157,
+      "stroke": "--cl-text",
+      "lineWidth": 0.5,
+      "dash": [
+        2,
+        3
+      ],
+      "stateGuide": true
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 79
+        },
+        {
+          "x": 330,
+          "y": 79
+        },
+        {
+          "x": 330,
+          "y": 105
+        },
+        {
+          "x": 430,
+          "y": 105
+        },
+        {
+          "x": 430,
+          "y": 131
+        },
+        {
+          "x": 680,
+          "y": 131
+        },
+        {
+          "x": 680,
+          "y": 157
+        },
+        {
+          "x": 830,
+          "y": 157
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 2,
+      "id": "tl_ui",
+      "stateLine": "ll_ui"
+    },
+    {
+      "op": "text",
+      "x": 334,
+      "y": 62,
+      "text": "placeOrder",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "eventLabel": true
+    },
+    {
+      "op": "text",
+      "x": 684,
+      "y": 114,
+      "text": "result",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "eventLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 186,
+      "w": 810,
+      "h": 84,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "ll_gw",
+      "timingRow": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 186,
+      "x2": 230,
+      "y2": 270,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 191,
+      "text": ":PaymentGateway",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "lifelineLabel": "ll_gw"
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 207,
+      "text": "Idle",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "stateLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 215,
+      "x2": 830,
+      "y2": 215,
+      "stroke": "--cl-text",
+      "lineWidth": 0.5,
+      "dash": [
+        2,
+        3
+      ],
+      "stateGuide": true
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 233,
+      "text": "Authorizing",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false,
+      "stateLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 241,
+      "x2": 830,
+      "y2": 241,
+      "stroke": "--cl-text",
+      "lineWidth": 0.5,
+      "dash": [
+        2,
+        3
+      ],
+      "stateGuide": true
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 215
+        },
+        {
+          "x": 430,
+          "y": 215
+        },
+        {
+          "x": 430,
+          "y": 241
+        },
+        {
+          "x": 680,
+          "y": 241
+        },
+        {
+          "x": 680,
+          "y": 215
+        },
+        {
+          "x": 830,
+          "y": 215
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 2,
+      "id": "tl_gw",
+      "stateLine": "ll_gw"
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 270,
+      "x2": 830,
+      "y2": 270,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "timeAxis": true
+    },
+    {
+      "op": "line",
+      "x1": 230,
+      "y1": 270,
+      "x2": 230,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 230,
+      "y": 279,
+      "text": "0s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 280,
+      "y1": 270,
+      "x2": 280,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 280,
+      "y": 279,
+      "text": "1s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 330,
+      "y1": 270,
+      "x2": 330,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 330,
+      "y": 279,
+      "text": "2s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 380,
+      "y1": 270,
+      "x2": 380,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 380,
+      "y": 279,
+      "text": "3s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 430,
+      "y1": 270,
+      "x2": 430,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 430,
+      "y": 279,
+      "text": "4s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 480,
+      "y1": 270,
+      "x2": 480,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 480,
+      "y": 279,
+      "text": "5s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 530,
+      "y1": 270,
+      "x2": 530,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 530,
+      "y": 279,
+      "text": "6s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 580,
+      "y1": 270,
+      "x2": 580,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 580,
+      "y": 279,
+      "text": "7s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 630,
+      "y1": 270,
+      "x2": 630,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 630,
+      "y": 279,
+      "text": "8s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 680,
+      "y1": 270,
+      "x2": 680,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 680,
+      "y": 279,
+      "text": "9s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 730,
+      "y1": 270,
+      "x2": 730,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 730,
+      "y": 279,
+      "text": "10s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 780,
+      "y1": 270,
+      "x2": 780,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 780,
+      "y": 279,
+      "text": "11s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 830,
+      "y1": 270,
+      "x2": 830,
+      "y2": 276,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "tick": true
+    },
+    {
+      "op": "text",
+      "x": 830,
+      "y": 279,
+      "text": "12s",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "tickLabel": true
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 430,
+          "y": 131
+        },
+        {
+          "x": 430,
+          "y": 241
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "m_auth",
+      "message": "timing"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 430,
+      "y": 241,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 436,
+      "y": 178,
+      "text": "authorize(total)",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m_auth"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 680,
+          "y": 215
+        },
+        {
+          "x": 680,
+          "y": 157
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "m_res",
+      "message": "timing"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 680,
+      "y": 157,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 686,
+      "y": 178,
+      "text": "result",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "messageLabel": "m_res"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 920,
+          "y": 300
+        },
+        {
+          "x": 1138,
+          "y": 300
+        },
+        {
+          "x": 1150,
+          "y": 312
+        },
+        {
+          "x": 1150,
+          "y": 348
+        },
+        {
+          "x": 920,
+          "y": 348
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1138,
+          "y": 300
+        },
+        {
+          "x": 1138,
+          "y": 312
+        },
+        {
+          "x": 1150,
+          "y": 312
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 928,
+      "y": 308,
+      "text": "Gateway SLA: answer within 5",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 928,
+      "y": 324,
+      "text": "s.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 920,
+          "y": 305.2881355932203
+        },
+        {
+          "x": 703.125,
+          "y": 270
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "ll_ui",
+      "elementKind": "lifeline",
+      "name": ":CheckoutPage",
+      "shape": "rect",
+      "x": 40,
+      "y": 50,
+      "w": 810,
+      "h": 136
+    },
+    {
+      "kind": "node",
+      "id": "tl_ui",
+      "elementKind": "timeline",
+      "name": ":CheckoutPage",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 79
+        },
+        {
+          "x": 330,
+          "y": 79
+        },
+        {
+          "x": 330,
+          "y": 105
+        },
+        {
+          "x": 430,
+          "y": 105
+        },
+        {
+          "x": 430,
+          "y": 131
+        },
+        {
+          "x": 680,
+          "y": 131
+        },
+        {
+          "x": 680,
+          "y": 157
+        },
+        {
+          "x": 830,
+          "y": 157
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "ll_gw",
+      "elementKind": "lifeline",
+      "name": ":PaymentGateway",
+      "shape": "rect",
+      "x": 40,
+      "y": 186,
+      "w": 810,
+      "h": 84
+    },
+    {
+      "kind": "node",
+      "id": "tl_gw",
+      "elementKind": "timeline",
+      "name": ":PaymentGateway",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 230,
+          "y": 215
+        },
+        {
+          "x": 430,
+          "y": 215
+        },
+        {
+          "x": 430,
+          "y": 241
+        },
+        {
+          "x": 680,
+          "y": 241
+        },
+        {
+          "x": 680,
+          "y": 215
+        },
+        {
+          "x": 830,
+          "y": 215
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m_auth",
+      "elementKind": "message",
+      "name": "authorize(total)",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 430,
+          "y": 131
+        },
+        {
+          "x": 430,
+          "y": 241
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "m_res",
+      "elementKind": "message",
+      "name": "result",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 680,
+          "y": 215
+        },
+        {
+          "x": 680,
+          "y": 157
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 920,
+      "y": 300,
+      "w": 230,
+      "h": 48
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 920,
+          "y": 305.2881355932203
+        },
+        {
+          "x": 703.125,
+          "y": 270
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -6,
+    "w": 1174,
+    "h": 386
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": 2,
+      "w": 1158,
+      "h": 370
+    },
+    "tab": {
+      "x": 16,
+      "y": 2,
+      "w": 176,
+      "h": 24,
+      "cut": 8,
+      "text": "sd Authorize payment",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

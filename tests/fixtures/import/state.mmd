@@ -1,0 +1,20 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Queued
+    Queued --> Printing : start
+    Printing --> Queued : pause
+    Printing --> Jammed : paper jam
+    Jammed --> [*]
+    state Printing {
+        [*] --> Warming
+        Warming --> Feeding : ready
+        Feeding --> Warming : cool down
+    }
+    state fork_state <<fork>>
+    Queued --> fork_state
+    state "Waiting for operator" as Operator
+    Jammed --> Operator
+    Operator : open the tray
+    note right of Jammed : error report
+    classDef bad fill:#f00
+    class Jammed bad

@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "description": "Which element kinds and relation kinds each UML 2.0 diagram type may show, and endpoint constraints for relations (source / target = the kinds an end may be, notSource / notTarget = the kinds it may not be, sameKind = both ends of one kind, either = at least one end is of one of these kinds, singleParent = a target has one such relation at most, acyclic = following such relations never leads back, pins = the relation runs from an output pin to an input pin of its ends and an input takes one such relation only, ownPath = how the relation runs is decided by the layout of its diagram, so it has no routing or connection side to choose). Used by the validator, the Studio palette and the connect tool. shape and connector are not UML: a shape is a user-defined drawing (document.shapes), a connector a plain line that has a kind of no family at one end at least (a shape, a block, a step of a flowchart …) — the elements of a family are joined to each other by the relations of that family only. styledLines = the relation kinds that choose their own line style and arrowheads.",
+
+  "diagrams": {
+    "class":               { "elements": ["class", "interface", "enumeration", "datatype", "primitive", "naryAssociation", "note", "shape", "package"],
+                             "relations": ["association", "generalization", "realization", "dependency", "anchor", "connector", "packageImport", "packageMerge"] },
+    "object":              { "elements": ["instance", "note", "shape", "package"],
+                             "relations": ["link", "dependency", "anchor", "connector"] },
+    "package":             { "elements": ["package", "note", "shape"],
+                             "relations": ["packageImport", "packageMerge", "dependency", "containment", "anchor", "connector"] },
+    "component":           { "elements": ["component", "interface", "port", "artifact", "package", "note", "shape"],
+                             "relations": ["assembly", "delegation", "realization", "dependency", "generalization", "anchor", "connector"] },
+    "compositeStructure":  { "elements": ["class", "part", "port", "collaboration", "interface", "note", "shape"],
+                             "relations": ["assembly", "delegation", "association", "dependency", "anchor", "connector"] },
+    "deployment":          { "elements": ["node", "device", "executionEnvironment", "artifact", "component", "note", "shape"],
+                             "relations": ["communicationPath", "deploy", "manifest", "dependency", "anchor", "connector"] },
+    "usecase":             { "elements": ["actor", "usecase", "subject", "note", "shape"],
+                             "relations": ["association", "include", "extend", "generalization", "anchor", "connector"] },
+    "activity":            { "elements": ["initial", "activityFinal", "flowFinal", "action", "decision", "merge", "fork", "join", "objectNode", "pin", "sendSignal", "acceptEvent", "timeEvent", "expansionRegion", "expansionNode", "interruptibleRegion", "partition", "note", "shape"],
+                             "relations": ["controlFlow", "objectFlow", "anchor", "connector"] },
+    "statemachine":        { "elements": ["state", "initial", "final", "choice", "junction", "shallowHistory", "deepHistory", "entryPoint", "exitPoint", "terminate", "note", "shape"],
+                             "relations": ["transition", "anchor", "connector"] },
+    "sequence":            { "elements": ["lifeline", "message", "fragment", "interactionUse", "stateInvariant", "continuation", "durationConstraint", "note", "shape"],
+                             "relations": ["anchor"] },
+    "communication":       { "elements": ["lifeline", "message", "note", "shape"],
+                             "relations": ["link", "anchor", "connector"] },
+    "interactionOverview": { "elements": ["initial", "activityFinal", "decision", "merge", "fork", "join", "interactionUse", "fragment", "note", "shape"],
+                             "relations": ["controlFlow", "anchor", "connector"] },
+    "timing":              { "elements": ["lifeline", "timeline", "stateInvariant", "message", "durationConstraint", "note", "shape"],
+                             "relations": ["anchor"] },
+    "er":                  { "elements": ["entity", "note", "shape"],
+                             "relations": ["relationship", "anchor", "connector"] },
+    "erChen":              { "elements": ["entity", "note", "shape"],
+                             "relations": ["relationship", "anchor", "connector"] },
+    "hierarchy":           { "elements": ["treeNode", "note", "shape"],
+                             "relations": ["parentOf", "anchor", "connector"] },
+    "orgChart":            { "elements": ["orgPosition", "note", "shape"],
+                             "relations": ["parentOf", "reportsDotted", "anchor", "connector"] },
+    "logic":               { "elements": ["gate", "logicInput", "logicOutput", "flipFlop", "logicBlock", "note", "shape"],
+                             "relations": ["wire", "anchor", "connector"] },
+    "gantt":               { "elements": ["task", "milestone", "note", "shape"],
+                             "relations": ["precedes", "anchor"] },
+    "flowchart": { "elements": ["flowStep", "flowLane", "boundary", "note", "shape"], "relations": ["flow", "anchor", "connector"] },
+    "block": { "elements": ["block", "boundary", "note", "shape"], "relations": ["connector", "anchor"] },
+    "mindmap": { "elements": ["treeNode", "note", "shape"], "relations": ["parentOf", "anchor", "connector"] },
+    "timeline": { "elements": ["period", "periodEvent", "note", "shape"], "relations": ["anchor", "connector"] },
+    "kanban": { "elements": ["kanbanColumn", "kanbanCard", "note", "shape"], "relations": ["anchor", "connector"] },
+    "network": { "elements": ["netDevice", "boundary", "note", "shape"], "relations": ["netLink", "anchor", "connector"] }
+  },
+
+  "variants": {
+    "description": "Element kinds the palette offers once per value of a property: one tool for every type of gate, of flip-flop.",
+    "gate":     { "property": "gateType", "values": ["and", "or", "not", "nand", "nor", "xor", "xnor", "buffer"] },
+    "flipFlop": { "property": "ffType", "values": ["d", "jk", "t", "sr"] },
+    "flowStep": { "property": "stepType", "values": ["process", "decision", "terminator", "data", "document", "subprocess", "database", "connector", "preparation", "manualInput", "manualOperation"] },
+    "block": { "property": "blockType", "values": ["box", "rounded", "ellipse", "diamond", "triangle", "hexagon", "cylinder", "cloud", "arrowRight", "arrowLeft", "arrowUp", "arrowDown"] },
+    "netDevice": { "property": "deviceType", "values": ["router", "switch", "firewall", "server", "workstation", "laptop", "printer", "cloud", "storage", "accessPoint", "phone"] }
+  },
+
+  "logic": {
+    "description": "The parts of a logic circuit (uml/model/logic.js). gates: inputs = 1 for a type that has one input only (any other type has element.inputs of them, 2 … maxInputs); negated = its output is inverted. flipFlops: the input and output pins of each type; a name that starts with / is a negated pin.",
+    "maxInputs": 8,
+    "gates": {
+      "and": {}, "or": {}, "xor": {}, "nand": { "negated": true }, "nor": { "negated": true }, "xnor": { "negated": true },
+      "not": { "inputs": 1, "negated": true }, "buffer": { "inputs": 1 }
+    },
+    "flipFlops": {
+      "d":  { "inputs": ["D", "CLK"], "outputs": ["Q", "/Q"] },
+      "jk": { "inputs": ["J", "CLK", "K"], "outputs": ["Q", "/Q"] },
+      "t":  { "inputs": ["T", "CLK"], "outputs": ["Q", "/Q"] },
+      "sr": { "inputs": ["S", "CLK", "R"], "outputs": ["Q", "/Q"] }
+    }
+  },
+
+  "families": {
+    "description": "Notation families: a standard that a set of diagram types and of element / relation kinds follows. In the Studio a family is a category of its own, and its mark is shown beside every diagram type and palette entry that belongs to it. diagrams = the diagram types of the family; elements / relations = the kinds of the family. A kind that no family lists is UML, unless it is listed under shared (kinds every family has — a note and its anchor line: they count as the family of the diagram they are in) or under generic (kinds that follow no standard: custom shapes, plain connectors, and the kinds of the diagram types that are of no family — hierarchy and organisation charts …).",
+    "order": ["uml", "er"],
+    "uml": { "mark": "UML", "diagrams": ["class", "object", "package", "component", "compositeStructure", "deployment", "usecase", "activity", "statemachine", "sequence", "communication", "interactionOverview", "timing"] },
+    "er":  { "mark": "ER", "diagrams": ["er", "erChen"], "elements": ["entity"], "relations": ["relationship"] },
+    "shared":  { "elements": ["note"], "relations": ["anchor"] },
+    "generic": { "elements": ["shape", "treeNode", "orgPosition", "gate", "logicInput", "logicOutput", "flipFlop", "logicBlock", "task", "milestone", "flowStep", "flowLane", "boundary", "block", "netDevice", "kanbanColumn", "kanbanCard", "period", "periodEvent"],
+                 "relations": ["connector", "parentOf", "reportsDotted", "wire", "precedes", "flow", "netLink"] }
+  },
+
+  "categories": {
+    "description": "What a diagram is for. Every diagram type is in exactly one category. The Studio lists the diagram types family by family first (families.order), then category by category (order), each with the mark of its family.",
+    "order": ["structure", "architecture", "process", "interaction", "requirements", "organization", "planning", "circuit", "general", "ideas"],
+    "planning":     ["gantt", "timeline", "kanban"],
+    "circuit":      ["logic"],
+    "organization": ["hierarchy", "orgChart"],
+    "structure":    ["class", "object", "package", "compositeStructure", "er", "erChen"],
+    "architecture": ["component", "deployment", "network"],
+    "process":      ["activity", "statemachine", "flowchart"],
+    "interaction":  ["sequence", "communication", "interactionOverview", "timing"],
+    "requirements": ["usecase"],
+    "general": ["block"],
+    "ideas": ["mindmap"]
+  },
+
+  "relationEnds": {
+    "generalization": { "sameKind": true, "source": ["class", "interface", "enumeration", "datatype", "actor", "usecase", "component", "node", "device"] },
+    "realization":    { "source": ["class", "component", "enumeration", "datatype"], "target": ["interface"] },
+    "include":        { "source": ["usecase"], "target": ["usecase"] },
+    "extend":         { "source": ["usecase"], "target": ["usecase"] },
+    "transition":     { "source": ["state", "initial", "choice", "junction", "shallowHistory", "deepHistory", "entryPoint", "exitPoint"],
+                        "target": ["state", "final", "choice", "junction", "shallowHistory", "deepHistory", "entryPoint", "exitPoint", "terminate"] },
+    "controlFlow":    { "notSource": ["activityFinal", "flowFinal", "note", "partition", "expansionRegion", "interruptibleRegion"], "notTarget": ["initial", "note", "partition", "expansionRegion", "interruptibleRegion"] },
+    "objectFlow":     { "notSource": ["activityFinal", "flowFinal", "note", "partition", "expansionRegion", "interruptibleRegion"], "notTarget": ["initial", "note", "partition", "expansionRegion", "interruptibleRegion"] },
+    "anchor":         { "source": ["note"] },
+    "connector":      { "either": ["shape", "flowStep", "flowLane", "boundary", "block", "netDevice", "treeNode", "orgPosition", "kanbanColumn", "kanbanCard", "period", "periodEvent"] },
+    "relationship":   { "source": ["entity"], "target": ["entity"] },
+    "parentOf":       { "source": ["treeNode", "orgPosition"], "target": ["treeNode", "orgPosition"], "sameKind": true, "singleParent": true, "acyclic": true },
+    "reportsDotted":  { "source": ["orgPosition"], "target": ["orgPosition"] },
+    "precedes":       { "source": ["task", "milestone"], "target": ["task", "milestone"], "ownPath": true },
+    "wire":           { "source": ["gate", "logicInput", "flipFlop", "logicBlock"], "target": ["gate", "logicOutput", "flipFlop", "logicBlock"], "pins": true, "ownPath": true },
+    "link":           { "source": ["instance", "lifeline"], "target": ["instance", "lifeline"] },
+    "deploy":         { "source": ["artifact"], "target": ["node", "device", "executionEnvironment"] },
+    "manifest":       { "source": ["artifact"] },
+    "packageImport":  { "target": ["package"] },
+    "packageMerge":   { "source": ["package"], "target": ["package"] },
+    "containment":    { "source": ["package"] },
+    "flow": { "source": ["flowStep", "boundary"], "target": ["flowStep", "boundary"] },
+    "netLink": { "source": ["netDevice", "boundary"], "target": ["netDevice", "boundary"] }
+  },
+
+  "libraryKinds": {
+    "description": "Element kinds the palette does not list as one tool: they are placed from a library of definitions (shape: the definitions of document.shapes and of the Studio's shape library).",
+    "kinds": ["shape"]
+  },
+
+  "selfRelations": ["association", "transition", "link", "controlFlow", "objectFlow", "dependency", "connector", "relationship", "wire", "flow"],
+
+  "messageEnds": {
+    "sequence":      { "lifelines": ["lifeline"], "lostAllowsNullTarget": true, "foundAllowsNullSource": true,
+                       "kinds": ["sync", "async", "reply", "create", "delete", "lost", "found"] },
+    "communication": { "lifelines": ["lifeline"], "kinds": ["sync", "async", "reply"] },
+    "timing":        { "lifelines": ["lifeline"], "kinds": ["async"] }
+  },
+
+  "placement": {
+    "description": "How the Studio places a new element of each kind. node = free x/y in diagram.nodes; lifeline = a column (sequence) or row (timing) in diagram.lifelines; message = dragged between two lifelines; timelineItem = ordered along the time axis on a lifeline; fragment = wraps messages; task = a row of a Gantt chart: its place comes from its dates and its order, not from x / y; span = measures an interval on a lifeline (sequence: between two messages; timing: from a point in time); none = never offered (derived or created together with another kind).",
+    "default": "node",
+    "sequence":      { "lifeline": "lifeline", "message": "message", "fragment": "fragment", "interactionUse": "timelineItem", "stateInvariant": "timelineItem", "continuation": "timelineItem", "durationConstraint": "span" },
+    "communication": { "message": "message" },
+    "timing":        { "lifeline": "lifeline", "timeline": "none", "stateInvariant": "none", "message": "message", "durationConstraint": "span" },
+    "gantt":         { "task": "task", "milestone": "task" }
+  },
+
+  "containers": {
+    "description": "Element kinds that own the nodes dropped inside them (element.members; a state uses regions[].members).",
+    "default":            ["package", "subject", "partition", "node", "device", "executionEnvironment", "collaboration"],
+    "component":          ["component", "package"],
+    "compositeStructure": ["class", "collaboration"],
+    "statemachine":       ["state"],
+    "activity":           ["partition", "expansionRegion", "interruptibleRegion"],
+    "gantt":              ["task"],
+    "flowchart": ["flowLane", "boundary"],
+    "block": ["boundary"],
+    "timeline": ["period"],
+    "kanban": ["kanbanColumn"],
+    "network": ["boundary"]
+  },
+
+  "borderHosts": {
+    "description": "Element kinds that own only the nodes that sit on their border (notation onBorder: pins, ports, expansion nodes) — not whatever happens to be dropped on them.",
+    "activity": ["action"]
+  },
+
+  "autoLayout": {
+    "description": "Settings of the layered auto layout (uml/layout/auto-layout.js). semantic = diagram types whose positions are derived from meaning, so there is nothing to arrange; direction = TB (layers top to bottom) or LR; reverse = relation kinds whose target belongs above its source (a superclass above its subclasses); gap = the room left between layers, between nodes of a layer, inside containers; gapByType = other gaps for one diagram type (Chen notation puts a diamond on every relationship); algorithm = diagram types that are arranged another way than in layers (tree: uml/layout/tree-layout.js, along the relation kinds of tree.relations — tree.balanced = the types whose trees grow to both sides of the root, a mind map; stack: the containers side by side as columns, what each holds stacked in it, with the gaps and the column width of stack.gap — a board, a timeline); lanes = a diagram that shows one of lanes.kinds is arranged by its lanes: a step in the row of how far along the flow it is and in the column of its lane (a cross-functional flowchart).",
+    "semantic":  ["sequence", "timing", "gantt"],
+    "direction": { "default": "TB", "usecase": "LR", "communication": "LR", "logic": "LR", "mindmap": "LR" },
+    "reverse":   ["generalization", "realization", "extend", "anchor"],
+    "gap":       { "layer": 70, "node": 40, "padding": 30, "header": 40, "origin": 40 },
+    "gapByType": { "erChen": { "layer": 130, "node": 70, "origin": 70 } },
+    "algorithm": { "hierarchy": "tree", "orgChart": "tree", "mindmap": "tree", "timeline": "stack", "kanban": "stack" },
+    "tree":      { "relations": ["parentOf"], "gap": { "level": 50, "sibling": 24, "tree": 60 }, "balanced": ["mindmap"] },
+    "stack":     { "gap": { "column": 20, "item": 10, "padding": 10, "width": 180, "minHeight": 120 } },
+    "lanes":     { "kinds": ["flowLane"], "gap": { "step": 30, "row": 44, "padding": 24, "width": 170, "box": 16 } }
+  },
+  "styledLines": ["connector", "flow", "netLink"]
+}

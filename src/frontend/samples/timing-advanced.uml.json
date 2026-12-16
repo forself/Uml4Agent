@@ -1,0 +1,50 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Timing — Value Lifeline", "created": "2026-12-15T09:00:00Z", "modified": "2026-12-15T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "ll_ctl", "kind": "lifeline", "classifier": "Controller" },
+      { "id": "ll_bus", "kind": "lifeline", "classifier": "DataBus" },
+      { "id": "tl_ctl", "kind": "timeline", "covered": ["ll_ctl"], "states": ["Idle", "Sending", "Waiting"],
+        "changes": [
+          { "time": 2, "state": "Sending", "event": "start" },
+          { "time": 4, "state": "Waiting" },
+          { "time": 7, "state": "Idle" }
+        ] },
+      { "id": "tl_bus", "kind": "timeline", "display": "value", "covered": ["ll_bus"], "states": ["0x00"],
+        "changes": [
+          { "time": 2, "state": "0x3F" },
+          { "time": 4.5, "state": "0xA2" },
+          { "time": 7, "state": "0x00" }
+        ] },
+      { "id": "m_tx", "kind": "message", "messageKind": "async", "source": "ll_ctl", "target": "ll_bus", "label": "write", "time": 2, "order": 1 },
+      { "id": "m_ack", "kind": "message", "messageKind": "async", "source": "ll_bus", "target": "ll_ctl", "label": "ack", "time": 7, "order": 2 },
+      { "id": "dc_wait", "kind": "durationConstraint", "covered": ["ll_ctl"], "time": 4, "duration": 3, "condition": "{d..3*d}" },
+      { "id": "n_1", "kind": "note", "text": "General value lifeline: the value\nis written between the crossings." }
+    ],
+    "relations": [
+      { "id": "r_note", "kind": "anchor", "source": "n_1", "target": "tl_bus" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_tim2",
+      "type": "timing",
+      "name": "Bus write",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1200, "height": 460, "grid": 10 },
+      "timeAxis": { "start": 0, "end": 10, "step": 1, "unit": "ms", "pixelsPerUnit": 60 },
+      "lifelines": [ { "ref": "ll_ctl" }, { "ref": "ll_bus" } ],
+      "nodes": [
+        { "ref": "n_1", "x": 900, "y": 250, "w": 240, "h": 54 }
+      ],
+      "edges": [
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}

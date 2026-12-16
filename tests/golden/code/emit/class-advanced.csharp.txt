@@ -1,0 +1,76 @@
+// ── List.cs ──
+using System;
+
+public class List<T> : Printable
+{
+    private List<T> items;
+
+    public void add(T item)
+    {
+        throw new NotImplementedException();
+    }
+
+    public T get(int index)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// ── Printable.cs ──
+public interface Printable
+{
+    void print();
+}
+
+// ── Bank.cs ──
+public class Bank
+{
+    private Account? account;
+}
+
+// ── Account.cs ──
+public class Account : Comparable
+{
+    private Money balance;
+}
+
+// ── Comparable.cs ──
+public interface Comparable
+{
+}
+
+// ── Student.cs ──
+public class Student
+{
+    private List<Course> courses;
+}
+
+// ── Course.cs ──
+public class Course
+{
+    private List<Student> students;
+}
+
+// ── Enrollment.cs ──
+using System;
+
+public class Enrollment
+{
+    public Grade grade { get; set; }
+    public DateTime enrolledAt { get; set; }
+}
+
+// ── Team.cs ──
+public class Team
+{
+}
+
+// ── Player.cs ──
+public class Player
+{
+}
+
+// ── Season.cs ──
+public class Season
+{
+}

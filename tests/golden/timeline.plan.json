@@ -1,0 +1,746 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 1128,
+      "h": 232,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 131,
+          "y": -8
+        },
+        {
+          "x": 131,
+          "y": 8
+        },
+        {
+          "x": 123,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "time History",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 200,
+      "h": 160,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "y_1958",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 68,
+      "x2": 240,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 46,
+      "text": "1958",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 260,
+      "y": 40,
+      "w": 200,
+      "h": 160,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "y_1974",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 260,
+      "y1": 68,
+      "x2": 460,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 46,
+      "text": "1974",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 480,
+      "y": 40,
+      "w": 200,
+      "h": 160,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "y_1996",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 480,
+      "y1": 68,
+      "x2": 680,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 580,
+      "y": 46,
+      "text": "1996",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 700,
+      "y": 40,
+      "w": 200,
+      "h": 160,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "y_2009",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 700,
+      "y1": 68,
+      "x2": 900,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 46,
+      "text": "2009",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 920,
+      "y": 40,
+      "w": 200,
+      "h": 160,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "y_2021",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 920,
+      "y1": 68,
+      "x2": 1120,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 1020,
+      "y": 46,
+      "text": "2021",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 50,
+      "y": 80,
+      "w": 180,
+      "h": 50,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_1958_1"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 89,
+      "text": "Opens as a reading",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 105,
+      "text": "room in the town hall",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "roundRect",
+      "x": 270,
+      "y": 80,
+      "w": 180,
+      "h": 50,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_1974_1"
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 89,
+      "text": "Moves into a building",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 105,
+      "text": "of its own",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "roundRect",
+      "x": 270,
+      "y": 140,
+      "w": 180,
+      "h": 40,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_1974_2"
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 152,
+      "text": "A corner for children",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "roundRect",
+      "x": 490,
+      "y": 80,
+      "w": 180,
+      "h": 50,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_1996_1"
+    },
+    {
+      "op": "text",
+      "x": 580,
+      "y": 89,
+      "text": "Terminals replace the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 580,
+      "y": 105,
+      "text": "card catalogue",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "roundRect",
+      "x": 710,
+      "y": 80,
+      "w": 180,
+      "h": 50,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_2009_1"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 89,
+      "text": "First loans of",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 105,
+      "text": "e-books",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "roundRect",
+      "x": 710,
+      "y": 140,
+      "w": 180,
+      "h": 50,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_2009_2"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 149,
+      "text": "Wireless network for",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 165,
+      "text": "readers",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "roundRect",
+      "x": 930,
+      "y": 80,
+      "w": 180,
+      "h": 40,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_2021_1"
+    },
+    {
+      "op": "text",
+      "x": 1020,
+      "y": 92,
+      "text": "Self-service kiosks",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "roundRect",
+      "x": 930,
+      "y": 130,
+      "w": 180,
+      "h": 40,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_2021_2"
+    },
+    {
+      "op": "text",
+      "x": 1020,
+      "y": 142,
+      "text": "Open on Sundays",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "y_1958",
+      "elementKind": "period",
+      "name": "1958",
+      "shape": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 200,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "y_1974",
+      "elementKind": "period",
+      "name": "1974",
+      "shape": "rect",
+      "x": 260,
+      "y": 40,
+      "w": 200,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "y_1996",
+      "elementKind": "period",
+      "name": "1996",
+      "shape": "rect",
+      "x": 480,
+      "y": 40,
+      "w": 200,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "y_2009",
+      "elementKind": "period",
+      "name": "2009",
+      "shape": "rect",
+      "x": 700,
+      "y": 40,
+      "w": 200,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "y_2021",
+      "elementKind": "period",
+      "name": "2021",
+      "shape": "rect",
+      "x": 920,
+      "y": 40,
+      "w": 200,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "e_1958_1",
+      "elementKind": "periodEvent",
+      "name": "Opens as a reading room in the town hall",
+      "shape": "rect",
+      "x": 50,
+      "y": 80,
+      "w": 180,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "e_1974_1",
+      "elementKind": "periodEvent",
+      "name": "Moves into a building of its own",
+      "shape": "rect",
+      "x": 270,
+      "y": 80,
+      "w": 180,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "e_1974_2",
+      "elementKind": "periodEvent",
+      "name": "A corner for children",
+      "shape": "rect",
+      "x": 270,
+      "y": 140,
+      "w": 180,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "e_1996_1",
+      "elementKind": "periodEvent",
+      "name": "Terminals replace the card catalogue",
+      "shape": "rect",
+      "x": 490,
+      "y": 80,
+      "w": 180,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "e_2009_1",
+      "elementKind": "periodEvent",
+      "name": "First loans of e-books",
+      "shape": "rect",
+      "x": 710,
+      "y": 80,
+      "w": 180,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "e_2009_2",
+      "elementKind": "periodEvent",
+      "name": "Wireless network for readers",
+      "shape": "rect",
+      "x": 710,
+      "y": 140,
+      "w": 180,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "e_2021_1",
+      "elementKind": "periodEvent",
+      "name": "Self-service kiosks",
+      "shape": "rect",
+      "x": 930,
+      "y": 80,
+      "w": 180,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "e_2021_2",
+      "elementKind": "periodEvent",
+      "name": "Open on Sundays",
+      "shape": "rect",
+      "x": 930,
+      "y": 130,
+      "w": 180,
+      "h": 40
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 1144,
+    "h": 248
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 1128,
+      "h": 232
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 115,
+      "h": 24,
+      "cut": 8,
+      "text": "time History",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

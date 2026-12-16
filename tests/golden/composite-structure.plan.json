@@ -1,0 +1,784 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 49,
+      "y": 12,
+      "w": 1095,
+      "h": 432,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 49,
+          "y": 12
+        },
+        {
+          "x": 217,
+          "y": 12
+        },
+        {
+          "x": 217,
+          "y": 28
+        },
+        {
+          "x": 209,
+          "y": 36
+        },
+        {
+          "x": 49,
+          "y": 36
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 57,
+      "y": 16,
+      "text": "class Car internals",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 80,
+      "y": 60,
+      "w": 600,
+      "h": 240,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_car",
+      "structured": true
+    },
+    {
+      "op": "line",
+      "x1": 80,
+      "y1": 88,
+      "x2": 680,
+      "y2": 88,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 380,
+      "y": 66,
+      "text": "Car",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 940,
+      "cy": 180,
+      "rx": 180,
+      "ry": 110,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "col_sale",
+      "glyph": "collaboration"
+    },
+    {
+      "op": "line",
+      "x1": 798.5136749883959,
+      "y1": 112,
+      "x2": 1081.486325011604,
+      "y2": 112,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ]
+    },
+    {
+      "op": "text",
+      "x": 940,
+      "y": 92,
+      "text": "Sale",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 200,
+      "y": 150,
+      "w": 130,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pt_engine"
+    },
+    {
+      "op": "text",
+      "x": 265,
+      "y": 172,
+      "text": "e : Engine",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 400,
+      "y": 150,
+      "w": 100,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pt_axle"
+    },
+    {
+      "op": "text",
+      "x": 450,
+      "y": 172,
+      "text": "a : Axle",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 540,
+      "y": 150,
+      "w": 120,
+      "h": 60,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pt_wheel"
+    },
+    {
+      "op": "text",
+      "x": 600,
+      "y": 164,
+      "text": "rear : Wheel",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 600,
+      "y": 180,
+      "text": "[2]",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 73,
+      "y": 173,
+      "w": 14,
+      "h": 14,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "po_fuel",
+      "glyph": "port"
+    },
+    {
+      "op": "text",
+      "x": 91,
+      "y": 172,
+      "text": "fuel",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 800,
+      "y": 170,
+      "w": 130,
+      "h": 50,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pt_buyer"
+    },
+    {
+      "op": "text",
+      "x": 865,
+      "y": 179,
+      "text": "buyer :",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 865,
+      "y": 195,
+      "text": "Customer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 970,
+      "y": 170,
+      "w": 110,
+      "h": 50,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "pt_seller"
+    },
+    {
+      "op": "text",
+      "x": 1025,
+      "y": 187,
+      "text": "seller : Shop",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 80,
+          "y": 370
+        },
+        {
+          "x": 328,
+          "y": 370
+        },
+        {
+          "x": 340,
+          "y": 382
+        },
+        {
+          "x": 340,
+          "y": 420
+        },
+        {
+          "x": 80,
+          "y": 420
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 328,
+          "y": 370
+        },
+        {
+          "x": 328,
+          "y": 382
+        },
+        {
+          "x": 340,
+          "y": 382
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 88,
+      "y": 378,
+      "text": "The fuel port delegates to the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 88,
+      "y": 394,
+      "text": "engine part.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 330,
+          "y": 180
+        },
+        {
+          "x": 400,
+          "y": 180
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cn_engine_axle"
+    },
+    {
+      "op": "text",
+      "x": 365,
+      "y": 158,
+      "text": "drive",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "cn_engine_axle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 500,
+          "y": 180
+        },
+        {
+          "x": 540,
+          "y": 180
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cn_axle_wheel"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 87,
+          "y": 180
+        },
+        {
+          "x": 200,
+          "y": 180
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "dl_fuel"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 200,
+      "y": 180,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 143.5,
+      "y": 158,
+      "text": "«delegate»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "dl_fuel"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 930,
+          "y": 195
+        },
+        {
+          "x": 970,
+          "y": 195
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "cn_buyer_seller"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 194.88372093023256,
+          "y": 370
+        },
+        {
+          "x": 84.23255813953489,
+          "y": 187
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "r_note"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "c_car",
+      "elementKind": "class",
+      "name": "Car",
+      "shape": "rect",
+      "x": 80,
+      "y": 60,
+      "w": 600,
+      "h": 240
+    },
+    {
+      "kind": "node",
+      "id": "col_sale",
+      "elementKind": "collaboration",
+      "name": "Sale",
+      "shape": "rect",
+      "x": 760,
+      "y": 70,
+      "w": 360,
+      "h": 220
+    },
+    {
+      "kind": "node",
+      "id": "pt_engine",
+      "elementKind": "part",
+      "name": "e",
+      "shape": "rect",
+      "x": 200,
+      "y": 150,
+      "w": 130,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "pt_axle",
+      "elementKind": "part",
+      "name": "a",
+      "shape": "rect",
+      "x": 400,
+      "y": 150,
+      "w": 100,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "pt_wheel",
+      "elementKind": "part",
+      "name": "rear",
+      "shape": "rect",
+      "x": 540,
+      "y": 150,
+      "w": 120,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "po_fuel",
+      "elementKind": "port",
+      "name": "fuel",
+      "shape": "rect",
+      "x": 73,
+      "y": 173,
+      "w": 14,
+      "h": 14
+    },
+    {
+      "kind": "node",
+      "id": "pt_buyer",
+      "elementKind": "part",
+      "name": "buyer",
+      "shape": "rect",
+      "x": 800,
+      "y": 170,
+      "w": 130,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "pt_seller",
+      "elementKind": "part",
+      "name": "seller",
+      "shape": "rect",
+      "x": 970,
+      "y": 170,
+      "w": 110,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "n_1",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 80,
+      "y": 370,
+      "w": 260,
+      "h": 50
+    },
+    {
+      "kind": "edge",
+      "id": "cn_engine_axle",
+      "relationKind": "association",
+      "name": "drive",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 330,
+          "y": 180
+        },
+        {
+          "x": 400,
+          "y": 180
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "cn_axle_wheel",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 500,
+          "y": 180
+        },
+        {
+          "x": 540,
+          "y": 180
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "dl_fuel",
+      "relationKind": "delegation",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 87,
+          "y": 180
+        },
+        {
+          "x": 200,
+          "y": 180
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "cn_buyer_seller",
+      "relationKind": "association",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 930,
+          "y": 195
+        },
+        {
+          "x": 970,
+          "y": 195
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_note",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 194.88372093023256,
+          "y": 370
+        },
+        {
+          "x": 84.23255813953489,
+          "y": 187
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 41,
+    "y": 4,
+    "w": 1111,
+    "h": 448
+  },
+  "frame": {
+    "rect": {
+      "x": 49,
+      "y": 12,
+      "w": 1095,
+      "h": 432
+    },
+    "tab": {
+      "x": 49,
+      "y": 12,
+      "w": 168,
+      "h": 24,
+      "cut": 8,
+      "text": "class Car internals",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

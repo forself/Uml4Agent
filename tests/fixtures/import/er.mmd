@@ -1,0 +1,15 @@
+erDiagram
+    MEMBER ||--o{ LOAN : takes
+    LOAN ||--|{ LOAN-ITEM : lists
+    MEMBER }|..|{ BRANCH : visits
+    COPY ||--o{ LOAN-ITEM : "lent as"
+    MEMBER {
+        string name
+        string cardNumber UK "printed on the card"
+        int id PK
+    }
+    LOAN {
+        int id PK
+        int memberId FK
+        date dueOn
+    }

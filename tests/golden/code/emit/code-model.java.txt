@@ -1,0 +1,99 @@
+// ── shop/Order.java ──
+package shop;
+
+import java.util.List;
+import shop.util.Strings;
+
+public abstract class Order<T extends Comparable<T>> implements Payable {
+    private final Integer id;
+    public String note;
+    protected List<String> tags;
+    double weight = 1.5;
+    public static Integer count = 0;
+    private Object plain;
+    private Money price;
+    private Strings strings;
+
+    public Order(Integer id) {
+    }
+
+    public Money getTotal() {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+
+    public Boolean add(T item, Integer qty) {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+
+    protected T find(String key, T found, Integer hits) {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+
+    public abstract Boolean validate();
+
+    private static void reset() {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+
+    public List<T> all(List<Integer> ids) {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+
+    public static class Builder {
+        public Order build() {
+            throw new UnsupportedOperationException("Not implemented");
+        }
+    }
+}
+
+// ── shop/Payable.java ──
+package shop;
+
+public interface Payable {
+    Integer RETRIES = 3;
+
+    String getCurrency();
+    Boolean pay(Money amount);
+}
+
+// ── shop/Status.java ──
+package shop;
+
+public enum Status {
+    OPEN,
+    PAID
+}
+
+// ── shop/Money.java ──
+package shop;
+
+public record Money(Integer cents, String currency) {
+}
+
+// ── shop/util/Strings.java ──
+package shop.util;
+
+import java.util.List;
+import shop.Order;
+
+public class Strings {
+    private List<Order> orders;
+
+    public static String trim(String s) {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+}
+
+// ── shop/util/Point.java ──
+package shop.util;
+
+public class Point {
+    public double x;
+    public double y;
+}
+
+// ── SpecialOrder.java ──
+import shop.Order;
+
+public class SpecialOrder extends Order {
+}

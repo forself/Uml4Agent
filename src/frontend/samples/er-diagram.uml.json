@@ -1,0 +1,47 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Library lending — ER", "created": "2026-12-16T10:00:00Z", "modified": "2026-12-16T10:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "e_branch", "kind": "entity", "name": "Branch",
+        "attributes": [ { "name": "id", "type": "int", "keys": ["PK"] }, { "name": "name", "type": "varchar(80)", "keys": ["UK"], "isRequired": true }, { "name": "city", "type": "varchar(60)" } ] },
+      { "id": "e_member", "kind": "entity", "name": "Member",
+        "attributes": [ { "name": "id", "type": "int", "keys": ["PK"] }, { "name": "cardNumber", "type": "char(10)", "keys": ["UK"], "isRequired": true }, { "name": "name", "type": "varchar(80)", "isRequired": true },
+                        { "name": "homeBranchId", "type": "int", "keys": ["FK"] } ] },
+      { "id": "e_loan", "kind": "entity", "name": "Loan",
+        "attributes": [ { "name": "id", "type": "int", "keys": ["PK"] }, { "name": "memberId", "type": "int", "keys": ["FK"] }, { "name": "takenOn", "type": "date", "default": "CURRENT_DATE", "isRequired": true }, { "name": "dueOn", "type": "date", "isRequired": true } ] },
+      { "id": "e_title", "kind": "entity", "name": "Title",
+        "attributes": [ { "name": "isbn", "type": "char(13)", "keys": ["PK"] }, { "name": "name", "type": "varchar(200)", "isRequired": true }, { "name": "author", "type": "varchar(120)" } ] },
+      { "id": "e_copy", "kind": "entity", "name": "Copy",
+        "attributes": [ { "name": "id", "type": "int", "keys": ["PK"] }, { "name": "isbn", "type": "char(13)", "keys": ["FK"] }, { "name": "branchId", "type": "int", "keys": ["FK"] }, { "name": "shelf", "type": "varchar(20)" } ] },
+      { "id": "e_item", "kind": "entity", "name": "LoanItem", "isWeak": true,
+        "attributes": [ { "name": "loanId", "type": "int", "keys": ["PK", "FK"] }, { "name": "lineNo", "type": "int", "keys": ["PK"] }, { "name": "copyId", "type": "int", "keys": ["FK"] }, { "name": "returnedOn", "type": "date" } ] },
+      { "id": "n_weak", "kind": "note", "text": "Weak entity: a line of a loan\nis identified through its loan." }
+    ],
+    "relations": [
+      { "id": "r_home", "kind": "relationship", "source": "e_branch", "target": "e_member", "name": "home of", "sourceCardinality": "zeroOrOne", "targetCardinality": "zeroOrMany", "isIdentifying": false },
+      { "id": "r_takes", "kind": "relationship", "source": "e_member", "target": "e_loan", "name": "takes", "sourceCardinality": "one", "targetCardinality": "zeroOrMany", "isIdentifying": false },
+      { "id": "r_lists", "kind": "relationship", "source": "e_loan", "target": "e_item", "name": "lists", "sourceCardinality": "one", "targetCardinality": "oneOrMany" },
+      { "id": "r_has", "kind": "relationship", "source": "e_title", "target": "e_copy", "name": "has", "sourceCardinality": "one", "targetCardinality": "oneOrMany", "isIdentifying": false },
+      { "id": "r_holds", "kind": "relationship", "source": "e_branch", "target": "e_copy", "name": "holds", "sourceCardinality": "one", "targetCardinality": "zeroOrMany", "isIdentifying": false },
+      { "id": "r_lent", "kind": "relationship", "source": "e_copy", "target": "e_item", "name": "lent as", "sourceCardinality": "one", "targetCardinality": "zeroOrMany", "isIdentifying": false },
+      { "id": "a_weak", "kind": "anchor", "source": "n_weak", "target": "e_item" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_er", "type": "er", "name": "Lending", "editable": true, "frame": { "show": true }, "canvas": { "width": 1100, "height": 640, "grid": 10 },
+      "nodes": [
+        { "ref": "e_branch", "x": 60, "y": 90 }, { "ref": "e_member", "x": 400, "y": 80 }, { "ref": "e_loan", "x": 760, "y": 80 },
+        { "ref": "e_title", "x": 60, "y": 400 }, { "ref": "e_copy", "x": 400, "y": 390 }, { "ref": "e_item", "x": 760, "y": 390 },
+        { "ref": "n_weak", "x": 780, "y": 540 }
+      ],
+      "edges": [
+        { "ref": "r_home", "routing": "straight" }, { "ref": "r_takes", "routing": "straight" }, { "ref": "r_lists", "routing": "straight" },
+        { "ref": "r_has", "routing": "straight" }, { "ref": "r_holds", "routing": "straight" }, { "ref": "r_lent", "routing": "straight" },
+        { "ref": "a_weak", "routing": "straight" }
+      ] }
+  ]
+}

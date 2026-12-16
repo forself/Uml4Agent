@@ -1,0 +1,54 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Shop — Components", "created": "2026-11-18T10:00:00Z", "modified": "2026-11-18T10:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "cmp_web", "kind": "component", "name": "WebUI", "required": ["IOrders", "IAuth"] },
+      { "id": "cmp_orders", "kind": "component", "name": "OrderService", "provided": ["IOrders"], "required": ["IPayments", "IStore"] },
+      { "id": "cmp_pay", "kind": "component", "name": "PaymentAdapter", "provided": ["IPayments"] },
+      { "id": "cmp_store", "kind": "component", "name": "OrderStore", "provided": ["IStore", "IBackup"] },
+      { "id": "i_audit", "kind": "interface", "name": "IAudit",
+        "operations": [ { "visibility": "+", "name": "record", "params": [ { "name": "event", "type": "String" } ] } ] },
+      { "id": "a_jar", "kind": "artifact", "name": "orders.jar" },
+      { "id": "n_1", "kind": "note", "text": "IAuth and IBackup are not wired yet:\nthey show as a free socket and ball." }
+    ],
+    "relations": [
+      { "id": "as_web_orders", "kind": "assembly", "source": "cmp_web", "target": "cmp_orders", "interfaceName": "IOrders" },
+      { "id": "as_orders_pay", "kind": "assembly", "source": "cmp_orders", "target": "cmp_pay", "interfaceName": "IPayments" },
+      { "id": "as_orders_store", "kind": "assembly", "source": "cmp_orders", "target": "cmp_store", "interfaceName": "IStore" },
+      { "id": "r_orders_audit", "kind": "realization", "source": "cmp_orders", "target": "i_audit" },
+      { "id": "d_jar_orders", "kind": "dependency", "source": "a_jar", "target": "cmp_orders", "stereotypes": ["manifest"] },
+      { "id": "r_note", "kind": "anchor", "source": "n_1", "target": "cmp_store" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_cmp",
+      "type": "component",
+      "name": "Runtime components",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1300, "height": 600, "grid": 10 },
+      "nodes": [
+        { "ref": "cmp_web",    "x": 140, "y": 150, "w": 160, "h": 70 },
+        { "ref": "cmp_orders", "x": 460, "y": 140, "w": 190, "h": 90 },
+        { "ref": "cmp_pay",    "x": 840, "y": 50,  "w": 190, "h": 70 },
+        { "ref": "cmp_store",  "x": 840, "y": 250, "w": 170, "h": 70 },
+        { "ref": "i_audit",    "x": 450, "y": 350, "w": 210, "h": 70 },
+        { "ref": "a_jar",      "x": 140, "y": 350, "w": 160, "h": 60 },
+        { "ref": "n_1",        "x": 840, "y": 400, "w": 270, "h": 60 }
+      ],
+      "edges": [
+        { "ref": "as_web_orders", "routing": "straight" },
+        { "ref": "as_orders_pay", "routing": "straight" },
+        { "ref": "as_orders_store", "routing": "straight" },
+        { "ref": "r_orders_audit", "routing": "straight" },
+        { "ref": "d_jar_orders", "routing": "straight" },
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}

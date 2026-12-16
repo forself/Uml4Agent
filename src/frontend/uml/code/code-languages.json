@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "description": "Programming languages UMLMaker converts class models to and from (uml/code/*.js). Everything that is a table rather than an algorithm lives here: file extensions, how UML visibility is spelled, which type names are collections, how a UML type name is written in the language, what an unimplemented method body looks like. `types` maps names that are NOT valid in the language (UML primitives, other languages' names) to its own; names it does not list pass through unchanged. `many` / `optional` are templates for multiplicity * and 0..1. `collectionTypes` / `optionalTypes` are the generic types read back as multiplicity. `visibility` spells + - # ~; `implicit` says what a missing keyword means when reading. `declares` lists what the language has no syntax for (false = cannot say it), so nothing is read into its absence and an update of existing code leaves it alone: parameter directions outside C#; types, visibility, abstractness and type-parameter bounds in JavaScript, where they live in JSDoc. `skipDirectories`, `maxFileBytes` and `maxFiles` bound what a folder import reads.",
+
+  "skipDirectories": ["node_modules", ".git", ".svn", ".hg", "bin", "obj", "out", "dist", "build", "target", "coverage", ".idea", ".vs", ".vscode", ".gradle", "__pycache__"],
+  "maxFileBytes": 1048576,
+  "maxFiles": 2000,
+
+  "languages": {
+    "java": {
+      "label": "Java",
+      "dialect": "java",
+      "extensions": [".java"],
+      "indent": "    ",
+      "braceOnNewLine": false,
+      "filePath": "{packagePath}{name}.java",
+      "visibility": { "+": "public", "-": "private", "#": "protected", "~": "" },
+      "implicit": { "type": "~", "member": "~", "interfaceMember": "+" },
+      "typeKeywords": { "class": "class", "interface": "interface", "enumeration": "enum", "datatype": "class" },
+      "readonly": "final",
+      "untyped": "Object",
+      "void": "void",
+      "types": {
+        "string": "String", "bool": "boolean", "number": "double", "Real": "double", "UnlimitedNatural": "int",
+        "any": "Object", "unknown": "Object", "object": "Object", "decimal": "BigDecimal", "DateTime": "LocalDateTime",
+        "Dictionary": "Map", "IDictionary": "Map", "Record": "Map", "Guid": "UUID"
+      },
+      "boxed": { "int": "Integer", "long": "Long", "double": "Double", "float": "Float", "boolean": "Boolean", "char": "Character", "short": "Short", "byte": "Byte" },
+      "many": "List<{type}>",
+      "optional": "{type}",
+      "boxOptional": true,
+      "unionTypes": false,
+      "collectionTypes": ["List", "ArrayList", "LinkedList", "Collection", "Set", "HashSet", "LinkedHashSet", "TreeSet", "SortedSet", "Queue", "Deque", "Iterable"],
+      "optionalTypes": ["Optional"],
+      "imports": {
+        "List": "java.util.List", "ArrayList": "java.util.ArrayList", "LinkedList": "java.util.LinkedList", "Collection": "java.util.Collection",
+        "Set": "java.util.Set", "HashSet": "java.util.HashSet", "Map": "java.util.Map", "HashMap": "java.util.HashMap", "Optional": "java.util.Optional",
+        "Date": "java.util.Date", "UUID": "java.util.UUID", "BigDecimal": "java.math.BigDecimal", "LocalDate": "java.time.LocalDate",
+        "LocalDateTime": "java.time.LocalDateTime", "Instant": "java.time.Instant", "Duration": "java.time.Duration"
+      },
+      "declares": { "directions": false },
+      "stub": "throw new UnsupportedOperationException(\"Not implemented\");"
+    },
+
+    "csharp": {
+      "label": "C#",
+      "dialect": "csharp",
+      "extensions": [".cs"],
+      "indent": "    ",
+      "braceOnNewLine": true,
+      "filePath": "{packagePath}{name}.cs",
+      "visibility": { "+": "public", "-": "private", "#": "protected", "~": "internal" },
+      "implicit": { "type": "~", "member": "-", "interfaceMember": "+" },
+      "typeKeywords": { "class": "class", "interface": "interface", "enumeration": "enum", "datatype": "struct" },
+      "readonly": "readonly",
+      "untyped": "object",
+      "void": "void",
+      "types": {
+        "String": "string", "Integer": "int", "Boolean": "bool", "boolean": "bool", "Real": "double", "number": "double", "UnlimitedNatural": "int",
+        "Object": "object", "any": "object", "unknown": "object", "Long": "long", "Double": "double", "Float": "float", "Short": "short", "Byte": "byte",
+        "Character": "char", "Date": "DateTime", "LocalDateTime": "DateTime", "LocalDate": "DateOnly", "Instant": "DateTimeOffset", "Duration": "TimeSpan",
+        "BigDecimal": "decimal", "UUID": "Guid", "Map": "Dictionary", "HashMap": "Dictionary", "Record": "Dictionary", "Set": "HashSet", "ArrayList": "List"
+      },
+      "many": "List<{type}>",
+      "optional": "{type}?",
+      "nullableSuffix": true,
+      "unionTypes": false,
+      "collectionTypes": ["List", "IList", "ICollection", "IEnumerable", "IReadOnlyList", "IReadOnlyCollection", "HashSet", "ISet", "Collection", "ObservableCollection", "Queue", "Stack", "LinkedList"],
+      "optionalTypes": ["Nullable"],
+      "imports": {
+        "List": "System.Collections.Generic", "IList": "System.Collections.Generic", "ICollection": "System.Collections.Generic",
+        "IEnumerable": "System.Collections.Generic", "IReadOnlyList": "System.Collections.Generic", "HashSet": "System.Collections.Generic",
+        "Dictionary": "System.Collections.Generic", "IDictionary": "System.Collections.Generic", "Queue": "System.Collections.Generic",
+        "Stack": "System.Collections.Generic", "DateTime": "System", "DateOnly": "System", "DateTimeOffset": "System", "TimeSpan": "System",
+        "Guid": "System", "NotImplementedException": "System", "Nullable": "System"
+      },
+      "stub": "throw new NotImplementedException();",
+      "stubUses": ["NotImplementedException"]
+    },
+
+    "typescript": {
+      "label": "TypeScript",
+      "dialect": "typescript",
+      "extensions": [".ts", ".mts", ".cts"],
+      "skipSuffixes": [".d.ts"],
+      "indent": "  ",
+      "braceOnNewLine": false,
+      "filePath": "{packagePath}{name}.ts",
+      "importSuffix": "",
+      "visibility": { "+": "", "-": "private", "#": "protected", "~": "" },
+      "implicit": { "type": "+", "member": "+", "interfaceMember": "+" },
+      "typeKeywords": { "class": "class", "interface": "interface", "enumeration": "enum", "datatype": "class" },
+      "readonly": "readonly",
+      "untyped": "unknown",
+      "void": "void",
+      "types": {
+        "String": "string", "Integer": "number", "int": "number", "long": "number", "Long": "number", "short": "number", "Short": "number",
+        "byte": "number", "Byte": "number", "double": "number", "Double": "number", "float": "number", "Float": "number", "decimal": "number",
+        "BigDecimal": "number", "Real": "number", "UnlimitedNatural": "number", "bool": "boolean", "Boolean": "boolean", "char": "string",
+        "Character": "string", "Object": "object", "DateTime": "Date", "LocalDateTime": "Date", "LocalDate": "Date", "DateOnly": "Date",
+        "Instant": "Date", "Guid": "string", "UUID": "string", "Dictionary": "Map", "IDictionary": "Map", "HashMap": "Map", "HashSet": "Set"
+      },
+      "many": "{type}[]",
+      "optional": "{type} | null",
+      "unionTypes": true,
+      "collectionTypes": ["Array", "ReadonlyArray", "Set", "ReadonlySet", "Iterable"],
+      "optionalTypes": [],
+      "imports": {},
+      "declares": { "directions": false },
+      "stub": "throw new Error('Not implemented');"
+    },
+
+    "javascript": {
+      "label": "JavaScript",
+      "dialect": "javascript",
+      "extensions": [".js", ".mjs", ".cjs"],
+      "skipSuffixes": [".min.js"],
+      "indent": "  ",
+      "braceOnNewLine": false,
+      "filePath": "{packagePath}{name}.js",
+      "importSuffix": ".js",
+      "visibility": { "+": "", "-": "", "#": "", "~": "" },
+      "implicit": { "type": "+", "member": "+", "interfaceMember": "+" },
+      "typeKeywords": { "class": "class", "interface": "class", "enumeration": "const", "datatype": "class" },
+      "readonly": "",
+      "untyped": "*",
+      "void": "void",
+      "types": {
+        "String": "string", "Integer": "number", "int": "number", "long": "number", "Long": "number", "short": "number", "Short": "number",
+        "byte": "number", "Byte": "number", "double": "number", "Double": "number", "float": "number", "Float": "number", "decimal": "number",
+        "BigDecimal": "number", "Real": "number", "UnlimitedNatural": "number", "bool": "boolean", "Boolean": "boolean", "char": "string",
+        "Character": "string", "Object": "object", "DateTime": "Date", "LocalDateTime": "Date", "LocalDate": "Date", "DateOnly": "Date",
+        "Instant": "Date", "Guid": "string", "UUID": "string", "Dictionary": "Map", "IDictionary": "Map", "HashMap": "Map", "HashSet": "Set",
+        "unknown": "*", "any": "*"
+      },
+      "many": "{type}[]",
+      "optional": "{type} | null",
+      "unionTypes": true,
+      "collectionTypes": ["Array", "ReadonlyArray", "Set", "Iterable"],
+      "optionalTypes": [],
+      "imports": {},
+      "declares": { "types": false, "visibility": false, "abstract": false, "directions": false, "bounds": false },
+      "stub": "throw new Error('Not implemented');"
+    }
+  }
+}

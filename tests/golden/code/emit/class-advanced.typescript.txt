@@ -1,0 +1,69 @@
+// ── List.ts ──
+import { Printable } from './Printable';
+
+export class List<T> implements Printable {
+  private items: T[];
+
+  add(item: T): void {
+    throw new Error('Not implemented');
+  }
+
+  get(index: number): T {
+    throw new Error('Not implemented');
+  }
+}
+
+// ── Printable.ts ──
+export interface Printable {
+  print(): void;
+}
+
+// ── Bank.ts ──
+import { Account } from './Account';
+
+export class Bank {
+  private account?: Account;
+}
+
+// ── Account.ts ──
+import { Comparable } from './Comparable';
+
+export class Account implements Comparable {
+  private balance: Money;
+}
+
+// ── Comparable.ts ──
+export interface Comparable {
+}
+
+// ── Student.ts ──
+import { Course } from './Course';
+
+export class Student {
+  private courses: Course[];
+}
+
+// ── Course.ts ──
+import { Student } from './Student';
+
+export class Course {
+  private students: Student[];
+}
+
+// ── Enrollment.ts ──
+export class Enrollment {
+  grade: Grade;
+  enrolledAt: Date;
+}
+
+// ── Team.ts ──
+export class Team {
+}
+
+// ── Player.ts ──
+export class Player {
+}
+
+// ── Season.ts ──
+export class Season {
+}

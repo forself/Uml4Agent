@@ -1,0 +1,60 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Municipal library — organisation", "created": "2026-12-16T14:00:00Z", "modified": "2026-12-16T14:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "o_director", "kind": "orgPosition", "name": "R. Lin", "title": "Director", "unit": "Municipal Library" },
+      { "id": "o_lending", "kind": "orgPosition", "name": "S. Okafor", "title": "Head of Lending", "unit": "Lending" },
+      { "id": "o_collections", "kind": "orgPosition", "name": "M. Haddad", "title": "Head of Collections", "unit": "Collections" },
+      { "id": "o_systems", "kind": "orgPosition", "name": "J. Novak", "title": "Head of Systems", "unit": "Systems" },
+      { "id": "o_desk", "kind": "orgPosition", "name": "T. Nguyen", "title": "Desk Supervisor", "unit": "Lending" },
+      { "id": "o_outreach", "kind": "orgPosition", "name": "A. Silva", "title": "Outreach Librarian", "unit": "Lending" },
+      { "id": "o_cataloguer", "kind": "orgPosition", "name": "P. Ivanova", "title": "Cataloguer", "unit": "Collections" },
+      { "id": "o_acquisitions", "kind": "orgPosition", "name": "(vacant)", "title": "Acquisitions Librarian", "unit": "Collections", "isVacant": true },
+      { "id": "o_developer", "kind": "orgPosition", "name": "K. Mbeki", "title": "Developer", "unit": "Systems" },
+      { "id": "o_analyst", "kind": "orgPosition", "name": "L. Rossi", "title": "Data Analyst", "unit": "Systems" }
+    ],
+    "relations": [
+      { "id": "p_lending", "kind": "parentOf", "source": "o_director", "target": "o_lending" },
+      { "id": "p_collections", "kind": "parentOf", "source": "o_director", "target": "o_collections" },
+      { "id": "p_systems", "kind": "parentOf", "source": "o_director", "target": "o_systems" },
+      { "id": "p_desk", "kind": "parentOf", "source": "o_lending", "target": "o_desk" },
+      { "id": "p_outreach", "kind": "parentOf", "source": "o_lending", "target": "o_outreach" },
+      { "id": "p_cataloguer", "kind": "parentOf", "source": "o_collections", "target": "o_cataloguer" },
+      { "id": "p_acquisitions", "kind": "parentOf", "source": "o_collections", "target": "o_acquisitions" },
+      { "id": "p_developer", "kind": "parentOf", "source": "o_systems", "target": "o_developer" },
+      { "id": "p_analyst", "kind": "parentOf", "source": "o_systems", "target": "o_analyst" },
+      { "id": "r_statistics", "kind": "reportsDotted", "source": "o_analyst", "target": "o_collections", "name": "collection statistics" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_org", "type": "orgChart", "name": "Organisation", "editable": true, "frame": {"show": true},
+      "nodes": [
+        { "ref": "o_director", "x": 470, "y": 40 },
+        { "ref": "o_lending", "x": 120, "y": 150 },
+        { "ref": "o_collections", "x": 450, "y": 150 },
+        { "ref": "o_systems", "x": 810, "y": 150 },
+        { "ref": "o_desk", "x": 40, "y": 270 },
+        { "ref": "o_outreach", "x": 200, "y": 270 },
+        { "ref": "o_cataloguer", "x": 380, "y": 270 },
+        { "ref": "o_acquisitions", "x": 530, "y": 270 },
+        { "ref": "o_developer", "x": 740, "y": 270 },
+        { "ref": "o_analyst", "x": 890, "y": 270 }
+      ],
+      "edges": [
+        { "ref": "p_lending", "routing": "orthogonal" },
+        { "ref": "p_collections", "routing": "orthogonal" },
+        { "ref": "p_systems", "routing": "orthogonal" },
+        { "ref": "p_desk", "routing": "orthogonal" },
+        { "ref": "p_outreach", "routing": "orthogonal" },
+        { "ref": "p_cataloguer", "routing": "orthogonal" },
+        { "ref": "p_acquisitions", "routing": "orthogonal" },
+        { "ref": "p_developer", "routing": "orthogonal" },
+        { "ref": "p_analyst", "routing": "orthogonal" },
+        { "ref": "r_statistics", "routing": "straight" }
+      ] }
+  ]
+}

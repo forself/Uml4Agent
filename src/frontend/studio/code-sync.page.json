@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "name": "UmlCodeSyncPage",
+  "type": "tool",
+  "description": "Preview of \"write back to folder\" (Code tab). The controller opens it in a ModalPanel with its own state (sync.*) and command registry: the files that would change, the diff of the chosen one, what was left alone and why, and the two buttons. Nothing is written until Write is pressed.",
+  "root": {
+    "type": "group",
+    "id": "sync-shell",
+    "class_names": ["uml-sync-shell"],
+    "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+    "children": [
+      { "type": "component", "id": "sync-summary", "component": "Text", "options": { "tag": "div", "variant": "body", "text": "" }, "bindings": { "text": "sync.summary" } },
+      {
+        "type": "group",
+        "id": "sync-body",
+        "class_names": ["uml-sync-body"],
+        "layout": { "mode": "row", "gap": "sm", "align": "stretch" },
+        "children": [
+          {
+            "type": "group",
+            "id": "sync-files-pane",
+            "class_names": ["uml-sync-files"],
+            "aria_label": "i18n:umlStudio.code.files",
+            "layout": { "mode": "stack", "gap": "xs", "align": "stretch" },
+            "children": [
+              { "type": "component", "id": "sync-files", "component": "List", "options": { "items": [] }, "bindings": { "items": "sync.files", "activeId": "sync.active" }, "events": { "onItemClick": "sync.pick-file" } }
+            ]
+          },
+          {
+            "type": "group",
+            "id": "sync-diff-pane",
+            "class_names": ["uml-sync-diff"],
+            "aria_label": "i18n:umlStudio.code.diff",
+            "layout": { "mode": "stack", "gap": "xs", "align": "stretch" },
+            "children": [
+              { "type": "component", "id": "sync-diff", "component": "CodeBlock", "options": { "code": "", "language": "diff" }, "bindings": { "code": "sync.diff" } }
+            ]
+          }
+        ]
+      },
+      { "type": "component", "id": "sync-notes", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "" }, "bindings": { "text": "sync.notes" } },
+      {
+        "type": "group",
+        "id": "sync-actions",
+        "class_names": ["uml-actions"],
+        "layout": { "mode": "row", "gap": "sm", "align": "center" },
+        "children": [
+          { "type": "component", "id": "sync-apply", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.write", "variant": "primary", "size": "small" }, "events": { "onClick": "sync.apply" } },
+          { "type": "component", "id": "sync-cancel", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.cancel", "variant": "secondary", "size": "small" }, "events": { "onClick": "sync.cancel" } }
+        ]
+      }
+    ]
+  }
+}

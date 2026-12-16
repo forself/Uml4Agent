@@ -1,0 +1,35 @@
+classDiagram
+    direction LR
+    class Vehicle {
+        <<abstract>>
+        +String plate
+        +int seats
+        +isElectric() bool
+        +start()*
+    }
+    class Tram {
+        +String line
+        +ring()
+        +count()$
+    }
+    class Trailer~T~ {
+        -int lengthInMetres
+        -canCarry(List~T~ load) bool
+    }
+    class Billable
+    <<interface>> Billable
+    class Livery {
+        <<enumeration>>
+        RED
+        GREEN
+    }
+    class Depot["City Depot"]
+    Vehicle <|-- Tram
+    Vehicle <|-- Trailer
+    Depot "1" o-- "*" Vehicle : houses
+    Tram ..|> Billable
+    Tram --> Livery
+    Trailer : +isCoupled() bool
+    note for Tram "runs on rails\nand rings"
+    click Tram href "https://example.org"
+    style Tram fill:#f9f

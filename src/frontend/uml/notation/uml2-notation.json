@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "spec": "OMG UML 2.0 Superstructure, formal/05-07-04 (notation tables; Annex A diagram frames)",
+  "description": "Machine-readable UML 2.0 legend. The renderer never hard-codes a diagram's look: every element kind maps to a named shape primitive plus parameters, every relation kind to a line style, arrowheads and label rules. Colours are theme tokens only.",
+
+  "defaults": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "padding": 8,
+    "compartmentPadding": 6,
+    "minNodeWidth": 80,
+    "minNodeHeight": 40,
+    "paint": {
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "text": "--cl-text",
+      "muted": "--cl-text-secondary",
+      "selection": "--cl-primary",
+      "grid": "--cl-border-light",
+      "container": "--cl-bg-secondary",
+      "background": "--cl-bg"
+    }
+  },
+
+  "layout": {
+    "description": "Spacing used by the semantic layouts. Sequence: time runs downward, y is derived from message order.",
+    "sequence": {
+      "top": 40, "messageSpacing": 40, "firstGap": 34, "itemGap": 14,
+      "fragmentHeadroom": 24, "fragmentBottom": 14, "fragmentMarginX": 64, "fragmentNestInset": 10, "operandGap": 22,
+      "tabPadding": 6, "tabCut": 8,
+      "interactionUseHeight": 44, "invariantHeight": 26, "continuationHeight": 26, "coregionWidth": 22,
+      "gateInset": 24, "durationOffset": 30, "durationTick": 8,
+      "selfLoopWidth": 36, "selfLoopHeight": 24, "lostFoundLength": 90,
+      "minExecution": 18, "executionOverrun": 8, "destroySize": 16, "tailExtra": 36
+    },
+    "container": { "headerHeight": 28, "regionNameInset": 6 },
+    "interfaces": { "stick": 18, "ballRadius": 6, "socketRadius": 9, "labelGap": 4 },
+    "communication": { "arrowLength": 22, "rowGap": 2 },
+    "timing": { "originX": 40, "originY": 50, "labelWidth": 190, "stateRowHeight": 26, "rowPadding": 16, "pixelsPerUnit": 40, "axisHeight": 36, "tick": 6,
+                "valueBandHeight": 22, "valueSlant": 5, "durationLift": 9 },
+    "activity": { "interruptingZigzag": { "along": 9, "back": 3, "across": 7 }, "rakeSize": 10 },
+    "externalLabel": { "gap": 4, "maxWidth": 140 },
+    "lineJump":      { "radius": 5, "steps": 8 },
+    "curve":         { "handle": 0.4, "minHandle": 24, "maxHandle": 140, "step": 6 }
+  },
+
+  "guillemets": { "open": "«", "close": "»" },
+  "visibility": { "+": "public", "-": "private", "#": "protected", "~": "package" },
+
+  "frames": {
+    "class": "class", "object": "class", "package": "pkg", "component": "cmp", "compositeStructure": "class",
+    "deployment": "dep", "usecase": "uc", "activity": "act", "statemachine": "stm",
+    "sequence": "sd", "communication": "sd", "interactionOverview": "sd", "timing": "sd"
+  },
+
+  "memberFormats": {
+    "attribute": "{visibility}{derived}{name}{type}{multiplicity}{default}{properties}",
+    "operation": "{visibility}{name}({params}){returnType}{properties}",
+    "parameter": "{direction}{name}{type}{default}",
+    "slot": "{name} = {value}",
+    "internalActivity": "{kind} / {behavior}",
+    "internalTransition": "{trigger} [{guard}] / {effect}",
+    "transition": "{trigger} [{guard}] / {effect}",
+    "lifeline": "{name} : {classifier}",
+    "instance": "{name} : {classifier}",
+    "part": "{name} : {classifier}{multiplicity}"
+  },
+
+  "elements": {
+    "class":          { "shape": "compartmentBox", "compartments": ["name", "attributes", "operations"], "name": { "bold": true, "italicIfAbstract": true, "align": "center" }, "staticUnderline": true, "abstractOperationItalic": true },
+    "interface":      { "shape": "compartmentBox", "keyword": "interface", "compartments": ["name", "attributes", "operations"], "name": { "bold": true, "align": "center" }, "alternate": { "shape": "ball", "size": 16, "label": { "position": "below" } } },
+    "enumeration":    { "shape": "compartmentBox", "keyword": "enumeration", "compartments": ["name", "literals"], "name": { "bold": true, "align": "center" } },
+    "datatype":       { "shape": "compartmentBox", "keyword": "dataType", "compartments": ["name", "attributes", "operations"], "name": { "bold": true, "align": "center" } },
+    "naryAssociation": { "shape": "diamond", "size": { "w": 44, "h": 28 }, "label": { "position": "below" } },
+    "primitive":      { "shape": "compartmentBox", "keyword": "primitive", "compartments": ["name"], "name": { "bold": true, "align": "center" } },
+    "note":           { "shape": "foldedCorner", "fold": 12, "text": { "align": "left", "wrap": true } },
+    "shape":          { "shape": "custom", "description": "A user-defined shape (document.shapes): drawn from its own list of drawing steps, scaled to the node." },
+    "package":        { "shape": "packageTab", "tab": { "w": 40, "h": 16 }, "name": { "bold": true, "position": "tabOrCenter" }, "container": true },
+
+    "actor":          { "shape": "stickFigure", "size": { "w": 36, "h": 56 }, "label": { "position": "below" }, "alternate": { "shape": "compartmentBox", "keyword": "actor", "compartments": ["name"], "name": { "bold": true, "align": "center" } } },
+    "usecase":        { "shape": "ellipse", "name": { "align": "center", "wrap": true, "italicIfAbstract": true }, "extensionPoints": { "compartment": "extension points", "separator": "solid" } },
+    "subject":        { "shape": "rect", "name": { "position": "topInside", "bold": true }, "container": true },
+
+    "lifeline":       { "shape": "lifelineHead", "head": { "minW": 80, "h": 36 }, "tail": { "line": "dashed" }, "nameFormat": "lifeline", "actorVariant": "stickFigure", "destroyMark": "cross", "executionSpecification": { "w": 12, "nestOffset": 6 } },
+    "message":        { "byMessageKind": {
+                          "sync":   { "line": "solid",  "targetHead": "filledTriangle" },
+                          "async":  { "line": "solid",  "targetHead": "open" },
+                          "reply":  { "line": "dashed", "targetHead": "open" },
+                          "create": { "line": "dashed", "targetHead": "open", "targetsHead": true },
+                          "delete": { "line": "solid",  "targetHead": "filledTriangle", "destroysTarget": true },
+                          "lost":   { "line": "solid",  "targetHead": "filledCircle" },
+                          "found":  { "line": "solid",  "sourceHead": "filledCircle", "targetHead": "open" }
+                        },
+                        "label": { "position": "above", "align": "center" },
+                        "selfMessage": { "loopWidth": 30, "loopHeight": 24 } },
+    "fragment":       { "shape": "rect", "tab": { "shape": "pentagonTab", "text": "{operator}" }, "operandSeparator": "dashed", "guard": { "format": "[{guard}]", "position": "topLeftOfOperand" },
+                        "operators": ["alt", "opt", "loop", "par", "break", "critical", "neg", "assert", "strict", "seq", "ignore", "consider"] },
+    "interactionUse": { "shape": "rect", "tab": { "shape": "pentagonTab", "text": "ref" }, "name": { "align": "center" }, "alternate": { "tabText": "sd" } },
+    "stateInvariant": { "shape": "roundRect", "radius": 10, "text": { "format": "{{{condition}}}", "align": "center" } },
+    "continuation":   { "shape": "roundRect", "radius": 13, "name": { "align": "center" } },
+    "durationConstraint": { "shape": "dimensionLine", "head": "open", "text": { "format": "{condition}" } },
+
+    "initial":        { "shape": "filledCircle", "size": 20 },
+    "activityFinal":  { "shape": "bullseye", "size": 24 },
+    "flowFinal":      { "shape": "circleCross", "size": 24 },
+    "final":          { "shape": "bullseye", "size": 24 },
+    "action":         { "shape": "roundRect", "radius": 10, "name": { "align": "center", "wrap": true }, "callBehaviorIcon": "rake" },
+    "decision":       { "shape": "diamond", "size": { "w": 40, "h": 40 } },
+    "merge":          { "shape": "diamond", "size": { "w": 40, "h": 40 } },
+    "fork":           { "shape": "bar", "thickness": 5, "orientation": "byAspect" },
+    "join":           { "shape": "bar", "thickness": 5, "orientation": "byAspect" },
+    "objectNode":     { "shape": "rect", "name": { "align": "center" } },
+    "sendSignal":     { "shape": "convexPentagon", "notch": 14, "name": { "align": "center" } },
+    "acceptEvent":    { "shape": "concavePentagon", "notch": 14, "name": { "align": "center" } },
+    "timeEvent":      { "shape": "hourglass", "size": { "w": 28, "h": 36 }, "label": { "position": "below" } },
+    "partition":      { "shape": "swimlane", "header": { "h": 28, "bold": true }, "container": true },
+    "pin":            { "shape": "rect", "size": { "w": 12, "h": 12 }, "onBorder": true, "glyph": "pin", "label": { "position": "beside" } },
+    "expansionRegion":     { "shape": "regionBox", "radius": 12, "line": "dashed", "keywordFrom": "mode", "container": true },
+    "expansionNode":       { "shape": "expansionNode", "size": { "w": 40, "h": 12 }, "cells": 4, "onBorder": true },
+    "interruptibleRegion": { "shape": "regionBox", "radius": 12, "line": "dashed", "container": true },
+
+    "state":          { "shape": "compartmentBox", "rounded": true, "radius": 10, "compartments": ["name", "internalActivities"], "name": { "bold": true, "align": "center" },
+                        "regionSeparator": "dashed", "submachineIcon": "spectacles" },
+    "choice":         { "shape": "diamond", "size": { "w": 32, "h": 32 } },
+    "junction":       { "shape": "filledCircle", "size": 14 },
+    "shallowHistory": { "shape": "circleText", "text": "H", "size": 24 },
+    "deepHistory":    { "shape": "circleText", "text": "H*", "size": 24 },
+    "entryPoint":     { "shape": "hollowCircle", "size": 16, "onBorder": true, "label": { "position": "beside" } },
+    "exitPoint":      { "shape": "circleCross", "size": 16, "onBorder": true, "label": { "position": "beside" } },
+    "terminate":      { "shape": "cross", "size": 20 },
+
+    "component":      { "shape": "compartmentBox", "keyword": "component", "icon": "componentIcon", "compartments": ["name"], "name": { "bold": true, "align": "center" }, "interfaces": { "provided": "ball", "required": "socket" }, "container": true },
+    "port":           { "shape": "rect", "size": { "w": 14, "h": 14 }, "onBorder": true, "label": { "position": "beside" } },
+    "node":           { "shape": "node3d", "depth": 10, "name": { "bold": true, "align": "center" }, "container": true },
+    "device":         { "shape": "node3d", "keyword": "device", "depth": 10, "name": { "bold": true, "align": "center" }, "container": true },
+    "executionEnvironment": { "shape": "node3d", "keyword": "executionEnvironment", "depth": 10, "name": { "bold": true, "align": "center" }, "container": true },
+    "artifact":       { "shape": "rect", "keyword": "artifact", "icon": "artifactIcon", "name": { "align": "center" } },
+    "instance":       { "shape": "compartmentBox", "compartments": ["name", "slots"], "name": { "underline": true, "format": "instance", "align": "center" } },
+
+    "collaboration":  { "shape": "ellipse", "line": "dashed", "name": { "position": "top" }, "container": true },
+    "part":           { "shape": "rect", "name": { "format": "part", "align": "center" } },
+    "timeline":       { "shape": "stateTimeline", "rowHeight": 24, "displays": ["state", "value"] }
+  },
+
+  "relations": {
+    "association":    { "line": "solid",  "sourceHead": "byAggregation", "targetHead": "byNavigability", "labels": ["name", "sourceRole", "sourceMultiplicity", "targetRole", "targetMultiplicity"] },
+    "generalization": { "line": "solid",  "targetHead": "hollowTriangle" },
+    "realization":    { "line": "dashed", "targetHead": "hollowTriangle" },
+    "dependency":     { "line": "dashed", "targetHead": "open", "labels": ["stereotype", "name"] },
+    "anchor":         { "line": "dashed" },
+    "connector":      { "line": "solid", "heads": "byRelation", "labels": ["name"], "description": "A plain line to or from a custom shape; its line style and arrowheads are properties of the relation." },
+    "include":        { "line": "dashed", "targetHead": "open", "keyword": "include" },
+    "extend":         { "line": "dashed", "targetHead": "open", "keyword": "extend", "labels": ["extensionPoint", "condition"] },
+    "controlFlow":    { "line": "solid",  "targetHead": "open", "labels": ["guard", "weight"] },
+    "objectFlow":     { "line": "solid",  "targetHead": "open", "labels": ["guard"] },
+    "transition":     { "line": "solid",  "targetHead": "open", "labelTemplate": "transition" },
+    "assembly":       { "line": "solid",  "connector": "ballSocket", "labels": ["interfaceName"] },
+    "delegation":     { "line": "solid",  "targetHead": "open", "keyword": "delegate" },
+    "communicationPath": { "line": "solid", "labels": ["name", "sourceMultiplicity", "targetMultiplicity"] },
+    "deploy":         { "line": "dashed", "targetHead": "open", "keyword": "deploy" },
+    "manifest":       { "line": "dashed", "targetHead": "open", "keyword": "manifest" },
+    "link":           { "line": "solid",  "labels": ["name", "sourceRole", "targetRole"] },
+    "packageImport":  { "line": "dashed", "targetHead": "open", "keyword": "import" },
+    "packageMerge":   { "line": "dashed", "targetHead": "open", "keyword": "merge" },
+    "containment":    { "line": "solid",  "sourceHead": "circlePlus" }
+  },
+
+  "aggregationHeads": { "none": "none", "shared": "hollowDiamond", "composite": "filledDiamond" },
+  "navigabilityHeads": { "true": "open", "false": "cross", "null": "none" },
+
+  "arrowheads": {
+    "none":           { "d": "", "fill": "none", "lineInset": 0 },
+    "open":           { "d": "M -12 -6 L 0 0 L -12 6", "fill": "none", "lineInset": 0 },
+    "filledTriangle": { "d": "M 0 0 L -12 -6 L -12 6 Z", "fill": "stroke", "lineInset": 11 },
+    "hollowTriangle": { "d": "M 0 0 L -14 -8 L -14 8 Z", "fill": "background", "lineInset": 14 },
+    "hollowDiamond":  { "d": "M 0 0 L -10 -6 L -20 0 L -10 6 Z", "fill": "background", "lineInset": 20 },
+    "filledDiamond":  { "d": "M 0 0 L -10 -6 L -20 0 L -10 6 Z", "fill": "stroke", "lineInset": 20 },
+    "cross":          { "d": "M -12 -6 L -2 6 M -12 6 L -2 -6", "fill": "none", "lineInset": 0 },
+    "filledCircle":   { "d": "M -9 0 A 4.5 4.5 0 1 0 0 0 A 4.5 4.5 0 1 0 -9 0 Z", "fill": "stroke", "lineInset": 9 },
+    "circlePlus":     { "d": "M -16 0 A 8 8 0 1 0 0 0 A 8 8 0 1 0 -16 0 Z M -8 -5 L -8 5 M -13 0 L -3 0", "fill": "background", "lineInset": 16 }
+  },
+
+  "lineStyles": { "solid": [], "dashed": [6, 4], "dotted": [2, 3] },
+
+  "shapePrimitives": [
+    "custom", "rect", "roundRect", "ellipse", "diamond", "bar", "filledCircle", "hollowCircle", "bullseye", "circleCross", "circleText", "cross",
+    "stickFigure", "foldedCorner", "lifelineHead", "pentagonTab", "packageTab", "node3d", "componentIcon", "artifactIcon",
+    "ball", "socket", "convexPentagon", "concavePentagon", "hourglass", "swimlane", "compartmentBox", "stateTimeline", "spectacles",
+    "regionBox", "expansionNode", "dimensionLine", "rake"
+  ]
+}

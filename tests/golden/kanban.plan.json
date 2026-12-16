@@ -1,0 +1,868 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 908,
+      "h": 332,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 124,
+          "y": -8
+        },
+        {
+          "x": 124,
+          "y": 8
+        },
+        {
+          "x": 116,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "board Board",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 200,
+      "h": 260,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_backlog",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 68,
+      "x2": 240,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 46,
+      "text": "Backlog",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 260,
+      "y": 40,
+      "w": 200,
+      "h": 260,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_doing",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 260,
+      "y1": 68,
+      "x2": 460,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 46,
+      "text": "In progress",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 480,
+      "y": 40,
+      "w": 200,
+      "h": 260,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_review",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 480,
+      "y1": 68,
+      "x2": 680,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 580,
+      "y": 46,
+      "text": "Review",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 700,
+      "y": 40,
+      "w": 200,
+      "h": 260,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "c_done",
+      "container": true
+    },
+    {
+      "op": "line",
+      "x1": 700,
+      "y1": 68,
+      "x2": 900,
+      "y2": 68,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 46,
+      "text": "Done",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 50,
+      "y": 80,
+      "w": 180,
+      "h": 70,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "k_hours"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 91.5,
+      "text": "Page of opening",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 107.5,
+      "text": "hours",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 123.5,
+      "text": "WEB-21",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "ticket"
+    },
+    {
+      "op": "roundRect",
+      "x": 50,
+      "y": 160,
+      "w": 180,
+      "h": 70,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "k_access"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 172,
+      "text": "Screen reader check",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 188,
+      "text": "WEB-24",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "ticket"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 203,
+      "text": "High",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "priority"
+    },
+    {
+      "op": "roundRect",
+      "x": 50,
+      "y": 240,
+      "w": 180,
+      "h": 50,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "k_news"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 249.5,
+      "text": "News archive",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 140,
+      "y": 265.5,
+      "text": "WEB-26",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "ticket"
+    },
+    {
+      "op": "roundRect",
+      "x": 270,
+      "y": 80,
+      "w": 180,
+      "h": 70,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "k_search"
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 92,
+      "text": "Catalogue search",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 108,
+      "text": "WEB-12",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "ticket"
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 123,
+      "text": "K. Mbeki",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "assignee"
+    },
+    {
+      "op": "roundRect",
+      "x": 270,
+      "y": 160,
+      "w": 180,
+      "h": 70,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "k_members"
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 172,
+      "text": "Member pages",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 188,
+      "text": "WEB-15",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "ticket"
+    },
+    {
+      "op": "text",
+      "x": 360,
+      "y": 203,
+      "text": "K. Mbeki",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "assignee"
+    },
+    {
+      "op": "roundRect",
+      "x": 490,
+      "y": 80,
+      "w": 180,
+      "h": 70,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "k_pages"
+    },
+    {
+      "op": "text",
+      "x": 580,
+      "y": 92,
+      "text": "Page designs",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 580,
+      "y": 108,
+      "text": "WEB-9",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "ticket"
+    },
+    {
+      "op": "text",
+      "x": 580,
+      "y": 123,
+      "text": "A. Silva",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "assignee"
+    },
+    {
+      "op": "roundRect",
+      "x": 710,
+      "y": 80,
+      "w": 180,
+      "h": 70,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "k_sitemap"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 92,
+      "text": "Site map",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 108,
+      "text": "WEB-4",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "ticket"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 123,
+      "text": "A. Silva",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "assignee"
+    },
+    {
+      "op": "roundRect",
+      "x": 710,
+      "y": 160,
+      "w": 180,
+      "h": 70,
+      "radius": 6,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "k_requirements"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 172,
+      "text": "Requirements",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 188,
+      "text": "WEB-2",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "ticket"
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 203,
+      "text": "M. Haddad",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": true,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "assignee"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "c_backlog",
+      "elementKind": "kanbanColumn",
+      "name": "Backlog",
+      "shape": "rect",
+      "x": 40,
+      "y": 40,
+      "w": 200,
+      "h": 260
+    },
+    {
+      "kind": "node",
+      "id": "c_doing",
+      "elementKind": "kanbanColumn",
+      "name": "In progress",
+      "shape": "rect",
+      "x": 260,
+      "y": 40,
+      "w": 200,
+      "h": 260
+    },
+    {
+      "kind": "node",
+      "id": "c_review",
+      "elementKind": "kanbanColumn",
+      "name": "Review",
+      "shape": "rect",
+      "x": 480,
+      "y": 40,
+      "w": 200,
+      "h": 260
+    },
+    {
+      "kind": "node",
+      "id": "c_done",
+      "elementKind": "kanbanColumn",
+      "name": "Done",
+      "shape": "rect",
+      "x": 700,
+      "y": 40,
+      "w": 200,
+      "h": 260
+    },
+    {
+      "kind": "node",
+      "id": "k_hours",
+      "elementKind": "kanbanCard",
+      "name": "Page of opening hours",
+      "shape": "rect",
+      "x": 50,
+      "y": 80,
+      "w": 180,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "k_access",
+      "elementKind": "kanbanCard",
+      "name": "Screen reader check",
+      "shape": "rect",
+      "x": 50,
+      "y": 160,
+      "w": 180,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "k_news",
+      "elementKind": "kanbanCard",
+      "name": "News archive",
+      "shape": "rect",
+      "x": 50,
+      "y": 240,
+      "w": 180,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "k_search",
+      "elementKind": "kanbanCard",
+      "name": "Catalogue search",
+      "shape": "rect",
+      "x": 270,
+      "y": 80,
+      "w": 180,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "k_members",
+      "elementKind": "kanbanCard",
+      "name": "Member pages",
+      "shape": "rect",
+      "x": 270,
+      "y": 160,
+      "w": 180,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "k_pages",
+      "elementKind": "kanbanCard",
+      "name": "Page designs",
+      "shape": "rect",
+      "x": 490,
+      "y": 80,
+      "w": 180,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "k_sitemap",
+      "elementKind": "kanbanCard",
+      "name": "Site map",
+      "shape": "rect",
+      "x": 710,
+      "y": 80,
+      "w": 180,
+      "h": 70
+    },
+    {
+      "kind": "node",
+      "id": "k_requirements",
+      "elementKind": "kanbanCard",
+      "name": "Requirements",
+      "shape": "rect",
+      "x": 710,
+      "y": 160,
+      "w": 180,
+      "h": 70
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 924,
+    "h": 348
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 908,
+      "h": 332
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 108,
+      "h": 24,
+      "cut": 8,
+      "text": "board Board",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

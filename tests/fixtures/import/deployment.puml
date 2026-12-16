@@ -1,0 +1,18 @@
+@startuml
+actor Admin
+node "Web Server" as web {
+  artifact "shop.war" as war
+  component Nginx
+}
+node "App Server" as app {
+  node "JVM" as jvm {
+    artifact "orders.jar"
+  }
+}
+database "Orders DB" as db
+cloud CDN
+web -- app : HTTP
+app --> db : JDBC
+CDN ..> web
+Admin --> web
+@enduml

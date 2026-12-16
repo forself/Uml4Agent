@@ -1,0 +1,33 @@
+{
+  "name": "umlmaker",
+  "version": "0.1.0",
+  "description": "UML 2.0 drawing tool built on Bricks4Agent — JSON-defined diagrams rendered on Canvas, saved as JSON.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:link": "node scripts/dev-link.mjs",
+    "dev:unlink": "node scripts/dev-link.mjs --unlink",
+    "dist": "node scripts/publish.mjs",
+    "check:samples": "node scripts/check-samples.mjs",
+    "audit": "node scripts/audit-project.mjs",
+    "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
+    "docs:html": "node scripts/build-docs-html.mjs",
+    "docs:check": "node scripts/build-docs-html.mjs --check",
+    "test": "npm run check:samples && npm run audit && npm run docs:check && npm run test:unit",
+    "backend:sync": "node scripts/sync-backend-lib.mjs",
+    "backend:build": "node scripts/sync-backend-lib.mjs --ensure && dotnet build backend/UmlMakerApi.csproj",
+    "backend:run": "dotnet run --project backend/UmlMakerApi.csproj",
+    "test:browser": "node tests/browser/studio-smoke.mjs",
+    "test:dist": "node scripts/publish.mjs && node tests/browser/studio-smoke.mjs --dist --only class-diagram",
+    "test:backend": "npm run backend:build && node --test \"tests/backend/**/*.test.mjs\"",
+    "test:all": "npm test && npm run test:browser && npm run test:backend",
+    "import:corpus": "node scripts/import-corpus.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.61.1"
+  }
+}

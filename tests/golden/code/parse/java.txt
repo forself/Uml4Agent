@@ -1,0 +1,41 @@
+class com.example.shop.Order extends BaseEntity implements Payable, Comparable
+  +MAX_ITEMS : int = 100 {static, readOnly}
+  -count : int = 0 {static}
+  -created : int {static}
+  -id : long {readOnly}
+  -note : String = "say \"hi\" { not a brace }"
+  -items : OrderItem [*]
+  -index : Map<String, List<Integer>>
+  #customer : Customer
+  ~status : OrderStatus = OrderStatus.OPEN
+  -brace : char = '{'
+  -block : String
+  +Order(id : long, customer : Customer) {constructor}
+  +add(item : OrderItem, quantities : int [*])
+  +total() : Money
+  +max(values : T [*]) : T
+  +compareTo(other : Order) : int
+class com.example.shop.Order.Builder <B extends Builder<B>> {abstract}
+  -name : String
+  ~self() : B {abstract}
+enumeration com.example.shop.Order.Priority = LOW | HIGH
+interface com.example.shop.Payable
+  +RETRIES : int = 3
+  +total() : Money
+  +isFree() : boolean
+  +none() : Payable {static}
+class com.example.shop.Money «record» implements Comparable
+  +cents : long {readOnly}
+  +currency : String {readOnly}
+  +ZERO : Money {static, readOnly}
+  +add(other : Money) : Money
+  +compareTo(other : Money) : int
+enumeration com.example.shop.OrderStatus = OPEN | PAID | SHIPPED
+class com.example.shop.BaseEntity {abstract}
+  #version : long
+class com.example.shop.OrderItem
+  -quantity : int
+  ~price() : Money
+class com.example.shop.Customer
+  -name : String
+  -email : String [0..1]

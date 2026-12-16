@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "name": "UmlStudioPage",
+  "type": "tool",
+  "description": "UMLMaker Studio — UML 2.0 diagram editor. Every control on this page is declared here and wired to a trusted command id of studio/controller.js; strings are i18n keys resolved by studio/locale.js before rendering. Side tabs: properties, outline, layers, find and replace, JSON, code, issues, documents; the palette on the left lists the element and relation kinds of the diagram type and the shapes of the shape library.",
+  "root": {
+    "type": "group",
+    "id": "shell",
+    "class_names": ["uml-shell"],
+    "layout": { "mode": "stack", "gap": "none", "align": "stretch" },
+    "children": [
+      {
+        "type": "group",
+        "id": "toolbar-file",
+        "class_names": ["uml-toolbar"],
+        "aria_label": "i18n:umlStudio.tabs.docs",
+        "layout": { "mode": "row", "gap": "sm", "align": "center" },
+        "children": [
+          { "type": "component", "id": "title", "component": "Heading", "options": { "text": "i18n:umlStudio.title", "level": 1 } },
+          { "type": "component", "id": "doc-title", "component": "Text", "options": { "tag": "span", "variant": "body", "text": "" }, "bindings": { "text": "uml.docTitle" } },
+          { "type": "component", "id": "new-doc", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.newDoc", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.new-document" } },
+          { "type": "component", "id": "open-file", "component": "UploadButton", "options": { "type": "file", "customAccept": ".json,application/json", "size": "small", "multiple": false, "tooltip": "i18n:umlStudio.toolbar.open", "maxSize": 4194304 }, "events": { "onSelect": "uml.import-file" } },
+          { "type": "component", "id": "import-diagrams", "component": "UploadButton", "options": { "type": "txt", "customAccept": ".puml,.plantuml,.pu,.iuml,.wsd,.mmd,.mermaid,.md,.markdown,.sql,.ddl", "size": "small", "multiple": true, "tooltip": "i18n:umlStudio.toolbar.importDiagrams", "maxSize": 2097152 }, "events": { "onSelect": "uml.import-diagrams" } },
+          { "type": "component", "id": "save", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.save", "variant": "primary", "size": "small" }, "events": { "onClick": "uml.save" } },
+          { "type": "component", "id": "save-file", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.saveFile", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.save-file" } },
+          { "type": "component", "id": "sample-select", "component": "Dropdown", "options": { "items": [], "placeholder": "i18n:umlStudio.toolbar.samples", "width": "190px" }, "bindings": { "items": "uml.samples" }, "events": { "onChange": "uml.open-sample" } },
+          { "type": "component", "id": "diagram-select", "component": "Dropdown", "options": { "items": [], "placeholder": "i18n:umlStudio.toolbar.diagram", "width": "200px" }, "bindings": { "items": "uml.diagrams", "value": "uml.activeDiagram" }, "events": { "onChange": "uml.switch-diagram" } },
+          { "type": "component", "id": "add-diagram", "component": "Dropdown", "options": { "items": [], "placeholder": "i18n:umlStudio.toolbar.addDiagram", "width": "140px" }, "bindings": { "items": "uml.diagramTypes" }, "events": { "onChange": "uml.add-diagram" } },
+          { "type": "component", "id": "remove-diagram", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.removeDiagram", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.remove-diagram" } },
+          { "type": "component", "id": "language", "component": "Dropdown", "options": { "items": [], "placeholder": "i18n:umlStudio.toolbar.language", "width": "120px" }, "bindings": { "items": "uml.languages", "value": "uml.language" }, "events": { "onChange": "uml.set-language" } }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "toolbar-edit",
+        "class_names": ["uml-toolbar", "uml-toolbar--edit"],
+        "layout": { "mode": "row", "gap": "sm", "align": "center" },
+        "children": [
+          { "type": "component", "id": "undo", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.undo", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.cannotUndo" }, "events": { "onClick": "uml.undo" } },
+          { "type": "component", "id": "redo", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.redo", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.cannotRedo" }, "events": { "onClick": "uml.redo" } },
+          { "type": "component", "id": "delete", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.remove", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.cannotDelete" }, "events": { "onClick": "uml.delete" } },
+          { "type": "component", "id": "copy", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.copy", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.cannotCopy" }, "events": { "onClick": "uml.copy" } },
+          { "type": "component", "id": "paste", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.paste", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.cannotPaste" }, "events": { "onClick": "uml.paste" } },
+          { "type": "component", "id": "arrange", "component": "Dropdown", "options": { "items": [], "placeholder": "i18n:umlStudio.toolbar.arrange", "width": "130px" }, "bindings": { "items": "uml.arrangeActions" }, "events": { "onChange": "uml.arrange" } },
+          { "type": "component", "id": "auto-layout", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.autoLayout", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.cannotLayout" }, "events": { "onClick": "uml.auto-layout" } },
+          { "type": "component", "id": "fit", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.fit", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.fit" } },
+          { "type": "component", "id": "zoom-out", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.zoomOut", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.zoom-out" } },
+          { "type": "component", "id": "zoom-in", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.zoomIn", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.zoom-in" } },
+          { "type": "component", "id": "grid-toggle", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.toolbar.grid", "checked": true, "size": "small" }, "bindings": { "checked": "uml.showGrid" }, "events": { "onChange": "uml.toggle-grid" } },
+          { "type": "component", "id": "snap-toggle", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.toolbar.snap", "checked": true, "size": "small" }, "bindings": { "checked": "uml.snap" }, "events": { "onChange": "uml.toggle-snap" } },
+          { "type": "component", "id": "frame-toggle", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.toolbar.frame", "checked": true, "size": "small" }, "bindings": { "checked": "uml.showFrame" }, "events": { "onChange": "uml.toggle-frame" } },
+          { "type": "component", "id": "dark", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.toolbar.dark", "checked": false, "size": "small" }, "bindings": { "checked": "uml.dark" }, "events": { "onChange": "uml.toggle-dark" } },
+          { "type": "component", "id": "export-json", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.exportJson", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.export-json" } },
+          { "type": "component", "id": "export-png", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.exportPng", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.export-png" } },
+          { "type": "component", "id": "copy-png", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.copyPng", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.copy-png" } },
+          { "type": "component", "id": "export-pdf", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.exportPdf", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.export-pdf" } },
+          { "type": "component", "id": "export-zip", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.exportZip", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.export-zip" } },
+          { "type": "component", "id": "export-options", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.toolbar.exportOptions", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.export-options" } },
+          { "type": "component", "id": "status", "component": "Text", "options": { "tag": "span", "variant": "caption", "text": "" }, "bindings": { "text": "uml.status" } }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "body",
+        "class_names": ["uml-body"],
+        "layout": { "mode": "row", "gap": "none", "align": "stretch" },
+        "children": [
+          {
+            "type": "group",
+            "id": "palette",
+            "class_names": ["uml-palette"],
+            "aria_label": "i18n:umlStudio.palette.title",
+            "layout": { "mode": "stack", "gap": "xs", "align": "stretch" },
+            "children": [
+              { "type": "component", "id": "palette-sticky", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.palette.sticky", "checked": false, "size": "small" }, "bindings": { "checked": "uml.stickyTool" }, "events": { "onChange": "uml.toggle-sticky" } },
+              { "type": "component", "id": "palette-elements-title", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "i18n:umlStudio.palette.elements" } },
+              { "type": "component", "id": "palette-elements", "component": "List", "options": { "items": [], "activeId": "select" }, "bindings": { "items": "uml.paletteElements", "activeId": "uml.activeTool" }, "events": { "onItemClick": "uml.pick-tool" } },
+              { "type": "component", "id": "palette-relations-title", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "i18n:umlStudio.palette.relations" } },
+              { "type": "component", "id": "palette-relations", "component": "List", "options": { "items": [], "activeId": "select" }, "bindings": { "items": "uml.paletteRelations", "activeId": "uml.activeTool" }, "events": { "onItemClick": "uml.pick-tool" } },
+              { "type": "component", "id": "palette-shapes-title", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "i18n:umlStudio.palette.shapes" } },
+              { "type": "component", "id": "palette-shapes", "component": "List", "options": { "items": [], "activeId": "select" }, "bindings": { "items": "uml.paletteShapes", "activeId": "uml.activeTool" }, "events": { "onItemClick": "uml.pick-tool" } },
+              { "type": "component", "id": "shape-library", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.palette.library", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.shape-library" } }
+            ]
+          },
+          {
+            "type": "group",
+            "id": "canvas-host",
+            "class_names": ["uml-canvas-host"],
+            "layout": { "mode": "stack", "gap": "none", "align": "stretch" },
+            "children": [
+              { "type": "component", "id": "canvas", "component": "UmlDiagram", "options": { "editable": true, "showGrid": true, "snap": true, "height": "100%", "ariaLabel": "UML diagram" } }
+            ]
+          },
+          {
+            "type": "tabs",
+            "id": "side",
+            "class_names": ["uml-side"],
+            "options": { "closable": false, "animated": false },
+            "events": { "onTabChange": "uml.side-tab" },
+            "tabs": [
+              {
+                "id": "props",
+                "title": "i18n:umlStudio.tabs.props",
+                "content": {
+                  "type": "group",
+                  "id": "props-panel",
+                  "class_names": ["uml-panel"],
+                  "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+                  "children": [
+                    { "type": "component", "id": "props-title", "component": "Text", "options": { "tag": "div", "variant": "body", "text": "" }, "bindings": { "text": "uml.propsTitle" } },
+                    { "type": "component", "id": "props-hint", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "" }, "bindings": { "text": "uml.propsHint" } },
+                    { "type": "slot", "id": "props-form", "class_names": ["uml-props-form"] }
+                  ]
+                }
+              },
+              {
+                "id": "outline",
+                "title": "i18n:umlStudio.tabs.outline",
+                "content": {
+                  "type": "group",
+                  "id": "outline-panel",
+                  "class_names": ["uml-panel"],
+                  "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+                  "children": [
+                    { "type": "component", "id": "outline-tree", "component": "TreeList", "options": { "data": [], "width": "100%" }, "bindings": { "data": "uml.outline", "activeId": "uml.outlineActive" }, "events": { "onSelect": "uml.outline-select" } }
+                  ]
+                }
+              },
+              {
+                "id": "layers",
+                "title": "i18n:umlStudio.tabs.layers",
+                "content": {
+                  "type": "group",
+                  "id": "layers-panel",
+                  "class_names": ["uml-panel"],
+                  "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+                  "children": [
+                    { "type": "component", "id": "layers-hint", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "" }, "bindings": { "text": "uml.layersHint" } },
+                    { "type": "component", "id": "layers-list", "component": "List", "options": { "items": [] }, "bindings": { "items": "uml.layers", "activeId": "uml.activeLayer" }, "events": { "onItemClick": "uml.pick-layer" } },
+                    {
+                      "type": "group",
+                      "id": "layers-actions",
+                      "class_names": ["uml-actions", "uml-actions--wrap"],
+                      "layout": { "mode": "row", "gap": "sm", "align": "center" },
+                      "children": [
+                        { "type": "component", "id": "layer-add", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.layers.add", "variant": "primary", "size": "small" }, "events": { "onClick": "uml.add-layer" } },
+                        { "type": "component", "id": "layer-remove", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.layers.remove", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.noLayer" }, "events": { "onClick": "uml.remove-layer" } },
+                        { "type": "component", "id": "layer-up", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.layers.up", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.noLayer" }, "events": { "onClick": "uml.layer-up" } },
+                        { "type": "component", "id": "layer-down", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.layers.down", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.noLayer" }, "events": { "onClick": "uml.layer-down" } }
+                      ]
+                    },
+                    {
+                      "type": "group",
+                      "id": "layers-flags",
+                      "class_names": ["uml-actions", "uml-actions--wrap"],
+                      "layout": { "mode": "row", "gap": "sm", "align": "center" },
+                      "children": [
+                        { "type": "component", "id": "layer-visible", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.layers.visible", "checked": false, "size": "small" }, "bindings": { "checked": "uml.layerVisible" }, "events": { "onChange": "uml.toggle-layer-visible" } },
+                        { "type": "component", "id": "layer-locked", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.layers.locked", "checked": false, "size": "small" }, "bindings": { "checked": "uml.layerLocked" }, "events": { "onChange": "uml.toggle-layer-locked" } }
+                      ]
+                    },
+                    { "type": "component", "id": "layer-name", "component": "TextInput", "options": { "label": "i18n:umlStudio.layers.name", "value": "", "size": "small", "maxLength": 512 }, "bindings": { "value": "uml.layerName" } },
+                    {
+                      "type": "group",
+                      "id": "layers-items",
+                      "class_names": ["uml-actions", "uml-actions--wrap"],
+                      "layout": { "mode": "row", "gap": "sm", "align": "center" },
+                      "children": [
+                        { "type": "component", "id": "layer-rename", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.layers.rename", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.noLayer" }, "events": { "onClick": "uml.rename-layer" } },
+                        { "type": "component", "id": "layer-assign", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.layers.assign", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.noLayer" }, "events": { "onClick": "uml.assign-layer" } },
+                        { "type": "component", "id": "layer-select", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.layers.select", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.noLayer" }, "events": { "onClick": "uml.select-layer" } }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "find",
+                "title": "i18n:umlStudio.tabs.find",
+                "content": {
+                  "type": "group",
+                  "id": "find-panel",
+                  "class_names": ["uml-panel"],
+                  "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+                  "children": [
+                    { "type": "component", "id": "find-text", "component": "TextInput", "options": { "label": "i18n:umlStudio.find.query", "value": "", "size": "small", "maxLength": 512 }, "events": { "onChange": "uml.find" } },
+                    { "type": "component", "id": "replace-text", "component": "TextInput", "options": { "label": "i18n:umlStudio.find.replacement", "value": "", "size": "small", "maxLength": 512 } },
+                    {
+                      "type": "group",
+                      "id": "find-flags",
+                      "class_names": ["uml-actions", "uml-actions--wrap"],
+                      "layout": { "mode": "row", "gap": "sm", "align": "center" },
+                      "children": [
+                        { "type": "component", "id": "find-case", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.find.caseSensitive", "checked": false, "size": "small" }, "bindings": { "checked": "uml.findCase" }, "events": { "onChange": "uml.find-case" } },
+                        { "type": "component", "id": "find-word", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.find.wholeWord", "checked": false, "size": "small" }, "bindings": { "checked": "uml.findWord" }, "events": { "onChange": "uml.find-word" } },
+                        { "type": "component", "id": "find-here", "component": "ToggleSwitch", "options": { "label": "i18n:umlStudio.find.thisDiagram", "checked": false, "size": "small" }, "bindings": { "checked": "uml.findHere" }, "events": { "onChange": "uml.find-here" } }
+                      ]
+                    },
+                    {
+                      "type": "group",
+                      "id": "find-actions",
+                      "class_names": ["uml-actions", "uml-actions--wrap"],
+                      "layout": { "mode": "row", "gap": "sm", "align": "center" },
+                      "children": [
+                        { "type": "component", "id": "find-run", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.find.find", "variant": "primary", "size": "small" }, "events": { "onClick": "uml.find" } },
+                        { "type": "component", "id": "find-replace", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.find.replace", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.cannotReplace" }, "events": { "onClick": "uml.replace-one" } },
+                        { "type": "component", "id": "find-replace-all", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.find.replaceAll", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "uml.cannotReplaceAll" }, "events": { "onClick": "uml.replace-all" } }
+                      ]
+                    },
+                    { "type": "component", "id": "find-summary", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "" }, "bindings": { "text": "uml.findSummary" } },
+                    { "type": "component", "id": "find-results", "component": "List", "options": { "items": [] }, "bindings": { "items": "uml.findResults", "activeId": "uml.findActive" }, "events": { "onItemClick": "uml.find-pick" } }
+                  ]
+                }
+              },
+              {
+                "id": "json",
+                "title": "i18n:umlStudio.tabs.json",
+                "content": {
+                  "type": "group",
+                  "id": "json-panel",
+                  "class_names": ["uml-panel"],
+                  "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+                  "children": [
+                    {
+                      "type": "group",
+                      "id": "json-actions",
+                      "class_names": ["uml-actions"],
+                      "layout": { "mode": "row", "gap": "sm", "align": "center" },
+                      "children": [
+                        { "type": "component", "id": "json-refresh", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.json.refresh", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.refresh-json" } },
+                        { "type": "component", "id": "json-apply", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.json.apply", "variant": "primary", "size": "small" }, "events": { "onClick": "uml.apply-json" } }
+                      ]
+                    },
+                    { "type": "component", "id": "json-text", "component": "TextArea", "options": { "label": "i18n:umlStudio.json.label", "value": "", "rows": 24, "monospace": true }, "bindings": { "value": "uml.jsonText" } }
+                  ]
+                }
+              },
+              {
+                "id": "code",
+                "title": "i18n:umlStudio.tabs.code",
+                "content": {
+                  "type": "group",
+                  "id": "code-panel",
+                  "class_names": ["uml-panel"],
+                  "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+                  "children": [
+                    { "type": "component", "id": "code-language", "component": "Dropdown", "options": { "items": [], "placeholder": "i18n:umlStudio.code.language", "width": "100%" }, "bindings": { "items": "uml.codeLanguages", "value": "uml.codeLanguage" }, "events": { "onChange": "uml.set-code-language" } },
+                    {
+                      "type": "group",
+                      "id": "code-actions",
+                      "class_names": ["uml-actions", "uml-actions--wrap"],
+                      "layout": { "mode": "row", "gap": "sm", "align": "center" },
+                      "children": [
+                        { "type": "component", "id": "code-import", "component": "UploadButton", "options": { "type": "file", "customAccept": ".java,.cs,.ts,.mts,.cts,.js,.mjs,.cjs,.sql,.ddl", "size": "small", "multiple": true, "tooltip": "i18n:umlStudio.code.importFiles", "maxSize": 1048576 }, "events": { "onSelect": "uml.import-code" } },
+                        { "type": "component", "id": "code-import-folder", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.importFolder", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.import-code-folder" } },
+                        { "type": "component", "id": "code-sync", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.sync", "variant": "primary", "size": "small" }, "events": { "onClick": "uml.sync-code" } },
+                        { "type": "component", "id": "code-export", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.exportZip", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.export-code" } },
+                        { "type": "component", "id": "code-options", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.options", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.code-options" } }
+                      ]
+                    },
+                    { "type": "component", "id": "code-hint", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "" }, "bindings": { "text": "uml.codeHint" } },
+                    { "type": "component", "id": "code-preview", "component": "CodeBlock", "options": { "code": "" }, "bindings": { "code": "uml.codeText" } }
+                  ]
+                }
+              },
+              {
+                "id": "issues",
+                "title": "i18n:umlStudio.tabs.issues",
+                "content": {
+                  "type": "group",
+                  "id": "issues-panel",
+                  "class_names": ["uml-panel"],
+                  "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+                  "children": [
+                    { "type": "component", "id": "issues-summary", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "" }, "bindings": { "text": "uml.issuesSummary" } },
+                    { "type": "component", "id": "issues-list", "component": "IssueList", "options": { "issues": [] }, "bindings": { "issues": "uml.issues" }, "events": { "onSelect": "uml.issue-select" } }
+                  ]
+                }
+              },
+              {
+                "id": "docs",
+                "title": "i18n:umlStudio.tabs.docs",
+                "content": {
+                  "type": "group",
+                  "id": "docs-panel",
+                  "class_names": ["uml-panel"],
+                  "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+                  "children": [
+                    { "type": "component", "id": "storage-select", "component": "Dropdown", "options": { "items": [], "placeholder": "i18n:umlStudio.docs.storage", "width": "100%" }, "bindings": { "items": "uml.storages", "value": "uml.storage" }, "events": { "onChange": "uml.set-storage" } },
+                    {
+                      "type": "group",
+                      "id": "docs-actions",
+                      "class_names": ["uml-actions"],
+                      "layout": { "mode": "row", "gap": "sm", "align": "center" },
+                      "children": [
+                        { "type": "component", "id": "docs-refresh", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.docs.refresh", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.refresh-docs" } },
+                        { "type": "component", "id": "docs-save-as", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.docs.saveAs", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.save-as" } },
+                        { "type": "component", "id": "docs-remove", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.docs.remove", "variant": "secondary", "size": "small" }, "events": { "onClick": "uml.remove-stored" } }
+                      ]
+                    },
+                    { "type": "component", "id": "docs-list", "component": "List", "options": { "items": [] }, "bindings": { "items": "uml.docs", "activeId": "uml.activeDoc" }, "events": { "onItemClick": "uml.open-stored" } }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      { "type": "slot", "id": "print-slot", "class_names": ["uml-print-slot"] }
+    ]
+  }
+}

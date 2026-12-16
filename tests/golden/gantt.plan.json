@@ -1,0 +1,2481 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": 2,
+      "w": 1160,
+      "h": 506,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 146,
+          "y": 2
+        },
+        {
+          "x": 146,
+          "y": 18
+        },
+        {
+          "x": 138,
+          "y": 26
+        },
+        {
+          "x": 16,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": 6,
+      "text": "gantt Relaunch",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 288,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 372,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 456,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 540,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 624,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 708,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 792,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 876,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 960,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 1044,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "rect",
+      "x": 1128,
+      "y": 94,
+      "w": 24,
+      "h": 390,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0,
+      "gantt": "weekend"
+    },
+    {
+      "op": "line",
+      "x1": 312,
+      "y1": 72,
+      "x2": 312,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 396,
+      "y1": 72,
+      "x2": 396,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 480,
+      "y1": 72,
+      "x2": 480,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 564,
+      "y1": 72,
+      "x2": 564,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 648,
+      "y1": 72,
+      "x2": 648,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 732,
+      "y1": 72,
+      "x2": 732,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 816,
+      "y1": 72,
+      "x2": 816,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 900,
+      "y1": 72,
+      "x2": 900,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 984,
+      "y1": 72,
+      "x2": 984,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 1068,
+      "y1": 72,
+      "x2": 1068,
+      "y2": 484,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "grid"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 124,
+      "x2": 1152,
+      "y2": 124,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 154,
+      "x2": 1152,
+      "y2": 154,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 184,
+      "x2": 1152,
+      "y2": 184,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 214,
+      "x2": 1152,
+      "y2": 214,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 244,
+      "x2": 1152,
+      "y2": 244,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 274,
+      "x2": 1152,
+      "y2": 274,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 304,
+      "x2": 1152,
+      "y2": 304,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 334,
+      "x2": 1152,
+      "y2": 334,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 364,
+      "x2": 1152,
+      "y2": 364,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 394,
+      "x2": 1152,
+      "y2": 394,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 424,
+      "x2": 1152,
+      "y2": 424,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 454,
+      "x2": 1152,
+      "y2": 454,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "gantt": "row"
+    },
+    {
+      "op": "rect",
+      "x": 228,
+      "y": 50,
+      "w": 72,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 264,
+      "y": 53,
+      "text": "2026-02",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "period",
+      "clipWidth": 72
+    },
+    {
+      "op": "rect",
+      "x": 300,
+      "y": 50,
+      "w": 372,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 486,
+      "y": 53,
+      "text": "2026-03",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "period",
+      "clipWidth": 372
+    },
+    {
+      "op": "rect",
+      "x": 672,
+      "y": 50,
+      "w": 360,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 852,
+      "y": 53,
+      "text": "2026-04",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "period",
+      "clipWidth": 360
+    },
+    {
+      "op": "rect",
+      "x": 1032,
+      "y": 50,
+      "w": 120,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 1092,
+      "y": 53,
+      "text": "2026-05",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "period",
+      "clipWidth": 120
+    },
+    {
+      "op": "rect",
+      "x": 228,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 270,
+      "y": 75,
+      "text": "02-23",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 312,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 354,
+      "y": 75,
+      "text": "03-02",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 396,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 438,
+      "y": 75,
+      "text": "03-09",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 480,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 522,
+      "y": 75,
+      "text": "03-16",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 564,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 606,
+      "y": 75,
+      "text": "03-23",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 648,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 690,
+      "y": 75,
+      "text": "03-30",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 732,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 774,
+      "y": 75,
+      "text": "04-06",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 816,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 858,
+      "y": 75,
+      "text": "04-13",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 900,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 942,
+      "y": 75,
+      "text": "04-20",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 984,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 1026,
+      "y": 75,
+      "text": "04-27",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "rect",
+      "x": 1068,
+      "y": 72,
+      "w": 84,
+      "h": 22,
+      "stroke": "--cl-border-light",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "header"
+    },
+    {
+      "op": "text",
+      "x": 1110,
+      "y": 75,
+      "text": "05-04",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "tick",
+      "clipWidth": 84
+    },
+    {
+      "op": "text",
+      "x": 50,
+      "y": 101,
+      "text": "Planning",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_planning"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 131,
+      "text": "Interviews with staff",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_interviews"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 161,
+      "text": "Requirements",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_requirements"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 191,
+      "text": "Scope agreed",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "m_scope"
+    },
+    {
+      "op": "text",
+      "x": 50,
+      "y": 221,
+      "text": "Design",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_design"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 251,
+      "text": "Site map",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_sitemap"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 281,
+      "text": "Page designs",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_pages"
+    },
+    {
+      "op": "text",
+      "x": 50,
+      "y": 311,
+      "text": "Build",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_build"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 341,
+      "text": "Catalogue search",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_search"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 371,
+      "text": "Member pages",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_members"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 401,
+      "text": "Content migration",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_migration"
+    },
+    {
+      "op": "text",
+      "x": 50,
+      "y": 431,
+      "text": "Testing",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "k_testing"
+    },
+    {
+      "op": "text",
+      "x": 50,
+      "y": 461,
+      "text": "Launch",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "name",
+      "row": "m_launch"
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 50,
+      "w": 1112,
+      "h": 434,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "fill": null,
+      "gantt": "frame"
+    },
+    {
+      "op": "line",
+      "x1": 228,
+      "y1": 50,
+      "x2": 228,
+      "y2": 484,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "gantt": "frame"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 94,
+      "x2": 1152,
+      "y2": 94,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "gantt": "frame"
+    },
+    {
+      "op": "line",
+      "x1": 588,
+      "y1": 72,
+      "x2": 588,
+      "y2": 484,
+      "stroke": "--cl-primary",
+      "lineWidth": 1.5,
+      "dash": [
+        5,
+        3
+      ],
+      "gantt": "status"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 312,
+          "y": 101
+        },
+        {
+          "x": 456,
+          "y": 101
+        },
+        {
+          "x": 456,
+          "y": 117
+        },
+        {
+          "x": 449,
+          "y": 108
+        },
+        {
+          "x": 319,
+          "y": 108
+        },
+        {
+          "x": 312,
+          "y": 117
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "k_planning",
+      "gantt": "summary"
+    },
+    {
+      "op": "roundRect",
+      "x": 312,
+      "y": 131,
+      "w": 60,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "k_interviews",
+      "gantt": "bar"
+    },
+    {
+      "op": "roundRect",
+      "x": 312,
+      "y": 131,
+      "w": 60,
+      "h": 16,
+      "radius": 3,
+      "stroke": null,
+      "fill": "--cl-primary",
+      "lineWidth": 0,
+      "gantt": "done"
+    },
+    {
+      "op": "roundRect",
+      "x": 312,
+      "y": 131,
+      "w": 60,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "gantt": "outline"
+    },
+    {
+      "op": "text",
+      "x": 386,
+      "y": 131.5,
+      "text": "S. Okafor",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "assignee"
+    },
+    {
+      "op": "roundRect",
+      "x": 396,
+      "y": 161,
+      "w": 60,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "k_requirements",
+      "gantt": "bar"
+    },
+    {
+      "op": "roundRect",
+      "x": 396,
+      "y": 161,
+      "w": 60,
+      "h": 16,
+      "radius": 3,
+      "stroke": null,
+      "fill": "--cl-primary",
+      "lineWidth": 0,
+      "gantt": "done"
+    },
+    {
+      "op": "roundRect",
+      "x": 396,
+      "y": 161,
+      "w": 60,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "gantt": "outline"
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 161.5,
+      "text": "M. Haddad",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "assignee"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 450,
+          "y": 191
+        },
+        {
+          "x": 458,
+          "y": 199
+        },
+        {
+          "x": 450,
+          "y": 207
+        },
+        {
+          "x": 442,
+          "y": 199
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "m_scope",
+      "gantt": "milestone"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 480,
+          "y": 221
+        },
+        {
+          "x": 624,
+          "y": 221
+        },
+        {
+          "x": 624,
+          "y": 237
+        },
+        {
+          "x": 617,
+          "y": 228
+        },
+        {
+          "x": 487,
+          "y": 228
+        },
+        {
+          "x": 480,
+          "y": 237
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "k_design",
+      "gantt": "summary"
+    },
+    {
+      "op": "roundRect",
+      "x": 480,
+      "y": 251,
+      "w": 36,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "k_sitemap",
+      "gantt": "bar"
+    },
+    {
+      "op": "roundRect",
+      "x": 480,
+      "y": 251,
+      "w": 36,
+      "h": 16,
+      "radius": 3,
+      "stroke": null,
+      "fill": "--cl-primary",
+      "lineWidth": 0,
+      "gantt": "done"
+    },
+    {
+      "op": "roundRect",
+      "x": 480,
+      "y": 251,
+      "w": 36,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "gantt": "outline"
+    },
+    {
+      "op": "text",
+      "x": 530,
+      "y": 251.5,
+      "text": "A. Silva",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "assignee"
+    },
+    {
+      "op": "roundRect",
+      "x": 504,
+      "y": 281,
+      "w": 120,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "k_pages",
+      "gantt": "bar"
+    },
+    {
+      "op": "roundRect",
+      "x": 504,
+      "y": 281,
+      "w": 48,
+      "h": 16,
+      "radius": 3,
+      "stroke": null,
+      "fill": "--cl-primary",
+      "lineWidth": 0,
+      "gantt": "done"
+    },
+    {
+      "op": "roundRect",
+      "x": 504,
+      "y": 281,
+      "w": 120,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "gantt": "outline"
+    },
+    {
+      "op": "text",
+      "x": 638,
+      "y": 281.5,
+      "text": "A. Silva",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "assignee"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 648,
+          "y": 311
+        },
+        {
+          "x": 936,
+          "y": 311
+        },
+        {
+          "x": 936,
+          "y": 327
+        },
+        {
+          "x": 929,
+          "y": 318
+        },
+        {
+          "x": 655,
+          "y": 318
+        },
+        {
+          "x": 648,
+          "y": 327
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "k_build",
+      "gantt": "summary"
+    },
+    {
+      "op": "roundRect",
+      "x": 648,
+      "y": 341,
+      "w": 144,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "k_search",
+      "gantt": "bar"
+    },
+    {
+      "op": "text",
+      "x": 806,
+      "y": 341.5,
+      "text": "K. Mbeki",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "assignee"
+    },
+    {
+      "op": "roundRect",
+      "x": 732,
+      "y": 371,
+      "w": 144,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "k_members",
+      "gantt": "bar"
+    },
+    {
+      "op": "text",
+      "x": 890,
+      "y": 371.5,
+      "text": "K. Mbeki",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "assignee"
+    },
+    {
+      "op": "roundRect",
+      "x": 816,
+      "y": 401,
+      "w": 120,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "k_migration",
+      "gantt": "bar"
+    },
+    {
+      "op": "text",
+      "x": 950,
+      "y": 401.5,
+      "text": "P. Ivanova",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "assignee"
+    },
+    {
+      "op": "roundRect",
+      "x": 900,
+      "y": 431,
+      "w": 108,
+      "h": 16,
+      "radius": 3,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "k_testing",
+      "gantt": "bar"
+    },
+    {
+      "op": "text",
+      "x": 1022,
+      "y": 431.5,
+      "text": "L. Rossi",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "gantt": "assignee"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 1026,
+          "y": 461
+        },
+        {
+          "x": 1034,
+          "y": 469
+        },
+        {
+          "x": 1026,
+          "y": 477
+        },
+        {
+          "x": 1018,
+          "y": 469
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "m_launch",
+      "gantt": "milestone"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 372,
+          "y": 139
+        },
+        {
+          "x": 380,
+          "y": 139
+        },
+        {
+          "x": 380,
+          "y": 169
+        },
+        {
+          "x": 390,
+          "y": 169
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_requirements"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -7 -4 L -7 4 Z",
+      "x": 396,
+      "y": 169,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "ganttArrow"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 456,
+          "y": 169
+        },
+        {
+          "x": 464,
+          "y": 169
+        },
+        {
+          "x": 464,
+          "y": 184
+        },
+        {
+          "x": 434,
+          "y": 184
+        },
+        {
+          "x": 434,
+          "y": 199
+        },
+        {
+          "x": 436,
+          "y": 199
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_scope"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -7 -4 L -7 4 Z",
+      "x": 442,
+      "y": 199,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "ganttArrow"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 458,
+          "y": 199
+        },
+        {
+          "x": 466,
+          "y": 199
+        },
+        {
+          "x": 466,
+          "y": 259
+        },
+        {
+          "x": 474,
+          "y": 259
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_sitemap"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -7 -4 L -7 4 Z",
+      "x": 480,
+      "y": 259,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "ganttArrow"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 480,
+          "y": 259
+        },
+        {
+          "x": 472,
+          "y": 259
+        },
+        {
+          "x": 472,
+          "y": 289
+        },
+        {
+          "x": 498,
+          "y": 289
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_pages"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -7 -4 L -7 4 Z",
+      "x": 504,
+      "y": 289,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "ganttArrow"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 624,
+          "y": 289
+        },
+        {
+          "x": 632,
+          "y": 289
+        },
+        {
+          "x": 632,
+          "y": 349
+        },
+        {
+          "x": 642,
+          "y": 349
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_search"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -7 -4 L -7 4 Z",
+      "x": 648,
+      "y": 349,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "ganttArrow"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 648,
+          "y": 349
+        },
+        {
+          "x": 640,
+          "y": 349
+        },
+        {
+          "x": 640,
+          "y": 379
+        },
+        {
+          "x": 726,
+          "y": 379
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_members"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -7 -4 L -7 4 Z",
+      "x": 732,
+      "y": 379,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "ganttArrow"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 936,
+          "y": 409
+        },
+        {
+          "x": 1016,
+          "y": 409
+        },
+        {
+          "x": 1016,
+          "y": 439
+        },
+        {
+          "x": 1014,
+          "y": 439
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_testing"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -7 -4 L -7 4 Z",
+      "x": 1008,
+      "y": 439,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "ganttArrow"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1008,
+          "y": 439
+        },
+        {
+          "x": 1016,
+          "y": 439
+        },
+        {
+          "x": 1016,
+          "y": 454
+        },
+        {
+          "x": 1010,
+          "y": 454
+        },
+        {
+          "x": 1010,
+          "y": 469
+        },
+        {
+          "x": 1012,
+          "y": 469
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "p_launch"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -7 -4 L -7 4 Z",
+      "x": 1018,
+      "y": 469,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "ganttArrow"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "k_planning",
+      "elementKind": "task",
+      "name": "Planning",
+      "shape": "rect",
+      "x": 40,
+      "y": 94,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_interviews",
+      "elementKind": "task",
+      "name": "Interviews with staff",
+      "shape": "rect",
+      "x": 40,
+      "y": 124,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_requirements",
+      "elementKind": "task",
+      "name": "Requirements",
+      "shape": "rect",
+      "x": 40,
+      "y": 154,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "m_scope",
+      "elementKind": "milestone",
+      "name": "Scope agreed",
+      "shape": "rect",
+      "x": 40,
+      "y": 184,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_design",
+      "elementKind": "task",
+      "name": "Design",
+      "shape": "rect",
+      "x": 40,
+      "y": 214,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_sitemap",
+      "elementKind": "task",
+      "name": "Site map",
+      "shape": "rect",
+      "x": 40,
+      "y": 244,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_pages",
+      "elementKind": "task",
+      "name": "Page designs",
+      "shape": "rect",
+      "x": 40,
+      "y": 274,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_build",
+      "elementKind": "task",
+      "name": "Build",
+      "shape": "rect",
+      "x": 40,
+      "y": 304,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_search",
+      "elementKind": "task",
+      "name": "Catalogue search",
+      "shape": "rect",
+      "x": 40,
+      "y": 334,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_members",
+      "elementKind": "task",
+      "name": "Member pages",
+      "shape": "rect",
+      "x": 40,
+      "y": 364,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_migration",
+      "elementKind": "task",
+      "name": "Content migration",
+      "shape": "rect",
+      "x": 40,
+      "y": 394,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_testing",
+      "elementKind": "task",
+      "name": "Testing",
+      "shape": "rect",
+      "x": 40,
+      "y": 424,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "m_launch",
+      "elementKind": "milestone",
+      "name": "Launch",
+      "shape": "rect",
+      "x": 40,
+      "y": 454,
+      "w": 188,
+      "h": 30,
+      "part": "label"
+    },
+    {
+      "kind": "node",
+      "id": "k_planning",
+      "elementKind": "task",
+      "name": "Planning",
+      "shape": "rect",
+      "x": 312,
+      "y": 101,
+      "w": 144,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_interviews",
+      "elementKind": "task",
+      "name": "Interviews with staff",
+      "shape": "rect",
+      "x": 312,
+      "y": 131,
+      "w": 60,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_requirements",
+      "elementKind": "task",
+      "name": "Requirements",
+      "shape": "rect",
+      "x": 396,
+      "y": 161,
+      "w": 60,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "m_scope",
+      "elementKind": "milestone",
+      "name": "Scope agreed",
+      "shape": "rect",
+      "x": 442,
+      "y": 191,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_design",
+      "elementKind": "task",
+      "name": "Design",
+      "shape": "rect",
+      "x": 480,
+      "y": 221,
+      "w": 144,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_sitemap",
+      "elementKind": "task",
+      "name": "Site map",
+      "shape": "rect",
+      "x": 480,
+      "y": 251,
+      "w": 36,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_pages",
+      "elementKind": "task",
+      "name": "Page designs",
+      "shape": "rect",
+      "x": 504,
+      "y": 281,
+      "w": 120,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_build",
+      "elementKind": "task",
+      "name": "Build",
+      "shape": "rect",
+      "x": 648,
+      "y": 311,
+      "w": 288,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_search",
+      "elementKind": "task",
+      "name": "Catalogue search",
+      "shape": "rect",
+      "x": 648,
+      "y": 341,
+      "w": 144,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_members",
+      "elementKind": "task",
+      "name": "Member pages",
+      "shape": "rect",
+      "x": 732,
+      "y": 371,
+      "w": 144,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_migration",
+      "elementKind": "task",
+      "name": "Content migration",
+      "shape": "rect",
+      "x": 816,
+      "y": 401,
+      "w": 120,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "k_testing",
+      "elementKind": "task",
+      "name": "Testing",
+      "shape": "rect",
+      "x": 900,
+      "y": 431,
+      "w": 108,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "m_launch",
+      "elementKind": "milestone",
+      "name": "Launch",
+      "shape": "rect",
+      "x": 1018,
+      "y": 461,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "kind": "edge",
+      "id": "p_requirements",
+      "relationKind": "precedes",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 372,
+          "y": 139
+        },
+        {
+          "x": 380,
+          "y": 139
+        },
+        {
+          "x": 380,
+          "y": 169
+        },
+        {
+          "x": 396,
+          "y": 169
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_scope",
+      "relationKind": "precedes",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 456,
+          "y": 169
+        },
+        {
+          "x": 464,
+          "y": 169
+        },
+        {
+          "x": 464,
+          "y": 184
+        },
+        {
+          "x": 434,
+          "y": 184
+        },
+        {
+          "x": 434,
+          "y": 199
+        },
+        {
+          "x": 442,
+          "y": 199
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_sitemap",
+      "relationKind": "precedes",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 458,
+          "y": 199
+        },
+        {
+          "x": 466,
+          "y": 199
+        },
+        {
+          "x": 466,
+          "y": 259
+        },
+        {
+          "x": 480,
+          "y": 259
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_pages",
+      "relationKind": "precedes",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 480,
+          "y": 259
+        },
+        {
+          "x": 472,
+          "y": 259
+        },
+        {
+          "x": 472,
+          "y": 289
+        },
+        {
+          "x": 504,
+          "y": 289
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_search",
+      "relationKind": "precedes",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 624,
+          "y": 289
+        },
+        {
+          "x": 632,
+          "y": 289
+        },
+        {
+          "x": 632,
+          "y": 349
+        },
+        {
+          "x": 648,
+          "y": 349
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_members",
+      "relationKind": "precedes",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 648,
+          "y": 349
+        },
+        {
+          "x": 640,
+          "y": 349
+        },
+        {
+          "x": 640,
+          "y": 379
+        },
+        {
+          "x": 732,
+          "y": 379
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_testing",
+      "relationKind": "precedes",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 936,
+          "y": 409
+        },
+        {
+          "x": 1016,
+          "y": 409
+        },
+        {
+          "x": 1016,
+          "y": 439
+        },
+        {
+          "x": 1008,
+          "y": 439
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "p_launch",
+      "relationKind": "precedes",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1008,
+          "y": 439
+        },
+        {
+          "x": 1016,
+          "y": 439
+        },
+        {
+          "x": 1016,
+          "y": 454
+        },
+        {
+          "x": 1010,
+          "y": 454
+        },
+        {
+          "x": 1010,
+          "y": 469
+        },
+        {
+          "x": 1018,
+          "y": 469
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -6,
+    "w": 1176,
+    "h": 522
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": 2,
+      "w": 1160,
+      "h": 506
+    },
+    "tab": {
+      "x": 16,
+      "y": 2,
+      "w": 130,
+      "h": 24,
+      "cut": 8,
+      "text": "gantt Relaunch",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

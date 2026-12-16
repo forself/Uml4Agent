@@ -1,0 +1,78 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "umlmaker",
+  "formatVersion": 1,
+  "meta": { "name": "Checkout — Sequence", "created": "2026-10-21T11:00:00Z", "modified": "2026-11-18T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "ll_customer", "kind": "lifeline", "name": "customer", "classifier": "Customer", "isActor": true },
+      { "id": "ll_ui", "kind": "lifeline", "name": "", "classifier": "CheckoutPage" },
+      { "id": "ll_service", "kind": "lifeline", "name": "svc", "classifier": "OrderService" },
+      { "id": "ll_order", "kind": "lifeline", "name": "order", "classifier": "Order" },
+      { "id": "ll_gateway", "kind": "lifeline", "name": "", "classifier": "PaymentGateway" },
+      { "id": "ll_repo", "kind": "lifeline", "name": "", "classifier": "OrderRepository" },
+
+      { "id": "iu_auth", "kind": "interactionUse", "name": "Authentication", "ref": "Authentication", "covered": ["ll_customer", "ll_ui"], "order": 0 },
+
+      { "id": "m01", "kind": "message", "messageKind": "sync",   "source": "ll_customer", "target": "ll_ui",       "label": "placeOrder(cart)", "order": 1 },
+      { "id": "m02", "kind": "message", "messageKind": "sync",   "source": "ll_ui",       "target": "ll_service",  "label": "submit(cart)", "order": 2 },
+      { "id": "m03", "kind": "message", "messageKind": "create", "source": "ll_service",  "target": "ll_order",    "label": "new Order(cart)", "order": 3 },
+      { "id": "m04", "kind": "message", "messageKind": "sync",   "source": "ll_service",  "target": "ll_gateway",  "label": "authorize(card, total)", "order": 4 },
+      { "id": "m05", "kind": "message", "messageKind": "reply",  "source": "ll_gateway",  "target": "ll_service",  "label": "result", "order": 5 },
+      { "id": "m06", "kind": "message", "messageKind": "sync",   "source": "ll_service",  "target": "ll_repo",     "label": "save(order)", "order": 6 },
+      { "id": "m07", "kind": "message", "messageKind": "reply",  "source": "ll_repo",     "target": "ll_service",  "label": "id", "order": 7 },
+      { "id": "m08", "kind": "message", "messageKind": "async",  "source": "ll_service",  "target": "ll_ui",       "label": "orderConfirmed(id)", "order": 8 },
+      { "id": "si_paid", "kind": "stateInvariant", "condition": "status == Paid", "covered": ["ll_order"], "order": 8 },
+      { "id": "m09", "kind": "message", "messageKind": "async",  "source": "ll_service",  "target": "ll_ui",       "label": "paymentFailed(reason)", "order": 9 },
+      { "id": "m10", "kind": "message", "messageKind": "sync",   "source": "ll_service",  "target": "ll_service",  "label": "audit()", "order": 10 },
+      { "id": "m11", "kind": "message", "messageKind": "delete", "source": "ll_service",  "target": "ll_order",    "label": "dispose()", "order": 11 },
+      { "id": "m12", "kind": "message", "messageKind": "reply",  "source": "ll_service",  "target": "ll_ui",       "label": "status", "order": 12 },
+      { "id": "m13", "kind": "message", "messageKind": "reply",  "source": "ll_ui",       "target": "ll_customer", "label": "receipt", "order": 13 },
+      { "id": "m14", "kind": "message", "messageKind": "lost",   "source": "ll_gateway",  "target": null,          "label": "webhook(timeout)", "order": 14 },
+      { "id": "m15", "kind": "message", "messageKind": "found",  "source": null,          "target": "ll_ui",       "label": "sessionRestored", "order": 15 },
+
+      { "id": "f_loop", "kind": "fragment", "operator": "loop", "covered": ["ll_service", "ll_gateway"],
+        "operands": [ { "guard": "retry < 3", "messages": ["m04", "m05"] } ] },
+      { "id": "f_alt", "kind": "fragment", "operator": "alt", "covered": ["ll_ui", "ll_service", "ll_order", "ll_gateway", "ll_repo"],
+        "operands": [
+          { "guard": "result.ok", "messages": ["m06", "m07", "m08", "si_paid"] },
+          { "guard": "else", "messages": ["m09"] }
+        ] },
+      { "id": "n_1", "kind": "note", "text": "Gateway retries are bounded (loop retry < 3)." }
+    ],
+    "relations": [
+      { "id": "r_note", "kind": "anchor", "source": "n_1", "target": "f_loop" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_sd",
+      "type": "sequence",
+      "name": "Checkout",
+      "editable": true,
+      "frame": { "show": true },
+      "canvas": { "width": 1700, "height": 1000, "grid": 10 },
+      "messageSpacing": 40,
+      "lifelines": [
+        { "ref": "ll_customer", "x": 100 },
+        { "ref": "ll_ui",       "x": 300,  "w": 140 },
+        { "ref": "ll_service",  "x": 540,  "w": 150 },
+        { "ref": "ll_order",    "x": 780,  "w": 120 },
+        { "ref": "ll_gateway",  "x": 1000, "w": 150 },
+        { "ref": "ll_repo",     "x": 1230, "w": 150 }
+      ],
+      "fragments": [
+        { "ref": "iu_auth" },
+        { "ref": "f_loop" },
+        { "ref": "f_alt" }
+      ],
+      "nodes": [
+        { "ref": "n_1", "x": 1440, "y": 220, "w": 190, "h": 60 }
+      ],
+      "edges": [
+        { "ref": "r_note", "routing": "straight" }
+      ]
+    }
+  ]
+}
