@@ -483,7 +483,7 @@ d.validate() → [{ severity, elementId, message }];
 <p>這兩個問題在原本的工作目錄裡都看不出來（檔案本來就在、換行本來就是 LF），只有全新取出才會出現——這也是 CI 存在的理由。</p>
 <p><strong>設定</strong>（<code>.github/workflows/ci.yml</code>，推送到 <code>main</code> 與每個合併請求時執行）</p>
 <table><thead><tr><th>工作</th><th>內容</th><th>環境</th></tr></thead><tbody><tr><td>checks</td><td><code>npm test</code></td><td>Ubuntu、Node 22</td></tr><tr><td>backend</td><td><code>npm run test:backend</code></td><td>Ubuntu、.NET 10</td></tr><tr><td>browser</td><td><code>npm run test:browser -- --edit-only</code></td><td>Windows 的 Edge</td></tr></tbody></table>
-<ul><li><strong>腳手架</strong>：<code>lib/</code> 不入版控是腳手架機制的設計，CI 不改它：另外取出 <code>forself/Bricks4Agent</code>，用 <code>B4A_ROOT</code> 指過去，執行 <code>dev-link.mjs</code>。版本寫在 <code>B4A_REF</code>；要換新版就在合併請求裡改這個值，讓測試說明專案在新版上是否還能運作。</li><li><strong>黃金圖不在 CI 比對</strong>：它與字型有關，換機器就不同。CI 只跑操作流程。</li><li>後端測試不需要腳手架（<code>BaseOrm.cs</code> 是入版控的複本）。</li><li>沒有放進 CI 的：<code>npm run test:dist</code>（它會比對一張黃金圖）、公開語料的匯入（語料不在版控裡）。</li></ul>
+<ul><li><strong>腳手架</strong>：<code>lib/</code> 不入版控是腳手架機制的設計，CI 不改它：另外取出 <code>forself/Bricks4Agent</code>，用 <code>B4A_ROOT</code> 指過去，執行 <code>dev-link.mjs</code>。版本寫在 <code>B4A_REF</code>；要換新版就在合併請求裡改這個值，讓測試說明專案在新版上是否還能運作。第一次執行用的是當時的 <code>main</code>（<code>76cddfe</code>，2026-12-12）：三項工作全部通過（瀏覽器 322 項），之後就釘在這個提交。這個版本比開發時本機連的腳手架副本新（本機副本最後更動在 2026-10-01），所以 CI 與本機測的不是同一份腳手架——兩邊都通過，但要知道有這個差別。</li><li><strong>黃金圖不在 CI 比對</strong>：它與字型有關，換機器就不同。CI 只跑操作流程。</li><li>後端測試不需要腳手架（<code>BaseOrm.cs</code> 是入版控的複本）。</li><li>沒有放進 CI 的：<code>npm run test:dist</code>（它會比對一張黃金圖）、公開語料的匯入（語料不在版控裡）。</li></ul>
 </main>
 </body>
 </html>

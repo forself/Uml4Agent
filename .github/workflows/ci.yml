@@ -20,7 +20,8 @@ concurrency:
 env:
   # The version of Bricks4Agent the project is tested against. A commit id makes a run repeatable; to move to a
   # newer scaffold, change it here (in a pull request, so the tests say whether the project still works with it).
-  B4A_REF: main
+  # 76cddfe = main of forself/Bricks4Agent on 2026-12-12, the version the first run of this workflow passed with.
+  B4A_REF: 76cddfe780dba170bd79893f615c09816880b2bf
 
 jobs:
   checks:
