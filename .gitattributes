@@ -1,0 +1,5 @@
+# Text files are kept with LF line ends in the repository and in every checkout, on every system: generated files
+# (the .html twins of the documents, golden files of the tests) are then the same bytes everywhere.
+* text=auto eol=lf
+
+*.png binary

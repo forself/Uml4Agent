@@ -19,10 +19,11 @@ const FALLBACK_STYLE = 'body{margin:0;font:16px/1.7 system-ui,sans-serif}main{ma
 
 function shellStyle() {
     const file = path.join(root, SHELL_SOURCE);
-    const match = existsSync(file) ? /<style>([\s\S]*?)<\/style>/.exec(readFileSync(file, 'utf8')) : null;
+    const match = existsSync(file) ? /<style>([\s\S]*?)<\/style>/.exec(String(readFileSync(file, 'utf8')).replace(/\r\n?/g, '\n')) : null;
     return match ? match[1].trim() : FALLBACK_STYLE;
 }
 
+const lf = (text) => String(text).replace(/\r\n?/g, '\n');
 const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function page(markdown, style, fallbackTitle, lang = 'zh-Hant') {
@@ -53,8 +54,10 @@ for (const relative of DOCUMENTS) {
     const source = path.join(root, relative);
     if (!existsSync(source)) continue;
     const target = source.replace(/\.md$/, '.html');
-    const html = page(readFileSync(source, 'utf8'), style, path.basename(relative, '.md'), /\.en\.md$/.test(relative) ? 'en' : 'zh-Hant');
-    const current = existsSync(target) ? readFileSync(target, 'utf8') : null;
+    // Line ends are read as LF whatever the checkout made of them (git on Windows may hand out CRLF): the twin is
+    // the same document either way, and it is always written with LF.
+    const html = page(lf(readFileSync(source, 'utf8')), style, path.basename(relative, '.md'), /\.en\.md$/.test(relative) ? 'en' : 'zh-Hant');
+    const current = existsSync(target) ? lf(readFileSync(target, 'utf8')) : null;
     const label = path.relative(root, target);
     if (current === html) { console.log(`✓ ${label}`); continue; }
     if (check) {

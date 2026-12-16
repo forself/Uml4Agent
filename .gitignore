@@ -15,8 +15,9 @@ appsettings.Development.json
 
 # vendored 腳手架:開發=junction 直連 Bricks4Agent(node scripts/dev-link.mjs),
 # 發佈=快照具體化進 dist\(node scripts/publish.mjs)——皆不入版控
-lib/
-dist/
+# (開頭的 / 表示只有專案根目錄的這兩個資料夾:scripts/lib/ 是本專案自己的程式,要入版控)
+/lib/
+/dist/
 
 # 腳手架位置(每機自有;解析順序 env B4A_ROOT > 此檔 > 同層搜尋)
 .b4a-root
