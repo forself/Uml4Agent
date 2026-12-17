@@ -119,6 +119,21 @@ Backend API: `GET /health`, `GET|POST /api/documents`, `GET|PUT|DELETE /api/docu
 BaseOrm is a single-file copy by default (only the SQLite package is referenced); `dotnet build backend/Uml4AgentApi.csproj -p:UseBaseOrmProject=true` references the BaseOrm project of Bricks4Agent instead.
 To have the backend serve what was published, set `Frontend:ProjectRoot` to the path of `dist`.
 
+## Continuous integration (CI)
+
+`.github/workflows/ci.yml` runs three jobs on every push to `main` and on every pull request:
+
+| Job | What it does | Where |
+|---|---|---|
+| checks | `npm test`: samples, audit, whether the `.html` twins of the documents are in step, unit tests | Ubuntu, Node 22 |
+| backend | `npm run test:backend`: builds the backend and tests the API over real HTTP and SQLite | Ubuntu, .NET 10 |
+| browser | `npm run test:browser -- --edit-only`: the editing flows with real mouse and keyboard | Edge on Windows |
+
+- `lib/` is not in the repository: a job that needs it checks Bricks4Agent out beside the project, points the environment variable `B4A_ROOT` at it and runs `node scripts/dev-link.mjs`.
+  A fresh checkout on your own machine is set up the same way. The version of Bricks4Agent the tests use is `B4A_REF` in that file.
+- The golden images (PNG) depend on the fonts of the machine that made them and differ on any other machine, so CI skips them with `--edit-only`; they are compared locally only.
+- Text files have LF line ends in the repository and in every checkout (`.gitattributes`), so that generated files are the same on every system.
+
 ## Rules
 
 1. Use `lib\ui_components` only, and import with **relative paths** (as many levels as the file is deep below the project root; root-absolute `/lib/` and `../Bricks4Agent/` are forbidden — the publish check refuses them).

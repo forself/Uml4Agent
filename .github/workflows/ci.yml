@@ -1,0 +1,103 @@
+# CI of Uml4Agent: what `npm run test:all` does on a developer's machine, on every push to main and every pull request.
+#
+# lib/ is not in this repository: it is the Bricks4Agent scaffold, linked in (see docs/dev-and-publish.md). Each job
+# that needs it checks the scaffold out beside the project and links lib/ to it with scripts/dev-link.mjs, which
+# finds the scaffold through the environment variable B4A_ROOT.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The version of Bricks4Agent the project is tested against. A commit id makes a run repeatable; to move to a
+  # newer scaffold, change it here (in a pull request, so the tests say whether the project still works with it).
+  # 76cddfe = main of forself/Bricks4Agent on 2026-12-12, the version the first run of this workflow passed with.
+  B4A_REF: 76cddfe780dba170bd79893f615c09816880b2bf
+
+jobs:
+  checks:
+    name: Samples, audit, documents, unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check out Bricks4Agent
+        uses: actions/checkout@v7
+        with:
+          repository: forself/Bricks4Agent
+          ref: ${{ env.B4A_REF }}
+          path: .b4a
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Link lib/ to the scaffold
+        run: node scripts/dev-link.mjs
+        env:
+          B4A_ROOT: ${{ github.workspace }}/.b4a
+      # samples against the schema and the diagram rules, the project audit, the .html twins of the documents,
+      # the unit tests (none of this needs a dependency to be installed)
+      - run: npm test
+
+  backend:
+    name: Backend (real HTTP and SQLite)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: npm run test:backend
+
+  browser:
+    name: Browser (Edge, editing flows)
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check out Bricks4Agent
+        uses: actions/checkout@v7
+        with:
+          repository: forself/Bricks4Agent
+          ref: ${{ env.B4A_REF }}
+          path: .b4a
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Link lib/ to the scaffold
+        run: node scripts/dev-link.mjs
+        env:
+          B4A_ROOT: ${{ github.workspace }}/.b4a
+      # playwright-core only: it drives the Edge that the runner has, no browser is downloaded
+      - run: npm ci
+      # --edit-only: the golden images are skipped — they depend on the fonts of the machine that made them
+      - run: npm run test:browser -- --edit-only
+      - name: Keep what the run left behind
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-test-output
+          path: .test-output/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7

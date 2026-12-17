@@ -119,6 +119,21 @@ npm run docs:html              # 由 Markdown 重新產生 README.html 與 docs\
 BaseOrm 預設為單檔複本模式（只引用 SQLite 套件）；`dotnet build backend/Uml4AgentApi.csproj -p:UseBaseOrmProject=true` 可改參考 Bricks4Agent 的 BaseOrm 專案。
 要讓後端供應發佈產物，把 `Frontend:ProjectRoot` 設成 `dist` 的路徑。
 
+## 持續整合（CI）
+
+`.github/workflows/ci.yml` 在每次推送到 `main` 與每個合併請求時執行三項工作：
+
+| 工作 | 內容 | 環境 |
+|---|---|---|
+| checks | `npm test`：範例、稽核、文件的 `.html` 是否同步、單元測試 | Ubuntu、Node 22 |
+| backend | `npm run test:backend`：建置後端，以真實 HTTP 與 SQLite 測 API | Ubuntu、.NET 10 |
+| browser | `npm run test:browser -- --edit-only`：以真實滑鼠與鍵盤操作的編輯流程 | Windows 的 Edge |
+
+- `lib/` 不在版控裡：需要它的工作會另外取出 Bricks4Agent，用環境變數 `B4A_ROOT` 指過去，再執行 `node scripts/dev-link.mjs`。
+  在自己的機器上全新取出本專案時也是同樣的做法。測試所用的 Bricks4Agent 版本寫在該檔的 `B4A_REF`。
+- 黃金圖（PNG）與製作它的機器的字型有關，換一台機器就不同，所以 CI 用 `--edit-only` 略過，只在本機比對。
+- 文字檔在版控與每個工作目錄裡一律是 LF（`.gitattributes`），產生出來的檔案在每個系統上才會是同樣的內容。
+
 ## 規則
 
 1. 只用 `lib\ui_components`,import 一律**相對路徑**(層數=檔案到專案根的深度;禁根絕對 `/lib/`、禁 `../Bricks4Agent/`——publish 驗證器會擋)。
