@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { CODE_DEFAULTS, normalizeCodeOptions, dominantLanguage, previewText } from '../../src/frontend/studio/code-options.js';
+import { NOTE_CODES } from '../../src/frontend/uml/code/sync.js';
+import { createLanguage } from '../../src/frontend/uml/code/types.js';
 import { fieldNamesFor, buildFormDefinition, readValues, buildPatches } from '../../src/frontend/studio/form-codec.js';
 import { root, readJson } from './helpers.mjs';
 import { definitions, LANGUAGES } from './code-helpers.mjs';
@@ -89,9 +91,84 @@ test('code-sync.page.json: a tool page of its own, bound to sync.* state and com
         for (const statePath of Object.values(node.bindings || {})) bindings.add(statePath);
         if (node.type === 'component') assert.deepEqual(Object.keys(node).filter((k) => !['type', 'id', 'component', 'options', 'bindings', 'events'].includes(k)), [], `${node.id}: only the keys a component node may have`);
     }
-    assert.deepEqual([...commands].sort(), ['sync.apply', 'sync.cancel', 'sync.pick-file']);
-    assert.deepEqual([...bindings].sort(), ['sync.active', 'sync.diff', 'sync.files', 'sync.notes', 'sync.summary']);
-    assert.deepEqual(nodes.filter((n) => n.type === 'component').map((n) => n.component), ['Text', 'List', 'CodeBlock', 'Text', 'BasicButton', 'BasicButton']);
+    assert.deepEqual([...commands].sort(), ['sync.apply', 'sync.cancel', 'sync.compare', 'sync.pick-file', 'sync.pick-note']);
+    assert.deepEqual([...bindings].sort(), ['sync.active', 'sync.busy', 'sync.cannotWrite', 'sync.closeLabel', 'sync.diff', 'sync.files', 'sync.message', 'sync.messageKind', 'sync.notes', 'sync.notesTitle', 'sync.summary']);
+    assert.deepEqual(nodes.filter((n) => n.type === 'component').map((n) => n.component), ['Text', 'Alert', 'List', 'CodeBlock', 'Text', 'IssueList', 'BasicButton', 'BasicButton', 'BasicButton']);
+});
+
+test('what the write-back dialog lists: changed files, every note and every file that was not read, with the reason', async () => {
+    const { Locale } = await import('../../src/frontend/studio/locale.js');
+    const { syncView, notesToCheck, syncDiff } = await import('../../src/frontend/studio/code-views.js');
+    const lang = createLanguage(definitions, 'java');
+    const files = [
+        { path: 'pier/Berth.java', status: 'changed', before: 'class Berth {\n}\n', after: 'class Berth {\n    int depth;\n}\n' }, { path: 'pier/Quay.java', status: 'same', before: 'x', after: 'x' },
+        { path: 'pier/Tide.java', status: 'new', before: '', after: 'class Tide {\n}\n' },
+    ];
+    const folder = {
+        files: [{}, {}], truncated: true,
+        unread: [{ path: 'pier/Old.java', reason: 'encoding' }, { path: 'pier/Huge.JAVA', reason: 'size' }, { path: 'shut/', reason: 'read' }, { path: 'pier/Locked.java', reason: 'read' }, { path: 'web/app.ts', reason: 'encoding' }],
+    };
+    const stats = { added: 1, updated: 0, removed: 0, created: 1 };
+    const before = Locale.getLang();
+    try {
+        for (const id of ['zh-TW', 'en']) {
+            Locale.setLang(id);
+            const plan = { files, stats, notes: [...NOTE_CODES, 'relation'].map((code) => ({ code, name: 'Berth.moor', detail: code === 'left' ? '' : 'Rope', ...(['left', 'param-used'].includes(code) ? { file: 'pier/Berth.java' } : {}) })) };
+            const view = syncView(folder, plan, definitions, lang);
+            assert.deepEqual(view.pending.map((f) => f.path), ['pier/Berth.java', 'pier/Tide.java']);
+            assert.deepEqual(view.rows.map((r) => r.primary), ['pier/Berth.java', 'pier/Tide.java']);
+            assert.match(view.rows[0].secondary, / · 2 /, 'how many notes a file has is told in its row');
+            assert.doesNotMatch(view.rows[1].secondary, / · \d+ .* · /);
+            const unread = view.notes.filter((n) => n.code === 'unread');
+            assert.deepEqual(unread.map((n) => n.source.path), ['pier/Old.java', 'pier/Huge.JAVA', 'shut/', 'pier/Locked.java'], 'a file of another language is not this one\'s business; a folder may hold anything');
+            assert.equal(new Set(unread.map((n) => n.message)).size, 4, 'each with its own reason');
+            assert.match(unread[1].message, /1 MB/);
+            assert.deepEqual(notesToCheck(view.notes).map((n) => n.code), ['import', 'param-used']);
+            for (const note of view.notes) assert.equal(note.severity, note.code === 'unread' || ['import', 'param-used'].includes(note.code) ? 'warning' : 'info', note.code);
+            const said = JSON.stringify(view);
+            assert.doesNotMatch(said, /umlStudio\.|\{[a-z]+\}/, 'no key and no placeholder is left in a text');
+            assert.ok(view.notes.every((n) => n.message === n.message.trim() && n.message));
+            const short = syncView({ ...folder, unread: [] }, { files: [files[1]], stats: { ...stats, created: 0 }, notes: [] }, definitions, lang);
+            assert.deepEqual([short.pending, short.notes.length], [[], 1], 'a folder that was not read to the end is never called up to date');
+            assert.notEqual(short.summary, view.summary);
+        }
+    } finally {
+        Locale.setLang(before);
+    }
+    assert.match(syncDiff(files[0]), /^\+     int depth;$/m);
+    assert.equal(syncDiff(files[2]), files[2].after);
+});
+
+test('the report after writing names every file: what was written, what was not, and why', async () => {
+    const { Locale } = await import('../../src/frontend/studio/locale.js');
+    const { writeReport, readProblem, fileNames, folderProblem } = await import('../../src/frontend/studio/code-views.js');
+    const before = Locale.getLang();
+    const nothing = { written: [], conflicts: [], failed: [], pending: [] };
+    try {
+        for (const [id, first] of [['zh-TW', '什麼都沒有寫入。'], ['en', 'Nothing was written.']]) {
+            Locale.setLang(id);
+            assert.deepEqual(writeReport({ ...nothing, written: ['A.java'] }), { done: true, text: '' });
+            const conflict = writeReport({ ...nothing, conflicts: ['pier/Berth.java'], pending: ['pier/Tide.java'] });
+            assert.equal(conflict.done, false);
+            const lines = conflict.text.split('\n');
+            assert.equal(lines[0], first);
+            assert.deepEqual(lines.filter((line) => line.startsWith('  ')), ['  pier/Berth.java', '  pier/Tide.java']);
+            const partial = writeReport({
+                ...nothing, written: ['A.java', 'B.java'],
+                failed: [...['NotAllowedError', 'NoModificationAllowedError', 'NotReadableError', 'QuotaExceededError'].map((error, i) => ({ path: `F${i}.java`, message: 'browser words', error })), { path: 'X.java', message: 'something else', error: 'OddError' }],
+            });
+            assert.ok(!partial.text.includes(first), 'something was written');
+            for (const name of ['A.java', 'B.java', 'F0.java', 'F1.java', 'F2.java', 'F3.java', 'X.java']) assert.ok(partial.text.includes(name), name);
+            assert.equal(partial.text.match(/browser words/g), null, 'known errors are told in the language of the interface');
+            assert.ok(partial.text.includes('something else'), 'an unknown one as the browser says it');
+            for (const reason of ['size', 'encoding', 'read', 'language', 'parse']) assert.doesNotMatch(readProblem(definitions, { path: 'A.java', reason }), /umlStudio|\{/, reason);
+            assert.match(fileNames([{ path: 'A.java', why: 'w' }, { path: 'B.java' }, { path: 'C.java' }, { path: 'D.java' }]), /^A\.java.*w.*B\.java.*C\.java.*1/);
+            assert.notEqual(folderProblem(Object.assign(new Error('browser words'), { name: 'NotAllowedError' })), folderProblem(new Error('browser words')));
+            assert.doesNotMatch([partial.text, conflict.text, folderProblem(new Error('x'))].join(), /umlStudio\.|\{[a-z]+\}/);
+        }
+    } finally {
+        Locale.setLang(before);
+    }
 });
 
 test('every string of the code definitions and of the controller exists in zh-TW and in English', async () => {
@@ -102,10 +179,10 @@ test('every string of the code definitions and of the controller exists in zh-TW
     const controller = readFileSync(path.join(root, 'src/frontend/studio/controller.js'), 'utf8');
     for (const m of controller.matchAll(/\bt\('([A-Za-z0-9_.-]+)'/g)) keys.add(`umlStudio.${m[1]}`);
     // notes of a write-back plan are looked up by their code
-    const sync = readFileSync(path.join(root, 'src/frontend/uml/code/sync.js'), 'utf8');
     const toUml = readFileSync(path.join(root, 'src/frontend/uml/code/to-uml.js'), 'utf8');
-    const codes = new Set([...`${sync}\n${toUml}`.matchAll(/\{ code: '([a-z-]+)'/g)].map((m) => m[1]));
-    assert.deepEqual([...codes].sort(), ['has-body', 'kind', 'overlap', 'parse', 'record-component', 'relation']);
+    const codes = new Set([...NOTE_CODES, ...[...toUml.matchAll(/\{ code: '([a-z-]+)'/g)].map((m) => m[1])]);
+    assert.deepEqual([...codes].sort(), ['ambiguous', 'exists', 'has-body', 'hidden', 'import', 'import-value', 'kind', 'left', 'member-exists', 'nested', 'overlap', 'overload', 'param-used', 'params', 'parse',
+        'record-component', 'relation', 'super-call', 'truncated', 'unread-type', 'unsafe']);
     for (const code of codes) keys.add(`umlStudio.code.note.${code}`);
     for (const id of LANGUAGES) assert.ok(definitions.languages[id].label, `${id} has a label (shown as it is, not translated)`);
     assert.ok(keys.size > 60, `${keys.size} keys checked`);

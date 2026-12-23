@@ -9,7 +9,8 @@
 //   --out     write each imported document as <folder>/<source file>.uml.json (open them in the Studio to look)
 //   --report  write the full result as JSON
 //   --quiet   only the summary
-// Exit code 1 when a file made the importer throw, produced an invalid document, or could not be laid out.
+// Exit code 1 when a file made the importer fail, produced an invalid document, or could not be laid out. The importer
+// itself never throws: a diagram in which something went wrong is one it reports as 'failed', and counts as a failure here.
 import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,16 +47,21 @@ function collect(target, out) {
 }
 
 /**
- * One file through the whole pipeline.
+ * One file through the whole pipeline. A diagram the importer reports as 'failed' makes the file a 'crash', whatever
+ * became of its other diagrams.
+ * @param {object} [options] more options for importDiagramText (limits, …)
  * @returns {{ file, status: 'ok' | 'nothing' | 'crash' | 'invalid', diagrams, skipped, elements, relations, issues, ms, error?, document? }}
  */
-export function importFile(file, text, measurer = createFixedMeasurer()) {
+export function importFile(file, text, measurer = createFixedMeasurer(), options = {}) {
     const started = performance.now();
     const doc = createEmptyDocument({ name: path.basename(file) });
     const result = { file, status: 'ok', diagrams: [], skipped: [], elements: 0, relations: 0, issues: {}, ms: 0 };
     try {
-        const imported = importDiagramText(doc, text, { path: file, ...tables, measurer });
+        const imported = importDiagramText(doc, text, { path: file, ...tables, measurer, ...options });
         result.skipped = imported.skipped;
+        const broken = [...imported.skipped.filter((entry) => entry.reason === 'failed'), ...imported.diagrams.flatMap((diagram) => diagram.issues.filter((issue) => issue.code === 'failed'))];
+        if (broken.length) { result.status = 'crash'; result.error = broken.map((entry) => `line ${entry.line || '?'}: ${entry.detail}`).join('; '); }
+        if (!imported.diagrams.length && broken.length) { result.ms = performance.now() - started; return result; }
         if (!imported.diagrams.length) { result.status = 'nothing'; result.ms = performance.now() - started; return result; }
         removeDiagram(doc, 'd_1', { purge: true });           // the empty diagram a new document starts with
         for (const diagram of imported.diagrams) {
@@ -72,7 +78,7 @@ export function importFile(file, text, measurer = createFixedMeasurer()) {
         result.elements = doc.model.elements.length;
         result.relations = doc.model.relations.length;
         const errors = validateDocument(doc, { schema: tables.schema, rules: tables.rules }).issues.filter((issue) => issue.severity === 'error');
-        if (errors.length) { result.status = 'invalid'; result.error = `${errors.length} validation error(s); first: ${errors[0].path || ''} ${errors[0].message}`.trim(); }
+        if (errors.length && !broken.length) { result.status = 'invalid'; result.error = `${errors.length} validation error(s); first: ${errors[0].path || ''} ${errors[0].message}`.trim(); }
         result.document = doc;
     } catch (error) {
         result.status = 'crash';

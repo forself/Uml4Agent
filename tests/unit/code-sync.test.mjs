@@ -247,7 +247,9 @@ test('JavaScript: nothing that lives in JSDoc is rewritten; members and the supe
         { id: 'e', kind: 'enumeration', name: 'Status', literals: ['OPEN', 'PAID'] },
     ], [{ id: 'g', kind: 'generalization', source: 'c_order', target: 'c_base' }]);
     const plan = sync(doc, [{ path: 'order.js', text: source }], 'javascript');
-    assert.equal(after(plan, 'order.js'), `export class Order extends Base {
+    assert.equal(after(plan, 'order.js'), `import { Base } from './Base.js';
+
+export class Order extends Base {
   /** @type {string} */
   note = '';
 

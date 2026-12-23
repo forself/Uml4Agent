@@ -132,6 +132,8 @@ export function buildFormDefinition(forms, names, { name = 'UmlPropertiesForm', 
         const def = forms.fields[fieldName];
         const field = { fieldName, formRow: i + 1 };
         for (const [key, value] of Object.entries(def)) if (!STUDIO_KEYS.has(key)) field[key] = value;
+        // (the scaffold's own placeholder is Chinese in every language)
+        if (def.fieldType === 'select' && !field.placeholder) field.placeholder = 'i18n:umlStudio.form.choose';
         if (readonly) field.isReadonly = true;
         return field;
     });

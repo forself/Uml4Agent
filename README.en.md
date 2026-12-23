@@ -39,11 +39,14 @@ The tool used to be called UMLMaker. Everything written under that name is still
   and joined to anything with a plain connector. A document carries the definitions it uses.
 - **Property forms**: members are edited in UML text syntax (`- id : UUID {readOnly}`, `+ add(item : T) : void`).
 - **Storage**: the browser (localStorage, with automatic backup) or the SQLite backend (optimistic locking); open a `.uml.json`, save to a file and write straight back to it.
+  A document that cannot be opened is explained and can be corrected on the spot; it affects neither the document you have open nor the start of the Studio.
 - **Export**: JSON, PNG, copy the image to the clipboard, PDF (print), ZIP (the JSON and a PNG of every diagram); scale, extent, theme and paper are set under "Export options".
 - **Code conversion**: a class diagram produces Java / C# / TypeScript / JavaScript skeletons; source code is imported as a class diagram (declarations only, no build environment needed);
-  writing the diagram's changes back into existing source files changes only declarations and keeps method bodies, with the differences shown first. The parsers are hand-written; there are no third-party dependencies.
+  writing the diagram's changes back into existing source files changes only what differs and keeps method bodies, comments and annotations, with the differences shown first; what is not certain is listed instead of changed, and a file that changed after the preview is not overwritten.
+  The parsers are hand-written; there are no third-party dependencies.
 - **Import**: PlantUML (`.puml`), Mermaid (`.mmd`), diagram blocks in Markdown and SQL (`.sql`) become the corresponding diagrams
-  (a Mermaid `flowchart`, `mindmap`, `timeline` or `kanban` becomes a flowchart, mind map, timeline or kanban board); what cannot be read or does not fit is listed item by item.
+  (a Mermaid `flowchart`, `mindmap`, `timeline` or `kanban` becomes a flowchart, mind map, timeline or kanban board); what cannot be read or does not fit is listed item by item,
+  and of very large content only as much is imported as the limits allow, so the tab does not freeze.
   `npm run import:corpus -- <folder>` runs a whole folder without a browser (import, validate, lay out) and prints statistics.
 - **Interface**: Traditional Chinese / English, light / dark theme.
 
@@ -63,6 +66,7 @@ What the Studio shows and allows is written in JSON definitions, not in code:
 | `src/frontend/studio/code-sync.page.json` | The preview dialog of "write back to folder" |
 | `src/frontend/studio/shape-library.page.json` | The shape library dialog |
 | `src/frontend/studio/import-report.page.json` | The result dialog after importing PlantUML / Mermaid |
+| `src/frontend/studio/document-refused.page.json` | The dialog "This document cannot be opened": the reason, and the text to correct |
 | `src/frontend/stencils/basic.stencil.json` | The custom shapes the shape library starts with (each shape is a list of drawing steps) |
 
 ## Structure
@@ -75,7 +79,8 @@ Uml4Agent\
 │   └── custom_components\ components defined in JSON (definitions + registry)
 ├── src\frontend\        the application (index.html / app.js / uml-studio.page.json / styles\)
 │   ├── studio\          controller (commands), history (undo), storage (two kinds), form-codec + uml-element-forms.json (property forms), exporters, locale,
-│   │                    code-options / code-io (settings and file access of the Code tab), code-sync.page.json (write-back preview dialog)
+│   │                    code-options / code-io / code-views (settings, file access and displayed texts of the Code tab), code-sync.page.json (write-back preview dialog),
+│   │                    document-check (checks a document before it is opened), safe-start (what is restored at start-up), document-views (contents of the lists), document-refused.page.json
 │   ├── samples\         sample documents *.uml.json that show every symbol (shipped with the app, and the input of the tests)
 │   ├── stencils\        the built-in custom shapes, basic.stencil.json
 │   └── uml\             the diagram engine (pure modules):
@@ -84,8 +89,9 @@ Uml4Agent\
 │       ├── layout\      measuring, edges (straight / right-angled / routed round shapes / curved), line jumps, the semantic layouts of sequence and timing diagrams, auto-layout
 │       ├── render\      RenderPlan, the Canvas painter, formatting and parsing of UML text, drawing and capturing custom shapes
 │       ├── sql\         ER diagram ↔ SQL: parse-sql (reads DDL), sql-model (model → tables, inferring foreign key columns), emit-sql, to-er (merging into the model), sql-dialects.json
-│       ├── import\      PlantUML / Mermaid / SQL import: plantuml, mermaid (text → neutral description), build (description → diagram, everything through edit.js)
-│       ├── code\        code conversion: code-languages.json, tokenizer, parse-clike (Java / C#), parse-script (TS / JS), spec, emit, to-uml, sync, diff
+│       ├── import\      PlantUML / Mermaid / SQL import: plantuml, mermaid (text → neutral description), build (description → diagram, everything through edit.js), limits (how much is imported)
+│       ├── code\        code conversion: code-languages.json, tokenizer, parse-clike (Java / C#), parse-script (TS / JS), spec, emit, to-uml, diff,
+│       │                sync (the write-back plan) and its match / type-edit / modifiers / params-edit / placement / source-scan, folder (reading and writing a folder)
 │       └── components\UmlDiagram\   the Canvas component (viewing + editor.js for editing)
 ├── backend\             .NET 10 Minimal API + BaseOrm + SQLite (stores documents and serves the frontend from the same origin)
 ├── scripts\             dev-link / dev / sync-lib / publish / verify-sealed (from the template) + check-samples / audit-project / static-server / sync-backend-lib / build-docs-html / add-kinds / import-corpus (this project)

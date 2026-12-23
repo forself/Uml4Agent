@@ -1047,6 +1047,8 @@ export function copyItems(doc, diagramId, ids) {
  * Add what copyItems took as new items of a diagram, moved by dx / dy. Every item gets a fresh id and the references
  * between the pasted items follow. Kinds the diagram type cannot show are left out (with the relations at them).
  * Copied groups stay groups; the pasted items land on the bottom layer (the caller moves them to the layer in use).
+ * The clipboard is what the browser's storage holds, so it is not trusted: a node without a position is put at 0, and
+ * a bend of a line that is no point is left out.
  * @returns {{ ids: string[], elements: string[], relations: string[], roots: string[] }} roots = pasted nodes that are
  *          not nested in another pasted node (the caller decides which container they land in)
  */
@@ -1101,9 +1103,10 @@ export function pasteItems(doc, diagramId, clip, { rules = null, dx = 0, dy = 0 
         doc.model.relations.push(copy);
     }
     diagram.nodes = diagram.nodes || [];
+    const at = (value, by) => Math.round((Number.isFinite(value) ? value : 0) + by);
     for (const view of clip.nodes || []) {
         if (!view || !map.has(view.ref)) continue;
-        const copy = { ...cloneJson(view), ref: map.get(view.ref), x: Math.round(view.x + dx), y: Math.round(view.y + dy) };
+        const copy = { ...cloneJson(view), ref: map.get(view.ref), x: at(view.x, dx), y: at(view.y, dy) };
         delete copy.layer;
         diagram.nodes.push(copy);
     }
@@ -1112,7 +1115,7 @@ export function pasteItems(doc, diagramId, clip, { rules = null, dx = 0, dy = 0 
         const view = (clip.edges || []).find((v) => v && v.ref === rel.id) || { ref: rel.id, routing: 'straight' };
         const copy = { ...cloneJson(view), ref: map.get(rel.id) };
         delete copy.layer;
-        if (copy.waypoints) copy.waypoints = copy.waypoints.map((p) => ({ x: Math.round(p.x + dx), y: Math.round(p.y + dy) }));
+        if (copy.waypoints) copy.waypoints = (Array.isArray(copy.waypoints) ? copy.waypoints : []).filter((p) => Number.isFinite(p?.x) && Number.isFinite(p?.y)).map((p) => ({ x: at(p.x, dx), y: at(p.y, dy) }));
         diagram.edges.push(copy);
     });
     if (Array.isArray(clip.groups) && clip.groups.length) {

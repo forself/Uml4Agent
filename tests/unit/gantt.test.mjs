@@ -9,7 +9,7 @@ import {
     addDiagram, addElement, addRelation, updateItem, updateDiagram, removeItems, shiftTasks, resizeTask, moveRow, indentRow, outdentRow, paletteFor, familyOfDiagram, canConnect, EditError,
 } from '../../src/frontend/uml/model/edit.js';
 import { dayNumber, dateOf, addDays, weekdayOf, isWeekend, startOfWeek, startOfMonth, startOfNextMonth, partsOf } from '../../src/frontend/uml/model/dates.js';
-import { taskRows, spanOf, progressOf, ganttIssues } from '../../src/frontend/uml/model/gantt.js';
+import { taskRows, spanOf, progressOf, leavesOf, ganttIssues } from '../../src/frontend/uml/model/gantt.js';
 import { validateDocument, validateTables } from '../../src/frontend/uml/model/validate.js';
 import { layoutDiagram } from '../../src/frontend/uml/layout/layout.js';
 import { ganttLinkPath } from '../../src/frontend/uml/layout/gantt-layout.js';
@@ -105,6 +105,45 @@ test('summary tasks span what is under them; rows move up, down and between the 
     // removing a summary task … leaves a valid document
     removeItems(doc, [a]);
     assert.deepEqual(errorsOf(doc), []);
+});
+
+test('summary tasks that hold each other, and thousands of levels of them, stop nothing', () => {
+    const { doc, id, task, el, order } = plan();
+    const a = task('A', '2026-03-02', '2026-03-06', { progress: 10 });
+    const b = task('B', '2026-03-09', '2026-03-10', { progress: 50 });
+    const c = task('C', '2026-03-11', '2026-03-12', { progress: 100 });
+    const d = task('D', '2026-03-13', '2026-03-14');
+    const values = () => {
+        const elements = new Map(doc.model.elements.map((e) => [e.id, e]));
+        const { childrenOf } = taskRows(doc, doc.diagrams[0]);
+        return (rowId) => { const s = spanOf(rowId, elements, childrenOf); return [dateOf(s.start), dateOf(s.end), progressOf(rowId, elements, childrenOf), leavesOf(rowId, childrenOf)]; };
+    };
+    addRelation(doc, id, 'precedes', a, d, { rules, defaults });
+    // only a broken file says this: A holds B, B holds A and C
+    el(a).members = [b];
+    el(b).members = [a, c];
+    assert.deepEqual(order(), ['D', 'A', '  B', '    C'], 'every row is there once');
+    assert.deepEqual([values()(a), values()(b)], [['2026-03-11', '2026-03-12', 1, [c]], ['2026-03-02', '2026-03-12', (5 * 0.1 + 2) / 7, [c]]], 'a row that was met before is passed over; A then has nothing under it and counts itself');
+    assert.deepEqual(errorsOf(doc), [`element "${a}" is nested in itself: ${a} > ${b} > ${a}`]);
+    assert.equal(layoutDiagram(doc, id, { notation, rules, measurer }).nodes.length, 4);
+    assert.deepEqual(shiftTasks(doc, id, [a], 1), [c]);
+    // a task that holds nothing but itself
+    delete el(b).members;
+    el(a).members = [a];
+    assert.deepEqual([values()(a), errorsOf(doc)], [['2026-03-02', '2026-03-06', 0.1, [a]], [`element "${a}" is nested in itself: ${a} > ${a}`]]);
+
+    const levels = 5000;
+    const deep = plan();
+    const top = deep.task('T', '2026-03-02', '2026-03-06', { progress: 40 });
+    const chain = Array.from({ length: levels }, (_, i) => ({ ...cloneJson(deep.el(top)), id: `t${i}`, name: `T${i}`, ...(i + 1 < levels ? { members: [`t${i + 1}`] } : {}) }));
+    deep.el(top).members = ['t0'];
+    deep.doc.model.elements.push(...chain);
+    deep.doc.diagrams[0].nodes.push(...chain.map((e) => ({ ...cloneJson(deep.doc.diagrams[0].nodes[0]), ref: e.id })));
+    const { rows, childrenOf } = taskRows(deep.doc, deep.doc.diagrams[0]);
+    const elements = new Map(deep.doc.model.elements.map((e) => [e.id, e]));
+    assert.deepEqual([rows.length, rows[levels].depth], [levels + 1, levels]);
+    assert.deepEqual([progressOf(top, elements, childrenOf), leavesOf(top, childrenOf), dateOf(spanOf(top, elements, childrenOf).end)], [0.4, [`t${levels - 1}`], '2026-03-06']);
+    assert.deepEqual(errorsOf(deep.doc), []);
 });
 
 test('what the checks say about a plan: wrong dates are errors, a dependency that is not kept a warning', () => {

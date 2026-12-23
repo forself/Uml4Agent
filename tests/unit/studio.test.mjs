@@ -37,6 +37,31 @@ test('History: snapshot / undo / redo / discard, limit and redo invalidation', (
     assert.equal(h.canUndo || h.canRedo, false);
 });
 
+test('History: an edit that was abandoned leaves undo and redo as they were', () => {
+    const h = new History({ limit: 2 });
+    h.snapshot({ n: 1 });
+    h.snapshot({ n: 2 });
+    let doc = h.undo({ n: 3 });
+    assert.deepEqual([doc, h.size, h.canRedo], [{ n: 2 }, 1, true]);
+    h.snapshot(doc);                                                  // an import that finds nothing it can add, for example
+    assert.equal(h.canRedo, false);
+    assert.deepEqual([h.discard(), h.size, h.canRedo], [{ n: 2 }, 1, true]);
+    doc = h.redo(doc);
+    assert.deepEqual(doc, { n: 3 });
+    // the oldest snapshot that made room for it comes back too
+    h.snapshot(doc);
+    h.discard();
+    assert.deepEqual([h.undo(doc), h.undo({ n: 2 }), h.undo({ n: 1 })], [{ n: 2 }, { n: 1 }, null]);
+    // an edit that was accepted is not taken back by the next one that is abandoned
+    const kept = new History();
+    kept.snapshot({ n: 1 });
+    kept.undo({ n: 2 });
+    kept.snapshot({ n: 1 });
+    kept.snapshot({ n: 5 });
+    kept.discard();
+    assert.equal(kept.canRedo, false);
+});
+
 /* ───────────────────────── storage ───────────────────────── */
 
 function memoryStorage() {
@@ -192,6 +217,10 @@ test('fieldNamesFor picks kind@diagramType, then kind, then default; the definit
         assert.ok(f.fieldName && f.fieldType && f.label);
     });
     assert.ok(buildFormDefinition(forms, names, { readonly: true }).fields.every((f) => f.isReadonly === true));
+    // the form component of the scaffold has a Chinese placeholder for lists: every list brings one from the locale
+    const everything = buildFormDefinition(forms, Object.keys(forms.fields)).fields.filter((f) => f.fieldType === 'select');
+    assert.ok(everything.length > 30);
+    for (const field of everything) assert.match(field.placeholder, /^i18n:umlStudio\./, field.fieldName);
 });
 
 test('reading every item of every sample and writing it back unchanged is a no-op', () => {

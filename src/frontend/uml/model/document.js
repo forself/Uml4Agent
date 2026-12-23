@@ -26,21 +26,37 @@ export function cloneJson(value) {
     return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 }
 
-/** Parse document text. Unsafe keys are dropped during parsing so they can never reach the model. */
-export function parseDocument(text) {
+/** Parse document text. Unsafe keys are dropped during parsing so they can never reach the model; `placed` as below. */
+export function parseDocument(text, placed = []) {
     const doc = JSON.parse(String(text), (key, value) => (UNSAFE_KEYS.has(key) ? undefined : value));
     if (doc === null || typeof doc !== 'object' || Array.isArray(doc)) {
         throw new TypeError('UML document must be a JSON object.');
     }
-    return upgradeDocument(doc);
+    return upgradeDocument(doc, placed);
 }
 
 /**
  * A document written under a former format id is one of today's: its id becomes the current one (in place), so it is
- * saved under today's id from then on. Nothing else about it changes.
+ * saved under today's id from then on. Two things a program that writes JSON may leave out are filled in as well: the
+ * nodes or edges of a diagram that are null are an empty list, and a node without a position is at 0 (it could not be
+ * drawn otherwise). Nothing else about it changes.
+ * @param {string[]} [placed]  takes the paths of the nodes that got a position
  */
-export function upgradeDocument(doc) {
-    if (doc && typeof doc === 'object' && LEGACY_FORMATS.includes(doc.format)) doc.format = FORMAT;
+export function upgradeDocument(doc, placed = []) {
+    if (!doc || typeof doc !== 'object') return doc;
+    if (LEGACY_FORMATS.includes(doc.format)) doc.format = FORMAT;
+    if (!Array.isArray(doc.diagrams)) return doc;
+    doc.diagrams.forEach((diagram, i) => {
+        if (!diagram || typeof diagram !== 'object') return;
+        for (const key of ['nodes', 'edges']) if (diagram[key] === null) diagram[key] = [];
+        if (!Array.isArray(diagram.nodes)) return;
+        diagram.nodes.forEach((view, k) => {
+            if (!view || typeof view !== 'object' || Array.isArray(view)) return;
+            const missing = ['x', 'y'].filter((key) => view[key] === undefined || view[key] === null);
+            for (const key of missing) view[key] = 0;
+            if (missing.length) placed.push(`diagrams[${i}].nodes[${k}]`);
+        });
+    });
     return doc;
 }
 

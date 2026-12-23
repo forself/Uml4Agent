@@ -4,7 +4,7 @@
  * Two layers:
  *   1. structural: the JSON Schema (uml-document.schema.json) through the zero-dependency subset validator;
  *   2. semantic: id uniqueness, reference integrity, diagram rules (diagram-rules.json), message/fragment sanity,
- *      custom shapes (document.shapes), layers and groups of each diagram.
+ *      nesting without loops, custom shapes (document.shapes), layers and groups of each diagram.
  * Returns issues the Studio can show in an IssueList: { severity, message, path?, id? }.
  */
 import { validateAgainstSchema } from './mini-schema.js';
@@ -12,6 +12,7 @@ import { ganttIssues } from './gantt.js';
 import { wireIssues } from './logic.js';
 import { shapeIssues } from './stencil.js';
 
+const LOOP_NAMES = 8;         // how many elements of a loop the message about it names
 const PLACEMENTS = new Set(['node', 'lifeline', 'message', 'timelineItem', 'fragment', 'span', 'task', 'none']);
 
 export function validateTables({ schema, rules, notation, defaults = null }) {
@@ -167,6 +168,36 @@ function allowed(constraint, kind) {
     return !constraint || constraint.includes(kind);
 }
 
+/**
+ * The loops in what holds what (`members`, and the `members` of the regions of a state), whatever kind the elements
+ * are: [[id, id, …, the first id again]]. Every loop has at least one entry. It keeps its own list of what is open
+ * instead of calling itself, so neither a loop nor ten thousand levels of nesting can stop it.
+ */
+function nestingLoops(elements) {
+    const loops = [];
+    const done = new Set();
+    for (const start of elements.keys()) {
+        if (done.has(start)) continue;
+        const way = [];                                      // the elements that are open, outermost first
+        const at = new Map();                                // where each of them is in `way`
+        const enter = (id) => {
+            const element = elements.get(id);
+            at.set(id, way.length);
+            way.push({ id, held: [...(element.members || []), ...(element.regions || []).flatMap((region) => region.members || [])], next: 0 });
+        };
+        enter(start);
+        while (way.length) {
+            const top = way[way.length - 1];
+            if (top.next >= top.held.length) { way.pop(); at.delete(top.id); done.add(top.id); continue; }
+            const id = top.held[top.next];
+            top.next += 1;
+            if (at.has(id)) loops.push([way.slice(at.get(id), at.get(id) + LOOP_NAMES).map((step) => step.id), way.length - at.get(id)]);
+            else if (!done.has(id) && elements.has(id)) enter(id);
+        }
+    }
+    return loops.map(([ids, length]) => [...ids, ...(length > ids.length ? ['…'] : []), ids[0]]);
+}
+
 /** Semantic checks the schema cannot express. Assumes the structural shape is already valid. */
 export function semanticIssues(doc, rules) {
     const issues = [];
@@ -241,6 +272,9 @@ export function semanticIssues(doc, rules) {
             else if (!shapes.has(el.shape)) error(`shape element "${el.id}" uses shape "${el.shape}", which the document does not define`, el.id);
         }
     }
+
+    // what holds what is a tree: an element that is inside itself has no place to be drawn in
+    for (const loop of nestingLoops(elements)) error(`element "${loop[0]}" is nested in itself: ${loop.join(' > ')}`, loop[0]);
 
     // Gantt charts: real dates, an end not before its start; a dependency the dates do not keep is a warning
     for (const issue of ganttIssues(doc)) (issue.severity === 'warning' ? warning : error)(issue.message, issue.id);

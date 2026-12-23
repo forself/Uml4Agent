@@ -10,14 +10,24 @@
  * original file): see the `range` / `type` / `paramsRange` fields below.
  *
  * ParsedType   { kind: class|interface|enum|struct|record, name, package, outer[], mods[{v,s,e}], typeParams[],
- *                extends[{text,name}], implements[{text,name}], bases[{text,name}] (C#: undivided base list),
- *                components[] (record / primary constructor parameters), members[], literals[{name,s,e}], nested[],
+ *                extends[{text,name,raw}], implements[…], bases[…] (C#: undivided base list; `raw` = as written, with
+ *                the constructor arguments), components[] (record / primary constructor parameters), members[],
+ *                literals[{name,s,e,args,value}] (args: the constant has constructor arguments or a body; value: what is
+ *                written behind its `=` in C#, 'num' | 'other' | null), nested[],
  *                doc, range { start, declStart, modsEnd, keywordStart, nameEnd, baseInsert, baseStart, baseEnd,
  *                bodyOpen, bodyClose, end } }
  * ParsedMember { kind: field|property|method|constructor, name, mods[{v,s,e}], typeText, type{s,e}|null,
- *                params[{name,typeText,mods[],default,rest}], paramsRange{s,e}|null, hasBody, init, accessors,
- *                shared (one of several declarators), doc, range { start, declStart, modsEnd, nameEnd, afterParams,
- *                bodyStart, end } }
+ *                params[{name,typeText,mods[],default,rest,item}], paramsRange{s,e}|null, paramItems[], hasBody, init,
+ *                accessors{get,set,auto,words[{v,s,e}]} (words: the visibility of one accessor, `private set`),
+ *                shared (one of several declarators), dims (`int a[]`), explicit (C#: `IFoo.Bar`), doc,
+ *                range { start, declStart, modsEnd, nameEnd, afterParams, bodyStart, end } }
+ * ParamItem    one entry of the list, also one that is no parameter to a diagram: { name, s, e, type{s,e}|null,
+ *                nameRange{s,e}|null, mark{s,e}|null (TypeScript `?`), words[{v,s,e}], rest, dims, hasDefault,
+ *                receiver (it is `this`), plain }   plain = nothing but direction words, a type, a name, an optional mark and a simple default —
+ *                what could be written again without losing anything
+ *
+ * Annotations may stand before, between and after the modifiers (`public @Nullable String find()`); `declStart` is
+ * where the first modifier is or would go, `mods` holds the exact place of every word.
  */
 import { tokenize, Cursor } from './tokenizer.js';
 import { normalizeType, splitTop, simpleName } from './types.js';
@@ -50,9 +60,11 @@ function skipCsAttributes(c) {
     while (c.is('[')) c.skipBalanced();
 }
 
-function readMods(c, words, contextual) {
+/** @param {Function} between  steps over what may stand between two modifiers: annotations, attributes */
+function readMods(c, words, contextual, between) {
     const mods = [];
     for (;;) {
+        if (mods.length) between(c);
         const t = c.peek();
         if (!t || t.k !== 'id') break;
         if (t.v === 'non' && c.is('-', 1) && c.is('sealed', 2)) {         // Java: non-sealed
@@ -63,13 +75,32 @@ function readMods(c, words, contextual) {
         if (!words.has(t.v)) break;
         if (contextual.has(t.v)) {
             const next = c.peek(1);
-            if (!next || !(next.k === 'id' || isOp(next, '<') || isOp(next, '('))) break;
+            if (!next || !(next.k === 'id' || isOp(next, '<') || isOp(next, '(') || isOp(next, '@'))) break;
             if (t.v === 'new' && isOp(next, '(')) break;
         }
         mods.push({ v: t.v, s: t.s, e: t.e });
         c.p += 1;
     }
     return mods;
+}
+
+/** The text of a type without the annotations inside it (`List<@NonNull String>`): those are not part of the name. */
+function typeText(ctx, from) {
+    const { c, d } = ctx;
+    if (!d.java) return normalizeType(c.join(from));
+    const kept = [];
+    const end = c.p;
+    let start = from;
+    for (c.p = from; c.p < end;) {
+        const at = c.p;
+        skipJavaAnnotations(c);
+        if (c.p === at) { c.p += 1; continue; }
+        kept.push(c.join(start, at));
+        start = c.p;
+    }
+    c.p = end;
+    kept.push(c.join(start, end));
+    return normalizeType(kept.join(' '));
 }
 
 /** A type expression at the cursor; returns { text, s, e } and leaves the cursor after it, or null. */
@@ -86,6 +117,11 @@ function readType(ctx) {
             if (c.is('<')) c.skipAngles();
             if (c.is('.') && c.isId(1)) { c.p += 2; continue; }
             if (d.csharp && c.is(':') && c.is(':', 1) && c.isId(2)) { c.p += 3; continue; }   // global::Name
+            if (d.java && c.is('.') && c.is('@', 1)) {                    // java.util.@NonNull List
+                c.p += 1;
+                skipJavaAnnotations(c);
+                if (c.isId()) { c.p += 1; continue; }
+            }
             break;
         }
     }
@@ -97,58 +133,97 @@ function readType(ctx) {
             break;
         }
         if (d.csharp && (c.is('?') || c.is('*'))) { c.p += 1; continue; }
+        if (d.java && c.is('@')) {                                        // String @NonNull [] · String @NonNull ...
+            const mark = c.p;
+            skipJavaAnnotations(c);
+            if (c.p > mark && (c.is('[') || (c.is('.') && c.is('.', 1)))) continue;
+            c.p = mark;
+        }
         break;
     }
     if (c.p === start) return null;
-    const s = c.tokens[start].s;
-    const e = c.lastEnd;
-    return { text: normalizeType(c.slice(s, e)), s, e };
+    return { text: typeText(ctx, start), s: c.tokens[start].s, e: c.lastEnd };
 }
 
 function readTypeList(ctx, out) {
     const { c } = ctx;
     for (;;) {
+        const s = c.offset();
+        if (ctx.d.java) skipJavaAnnotations(c);
         const t = readType(ctx);
         if (!t) break;
-        out.push({ text: t.text, name: simpleName(t.text) });
         if (ctx.d.csharp && c.is('(')) c.skipBalanced();                  // base(arguments) of a primary constructor
+        out.push({ text: t.text, name: simpleName(t.text), raw: c.slice(s, c.lastEnd) });
         if (!c.eat(',')) break;
     }
 }
 
-/** Parameters between the token indices `from` (inclusive) and `to` (exclusive). */
+/** A default value that is one literal or a (qualified) name: it can be written again as it stands. */
+export function isSimpleValue(tokens) {
+    const list = tokens[0]?.k === 'op' && tokens[0].v === '-' && tokens[1]?.k === 'num' ? tokens.slice(1) : tokens;
+    if (list.length === 1) return list[0].k !== 'op';
+    return list.length % 2 === 1 && list.every((t, i) => (i % 2 ? isOp(t, '.') : t.k === 'id'));
+}
+
+/** Parameters between the token indices `from` (inclusive) and `to` (exclusive): { params, items }, see the header. */
 function parseParams(ctx, from, to) {
     const { c, d } = ctx;
     const saved = c.p;
     const params = [];
+    const items = [];
     const words = d.java ? JAVA_PARAM_MODS : CS_PARAM_MODS;
     c.p = from;
     while (c.p < to) {
         const before = c.p;
-        if (d.java) skipJavaAnnotations(c); else skipCsAttributes(c);
-        const mods = [];
-        while (c.p < to && c.isId() && words.has(c.peek().v) && (c.isId(1) || c.is('(', 1))) { mods.push(c.peek().v); c.p += 1; }
+        const item = { name: '', s: c.offset(), e: 0, type: null, nameRange: null, mark: null, words: [], rest: false, dims: false, hasDefault: false, plain: true };
+        const annotations = () => {
+            const at = c.p;
+            if (d.java) skipJavaAnnotations(c); else skipCsAttributes(c);
+            if (c.p !== at) item.plain = false;
+        };
+        annotations();
+        while (c.p < to && c.isId() && words.has(c.peek().v) && (c.isId(1) || c.is('(', 1) || (d.java && c.is('@', 1)))) {
+            const t = c.peek();
+            item.words.push({ v: t.v, s: t.s, e: t.e });
+            if (t.v !== 'ref' && t.v !== 'out') item.plain = false;
+            c.p += 1;
+            annotations();
+        }
+        const mods = item.words.map((w) => w.v);
         const type = c.p < to ? readType(ctx) : null;
-        let rest = mods.includes('params');
-        if (d.java && c.is('.') && c.is('.', 1) && c.is('.', 2)) { c.p += 3; rest = true; }
-        let name = '';
-        if (c.p < to && c.isId()) { name = c.peek().v; c.p += 1; }
+        if (type) item.type = { s: type.s, e: type.e };
+        item.rest = mods.includes('params');
+        if (d.java && c.is('.') && c.is('.', 1) && c.is('.', 2)) { c.p += 3; item.rest = true; }
+        if (c.p < to && c.isId()) {
+            const t = c.peek();
+            item.name = t.v.replace(/^@/, '');
+            item.nameRange = { s: t.s, e: t.e };
+            c.p += 1;
+        }
         let dims = '';
-        while (c.p < to && c.is('[') && c.is(']', 1)) { c.p += 2; dims += '[]'; }
+        while (c.p < to && c.is('[') && c.is(']', 1)) { c.p += 2; dims += '[]'; item.dims = true; }
         let value = null;
         if (c.p < to && c.is('=')) {
             c.p += 1;
+            const at = c.p;
             const s = c.offset();
             while (c.p < to && !c.is(',')) { if (c.is('(') || c.is('[') || c.is('{')) c.skipBalanced(); else c.p += 1; }
             value = c.slice(s, c.lastEnd).trim();
+            item.hasDefault = true;
+            if (!isSimpleValue(c.tokens.slice(at, c.p))) item.plain = false;
         }
-        if (type && name) params.push({ name, typeText: type.text + dims, mods, default: value, rest });
+        const read = c.p;
         while (c.p < to && !c.is(',')) { if (c.is('(') || c.is('[') || c.is('{')) c.skipBalanced(); else c.p += 1; }
+        if (c.p > read || item.rest || item.dims || !type || !c.clean(before, c.p)) item.plain = false;
+        if (d.java && item.name === 'this') { item.name = ''; item.receiver = true; }      // `Order this`: says nothing to a caller
+        if (!item.name) item.plain = false;
+        if (c.p > before) { item.e = c.lastEnd; items.push(item); }
+        if (type && item.name) params.push({ name: item.name, typeText: type.text + dims, mods, default: value, rest: item.rest, item });
         if (c.p < to) c.p += 1;
         if (c.p === before) c.p += 1;
     }
     c.p = saved;
-    return params;
+    return { params, items };
 }
 
 /** After a parameter list: step to the body and over it. Returns { bodyStart, hasBody }. */
@@ -213,7 +288,7 @@ function parseTypeDecl(ctx, pkg, outer, head) {
     if (c.is('(')) {                                                       // record components / primary constructor
         const open = c.p;
         c.skipBalanced();
-        type.components = parseParams(ctx, open + 1, c.p - 1);
+        type.components = parseParams(ctx, open + 1, c.p - 1).params;
     }
     type.range.baseInsert = c.lastEnd;
     if (d.java) {
@@ -269,10 +344,17 @@ function parseEnumConstants(ctx, type) {
         const t = c.peek();
         if (t && t.k === 'id') {
             c.p += 1;
+            const args = c.is('(') || c.is('{');
             if (c.is('(')) c.skipBalanced();                               // constructor arguments
             if (c.is('{')) c.skipBalanced();                               // constant-specific class body
-            if (c.is('=')) { c.p += 1; c.skipUntil((x) => x.k === 'op' && (x.v === ',' || x.v === ';')); }
-            type.literals.push({ name: t.v.replace(/^@/, ''), s: t.s, e: c.lastEnd });
+            let value = null;
+            if (c.is('=')) {
+                c.p += 1;
+                const from = c.p;
+                c.skipUntil((x) => x.k === 'op' && (x.v === ',' || x.v === ';'));
+                value = c.p - from === 1 && c.tokens[from].k === 'num' ? 'num' : 'other';
+            }
+            type.literals.push({ name: t.v.replace(/^@/, ''), s: t.s, e: c.lastEnd, args, value });
         }
         c.eat(',');
         if (c.p === before) c.p += 1;
@@ -282,7 +364,7 @@ function parseEnumConstants(ctx, type) {
 /* ───────────────────────── members ───────────────────────── */
 
 function accessorsOf(c, open, close) {
-    const out = { get: false, set: false, auto: true };
+    const out = { get: false, set: false, auto: true, words: [] };
     let depth = 0;
     for (let i = open + 1; i < close; i += 1) {
         const t = c.tokens[i];
@@ -292,6 +374,7 @@ function accessorsOf(c, open, close) {
             continue;
         }
         if (depth !== 0 || t.k !== 'id') continue;
+        if (['private', 'protected', 'internal'].includes(t.v)) out.words.push({ v: t.v, s: t.s, e: t.e });
         if (t.v !== 'get' && t.v !== 'set' && t.v !== 'init') continue;
         if (t.v === 'get') out.get = true; else out.set = true;
         if (!isOp(c.tokens[i + 1], ';')) out.auto = false;
@@ -306,7 +389,7 @@ function parseMember(ctx, type) {
     const doc = first.doc;
     if (d.java) skipJavaAnnotations(c); else skipCsAttributes(c);
     const declStart = c.offset();
-    const mods = readMods(c, d.java ? JAVA_MODS : CS_MODS, d.java ? JAVA_CONTEXTUAL : CS_CONTEXTUAL);
+    const mods = d.java ? readMods(c, JAVA_MODS, JAVA_CONTEXTUAL, skipJavaAnnotations) : readMods(c, CS_MODS, CS_CONTEXTUAL, skipCsAttributes);
     const modsEnd = c.offset();
     const head = { start, doc, declStart, mods, modsEnd };
 
@@ -319,10 +402,10 @@ function parseMember(ctx, type) {
     if (d.java && c.is('@') && c.is('interface', 1)) { c.p += 2; recover(c); return; }
     if (d.csharp && (c.is('event') || c.is('delegate') || c.is('operator') || c.is('~'))) { c.p += 1; readBody(c); return; }
 
-    if (d.java && c.is('<')) c.skipAngles();                               // method type parameters
+    if (d.java && c.is('<')) { c.skipAngles(); skipJavaAnnotations(c); }   // method type parameters
 
     const range = { start, declStart, modsEnd, nameEnd: 0, afterParams: -1, bodyStart: -1, end: 0 };
-    const member = { kind: 'field', name: '', mods, typeText: '', type: null, params: [], paramsRange: null, hasBody: false, init: null, accessors: null, shared: false, doc, range };
+    const member = { kind: 'field', name: '', mods, typeText: '', type: null, params: [], paramsRange: null, paramItems: [], hasBody: false, init: null, accessors: null, shared: false, dims: false, explicit: false, doc, range };
 
     const method = (nameTok, kind) => {
         member.kind = kind;
@@ -331,7 +414,9 @@ function parseMember(ctx, type) {
         const open = c.p;
         c.skipBalanced();
         const close = c.p - 1;
-        member.params = parseParams(ctx, open + 1, close);
+        const list = parseParams(ctx, open + 1, close);
+        member.params = list.params;
+        member.paramItems = list.items;
         member.paramsRange = { s: c.tokens[open].e, e: c.tokens[close].s };
         range.afterParams = c.lastEnd;
         const body = readBody(c);
@@ -366,7 +451,7 @@ function parseMember(ctx, type) {
     if (d.csharp) {
         // explicit interface implementation: IFoo.Bar or IFoo<T>.Bar
         for (;;) {
-            if (c.is('.') && c.isId(1)) { c.p += 1; nameTok = c.peek(); c.p += 1; continue; }
+            if (c.is('.') && c.isId(1)) { c.p += 1; nameTok = c.peek(); c.p += 1; member.explicit = true; continue; }
             if (c.is('<')) {
                 const mark = c.p;
                 c.skipAngles();
@@ -434,6 +519,7 @@ function parseMember(ctx, type) {
             typeText: member.typeText + entry.dims,
             init: entry.init,
             shared: declared.length > 1,
+            dims: entry.dims !== '',
             range: { ...range, nameEnd: entry.nameTok.e },
         });
     }
@@ -461,7 +547,7 @@ function parseJavaUnit(ctx) {
         if (c.is('import')) { c.skipUntil((t) => isOp(t, ';')); c.eat(';'); continue; }
         if (c.eat(';')) continue;
         const declStart = c.offset();
-        const mods = readMods(c, JAVA_MODS, JAVA_CONTEXTUAL);
+        const mods = readMods(c, JAVA_MODS, JAVA_CONTEXTUAL, skipJavaAnnotations);
         const modsEnd = c.offset();
         if (typeKeyword(ctx)) {
             const type = parseTypeDecl(ctx, pkg, [], { start, doc, declStart, mods, modsEnd });
@@ -486,7 +572,8 @@ function parseCsScope(ctx, pkg, closing) {
         const first = c.peek();
         const start = leadOf(first);
         const doc = first.doc;
-        if (c.is('using') || (c.is('global') && c.is('using', 1)) || (c.is('extern') && c.is('alias', 1))) {
+        // a directive or `using var x = …;`; `using (…) { }` is a statement like others
+        if ((c.is('using') && !c.is('(', 1)) || (c.is('global') && c.is('using', 1)) || (c.is('extern') && c.is('alias', 1))) {
             c.skipUntil((t) => isOp(t, ';'));
             c.eat(';');
             continue;
@@ -501,9 +588,10 @@ function parseCsScope(ctx, pkg, closing) {
             if (c.eat('{')) { ctx.package = ctx.package || full; parseCsScope(ctx, full, true); c.eat('}'); }
             continue;
         }
+        if (c.is('[') && (c.is('assembly', 1) || c.is('module', 1)) && c.is(':', 2)) { c.skipBalanced(); continue; }       // about the whole program, not about what follows
         skipCsAttributes(c);
         const declStart = c.offset();
-        const mods = readMods(c, CS_MODS, CS_CONTEXTUAL);
+        const mods = readMods(c, CS_MODS, CS_CONTEXTUAL, skipCsAttributes);
         const modsEnd = c.offset();
         if (typeKeyword(ctx)) {
             const type = parseTypeDecl(ctx, current, [], { start, doc, declStart, mods, modsEnd });
@@ -518,7 +606,7 @@ function parseCsScope(ctx, pkg, closing) {
 /**
  * @param {string} source
  * @param {{ dialect: 'java'|'csharp', path?: string }} options
- * @returns {{ path: string, dialect: string, package: string, types: object[] }}
+ * @returns {{ path: string, dialect: string, package: string, types: object[], tokens: object[] }}
  */
 export function parseClike(source, { dialect, path = '' } = {}) {
     const text = String(source ?? '');
@@ -526,5 +614,5 @@ export function parseClike(source, { dialect, path = '' } = {}) {
     const ctx = { c, d: { java: dialect === 'java', csharp: dialect === 'csharp' }, types: [], package: '' };
     if (ctx.d.java) ctx.package = parseJavaUnit(ctx);
     else parseCsScope(ctx, '', false);
-    return { path, dialect, package: ctx.package, types: ctx.types };
+    return { path, dialect, package: ctx.package, types: ctx.types, tokens: c.tokens };
 }

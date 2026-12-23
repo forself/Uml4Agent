@@ -256,11 +256,18 @@ html, body {
     width: min(1040px, 86vw);
 }
 
+/* 視窗不夠高時由這裡捲動（扣掉對話框的標題與邊距），底下的按鈕才能一直留在畫面上 */
 .uml-sync-shell {
     display: flex;
     flex-direction: column;
     gap: 10px;
     min-width: 0;
+    max-height: calc(90vh - 96px);
+    overflow-y: auto;
+}
+
+.uml-sync-shell > * {
+    flex-shrink: 0;
 }
 
 .uml-sync-body {
@@ -293,9 +300,53 @@ html, body {
     height: 56vh;
 }
 
-.uml-sync [data-tool-node="sync-notes"] {
-    color: var(--cl-text-secondary);
-    white-space: pre-line;
+/* 有注意事項時，差異讓出一些高度，兩者才會同時在畫面上 */
+.uml-sync:not(.uml-sync--no-notes) .uml-sync-files {
+    max-height: 40vh;
+}
+
+.uml-sync:not(.uml-sync--no-notes) .uml-sync-diff .cl-code {
+    height: 40vh;
+}
+
+.uml-sync-notes .cl-issue-list__body {
+    max-height: 24vh;
+    overflow-y: auto;
+}
+
+.uml-sync--notes-only .uml-sync-notes .cl-issue-list__body {
+    max-height: 52vh;
+}
+
+/* 沒有內容的部分不佔位置：沒有檔案要寫入、沒有注意事項、沒有訊息 */
+.uml-sync--notes-only .uml-sync-body,
+.uml-sync--no-notes .uml-sync-notes,
+.uml-sync--no-message [data-tool-node="sync-message"] {
+    display: none;
+}
+
+/* 訊息逐行列出檔案；它出現時，差異再讓出一些高度 */
+.uml-sync .cl-alert-body {
+    max-height: 22vh;
+    overflow-y: auto;
+    color: var(--cl-text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.uml-sync:not(.uml-sync--no-message) .uml-sync-files {
+    max-height: 26vh;
+}
+
+.uml-sync:not(.uml-sync--no-message) .uml-sync-diff .cl-code {
+    height: 26vh;
+}
+
+.uml-sync .uml-actions {
+    position: sticky;
+    bottom: 0;
+    padding: 6px 0;
+    background: var(--cl-bg);
 }
 
 /* 清單項目的第二段文字（List 的 secondary）：側欄與工具盤另起一行，圖形庫清單接在名稱後面 */
@@ -440,6 +491,52 @@ html, body {
 
 .uml-report [data-tool-node="report-notes"] .cl-code {
     max-height: 30vh;
+}
+
+/* 打不開的文件：原因、內容與可以做的事 */
+.uml-refused {
+    width: min(860px, 86vw);
+}
+
+.uml-refused-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.uml-refused [data-tool-node="refused-reason"],
+.uml-refused [data-tool-node="refused-note"],
+.uml-refused [data-tool-node="refused-issues"] {
+    overflow-wrap: anywhere;
+}
+
+.uml-refused [data-tool-node="refused-note"],
+.uml-refused [data-tool-node="refused-issues"] {
+    color: var(--cl-text-secondary);
+}
+
+.uml-refused [data-tool-node="refused-issues"] {
+    max-height: 16vh;
+    overflow-y: auto;
+    white-space: pre-line;
+}
+
+/* 啟動失敗時的訊息（app.js）：只靠這份樣式表，沒有樣式表也讀得到 */
+.uml-boot-error {
+    max-width: 720px;
+    margin: 48px auto;
+    padding: 0 24px;
+    color: var(--cl-text);
+    line-height: 1.6;
+}
+
+.uml-boot-error pre {
+    padding: 12px;
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius-md);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* 「新增圖」選單：先列各標準家族、再列各功能分類，項目多，讓清單高一些，少捲動。

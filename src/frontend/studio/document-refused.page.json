@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "UmlDocumentRefusedPage",
+  "type": "tool",
+  "description": "A document that was not opened: a file, a stored document or the one of the last session whose structure is broken, or that a start did not come to the end of opening. The controller shows it in a ModalPanel with its own state (refused.*) and command registry: the reason in plain words, what became of the original and of the document that is open, the problems found, the text itself, and what can be done with it. Closing changes nothing.",
+  "root": {
+    "type": "group",
+    "id": "refused-shell",
+    "class_names": ["uml-refused-shell"],
+    "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
+    "children": [
+      { "type": "component", "id": "refused-reason", "component": "Text", "options": { "tag": "div", "variant": "body", "text": "" }, "bindings": { "text": "refused.reason" } },
+      { "type": "component", "id": "refused-note", "component": "Text", "options": { "tag": "div", "variant": "body", "text": "" }, "bindings": { "text": "refused.note" } },
+      { "type": "component", "id": "refused-issues", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "" }, "bindings": { "text": "refused.issues" } },
+      { "type": "component", "id": "refused-text", "component": "TextArea", "options": { "label": "i18n:umlStudio.refused.text", "value": "", "rows": 16, "monospace": true }, "bindings": { "value": "refused.text" } },
+      {
+        "type": "group",
+        "id": "refused-actions",
+        "class_names": ["uml-actions"],
+        "layout": { "mode": "row", "gap": "sm", "align": "center" },
+        "children": [
+          { "type": "component", "id": "refused-retry", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.refused.retry", "variant": "primary", "size": "small" }, "events": { "onClick": "refused.retry" } },
+          { "type": "component", "id": "refused-copy", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.refused.copy", "variant": "secondary", "size": "small" }, "events": { "onClick": "refused.copy" } },
+          { "type": "component", "id": "refused-download", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.refused.download", "variant": "secondary", "size": "small" }, "events": { "onClick": "refused.download" } },
+          { "type": "component", "id": "refused-close", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.refused.close", "variant": "secondary", "size": "small" }, "events": { "onClick": "refused.close" } }
+        ]
+      }
+    ]
+  }
+}

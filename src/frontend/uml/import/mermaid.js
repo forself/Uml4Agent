@@ -12,7 +12,8 @@
  * Everything else (gantt, pie, journey, gitGraph, C4 …) has no counterpart here yet and is reported.
  * Styling (classDef, style, linkStyle, click, directives) is skipped. Lines that are not understood become issues.
  */
-import { createIssues, createNodes, unquote, nameOf, textOf } from './common.js';
+import { createIssues, createNodes, unquote, nameOf, textOf, oneLineEnd, shortEnough, replaceMarks, remembered, searcher, readSafely, limitsOf } from './common.js';
+import { deepestParent } from './limits.js';
 import { parseDescription } from './plantuml.js';
 
 const HEADERS = [
@@ -21,10 +22,11 @@ const HEADERS = [
     [/^mindmap\b/i, 'mindmap'], [/^timeline\b/i, 'timeline'], [/^kanban\b/i, 'kanban'],
 ];
 const STYLING = /^(classDef|style|linkStyle|click|callback|link|links|properties|cssClass|accTitle|accDescr|autonumber|activate|deactivate|destroy)\b/i;
+const SETTINGS = /%%\{[\s\S]*?(\}%%|$)/g;               // %%{init: …}%% — see replaceMarks
 
 /** Lines of one Mermaid diagram without comments, directives and front matter: { lines: [{ n, text, indent }], title }. */
-function prepare(text) {
-    const raw = String(text ?? '').replace(/\r\n?/g, '\n').split('\n');
+function prepare(text, issues, limits) {
+    const raw = oneLineEnd(text).split('\n');
     const lines = [];
     let title = '';
     let i = 0;
@@ -39,7 +41,8 @@ function prepare(text) {
         i += 1;
     }
     for (; i < raw.length; i += 1) {
-        const line = raw[i].replace(/%%\{[\s\S]*?\}%%/g, '').replace(/%%.*$/, '').trim();
+        if (!shortEnough(raw[i], i + 1, issues, limits)) continue;
+        const line = replaceMarks(raw[i], SETTINGS, '}%%', '').replace(/%%.*$/, '').trim();
         if (line) lines.push({ n: i + 1, text: line, indent: raw[i].replace(/\t/g, '    ').search(/\S/) });
     }
     return { lines, title };
@@ -47,9 +50,20 @@ function prepare(text) {
 
 /* ───────────────────────── sequenceDiagram ───────────────────────── */
 
-const SEQ_MESSAGE = /^(.+?)\s*(<<-->>|<<->>|-->>|->>|--x|-x|--\)|-\)|-->|->)\s*([+-])?\s*([^:]+?)\s*(?::\s*(.*))?$/;
+const SEQ_ARROW = /(<<-->>|<<->>|-->>|->>|--x|-x|--\)|-\)|-->|->)(?=[^:])/g;      // an arrow and somebody it goes to
 const SEQ_KIND = { '->>': 'sync', '-->>': 'reply', '->': 'sync', '-->': 'reply', '-x': 'async', '--x': 'reply', '-)': 'async', '--)': 'async', '<<->>': 'sync', '<<-->>': 'reply' };
 const SEQ_BLOCK = { loop: 'loop', alt: 'alt', opt: 'opt', par: 'par', critical: 'critical', break: 'break' };
+
+/** `A->>+B: text` → { from, arrow, to, label }, or null. A + or - before the name (de)activates; it is not kept. */
+function readMessage(text) {
+    SEQ_ARROW.lastIndex = 1;                              // somebody stands before the arrow
+    const arrow = SEQ_ARROW.exec(text);
+    if (!arrow) return null;
+    const rest = text.slice(SEQ_ARROW.lastIndex);
+    const colon = rest.indexOf(':');
+    const to = (colon < 0 ? rest : rest.slice(0, colon)).replace(/^\s*[+-](?=[\s\S])/, '');
+    return { from: text.slice(0, arrow.index), arrow: arrow[1], to, label: colon < 0 ? '' : rest.slice(colon + 1) };
+}
 
 function parseSequence(lines, issues) {
     const lifelines = createNodes();
@@ -57,18 +71,20 @@ function parseSequence(lines, issues) {
     const notes = [];
     const blocks = [];                // 'fragment' | 'skip' (box, rect): `end` closes the innermost
     let pendingCreate = null;
+    let at = 0;                       // the line being read
     const ensure = (raw) => {
         const key = raw.trim();
-        return lifelines.ensure(key, () => ({ props: { name: nameOf(key) } })).key;
+        return lifelines.ensure(key, () => ({ props: { name: nameOf(key) }, line: at })).key;
     };
     for (const { n, text } of lines) {
         let m;
+        at = n;
         // participant Alice@{ "type": "boundary" } — the newer way to say what kind of participant it is
         const typed = /^((?:create\s+)?(?:participant|actor)\s+[^\s@]+)@\{([^}]*)\}(.*)$/i.exec(text);
         const sortOf = typed ? (/"?type"?\s*:\s*"?(\w+)/.exec(typed[2]) || [])[1]?.toLowerCase() : null;
         const aliasOf = typed ? (/"?alias"?\s*:\s*"([^"]*)"/.exec(typed[2]) || [])[1] : null;
         if ((m = /^(create\s+)?(participant|actor)\s+(\S+)(?:\s+as\s+(.+))?$/i.exec(typed ? `${typed[1]}${typed[3]}` : text))) {
-            const node = lifelines.ensure(m[3], () => ({ props: {} }));
+            const node = lifelines.ensure(m[3], () => ({ props: {}, line: n }));
             node.props.name = nameOf(unquote(m[4] || aliasOf || m[3]));
             if (m[2].toLowerCase() === 'actor' || sortOf === 'actor') node.props.isActor = true;
             else if (sortOf && sortOf !== 'participant') node.props.stereotypes = [sortOf];
@@ -86,15 +102,15 @@ function parseSequence(lines, issues) {
         }
         if (/^(box|rect)\b/i.test(text)) { blocks.push('skip'); continue; }
         if (/^end$/i.test(text)) { if (blocks.pop() === 'fragment') timeline.push({ t: 'close', line: n }); continue; }
-        if ((m = /^note\s+(?:right of|left of|over)\s+([^:]+?)\s*:\s*(.*)$/i.exec(text))) { notes.push({ text: textOf(m[2]), target: ensure(m[1].split(',')[0]) }); continue; }
+        if ((m = /^note\s+(?:right of|left of|over)\s([^:]+):(.*)$/i.exec(text))) { notes.push({ text: textOf(m[2]), target: ensure(m[1].split(',')[0]), line: n }); continue; }
         if ((m = /^title:?\s+(.+)$/i.exec(text))) { issues.title = nameOf(m[1]); continue; }
         if (STYLING.test(text)) continue;
-        if ((m = SEQ_MESSAGE.exec(text))) {
-            const from = ensure(m[1]);
-            const to = ensure(m[4]);
-            let kind = SEQ_KIND[m[2]];
+        if ((m = readMessage(text))) {
+            const from = ensure(m.from);
+            const to = ensure(m.to);
+            let kind = SEQ_KIND[m.arrow];
             if (pendingCreate === to) { kind = 'create'; pendingCreate = null; }
-            timeline.push({ t: 'message', from, to, kind, label: nameOf(m[5] || ''), line: n });
+            timeline.push({ t: 'message', from, to, kind, label: nameOf(m.label), line: n });
             continue;
         }
         issues.add('unparsed', n, text);
@@ -113,14 +129,16 @@ function toDescription(lines, type, issues) {
         let text = raw.replace(/:::[\w-]+/g, '');
         let m;
         if ((m = /^direction\s+(TB|TD|BT|LR|RL)$/i.exec(text))) { direction = /LR|RL/i.test(m[1]) ? 'LR' : 'TB'; continue; }
-        if (STYLING.test(text) || /^class\s+[\w,\s]+\s+\w+$/.test(text) && type === 'statemachine') continue;
-        if ((m = /^<<\s*([^<>]+?)\s*>>\s+(\S+)$/.exec(text))) { out.push({ n, text: `${m[2]} : <<${m[1]}>>` }); continue; }      // an annotation of its own
+        if (STYLING.test(text) || /^class\s[\w,\s]+\s\w+$/.test(text) && type === 'statemachine') continue;
+        if ((m = /^<<([^<>]+)>>\s+(\S+)$/.exec(text))) { out.push({ n, text: `${m[2]} : <<${m[1].trim() || m[1].slice(-1)}>>` }); continue; }      // an annotation of its own
         if ((m = /^note\s+for\s+(\S+)\s+"([^"]*)"$/i.exec(text))) text = `note right of ${m[1]} : ${m[2]}`;
         else if ((m = /^note\s+"([^"]*)"$/i.exec(text))) { noteCount += 1; text = `note "${m[1]}" as mermaid_note_${noteCount}`; }
         if (type === 'class') {
             text = text.replace(/^class\s+([^\s~{["]+)\s*\["([^"]*)"\]/, 'class "$2" as $1').replace(/^(class\s+\S+?)~([^~]*)~/, '$1<$2>');
-            if ((m = /^(class\s+\S+(?:\s+as\s+\S+)?)\s*\{\s*(.+?)\s*\}$/.exec(text))) {       // a body on one line
-                out.push({ n, text: `${m[1]} {` }, ...m[2].split(';').map((part) => ({ n, text: part.trim() })).filter((line) => line.text), { n, text: '}' });
+            if (text.endsWith('}') && (m = /^(class\s+\S+(?:\s+as\s+\S+)?)\s*\{(.+)$/.exec(text.slice(0, -1)))) {       // a body on one line
+                out.push({ n, text: `${m[1]} {` });
+                for (const part of m[2].split(';')) if (part.trim()) out.push({ n, text: part.trim() });
+                out.push({ n, text: '}' });
                 continue;
             }
         }
@@ -187,11 +205,41 @@ const FLOW_NAMED = [
     [/^(doc|document|docs|documents|st-doc|stacked-document|lin-doc|lined-document)$/, 'document'],
     [/^(trap-t|manual|inv-trapezoid|trapezoid-top)$/, 'manualOperation'], [/^(sl-rect|manual-input|sloped-rectangle)$/, 'manualInput'],
 ];
-const FLOW_TEXT_EDGE = /^\s*(?:--|==|-\.)\s*((?![-=.>])(?:(?!--|==|\.-)[^|>])+?)\s*(?:-{2,}>?|={2,}>?|\.-+>?)/;
 const FLOW_EDGE = /^\s*[<ox]?(?:-{2,}|={2,}|-\.+-?|~{3,})[>ox]?/;
+const FLOW_TEXT_START = /\s*(?:--|==|-\.)(?![-=.>])/y;
+const FLOW_TEXT_END = /-{2,}>?|={2,}>?|\.-+>?/y;
 
-/** A node at the start of a text: id, optional shape with its text → { id, text, shape entry, rest } or null. */
-function readFlowNode(source) {
+/**
+ * The searches that a chain of nodes and lines asks for again and again, from left to right: where the text of a line
+ * can end, where a word ends, where a bracket is closed. The memory of each keeps a long chain from being searched to
+ * its end at every step.
+ */
+function flowSearch(text) {
+    const closing = new Map();
+    return {
+        textEnd: searcher(text, /--|==|\.-|[|>]/g),
+        wordEnd: searcher(text, /[^\p{L}\p{N}_-]/gu),
+        closing(mark, from) {
+            if (!closing.has(mark)) closing.set(mark, remembered((at) => text.indexOf(mark, at)));
+            return closing.get(mark)(from);
+        },
+    };
+}
+
+/** A line with its text written into it, `-- text -->`, at `from`: { drawn, label }, or null. */
+function readTextEdge(text, from, search) {
+    FLOW_TEXT_START.lastIndex = from;
+    if (!FLOW_TEXT_START.test(text)) return null;
+    const start = FLOW_TEXT_START.lastIndex;
+    const end = search.textEnd(start);
+    if (end <= start) return null;                         // no end, or nothing between the two
+    FLOW_TEXT_END.lastIndex = end;
+    if (!FLOW_TEXT_END.test(text)) return null;            // a | or a > comes first: not a text
+    return { drawn: text.slice(from, FLOW_TEXT_END.lastIndex), label: text.slice(start, end) };
+}
+
+/** A node at the start of a text — the rest of a statement — with its id and optional shape and text → { id, text, shape entry, rest } or null. */
+function readFlowNode(source, search, length) {
     const s = source.trimStart();
     const id = FLOW_ID.exec(s);
     if (!id) return null;
@@ -211,11 +259,12 @@ function readFlowNode(source) {
         for (const entry of FLOW_SHAPES) {
             if (!rest.startsWith(entry[0])) continue;
             const inner = rest.slice(entry[0].length);
+            const from = length - inner.length;            // where the inside starts in the whole statement
             let end;
             if (/^\s*"/.test(inner)) {                     // quoted text may hold any bracket
                 const quote = inner.indexOf('"', inner.indexOf('"') + 1);
-                end = quote < 0 ? -1 : inner.indexOf(entry[1], quote + 1);
-            } else end = inner.indexOf(entry[1]);
+                end = quote < 0 ? -1 : search.closing(entry[1], from + quote + 1) - from;
+            } else end = search.closing(entry[1], from) - from;
             if (end < 0) continue;
             shape = entry;
             label = inner.slice(0, end);
@@ -227,7 +276,14 @@ function readFlowNode(source) {
     return { id: id[0], text: label === null ? null : nameOf(unquote(label.trim()).replace(/^`|`$/g, '')), shape, rest };
 }
 
-function parseFlowchart(lines, issues) {
+/** `key [Title]` or `Title` after the word subgraph → { key, name }. */
+function readGroupTitle(text) {
+    const box = /^([^\s[\]"]+)\s*\[([^\]]*)\]$/.exec(text);
+    const title = box ? box[2].trim().replace(/^"|"$/g, '') : '"';
+    return title.includes('"') ? { key: unquote(text), name: nameOf(unquote(text)) } : { key: box[1], name: nameOf(title) };
+}
+
+function parseFlowchart(lines, issues, limits) {
     const nodes = createNodes();
     const links = [];
     const groups = [];                // open subgraphs (keys)
@@ -237,9 +293,7 @@ function parseFlowchart(lines, issues) {
     if (header) direction = /LR|RL/i.test(header[1]) ? 'LR' : 'TB';
     for (const { text } of lines.slice(1)) {
         const m = /^subgraph\s+(.*)$/i.exec(text);
-        if (!m) continue;
-        const titled = /^([^\s[\]"]+)\s*\[\s*"?([^"\]]*)"?\s*\]$/.exec(m[1]);
-        groupKeys.add(titled ? titled[1] : unquote(m[1]));
+        if (m) groupKeys.add(readGroupTitle(m[1]).key);
     }
     const touch = (ref, n) => {
         const node = nodes.ensure(ref.id, () => ({ kinds: ['flowStep'], props: { name: ref.id, stepType: 'process' }, parent: groups[groups.length - 1] ?? null, line: n }));
@@ -264,17 +318,17 @@ function parseFlowchart(lines, issues) {
         for (const text of statements(line)) {
             let m;
             if ((m = /^subgraph\s+(.*)$/i.exec(text))) {
-                const titled = /^([^\s[\]"]+)\s*\[\s*"?([^"\]]*)"?\s*\]$/.exec(m[1]);
-                const key = `subgraph:${titled ? titled[1] : unquote(m[1])}`;
-                const name = nameOf(titled ? titled[2] : unquote(m[1]));
+                const title = readGroupTitle(m[1]);
+                const key = `subgraph:${title.key}`;
                 // a subgraph is a box around some nodes: a boundary that holds them
-                nodes.ensure(key, () => ({ kinds: ['boundary'], props: { name }, parent: groups[groups.length - 1] ?? null, line: n }));
+                nodes.ensure(key, () => ({ kinds: ['boundary'], props: { name: title.name }, parent: groups[groups.length - 1] ?? null, line: n }));
                 groups.push(key);
                 continue;
             }
             if (/^end$/i.test(text)) { groups.pop(); continue; }
             if (/^direction\s/i.test(text) || STYLING.test(text) || /^class\s/.test(text)) continue;
-            // a chain: nodes (& nodes) edge nodes (& nodes) edge …
+            // a chain: nodes (& nodes) edge nodes (& nodes) edge … — `rest` is always the end of `text`
+            const search = flowSearch(text);
             let rest = text;
             let previous = null;
             let pendingLabel = '';
@@ -284,7 +338,7 @@ function parseFlowchart(lines, issues) {
             for (;;) {
                 const group = [];
                 for (;;) {
-                    const ref = readFlowNode(rest);
+                    const ref = readFlowNode(rest, search, text.length);
                     if (!ref) { ok = false; break; }
                     group.push(ref);
                     rest = ref.rest.trimStart();
@@ -295,24 +349,31 @@ function parseFlowchart(lines, issues) {
                 // a link may end at a subgraph: at the boundary that stands for it
                 const keys = group.map((ref) => (groupKeys.has(ref.id) && !ref.shape ? `subgraph:${ref.id}` : touch(ref, n)));
                 if (previous) {
-                    for (const from of previous) for (const to of keys) links.push({ from, to, kinds: ['flow'], label: pendingLabel, dashed, heads, line: n });
+                    // every node before the line with every node after it: a product, so it is counted before it is built
+                    const room = Math.max(0, limits.links - links.length);
+                    const wanted = previous.length * keys.length;
+                    if (wanted > room) issues.count('too-many-links', n, wanted - room);
+                    for (let i = 0; i < Math.min(wanted, room); i += 1) {
+                        links.push({ from: previous[Math.floor(i / keys.length)], to: keys[i % keys.length], kinds: ['flow'], label: pendingLabel, dashed, heads, line: n });
+                    }
                 }
                 previous = keys;
                 if (!rest) break;
-                rest = rest.replace(/^\s*[\p{L}\p{N}_-]+@(?=[-=.<ox~])/u, '');          // an edge with an id: A e1@--> B
-                const texted = FLOW_TEXT_EDGE.exec(rest);
-                const arrow = texted || FLOW_EDGE.exec(rest);
+                const word = search.wordEnd(text.length - rest.length);                    // an edge with an id: A e1@--> B
+                if (word > text.length - rest.length && text[word] === '@' && /[-=.<ox~]/.test(text[word + 1] ?? '')) rest = text.slice(word + 1);
+                const texted = readTextEdge(text, text.length - rest.length, search);
+                const arrow = texted ? texted.drawn : FLOW_EDGE.exec(rest)?.[0];
                 if (!arrow) { ok = false; break; }
-                dashed = arrow[0].includes('.');
+                dashed = arrow.includes('.');
                 // what the line ends in: > an arrowhead, o a dot, x a cross — nothing: a plain line
-                const drawn = arrow[0].trim();
+                const drawn = arrow.trim();
                 const head = (ch) => ({ '>': 'filledTriangle', '<': 'filledTriangle', o: 'filledCircle', x: 'cross' }[ch] || false);
                 heads = { source: /^[<ox]/.test(drawn) ? head(drawn[0]) : false, target: head(drawn[drawn.length - 1]) };
-                pendingLabel = texted ? nameOf(unquote(texted[1].trim())) : '';
-                rest = rest.slice(arrow[0].length);
+                pendingLabel = texted ? nameOf(unquote(texted.label)) : '';
+                rest = rest.slice(arrow.length);
                 const piped = /^\s*\|([^|]*)\|/.exec(rest);
                 if (piped) { pendingLabel = nameOf(unquote(piped[1].trim())); rest = rest.slice(piped[0].length); }
-                if (/~~~/.test(arrow[0])) previous = null;           // an invisible link only arranges
+                if (/~~~/.test(arrow)) previous = null;           // an invisible link only arranges
             }
             if (!ok) issues.add('unparsed', n, text);
         }
@@ -325,7 +386,7 @@ function parseFlowchart(lines, issues) {
 const labelOf = (text) => nameOf(unquote(String(text).trim()).replace(/^`|`$/g, ''));
 
 /** A mind map: one node per line, under the nearest line above that is indented less. */
-function parseMindmap(lines) {
+function parseMindmap(lines, issues, limits) {
     const nodes = createNodes();
     const links = [];
     const open = [];                  // [{ indent, key }], the way down to the line before
@@ -336,10 +397,29 @@ function parseMindmap(lines) {
         while (open.length && open[open.length - 1].indent >= indent) open.pop();
         const key = `topic:${n}`;
         nodes.ensure(key, () => ({ kinds: ['treeNode'], props: { name }, line: n }));
-        if (open.length) links.push({ from: open[open.length - 1].key, to: key, kinds: ['parentOf'], label: '', line: n });
+        const above = deepestParent(open, limits);
+        if (above) links.push({ from: above.key, to: key, kinds: ['parentOf'], label: '', line: n });
+        if (open.length >= limits.depth) issues.count('too-deep', n);
         open.push({ indent, key });
     }
     return { nodes: nodes.list(), links, notes: [] };
+}
+
+/** The parts of a timeline line: cut at every colon that has a blank on one of its sides ("10:30" is one part). */
+function timelineParts(text) {
+    const parts = [];
+    let start = 0;
+    for (let colon = text.indexOf(':'); colon >= 0; colon = text.indexOf(':', Math.max(start, colon + 1))) {
+        let end = colon;
+        while (end > start && /\s/.test(text[end - 1])) end -= 1;
+        let next = colon + 1;
+        while (next < text.length && /\s/.test(text[next])) next += 1;
+        if (end === colon && next === colon + 1) continue;
+        parts.push(text.slice(start, end));
+        start = next;
+    }
+    parts.push(text.slice(start));
+    return parts;
 }
 
 /** A timeline: `period : event : event`; a line that starts with a colon adds events to the period above. */
@@ -357,8 +437,8 @@ function parseTimeline(lines, issues) {
         let m;
         if ((m = /^title:?\s+(.+)$/i.exec(text))) { issues.title = nameOf(m[1]); continue; }
         if (/^section\b/i.test(text) || STYLING.test(text)) continue;
-        const parts = text.split(/\s*:\s+|\s+:\s*/);
-        if (/^:/.test(text)) { for (const part of text.replace(/^:\s*/, '').split(/\s*:\s+|\s+:\s*/)) event(part, n); continue; }
+        if (/^:/.test(text)) { for (const part of timelineParts(text.replace(/^:\s*/, ''))) event(part, n); continue; }
+        const parts = timelineParts(text);
         period = `period:${n}`;
         nodes.ensure(period, () => ({ kinds: ['period'], props: { name: labelOf(parts[0]) }, line: n }));
         for (const part of parts.slice(1)) event(part, n);
@@ -369,12 +449,13 @@ function parseTimeline(lines, issues) {
 /** A kanban board: the lines indented least are the columns, the lines under a column its cards. */
 function parseKanban(lines) {
     const nodes = createNodes();
-    const base = Math.min(...lines.map((line) => line.indent));
+    const base = lines.reduce((least, line) => Math.min(least, line.indent), Infinity);
     let column = null;
     for (const { n, text, indent } of lines) {
         if (STYLING.test(text)) continue;
-        const meta = /@\{([\s\S]*)\}\s*$/.exec(text);
-        const body = (meta ? text.slice(0, meta.index) : text).trim();
+        const at = text.endsWith('}') ? text.indexOf('@{') : -1;             // @{ assigned: 'Noor', priority: 'High' }
+        const meta = at < 0 ? null : text.slice(at + 2, -1);
+        const body = (at < 0 ? text : text.slice(0, at)).trim();
         const shaped = /^([\p{L}\p{N}_-]*)\s*\[([\s\S]*)\]$/u.exec(body);
         const name = labelOf(shaped ? shaped[2] : body);
         if (indent <= base || !column) {
@@ -383,7 +464,7 @@ function parseKanban(lines) {
             continue;
         }
         const value = (key) => {
-            const found = meta && new RegExp(`${key}:\\s*(?:'([^']*)'|"([^"]*)"|([^,}]+))`).exec(meta[1]);
+            const found = meta === null ? null : new RegExp(`${key}:\\s*(?:'([^']*)'|"([^"]*)"|([^,}]+))`).exec(meta);
             return found ? nameOf(found[1] ?? found[2] ?? found[3]) : undefined;
         };
         nodes.ensure(`card:${n}`, () => ({ kinds: ['kanbanCard'], props: { name, assignee: value('assigned'), ticket: value('ticket'), priority: value('priority') }, parent: column, line: n }));
@@ -395,16 +476,22 @@ function parseKanban(lines) {
 
 /**
  * The diagram of a Mermaid text (a `.mmd` file or the content of a ```mermaid block).
+ * @param {object} [options] { limits }: other limits than those of limits.js
  * @returns {{ source: 'mermaid', name: string, ir: object|null, issues: { code, line, detail }[] }[]} always one entry
  */
-export function parseMermaid(text) {
+export function parseMermaid(text, { limits = null } = {}) {
     const issues = createIssues();
-    const { lines, title } = prepare(text);
+    const within = limitsOf(limits);
+    return [readSafely('mermaid', '', 1, issues, within, () => readMermaid(text, issues, within))];
+}
+
+function readMermaid(text, issues, limits) {
+    const { lines, title } = prepare(text, issues, limits);
     const first = lines[0]?.text || '';
     const header = HEADERS.find(([pattern]) => pattern.test(first));
     if (!header) {
         issues.add(lines.length ? 'unsupported' : 'empty', lines[0]?.n ?? 0, first.split(/\s/)[0] || '');
-        return [{ source: 'mermaid', name: title, ir: null, issues: issues.list }];
+        return { source: 'mermaid', name: title, ir: null, issues: issues.list };
     }
     const kind = header[1];
     const rest = lines.slice(1);
@@ -414,10 +501,10 @@ export function parseMermaid(text) {
     else if (kind === 'class') { type = 'class'; body = toDescription(rest, 'class', issues); }
     else if (kind === 'statemachine') { type = 'statemachine'; body = toDescription(rest, 'statemachine', issues); }
     else if (kind === 'er') { type = 'er'; body = parseEr(rest, issues); }
-    else if (kind === 'mindmap') { type = 'mindmap'; body = parseMindmap(rest); }
+    else if (kind === 'mindmap') { type = 'mindmap'; body = parseMindmap(rest, issues, limits); }
     else if (kind === 'timeline') { type = 'timeline'; body = parseTimeline(rest, issues); }
     else if (kind === 'kanban') { type = 'kanban'; body = rest.length ? parseKanban(rest) : { nodes: [], links: [], notes: [] }; }
-    else { type = 'flowchart'; body = parseFlowchart(lines, issues); }
+    else { type = 'flowchart'; body = parseFlowchart(lines, issues, limits); }
     const name = title || issues.title || '';
-    return [{ source: 'mermaid', name, ir: { type, name, direction: null, nodes: [], links: [], lifelines: [], timeline: [], notes: [], ...body }, issues: issues.list }];
+    return { source: 'mermaid', name, ir: { type, name, direction: null, nodes: [], links: [], lifelines: [], timeline: [], notes: [], ...body }, issues: issues.list };
 }

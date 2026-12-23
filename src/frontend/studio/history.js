@@ -9,6 +9,7 @@ export class History {
         this.limit = limit;
         this._undo = [];
         this._redo = [];
+        this._cut = null;        // what the latest snapshot removed: { redo, first }, in case its edit is abandoned
     }
 
     get canUndo() { return this._undo.length > 0; }
@@ -22,8 +23,8 @@ export class History {
         const text = JSON.stringify(doc);
         if (this._undo[this._undo.length - 1] === text) return false;
         this._undo.push(text);
-        if (this._undo.length > this.limit) this._undo.shift();
-        this._redo.length = 0;
+        this._cut = { redo: this._redo, first: this._undo.length > this.limit ? this._undo.shift() : null };
+        this._redo = [];
         return true;
     }
 
@@ -33,16 +34,23 @@ export class History {
         return text === undefined ? null : JSON.parse(text);
     }
 
-    /** Drop the latest snapshot and return it (an edit was abandoned: nothing to redo). */
+    /** Drop the latest snapshot and return it: an edit was abandoned, so what could be redone before it still can. */
     discard() {
         const text = this._undo.pop();
-        return text === undefined ? null : JSON.parse(text);
+        if (text === undefined) return null;
+        if (this._cut) {
+            this._redo = this._cut.redo;
+            if (this._cut.first !== null) this._undo.unshift(this._cut.first);
+            this._cut = null;
+        }
+        return JSON.parse(text);
     }
 
     /** @returns the previous document, or null when there is nothing to undo */
     undo(current) {
         const text = this._undo.pop();
         if (text === undefined) return null;
+        this._cut = null;
         this._redo.push(JSON.stringify(current));
         return JSON.parse(text);
     }
@@ -50,6 +58,7 @@ export class History {
     redo(current) {
         const text = this._redo.pop();
         if (text === undefined) return null;
+        this._cut = null;
         this._undo.push(JSON.stringify(current));
         return JSON.parse(text);
     }
@@ -57,6 +66,7 @@ export class History {
     clear() {
         this._undo.length = 0;
         this._redo.length = 0;
+        this._cut = null;
     }
 }
 

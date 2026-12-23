@@ -18,12 +18,14 @@ export function createLanguage(definitions, id) {
     const base = definitions?.languages?.[id];
     if (!base) throw new Error(`unknown language "${id}"`);
     const all = Object.values(definitions.languages);
+    // tables that are looked up with names out of a model: without a prototype, `toString` is just a name nobody listed
+    const table = (entries) => Object.assign(Object.create(null), entries);
     return {
         ...base,
         id,
-        types: base.types || {},
-        boxed: base.boxed || null,
-        imports: base.imports || {},
+        types: table(base.types),
+        boxed: base.boxed ? table(base.boxed) : null,
+        imports: table(base.imports),
         collectionTypes: base.collectionTypes || [],
         optionalTypes: base.optionalTypes || [],
         allCollections: new Set(all.flatMap((l) => l.collectionTypes || [])),
@@ -129,6 +131,12 @@ export function toIdentifier(name, fallback = 'Unnamed') {
     return /^[\p{Nd}]/u.test(joined) ? `_${joined}` : joined;
 }
 
+/**
+ * What the spellings of one name have in common. A member may be called `'page-next'` or `404` in a script, while the
+ * model's `page-next` is written `pageNext` in new code: both have the key `pageNext`. A name without any letter is its own key.
+ */
+export const nameKey = (name) => toIdentifier(name, '') || String(name ?? '').trim();
+
 export const lowerFirst = (s) => (s ? s[0].toLowerCase() + s.slice(1) : s);
 export const upperFirst = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
@@ -189,7 +197,7 @@ const box = (type, lang) => lang.boxed?.[type] ?? type;
 
 function fill(template, type) {
     const needsParens = template.startsWith('{type}[') && /[|&]|=>/.test(type);
-    return template.replace('{type}', needsParens ? `(${type})` : type);
+    return template.replace('{type}', () => (needsParens ? `(${type})` : type));      // a function: `$$` in a type name is not a pattern
 }
 
 /** Rewrite a type text into the language: foreign names are mapped, foreign collection types become its own. */

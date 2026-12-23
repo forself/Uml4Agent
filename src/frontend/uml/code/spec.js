@@ -12,14 +12,16 @@
  *            source (ParsedType) | null, file, relation? }
  *            relation: true = the spec stands for an association that has attributes or operations of its own (an
  *            association class); `id` is then the relation's id and two attributes (endOf) refer to the joined classes
- * AttrSpec { name, visibility, type, card, multiplicity, isStatic, isReadOnly, isDerived, default, relation, source }
- * OpSpec   { name, visibility, returnType, isStatic, isAbstract, isConstructor, params[], source }
+ * AttrSpec { name, rawName?, visibility, type, card, multiplicity, isStatic, isReadOnly, isDerived, default, relation, source }
+ * OpSpec   { name, rawName?, visibility, returnType, isStatic, isAbstract, isConstructor, params[], source }
  * ParamSpec{ name, type, card, direction, default }
+ *            name: of the model, as new code would spell it (an identifier; rawName is what the model says); of the code, as it
+ *            stands there, which a script allows to be `'page-next'` or `404`. The two are compared with memberKey
  *
  * `card` is one | optional | many (see types.js). `visibility` is + - # ~ or null (not stated).
  */
 import { createIndex, getDiagram } from '../model/document.js';
-import { cardOf, typeShape, sameType, isVoid, normalizeType, unqualify, toIdentifier, lowerFirst, simpleName, parseTemplateParam } from './types.js';
+import { cardOf, typeShape, sameType, isVoid, normalizeType, unqualify, toIdentifier, nameKey, lowerFirst, simpleName, parseGeneric, parseTemplateParam } from './types.js';
 import { parseJsDoc } from './jsdoc.js';
 
 export const CLASSIFIER_KINDS = ['class', 'interface', 'enumeration', 'datatype'];
@@ -35,6 +37,16 @@ export const accessorNames = (attribute) => {
 };
 /** Name inside its package: `Outer.Inner` for a nested type. */
 export const localName = (spec) => [spec.outer, spec.name].filter(Boolean).join('.');
+const rawName = (member) => member.rawName ?? member.name;
+/** What members of the model and of the code are compared by. */
+export const memberKey = (member) => nameKey(rawName(member));
+
+/** Whether two operations read from the code take the same types. */
+export const sameParameters = (a, b) => a.params.length === b.params.length
+    && a.params.every((p, i) => p.type === b.params[i].type && p.card === b.params[i].card && p.direction === b.params[i].direction);
+const isPartial = (operation) => !!operation.source?.mods.some((m) => m.v === 'partial');
+/** The definition and the implementation of a C# partial method: two declarations of one operation. */
+export const isPartialTwin = (a, b) => a !== b && isPartial(a) && isPartial(b) && a.name === b.name && sameParameters(a, b);
 
 /* ───────────────────────── model → specs ───────────────────────── */
 
@@ -59,7 +71,7 @@ function endField(end, typeName) {
     if (!end.role && end.navigable !== true) return null;
     const card = cardOf(end.multiplicity);
     const name = end.role ? toIdentifier(end.role) : `${lowerFirst(toIdentifier(typeName))}${card === 'many' ? 's' : ''}`;
-    return { name, visibility: end.visibility || null, type: typeName, card, multiplicity: end.multiplicity || undefined };
+    return { name, rawName: end.role ? String(end.role).trim() : name, visibility: end.visibility || null, type: typeName, card, multiplicity: end.multiplicity || undefined };
 }
 
 /**
@@ -68,6 +80,15 @@ function endField(end, typeName) {
  * @returns {object[]} TypeSpec list in model order
  */
 export function specsFromModel(doc, { scope = 'document', diagramId = null } = {}) {
+    // A list that is not there, and {} as some programs write an empty one, is empty. Anything else is an error: read as
+    // empty it would take the members away from the source code the model is compared with.
+    const listOf = (item, key) => {
+        const list = item[key];
+        if (Array.isArray(list)) return list;
+        if (list === undefined || list === null || (typeof list === 'object' && !Object.keys(list).length)) return [];
+        throw new TypeError(`"${key}" of ${item.name || item.id} is not a list`);
+    };
+    const stereotypesOf = (item) => listOf(item, 'stereotypes').filter((name) => typeof name === 'string');
     const index = createIndex(doc);
     const diagram = scope === 'diagram' ? getDiagram(doc, diagramId) : null;
     const shown = diagram ? new Set((diagram.nodes || []).map((v) => v.ref)) : null;
@@ -85,15 +106,15 @@ export function specsFromModel(doc, { scope = 'document', diagramId = null } = {
         nameOf.set(d.el.id, { name: outer ? d.parts[d.parts.length - 1] : d.parts.join(''), outer, package: d.package });
     }
 
-    const attributesOf = (list) => (list || []).filter((a) => a?.name).map((a) => ({
-        name: toIdentifier(a.name), visibility: a.visibility || null, type: a.type || '', card: cardOf(a.multiplicity), multiplicity: a.multiplicity,
+    const attributesOf = (list) => list.filter((a) => a?.name).map((a) => ({
+        name: toIdentifier(a.name), rawName: String(a.name).trim(), visibility: a.visibility || null, type: a.type || '', card: cardOf(a.multiplicity), multiplicity: a.multiplicity,
         isStatic: a.isStatic === true, isReadOnly: a.isReadOnly === true, isDerived: a.isDerived === true,
         default: a.default === undefined || a.default === null || a.default === '' ? undefined : String(a.default), relation: null, source: null,
     }));
-    const operationsOf = (list, typeName) => (list || []).filter((o) => o?.name).map((o) => ({
-        name: toIdentifier(o.name), visibility: o.visibility || null, returnType: o.returnType || '',
+    const operationsOf = (list, typeName) => list.filter((o) => o?.name).map((o) => ({
+        name: toIdentifier(o.name), rawName: String(o.name).trim(), visibility: o.visibility || null, returnType: o.returnType || '',
         isStatic: o.isStatic === true, isAbstract: o.isAbstract === true, isConstructor: toIdentifier(o.name) === typeName && !o.returnType,
-        params: (o.params || []).filter((p) => p && p.direction !== 'return').map((p, i) => ({
+        params: listOf(o, 'params').filter((p) => p && p.direction !== 'return').map((p, i) => ({
             name: toIdentifier(p.name || `arg${i + 1}`), type: p.type || '', card: cardOf(p.multiplicity), direction: p.direction || 'in',
             default: p.default === undefined || p.default === null || p.default === '' ? undefined : String(p.default),
         })),
@@ -105,12 +126,13 @@ export function specsFromModel(doc, { scope = 'document', diagramId = null } = {
         specs.set(el.id, {
             key: el.id, id: el.id, kind: el.kind, ...names,
             isAbstract: el.isAbstract === true,
-            stereotypes: [...(el.stereotypes || [])],
+            stereotypes: stereotypesOf(el),
             templateParams: [...(el.templateParams || [])],
             supers: [], interfaces: [], bases: null,
-            attributes: el.kind === 'enumeration' ? [] : attributesOf(el.attributes),
-            operations: el.kind === 'enumeration' ? [] : operationsOf(el.operations, names.name),
-            literals: el.kind === 'enumeration' ? (el.literals || []).map((l) => toIdentifier(l)).filter(Boolean) : [],
+            attributes: el.kind === 'enumeration' ? [] : attributesOf(listOf(el, 'attributes')),
+            operations: el.kind === 'enumeration' ? [] : operationsOf(listOf(el, 'operations'), names.name),
+            literals: el.kind === 'enumeration' ? listOf(el, 'literals').map((l) => toIdentifier(l)).filter(Boolean) : [],
+            rawLiterals: el.kind === 'enumeration' ? listOf(el, 'literals').map((l) => String(l ?? '').trim()) : [],
             source: null, file: null,
         });
     }
@@ -138,14 +160,14 @@ export function specsFromModel(doc, { scope = 'document', diagramId = null } = {
     const entities = [];
     const takenNames = new Set([...specs.values()].map((s) => `${s.package}|${s.name}`));
     for (const rel of doc.model.relations) {
-        if (rel.kind !== 'association' || !((rel.attributes || []).length || (rel.operations || []).length)) continue;
+        if (rel.kind !== 'association' || !(listOf(rel, 'attributes').length || listOf(rel, 'operations').length)) continue;
         const source = specs.get(rel.source);
         const target = specs.get(rel.target);
         if (!source || !target) continue;
         const name = toIdentifier(rel.name || `${source.name}${target.name}`);
         if (takenNames.has(`${source.package}|${name}`)) continue;        // a class of that name already says it
         takenNames.add(`${source.package}|${name}`);
-        const own = attributesOf(rel.attributes);
+        const own = attributesOf(listOf(rel, 'attributes'));
         const same = rel.source === rel.target;
         const ends = [['source', source, same ? 'source' : lowerFirst(source.name)], ['target', target, same ? 'target' : lowerFirst(target.name)]]
             .filter(([, , field]) => !own.some((a) => a.name === field))
@@ -155,8 +177,8 @@ export function specsFromModel(doc, { scope = 'document', diagramId = null } = {
             }));
         entities.push({
             key: rel.id, id: rel.id, relation: true, kind: 'class', name, outer: '', package: source.package, isAbstract: false,
-            stereotypes: [...(rel.stereotypes || [])], templateParams: [], supers: [], interfaces: [], bases: null,
-            attributes: [...ends, ...own], operations: operationsOf(rel.operations, name), literals: [], source: null, file: null,
+            stereotypes: stereotypesOf(rel), templateParams: [], supers: [], interfaces: [], bases: null,
+            attributes: [...ends, ...own], operations: operationsOf(listOf(rel, 'operations'), name), literals: [], source: null, file: null,
         });
     }
     const list = [...specs.values(), ...entities];
@@ -401,23 +423,33 @@ export function resolveBases(specs, kindOf) {
 /**
  * Pair the members of two lists. Attributes pair by name; operations by name and parameter count, then — when a
  * name is left with exactly one candidate on each side — by name alone (its parameters changed).
+ * `same(a, b)`, when given, says whether two operations of equal parameter count have the same parameter types: those
+ * are paired first, so overloads that merely changed places are not taken for each other.
+ * (Writing back into code is stricter about what may be paired: see pairOperations in match.js.)
  * @returns {{ pairs: [object, object][], onlyA: object[], onlyB: object[] }}
  */
-export function pairMembers(a, b, { operations = false } = {}) {
-    const pairs = [];
+export function pairMembers(a, b, { operations = false, same = null } = {}) {
     const restB = [...b];
-    const restA = [];
-    const key = (m) => (operations ? `${m.name}/${m.params.length}` : m.name);
-    for (const item of a) {
-        const at = restB.findIndex((other) => key(other) === key(item));
-        if (at < 0) { restA.push(item); continue; }
-        pairs.push([item, restB.splice(at, 1)[0]]);
+    const found = new Map();
+    const count = (m) => (operations ? `/${m.params.length}` : '');
+    const spelled = (x, y) => rawName(x) === rawName(y) && count(x) === count(y);
+    const alike = (x, y) => memberKey(x) === memberKey(y) && count(x) === count(y);
+    // the same spelling goes before another spelling of the same name
+    const tests = operations && same ? [(x, y) => spelled(x, y) && same(x, y), (x, y) => alike(x, y) && same(x, y), spelled, alike] : [spelled, alike];
+    for (const test of tests) {
+        for (const item of a) {
+            if (found.has(item)) continue;
+            const at = restB.findIndex((other) => test(item, other));
+            if (at >= 0) found.set(item, restB.splice(at, 1)[0]);
+        }
     }
+    const pairs = a.filter((item) => found.has(item)).map((item) => [item, found.get(item)]);
+    const restA = a.filter((item) => !found.has(item));
     if (!operations) return { pairs, onlyA: restA, onlyB: restB };
     const onlyA = [];
     for (const item of restA) {
-        const mine = restA.filter((x) => x.name === item.name);
-        const theirs = restB.filter((x) => x.name === item.name);
+        const mine = restA.filter((x) => memberKey(x) === memberKey(item));
+        const theirs = restB.filter((x) => memberKey(x) === memberKey(item));
         if (mine.length === 1 && theirs.length === 1) { pairs.push([item, theirs[0]]); restB.splice(restB.indexOf(theirs[0]), 1); } else onlyA.push(item);
     }
     return { pairs, onlyA, onlyB: restB };
@@ -448,13 +480,29 @@ export function sameTemplateParams(model, code, lang) {
     });
 }
 
+/** The field stands for an association end: that says who is at the other end and how many, and nothing about the declaration. */
+const isEnd = (attribute) => !!(attribute.relation || attribute.endOf);
+/** `Store<string>`, where the model only knows that a Store is at the other end. */
+const isEndWithArguments = (model, code) => { const { name, args } = parseGeneric(normalizeType(code.type)); return args.length > 0 && simpleName(name) === simpleName(model.type); };
+
+/** Whether the declared type leads to the class at the end of an association; `Map<String, Berth>` leads to many of them. */
+function reachesEnd(model, code, lang) {
+    if (isEndWithArguments(model, code)) return sameType({ type: '', card: model.card }, code, lang);
+    const { args } = parseGeneric(normalizeType(code.type));
+    return model.card === 'many' && args.length > 1 && simpleName(args[args.length - 1]) === simpleName(model.type);
+}
+
+/** The type to write for an attribute: that of the model, but with the type arguments the code has for the same class. */
+export const typeToWrite = (model, code) => (isEnd(model) && isEndWithArguments(model, code) ? code.type : model.type);
+
 /** What a declared attribute says differently from the model's (empty object = nothing). */
 export function attributeDiff(model, code, lang, { inInterface = false } = {}) {
     const diff = {};
+    const end = isEnd(model);
     if (declares(lang, 'visibility') && model.visibility && visibilityAsWritten(model.visibility, lang, { inInterface }) !== code.visibility) diff.visibility = true;
-    if (model.isStatic !== code.isStatic) diff.isStatic = true;
-    if (declares(lang, 'types') && model.isReadOnly !== code.isReadOnly && !model.isDerived && !code.isDerived) diff.isReadOnly = true;
-    if (declares(lang, 'types') && !sameType(model, code, lang)) diff.type = true;
+    if (!end && model.isStatic !== code.isStatic) diff.isStatic = true;
+    if (!end && declares(lang, 'types') && model.isReadOnly !== code.isReadOnly && !model.isDerived && !code.isDerived) diff.isReadOnly = true;
+    if (declares(lang, 'types') && !(end && reachesEnd(model, code, lang)) && !sameType(model, code, lang)) diff.type = true;
     return diff;
 }
 
