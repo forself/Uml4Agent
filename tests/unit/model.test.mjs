@@ -78,6 +78,29 @@ test('message sanity: null ends only for lost/found, ends must be lifelines', ()
     assert.ok(validateDocument(doc, { schema, rules }).issues.some((i) => i.message.includes('goes to a gate, so its target must be null')));
 });
 
+test('an element that is nested in itself is an error, whatever its kind, and the check itself ends', () => {
+    const loopsOf = (elements) => validateDocument({ ...createEmptyDocument({ name: 'x' }), model: { elements, relations: [] } }, { schema, rules }).issues.filter((i) => i.message.includes('nested in itself'));
+    const says = (elements) => loopsOf(elements).map((i) => i.message);
+    const start = '2026-03-02';
+    for (const kind of ['package', 'component', 'node', 'boundary', 'partition', 'region', 'class', 'task', 'topic', 'kanbanColumn', 'entity'].filter((k) => schema.$defs.elementKind.enum.includes(k))) {
+        const dates = kind === 'task' ? { start, end: start } : {};
+        assert.deepEqual(loopsOf([{ id: 'a', kind, ...dates, members: ['b'] }, { id: 'b', kind, ...dates, members: ['c', 'a'] }, { id: 'c', kind, ...dates }]).map((i) => [i.severity, i.id, i.message]),
+            [['error', 'a', 'element "a" is nested in itself: a > b > a']], kind);
+    }
+    assert.deepEqual(says([{ id: 'a', kind: 'package', members: ['a'] }]), ['element "a" is nested in itself: a > a']);
+    // the regions of a state hold elements, too
+    const state = (id, ...regions) => ({ id, kind: 'state', regions: regions.map((members) => ({ members })) });
+    assert.deepEqual(says([state('s', ['x'], ['t']), state('t', ['u']), { id: 'u', kind: 'state', members: ['s'] }, state('x')]), ['element "s" is nested in itself: s > t > u > s']);
+    // every loop is told, and what is only held twice is none
+    assert.deepEqual(says(['ab', 'ba', 'cd', 'dc'].map(([id, member]) => ({ id, kind: 'package', members: [member] }))), ['element "a" is nested in itself: a > b > a', 'element "c" is nested in itself: c > d > c']);
+    assert.deepEqual(says([{ id: 'a', kind: 'package', members: ['b', 'c'] }, { id: 'b', kind: 'package', members: ['d'] }, { id: 'c', kind: 'package', members: ['d', 'nowhere'] }, { id: 'd', kind: 'package' }]), []);
+    // thousands of levels, with and without a loop
+    const levels = 20_000;
+    const chain = (last) => Array.from({ length: levels }, (_, i) => ({ id: `p${i}`, kind: 'package', members: i + 1 < levels ? [`p${i + 1}`] : last }));
+    assert.deepEqual(says(chain([])), []);
+    assert.deepEqual(says(chain(['p0'])), ['element "p0" is nested in itself: p0 > p1 > p2 > p3 > p4 > p5 > p6 > p7 > … > p0']);
+});
+
 test('createEmptyDocument is valid and editable by default', () => {
     const doc = createEmptyDocument({ name: 'New' });
     const { valid, issues } = validateDocument(doc, { schema, rules });

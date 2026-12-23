@@ -11,8 +11,16 @@
  *   code-sync.page.json         the "write back to folder" preview dialog
  *   shape-library.page.json     the shape library dialog
  *   import-report.page.json     what an import of PlantUML / Mermaid files did
+ *   document-refused.page.json  a document that was not opened: why, its text, what can be done
  *   stencils/basic.stencil.json the shapes the shape library starts with
  * The document itself goes to the canvas component directly (not through state bindings) — see PLAN.md §2.2.
+ *
+ * No document gets here unlooked: document-check.js tries everything the Studio does with a whole document before
+ * openDocument puts it in place, and a refused one leaves the document that is open, its undo history and its unsaved
+ * mark as they are. safe-start.js decides what a start does with the document of the last session.
+ *
+ * Several tabs may be open at once. Each keeps its own unsaved work (the slots of storage.js): a tab that finds its slot
+ * taken over by another writes to one of its own, and what a closed tab left there becomes a document at the next start.
  */
 import { Notification } from '../../../lib/ui_components/common/index.js';
 import { ModalPanel } from '../../../lib/ui_components/layout/Panel/ModalPanel.js';
@@ -22,32 +30,36 @@ import {
 } from '../uml/model/document.js';
 import { validateDocument } from '../uml/model/validate.js';
 import {
-    paletteFor, updateItem, updateView, updateDiagram, addDiagram, removeDiagram, usedIds, orphanIds, EditError,
+    paletteFor, updateItem, updateView, updateDiagram, addDiagram, removeDiagram, usedIds, EditError,
     familyOfDiagram, familyOfKind, diagramCatalog, foreignItems, convertDiagram,
     addLayer, removeLayer, updateLayer, moveLayer, layerItems, layerOf, isLayerBlocked,
 } from '../uml/model/edit.js';
-import { findText, replaceText, snippet } from '../uml/model/find.js';
+import { findText, replaceText } from '../uml/model/find.js';
 import { validateShape, validateStencil, createStencil, mergeShapes, shapeIdFor, isStencilFormat } from '../uml/model/stencil.js';
 import { captureShape } from '../uml/render/capture.js';
 import { importDiagramText } from '../uml/import/index.js';
+import { createIssues } from '../uml/import/common.js';
+import { limitTables } from '../uml/import/limits.js';
 import { autoLayout, canAutoLayout } from '../uml/layout/auto-layout.js';
 import { History } from './history.js';
-import { LocalStorageAdapter, ApiStorageAdapter, StorageConflictError } from './storage.js';
+import { LocalStorageAdapter, ApiStorageAdapter, StorageConflictError, StorageContentError } from './storage.js';
+import { readDocument, checkDocument, drawDiagram } from './document-check.js';
+import { beginRestore, endRestore, holdBack, adoptSlots } from './safe-start.js';
+import { familyMark, diagramRows, layerRows, outlineTree, issueRows, undrawnRows, findRows, refusalText, refusalDetails } from './document-views.js';
 import { fieldNamesFor, buildFormDefinition, readValues, buildPatches, applyDocumentPatch } from './form-codec.js';
 import {
     normalizeExportOptions, imageOptions, downloadBlob, documentBlob, documentFileName, diagramFileName, copyImage, buildZip, printDiagram,
     canSaveToFile, pickSaveFile, writeDocumentTo, safeFileName,
 } from './exporters.js';
-import { createLanguage, languageIds } from '../uml/code/types.js';
+import { createLanguage, languageIds, languageOfPath } from '../uml/code/types.js';
 import { specsFromModel, specsFromCode } from '../uml/code/spec.js';
 import { emitFiles } from '../uml/code/emit.js';
 import { parseFiles } from '../uml/code/parse.js';
 import { importCode, arrangeImported } from '../uml/code/to-uml.js';
-import { planSync } from '../uml/code/sync.js';
-import { unifiedDiff, diffStat } from '../uml/code/diff.js';
 import { tablesFromModel, emitSql, createDialect, dialectIds, parseSql, importSql, isSqlPath } from '../uml/sql/index.js';
 import { normalizeCodeOptions, dominantLanguage, previewText } from './code-options.js';
-import { readSourceFiles, canPickDirectory, pickDirectory, readDirectory, writeDirectory, sourceZip } from './code-io.js';
+import { readSourceFiles, canPickDirectory, pickDirectory, mayWrite, readDirectory, planFolder, writeDirectory, sourceZip } from './code-io.js';
+import { syncView, syncDiff, notesToCheck, writeReport, folderProblem, readProblem, fileNames } from './code-views.js';
 import { t, kindLabel, localize, storeLanguage, Locale } from './locale.js';
 
 const SAMPLES = [
@@ -58,6 +70,8 @@ const SAMPLES = [
 ];
 const LANGUAGES = [{ value: 'zh-TW', label: '繁體中文' }, { value: 'en', label: 'English' }];
 const AUTOSAVE_DELAY_MS = 400;
+const TAB_ANSWER_MS = 700;          // how long a start waits for the other tabs to say that they are open
+const READABLE_DEPTH = 100;         // levels of nesting up to which a document is shown with line breaks
 const TOOL_SELECT = 'select';
 const EXPORT_KEY = 'uml4agent.export';
 const CODE_KEY = 'uml4agent.code';
@@ -94,11 +108,13 @@ function toolId(tool) {
 }
 
 export function createStudioController({
-    notation, rules, schema, defaults, forms, languages = null, dialects = null, syncPage = null, libraryPage = null, importPage = null, stencil = null,
-    baseUrl, storage = null,
+    notation, rules, schema, defaults, forms, languages = null, dialects = null, syncPage = null, libraryPage = null, importPage = null, refusedPage = null, stencil = null,
+    baseUrl, storage = null, session = null,
 }) {
     const root = document.documentElement;
-    const local = new LocalStorageAdapter(storage);
+    const local = new LocalStorageAdapter(storage, { session });
+    const tabs = typeof BroadcastChannel === 'function' ? new BroadcastChannel('uml4agent.tabs') : null;
+    const openSlots = new Set();      // the slots of other tabs that answered
     const api = new ApiStorageAdapter();
     const history = new History({ limit: 100 });
 
@@ -113,6 +129,10 @@ export function createStudioController({
     let form = null;              // { key, page, names, sources }
     let formToken = 0;
     let autosaveTimer = null;
+    let autosaveOff = false;      // the slot holds a document that could not be kept elsewhere: it is not written in this session
+    let autosaveFailed = false;   // the last write did not work; said once, until one works again
+    let untouched = null;         // the diagram the start showed, as long as the slot still holds the document exactly as it is
+    let undrawn = new Map();      // diagram id → why it cannot be drawn
     let pendingStored = null;
     let editPushed = false;       // whether the edit in progress added an undo snapshot
     let editWasDirty = false;
@@ -127,7 +147,7 @@ export function createStudioController({
         try { return JSON.parse(storage?.getItem(CODE_KEY) || 'null'); } catch { return null; }
     })(), codeLanguageIds, sqlDialectIds);
     let codeListMode = 'code';    // what the language list of the Code tab holds: programming languages, or SQL dialects
-    let syncDialog = null;        // the open "write back" preview: { modal, pending, apply }
+    let syncDialog = null;        // the open "write back" preview: { modal, tool, commands, pending, notes, apply }
     // the shape library: what the palette offers under "custom shapes". Kept per browser; starts as the built-in stencil.
     const builtInShapes = (stencil?.shapes || []).filter((shape) => validateShape(shape, { schema }).length === 0);
     let shapeLibrary = (() => {
@@ -139,6 +159,7 @@ export function createStudioController({
     })();
     let libraryDialog = null;     // the open shape library: { modal, tool, commands, active() }
     let importDialog = null;      // the open import report: { modal, tool, commands, report }
+    let refusedDialog = null;     // the open dialog of a document that was not opened: { modal, tool, commands, reason, typed(), close() }
     const activeLayers = new Map();   // diagram id → the layer new items go on
     let findMatches = [];         // what the Find tab lists
 
@@ -226,25 +247,141 @@ export function createStudioController({
         return validateDocument(candidate, { schema, rules });
     }
 
-    /** Replace the working document (open / new / import). Resets undo and selection. */
-    function openDocument(nextDoc, { stored = null, markDirty = false, quiet = false } = {}) {
-        upgradeDocument(nextDoc);          // a document of the product's former name
-        const { valid, issues } = validate(nextDoc);
-        if (!valid && !quiet) {
-            const errors = issues.filter((i) => i.severity === 'error');
-            notify.error(t('msg.invalidDoc', { count: errors.length, message: errors[0].message }));
+    /** Before something that may take long, or never end: the edit whose autosave is still waiting must not be lost with it. */
+    const keepEdits = () => { if (autosaveTimer) flushAutosave(); };
+
+    /** Whether the Studio can work with a document: tried with the tables and the text measurer it works with. */
+    function check(candidate) {
+        keepEdits();
+        return checkDocument(candidate, { schema, rules, notation, forms, languages, dialects, measurer: canvas._measurer });
+    }
+
+    /**
+     * Read and check a text → { next, ok, reason, issues, trouble, placed }: `next` is the document, null when the text
+     * is none; `placed` lists the nodes that had no position.
+     */
+    function judge(text) {
+        keepEdits();
+        const { doc: next, reason, placed } = readDocument(text);
+        return next ? { next, placed, ...check(next) } : { next: null, placed, ok: false, reason, issues: [], trouble: [] };
+    }
+
+    /** The diagrams a check found that cannot be drawn: Map of id → message. */
+    const undrawnOf = (trouble = []) => new Map(trouble.filter((reason) => reason.step === 'draw').map((reason) => [reason.id, reason.detail]));
+
+    /** What a document that opened has to say for itself: shapes that were given a position, diagrams that stay empty. */
+    function tellFlaws(placed = []) {
+        if (placed.length) notify.info(t('msg.placed', { count: placed.length }));
+        const names = (doc.diagrams || []).filter((d) => undrawn.has(d.id)).map((d) => d.name || d.id);
+        if (names.length) notify.warning(t('msg.undrawn', { count: names.length, names: names.join(', ') }));
+    }
+
+    /**
+     * Run `change`, which puts another document in place. When anything in it fails, everything is as it was before.
+     * @returns {object|null} why it failed (a reason like those of document-check.js), or null
+     */
+    function takeOver(change) {
+        const before = { doc, record, dirty, selection, fileHandle, untouched, undrawn, diagramId: canvas.getDiagramId(), view: canvas.getView() };
+        try {
+            change();
+            return null;
+        } catch (error) {
+            console.warn('[Uml4Agent] showing a document failed, the one before is back:', error);
+            ({ doc, record, dirty, selection, fileHandle, untouched, undrawn } = before);
+            canvas.setDocument(doc, { keepView: true });
+            canvas.setDiagramId(before.diagramId);
+            canvas.fitToContent(false);        // (another diagram would be fitted at the next paint; the view is put back instead)
+            canvas.setView(before.view);
+            canvas.setSelection(selection, { silent: true });
+            refreshAll();
+            return { code: 'failed', step: 'show', detail: String(error?.message ?? error) };
         }
-        doc = nextDoc;
-        record = stored;
-        fileHandle = null;
-        dirty = markDirty;
-        selection = [];
+    }
+
+    /**
+     * Put a checked document in place of the open one. Resets undo and selection — once it is there. Shown is the first
+     * diagram that can be drawn; `trouble` (of the check) says which cannot.
+     */
+    function switchDocument(nextDoc, { stored = null, markDirty = false, trouble = [] } = {}) {
+        const failure = takeOver(() => {
+            doc = nextDoc;
+            record = stored;
+            fileHandle = null;
+            dirty = markDirty;
+            untouched = null;
+            undrawn = undrawnOf(trouble);
+            selection = [];
+            canvas.setDocument(doc);
+            const shown = undrawn.has(canvas.getDiagramId()) && doc.diagrams.find((d) => !undrawn.has(d.id));
+            if (shown) canvas.setDiagramId(shown.id);
+            canvas.setSelection([], { silent: true });
+            canvas.setTool({ type: 'select' }, { silent: true });
+            setState('uml.activeTool', TOOL_SELECT);
+            refreshAll();
+        });
+        if (failure) return failure;
         history.clear();
-        canvas.setDocument(doc);
-        canvas.setSelection([], { silent: true });
-        canvas.setTool({ type: 'select' }, { silent: true });
-        setState('uml.activeTool', TOOL_SELECT);
-        refreshAll();
+        refreshStatus();
+        if (markDirty) scheduleAutosave();
+        return null;
+    }
+
+    /**
+     * Open a document (new, sample, file, stored). One the Studio cannot work with is not opened: the one that is open
+     * stays with everything that belongs to it, and a dialog says why. Small errors are only mentioned (quiet: not even that).
+     * @param {object} [options] { stored, markDirty, quiet, name: what to call it in a message, text: what it was read
+     *                             from, verdict: what judge() or check() said, when it was checked already }
+     * @returns {boolean} whether it is open now
+     */
+    function openDocument(nextDoc, { stored = null, markDirty = false, quiet = false, name = '', text = null, verdict = null } = {}) {
+        const placed = verdict?.placed || [];
+        upgradeDocument(nextDoc, placed);          // a document of the product's former name, or with something left out
+        const { reason: refused, issues, trouble } = verdict || check(nextDoc);
+        const reason = refused || switchDocument(nextDoc, { stored, markDirty, trouble });
+        if (reason) {
+            showRefused({ text: text ?? textOf(nextDoc) ?? '', name: name || nameOf(nextDoc), reason, issues, stored });
+            return false;
+        }
+        if (quiet) return true;
+        const errors = issues.filter((issue) => issue.severity === 'error');
+        if (errors.length) notify.error(t('msg.invalidDoc', { count: errors.length, message: errors[0].message }));
+        tellFlaws(placed);
+        return true;
+    }
+
+    /**
+     * Open what a text holds, given what judge() said about it. A refused document is shown with its text; the question
+     * about unsaved changes is only asked when there is something to open.
+     * @returns {Promise<boolean>} whether it is open now
+     */
+    async function offerDocument(verdict, { text, name = '', stored = null }) {
+        if (!verdict.ok) { await showRefused({ text, name, reason: verdict.reason, issues: verdict.issues, stored }); return false; }
+        if (!(await mayDiscard())) return false;
+        return openDocument(verdict.next, { stored, name, text, verdict });
+    }
+
+    /** The name of a document that may be anything. */
+    const nameOf = (content) => (typeof content?.meta?.name === 'string' ? content.meta.name.trim().slice(0, 80) : '');
+
+    /** A document as readable text; null when it is nested too deeply to be written down again. */
+    function textOf(content) {
+        try {
+            const text = JSON.stringify(content);
+            let depth = 0;
+            let deepest = 0;
+            for (const c of text) { if (c === '{' || c === '[') deepest = Math.max(deepest, depth += 1); else if (c === '}' || c === ']') depth -= 1; }
+            // (every level is indented further: a thousand of them turn a small text into megabytes of blanks)
+            return deepest > READABLE_DEPTH ? text : JSON.stringify(content, null, 2);
+        } catch {
+            return null;
+        }
+    }
+
+    /** What a rescued document is called in the list: when it was rescued, and its own name when it has one. */
+    function rescueName(content) {
+        const date = new Intl.DateTimeFormat(Locale.getLang(), { dateStyle: 'short', timeStyle: 'short' }).format(new Date());
+        const name = nameOf(content);
+        return name ? t('refused.rescuedOf', { date, name }) : t('refused.rescued', { date });
     }
 
     /** Swap in another version of the same document (undo / redo / applied JSON); pan and zoom stay. */
@@ -258,6 +395,7 @@ export function createStudioController({
 
     function setDirty(value) {
         dirty = value;
+        untouched = null;
         if (value) scheduleAutosave();
         refreshTitle();
     }
@@ -267,9 +405,54 @@ export function createStudioController({
         autosaveTimer = setTimeout(flushAutosave, AUTOSAVE_DELAY_MS);
     }
 
+    /** @returns {boolean} whether the page could be left now without losing changes */
     function flushAutosave() {
         if (autosaveTimer) { clearTimeout(autosaveTimer); autosaveTimer = null; }
-        if (doc) local.writeAutosave({ content: doc, record, dirty, diagramId: canvas?.getDiagramId() ?? null });
+        if (!doc || autosaveOff) return !dirty;
+        // (a second tab that was only looked at leaves the slot to the first one, whose work it is)
+        if (untouched !== null && untouched === canvas?.getDiagramId()) return true;
+        const failed = !local.writeAutosave({ content: doc, record, dirty, diagramId: canvas?.getDiagramId() ?? null }) && dirty;
+        if (failed !== autosaveFailed) {
+            autosaveFailed = failed;
+            if (failed) notify.error(t('msg.autosaveFailed'));
+            refreshStatus();
+        }
+        return !failed;
+    }
+
+    /** Leaving the page: changes that are kept nowhere would be gone, so then the browser asks (its own question). */
+    function onBeforeUnload(event) {
+        const kept = flushAutosave();
+        if (kept && !refusedDialog?.typed()) return;
+        event.preventDefault();
+        event.returnValue = true;
+    }
+
+    /** Another tab wrote to the slot of this one: what is not saved here was only kept there, so it is written again (elsewhere). */
+    function onStorage(event) {
+        if (!dirty || (event.key !== null && event.key !== local.slot)) return;
+        untouched = null;
+        flushAutosave();
+    }
+
+    /** The tabs tell each other which slot they use, so that a start can tell what an open one keeps from what a closed one left. */
+    if (tabs) {
+        tabs.onmessage = ({ data }) => {
+            if (data?.ask) tabs.postMessage({ slot: local.slot });
+            else if (typeof data?.slot === 'string') openSlots.add(data.slot);
+        };
+    }
+
+    /** The unsaved work of tabs that are gone becomes documents of this browser, and the user is told. */
+    async function adoptLeftovers() {
+        if (!local.otherSlots().length) return;
+        openSlots.clear();
+        tabs?.postMessage({ ask: true });
+        await new Promise((resolve) => { setTimeout(resolve, TAB_ANSWER_MS); });
+        const kept = adoptSlots(local, openSlots, (saved) => rescueName(saved.content));
+        if (!kept.length) return;
+        await refreshDocs();
+        notify.info(t('docs.keptFromTab', { count: kept.length, names: kept.map((entry) => entry.name).join(', ') }));
     }
 
     /** Called by the canvas after an edit (and by the commands below after theirs). */
@@ -361,18 +544,24 @@ export function createStudioController({
         setState('uml.docTitle', `${name}${dirty ? ' ●' : ''}`);
     }
 
+    /** Whether the diagram on screen can be drawn is known from the canvas; of the others, what the check of the document said. */
+    function noteDrawing() {
+        const id = canvas?.getDiagramId();
+        if (!id) return;
+        const error = canvas.getDrawError();
+        if (error) undrawn.set(id, String(error.message ?? error)); else undrawn.delete(id);
+    }
+
     function refreshDiagrams() {
-        const list = (doc?.diagrams || []).map((d) => ({ value: d.id, label: `${d.name || d.id} · ${t(`diagramType.${d.type}`)}${markOf(familyOfDiagram(rules, d.type), ' · ')}` }));
-        setState('uml.diagrams', list);
+        noteDrawing();
+        setState('uml.diagrams', diagramRows(doc, rules, undrawn));
         setState('uml.activeDiagram', canvas?.getDiagramId() ?? null);
         const d = currentDiagram();
         if (d) setState('uml.showFrame', d.frame?.show !== false && !!d.frame);
     }
 
-    /** The mark of a notation family ("UML", "ER" …), with something in front of it when there is one. */
-    const markOf = (family, before = '') => (family && rules.families?.[family]?.mark ? `${before}${rules.families[family].mark}` : '');
     /** The mark a palette entry carries: the family its kind belongs to (nothing for kinds that follow no standard). */
-    const kindMark = (kind) => { const mark = markOf(familyOfKind(rules, kind, currentDiagram()?.type)); return mark ? { secondary: mark } : {}; };
+    const kindMark = (kind) => { const mark = familyMark(rules, familyOfKind(rules, kind, currentDiagram()?.type)); return mark ? { secondary: mark } : {}; };
 
     function refreshPalette() {
         const d = currentDiagram();
@@ -446,14 +635,7 @@ export function createStudioController({
         const layers = d?.layers || [];
         const active = activeLayerId();
         canvas?.setActiveLayer(active);
-        // the list reads like the picture: what is in front is on top
-        setState('uml.layers', layers.slice().reverse().map((layer) => {
-            const tags = [t('layers.items', { count: layerItems(doc, d.id, layer.id).length })];
-            if (layer.id === active) tags.unshift(t('layers.active'));
-            if (layer.visible === false) tags.push(t('layers.hidden'));
-            if (layer.locked === true) tags.push(t('layers.lockedTag'));
-            return { id: layer.id, primary: layer.name || layer.id, secondary: tags.join(' · ') };
-        }));
+        setState('uml.layers', layerRows(doc, d, active));
         const layer = layers.find((l) => l.id === active) || null;
         setState('uml.activeLayer', active);
         setState('uml.noLayer', !layer || !canvas.isEditable());
@@ -486,30 +668,26 @@ export function createStudioController({
     });
     const findQuery = () => String(renderer?.getComponent('find-text')?.getValue?.() ?? '');
 
-    function fieldLabel(field) {
-        const key = `field.${field === 'do' ? 'doActivity' : field}`;
-        const text = t(key);
-        return text === `umlStudio.${key}` ? field : text.replace(/\s*[（(].*$/, '');
-    }
-
     /** Search with what the Find tab says and list the result. `keep` = the row that stays chosen when it still exists. */
     function runFind({ keep = null } = {}) {
         const query = findQuery();
         const options = findOptions();
-        findMatches = doc && query ? findText(doc, query, options) : [];
-        const index = createIndex(doc || { model: { elements: [], relations: [] }, diagrams: [] });
-        const rows = findMatches.slice(0, FIND_LIMIT).map((match, i) => {
-            const owner = match.itemType === 'diagram'
-                ? `${t('find.diagram')} · ${index.diagrams.get(match.itemId)?.name || match.itemId}`
-                : itemLabel(index.elements.get(match.itemId) || index.relations.get(match.itemId));
-            return { id: `match-${i}`, primary: snippet(match.text, query, options), secondary: `${owner} · ${fieldLabel(match.field)}` };
-        });
+        let rows = [];
+        let failure = null;
+        try {
+            findMatches = doc && query ? findText(doc, query, options) : [];
+            rows = findRows(doc, findMatches.slice(0, FIND_LIMIT), query, options);
+        } catch (error) {
+            // (a document may hold values nobody can search: it is open all the same)
+            findMatches = [];
+            failure = error;
+        }
         const count = findMatches.reduce((sum, match) => sum + match.count, 0);
         const items = new Set(findMatches.map((match) => match.itemId)).size;
         const active = rows.some((row) => row.id === keep) ? keep : null;
         setState('uml.findResults', rows);
         setState('uml.findActive', active);
-        setState('uml.findSummary', !query ? t('find.empty') : !count ? t('find.none', { query })
+        setState('uml.findSummary', failure ? t('find.failed', { message: failure.message }) : !query ? t('find.empty') : !count ? t('find.none', { query })
             : rows.length < findMatches.length ? t('find.more', { count, items, shown: rows.length }) : t('find.summary', { count, items }));
         setState('uml.cannotReplace', !active);
         setState('uml.cannotReplaceAll', !count);
@@ -537,50 +715,21 @@ export function createStudioController({
         renderer?.getComponent('find-text')?.focus?.();
     }
 
-    function itemLabel(item) {
-        const text = item.name || item.label || item.condition || item.text || item.operator || '';
-        const short = String(text).split('\n')[0].slice(0, 40);
-        return short ? `${short} · ${kindLabel(item.kind)}` : `${kindLabel(item.kind)} · ${item.id}`;
-    }
-
     function refreshOutline() {
         if (!doc) { setState('uml.outline', []); return; }
-        const index = createIndex(doc);
-        const itemNode = (id) => {
-            const item = index.elements.get(id) || index.relations.get(id);
-            return item ? { id: `i:${id}`, label: itemLabel(item) } : null;
-        };
-        const diagrams = (doc.diagrams || []).map((d) => {
-            const shown = usedIds(doc, d);
-            const elements = doc.model.elements.filter((e) => shown.has(e.id)).map((e) => itemNode(e.id));
-            const relations = doc.model.relations.filter((r) => shown.has(r.id)).map((r) => itemNode(r.id));
-            const children = [];
-            if (elements.length) children.push({ id: `g:${d.id}:elements`, label: `${t('outline.elements')} (${elements.length})`, children: elements.map((n) => ({ ...n, id: `${n.id}@${d.id}` })) });
-            if (relations.length) children.push({ id: `g:${d.id}:relations`, label: `${t('outline.relations')} (${relations.length})`, children: relations.map((n) => ({ ...n, id: `${n.id}@${d.id}` })) });
-            return { id: `d:${d.id}`, label: `${d.name || d.id} · ${t(`diagramType.${d.type}`)}`, children };
-        });
-        const orphans = orphanIds(doc).map(itemNode).filter(Boolean);
-        const tree = [...diagrams];
-        if (orphans.length) tree.push({ id: 'g:orphans', label: `${t('outline.orphans')} (${orphans.length})`, children: orphans });
-        setState('uml.outline', tree);
+        setState('uml.outline', outlineTree(doc));
         const d = canvas?.getDiagramId();
         setState('uml.outlineActive', selection.length === 1 ? `i:${selection[0]}@${d}` : d ? `d:${d}` : null);
     }
 
     function refreshIssues() {
         const { issues } = doc ? validate() : { issues: [] };
-        const errors = issues.filter((i) => i.severity === 'error').length;
-        const warnings = issues.length - errors;
-        setState('uml.issues', issues.map((issue, i) => ({
-            id: `issue-${i}`,
-            severity: issue.severity === 'error' ? 'error' : 'warning',
-            title: issue.path ? `${t('issues.schema')} ${issue.path}` : t('issues.semantic'),
-            message: issue.message,
-            meta: issue.id || '',
-            source: { id: issue.id || null },
-        })));
-        setState('uml.issuesSummary', issues.length ? t('issues.count', { errors, warnings }) : t('issues.none'));
-        renderer?.getComponent('side')?.updateBadge?.('issues', issues.length);
+        const rows = [...undrawnRows(doc, undrawn), ...issueRows(issues)];
+        const errors = rows.filter((row) => row.severity === 'error').length;
+        const warnings = rows.length - errors;
+        setState('uml.issues', rows);
+        setState('uml.issuesSummary', rows.length ? t('issues.count', { errors, warnings }) : t('issues.none'));
+        renderer?.getComponent('side')?.updateBadge?.('issues', rows.length);
     }
 
     function refreshStatus() {
@@ -600,6 +749,7 @@ export function createStudioController({
         if (foreign) parts.push(t('status.extended', { mark: rules.families[family].mark, count: foreign }));
         if (!canvas.isEditable()) parts.push(t('status.readonly'));
         if (dirty) parts.push(t('status.dirty'));
+        if (autosaveOff || autosaveFailed) parts.push(t('status.notKept'));
         parts.push(t('status.zoom', { percent: Math.round(canvas.getView().scale * 100) }));
         setState('uml.status', parts.join(' · '));
     }
@@ -639,6 +789,17 @@ export function createStudioController({
             sources: { item: null, view: null, diagram, document: doc },
             readonly: false,
         };
+    }
+
+    /** The two buttons under a form are made by the scaffold, with Chinese words: they get those of the chosen language. */
+    function labelFormButtons(host) {
+        const [save, cancel] = [...host.querySelectorAll('.dynamic-form__footer button')].reverse();
+        for (const [button, label] of [[save, t('form.save')], [cancel, t('form.cancel')]]) {
+            if (!button) continue;
+            button.title = label;
+            button.setAttribute('aria-label', label);
+            (button.querySelector('span:last-of-type') || button).textContent = label;
+        }
     }
 
     function destroyForm() {
@@ -688,6 +849,7 @@ export function createStudioController({
         await page.init();
         if (token !== formToken) { page.destroy?.(); return; }
         page.mount(host);
+        labelFormButtons(host);
         form = { key: target.key, page, names: target.names, sources: target.sources, id: target.id };
     }
 
@@ -723,10 +885,12 @@ export function createStudioController({
         try {
             const rows = await adapter().list();
             const fmt = new Intl.DateTimeFormat(Locale.getLang(), { dateStyle: 'short', timeStyle: 'short' });
+            // (one date nobody can read must not hide all the other documents)
+            const when = (value) => { const date = new Date(value ?? NaN); return Number.isNaN(date.getTime()) ? '' : fmt.format(date); };
             setState('uml.docs', rows.map((r) => ({
                 id: String(r.id),
                 primary: r.name || t('untitled'),
-                secondary: t('docs.version', { version: r.version, when: r.updatedAt ? fmt.format(new Date(r.updatedAt)) : '' }),
+                secondary: t('docs.version', { version: r.version, when: when(r.updatedAt) }).replace(/[\s·]+$/, ''),
             })));
             setState('uml.activeDoc', record && record.kind === adapter().kind ? String(record.id) : null);
         } catch (error) {
@@ -798,6 +962,7 @@ export function createStudioController({
         });
         await page.init();
         page.mount(host);
+        labelFormButtons(host);
         modal.setContent(host);
         modal.mount();
         modal.open();
@@ -849,11 +1014,19 @@ export function createStudioController({
         return { lang, all, files: emitFiles(scoped, lang, { all }) };
     }
 
-    /** The Code tab: the file of the selected classifier, or every file when none is selected. */
+    /** The Code tab. A document may hold values no code can be made of (a list that is none): it is open all the same. */
     function refreshCode() {
         if (!codeLanguageIds.length) return;
-        if (!doc) { setState('uml.codeText', ''); setState('uml.codeHint', ''); return; }
-        if (sqlMode()) { refreshSql(); return; }
+        try {
+            if (!doc) { setState('uml.codeText', ''); setState('uml.codeHint', ''); } else if (sqlMode()) refreshSql(); else showCode();
+        } catch (error) {
+            setState('uml.codeText', '');
+            setState('uml.codeHint', t('code.failed', { message: error.message }));
+        }
+    }
+
+    /** The file of the selected classifier, or every file when none is selected. */
+    function showCode() {
         const { lang, all, files } = generatedFiles();
         let chosen = [];
         if (selection.length === 1) {
@@ -887,6 +1060,21 @@ export function createStudioController({
             : `${one ? t('sql.hintOne', { dialect: out.dialect.label }) : t('sql.hintAll', { dialect: out.dialect.label, count: out.model.tables.length })}${notes ? ` · ${t('sql.notes', { count: notes })}` : ''}`);
     }
 
+    /** Download what the Code tab shows of the whole document: one SQL script, or a ZIP of source files. */
+    async function exportCode() {
+        if (sqlMode()) {
+            const out = generatedSql();
+            if (!out.model.tables.length) { notify.warning(t('sql.empty')); return; }
+            downloadBlob(new Blob([out.text], { type: 'application/sql' }), `${safeFileName(doc.meta?.name, 'document')}-${out.dialect.id}.sql`);
+            notify.success(t('msg.exported', { what: out.dialect.label }));
+            return;
+        }
+        const { lang, files } = generatedFiles();
+        if (!files.length) { notify.warning(t('code.empty')); return; }
+        downloadBlob(await sourceZip(files), `${safeFileName(doc.meta?.name, 'document')}-${lang.id}.zip`);
+        notify.success(t('msg.exported', { what: lang.label }));
+    }
+
     /**
      * Merge SQL files into the model: the tables of all the files together (a foreign key may refer to a table of
      * another file). Drawn into the current diagram when that is an editable ER diagram, else into a new ER diagram.
@@ -895,7 +1083,8 @@ export function createStudioController({
      */
     async function importSqlSources(sources) {
         if (!doc || !sources?.length) return null;
-        const parsed = { tables: [], issues: [] };
+        keepEdits();
+        let parsed = { tables: [], issues: [] };
         const seen = new Set();
         for (const source of sources) {
             const one = parseSql(source.text);
@@ -907,6 +1096,10 @@ export function createStudioController({
             parsed.issues.push(...one.issues.map((issue) => ({ ...issue, file: source.name })));
         }
         if (!parsed.tables.length) { notify.warning(t('sql.nothingFound')); return null; }
+        // the same limits as for a diagram text; what is over them is told with the other issues
+        const cut = createIssues();
+        parsed = limitTables(parsed, cut);
+        parsed.issues.push(...cut.list);
         let result = null;
         const here = canvas.isEditable() && familyOfDiagram(rules, currentDiagram()?.type) === 'er' ? canvas.getDiagramId() : null;
         const ok = edit(() => {
@@ -929,27 +1122,43 @@ export function createStudioController({
         return result;
     }
 
+    /** Say which source files were not read, and why. A toast names the first few of them. */
+    function tellSkipped(skipped) {
+        if (skipped.length) notify.warning(t('code.skipped', { count: skipped.length, names: fileNames(skipped.map((file) => ({ path: file.path, why: readProblem(languages, file) }))) }));
+    }
+
     /**
      * Merge source files into the model. The language is the one most of the files are in (the Code tab's when any
      * file is in it); the Code tab follows. Everything happens in one edit: one undo step, rolled back when invalid.
      * @param {{ path: string, text: string, language: string }[]} sources
+     * @param {{ path: string, reason: string }[]} skipped  files that were chosen but not read: the user is told
      */
-    async function importSources(sources) {
+    async function importSources(sources, skipped = []) {
         if (!doc) return null;
+        keepEdits();
         const id = dominantLanguage(sources || [], codeOptions.language);
-        if (!id) { notify.warning(t('code.nothingFound')); return null; }
+        if (!id) { notify.warning(t('code.nothingFound')); tellSkipped(skipped); return null; }
         const lang = createLanguage(languages, id);
-        const { files } = parseFiles(sources.filter((source) => source.language === id), lang);
+        const { files, failed } = parseFiles(sources.filter((source) => source.language === id), lang);
+        tellSkipped([...skipped, ...failed.map((file) => ({ path: file.path, reason: 'parse' }))]);
         const specs = specsFromCode(files, lang);
         if (!specs.length) { notify.warning(t('code.nothingFound')); return null; }
         let result = null;
         const here = canvas.isEditable() ? canvas.getDiagramId() : null;    // a read-only diagram is not drawn on
-        const ok = edit(() => {
-            result = importCode(doc, here, specs, { lang, rules, defaults, notation, associations: codeOptions.associations });
-            if (!result.changed) return false;
-            arrangeImported(doc, result, { notation, rules, measurer: canvas._measurer, grid: canvas.gridSize() || 10 });
-            return true;
-        });
+        let ok = false;
+        try {
+            ok = edit(() => {
+                result = importCode(doc, here, specs, { lang, rules, defaults, notation, associations: codeOptions.associations });
+                if (!result.changed) return false;
+                arrangeImported(doc, result, { notation, rules, measurer: canvas._measurer, grid: canvas.gridSize() || 10 });
+                return true;
+            });
+        } catch (error) {
+            // (the sources are compared with the code of the model, which cannot be made when a list of it is damaged)
+            console.error('[Uml4Agent] importing code failed:', error);
+            notify.error(t('code.failed', { message: error.message }));
+            return null;
+        }
         if (id !== codeOptions.language) setCodeOptions({ language: id });
         if (!ok) {
             if (result && !result.changed) notify.info(t('code.upToDate', { language: lang.label, types: specs.length }));
@@ -963,18 +1172,45 @@ export function createStudioController({
         return result;
     }
 
+    /** The source files under a folder, with the folder. Throws when the folder itself cannot be read. */
+    const readFolder = async (handle) => ({ handle, ...(await readDirectory(handle, languages)) });
+
+    /** @returns {Promise<{ handle, files, truncated, unread }|null>} null = no folder, and the user knows why */
     async function chooseFolder(mode) {
         if (!canPickDirectory()) { notify.warning(t('code.noFolderApi')); return null; }
         try {
             const handle = await pickDirectory(mode);
-            const read = await readDirectory(handle, languages);
-            if (read.truncated) notify.warning(t('code.truncated', { count: read.files.length }));
-            return { handle, files: read.files };
+            if (mode === 'readwrite' && !(await mayWrite(handle))) { notify.warning(t('code.noPermission', { folder: handle.name })); return null; }
+            return await readFolder(handle);
         } catch (error) {
-            if (error?.name !== 'AbortError') notify.error(t('code.folderFailed', { message: error.message }));   // AbortError = picker closed
+            if (error?.name !== 'AbortError') notify.error(folderProblem(error));
+            // the picker was closed, or "may this page edit the files?" was answered with no: the browser does not say which
+            else if (mode === 'readwrite') notify.info(t('code.notPicked'));
             return null;
         }
     }
+
+    /**
+     * Import folder. What is not UTF-8 is read as well as it can be: this only goes into the model, never back into
+     * the file. The user is told, for its text may have suffered.
+     */
+    async function importFolder() {
+        const folder = await chooseFolder('read');
+        if (!folder) return null;
+        if (folder.truncated) notify.warning(t('code.truncated', { count: folder.files.length }));
+        const readable = (file) => file.reason === 'encoding' && file.text;
+        const guessed = folder.unread.filter(readable).map((file) => ({ path: file.path, text: file.text, language: languageOfPath(languages, file.path) }));
+        if (guessed.length) notify.warning(t('code.encoding', { count: guessed.length, names: fileNames(guessed) }));
+        return importSources([...folder.files, ...guessed], folder.unread.filter((file) => !readable(file)));
+    }
+
+    /** What writing back into a folder would change: the plan and what the preview shows of it. */
+    async function compareFolder(folder, lang) {
+        const plan = await planFolder(doc, folder, { lang, scope: codeOptions.scope, diagramId: canvas.getDiagramId(), removeMissing: codeOptions.removeMissing });
+        return { folder, plan, ...syncView(folder, plan, languages, lang, { removeMissing: codeOptions.removeMissing }) };
+    }
+
+    const inSync = ({ pending, notes }) => !pending.length && !notes.length;
 
     /** Compare a folder of sources with the model and show what writing back would change. */
     async function syncFolder() {
@@ -982,65 +1218,117 @@ export function createStudioController({
         const folder = await chooseFolder('readwrite');
         if (!folder) return null;
         const lang = currentLanguage();
-        const plan = planSync(doc, folder.files.filter((file) => file.language === lang.id), {
-            lang, scope: codeOptions.scope, diagramId: canvas.getDiagramId(), removeMissing: codeOptions.removeMissing,
-        });
-        const pending = plan.files.filter((file) => file.status !== 'same');
-        if (!pending.length) { notify.info(t('code.inSync', { folder: folder.handle.name, language: lang.label })); return plan; }
-        await openSyncDialog(plan, pending, folder.handle, lang);
-        return plan;
+        let compared;
+        try {
+            compared = await compareFolder(folder, lang);
+        } catch (error) {
+            console.error('[Uml4Agent] comparing the folder failed:', error);
+            notify.error(folderProblem(error));
+            return null;
+        }
+        if (inSync(compared)) notify.info(t('code.inSync', { folder: folder.handle.name, language: lang.label }));
+        else await openSyncDialog(compared, lang);
+        return compared.plan;
     }
 
-    /** The preview dialog (code-sync.page.json): changed and new files, the diff of the chosen one, Write / Cancel. */
-    async function openSyncDialog(plan, pending, handle, lang) {
-        const rows = pending.map((file, i) => {
-            const stat = diffStat(file.before, file.after);
-            return { id: `file-${i}`, primary: file.path, secondary: file.status === 'new' ? t('code.fileNew', { lines: stat.added }) : t('code.fileChanged', stat) };
+    /**
+     * The preview dialog (code-sync.page.json): changed and new files, the diff of the chosen one, what was left alone,
+     * Write / Compare again / Cancel. Writing goes by what is in the folder at that moment (writeDirectory): the dialog
+     * only closes when every file was written and nothing needs a look; else it says what happened to which file.
+     * @param {{ folder, plan, pending, rows, notes, summary }} first  what compareFolder returned
+     */
+    async function openSyncDialog(first, lang) {
+        const { handle } = first.folder;
+        let current = first;
+        let busy = false;
+        let tool = null;
+        const stateOf = ({ pending, rows, notes, summary }) => ({
+            summary, message: '', messageKind: 'warning', files: rows, active: rows[0]?.id ?? null, diff: pending.length ? syncDiff(pending[0]) : '',
+            notesTitle: t('code.notesTitle', { count: notes.length }), notes, cannotWrite: !pending.length, busy: false, closeLabel: t(pending.length ? 'code.cancel' : 'code.close'),
         });
-        const diffOf = (i) => (pending[i].status === 'new' ? pending[i].after : unifiedDiff(pending[i].before, pending[i].after, 3));
-        const noteText = plan.notes.map((note) => t(`code.note.${note.code}`, { name: note.name || note.file || '', detail: note.detail || '' })).join('\n');
+        const view = stateOf(first);          // what the page shows now
         const host = document.createElement('div');
         host.className = 'uml-sync';
-        const modal = new ModalPanel({ title: t('code.syncTitle', { folder: handle.name, language: lang.label }), closable: true, destroyOnClose: true, onClose: () => { syncDialog = null; } });
-        let tool = null;
-        const registry = {
-            'sync.pick-file': (_ctx, item) => {
-                const i = rows.findIndex((row) => row.id === item?.id);
-                if (i < 0) return;
-                tool.setState('sync.active', rows[i].id);
-                tool.setState('sync.diff', diffOf(i));
-            },
-            'sync.apply': async () => {
-                try {
-                    const written = await writeDirectory(handle, pending.map((file) => ({ path: file.path, text: file.after })));
-                    modal.close();
-                    notify.success(t('code.written', { count: written.length, folder: handle.name }));
-                    return written;
-                } catch (error) {
-                    notify.error(t('code.folderFailed', { message: error.message }));
-                    return null;
-                }
-            },
+        const markParts = () => {
+            host.classList.toggle('uml-sync--notes-only', !view.files.length);
+            host.classList.toggle('uml-sync--no-notes', !view.notes.length);
+            host.classList.toggle('uml-sync--no-message', !view.message);
+        };
+        // (a click beside the dialog does not close it: what it says about files that were not written would be gone)
+        const modal = new ModalPanel({
+            title: t('code.syncTitle', { folder: handle.name, language: lang.label }), closable: true, autoClose: false, destroyOnClose: true,
+            onClose: () => { if (syncDialog?.modal === modal) syncDialog = null; },
+        });
+        const isOpen = () => syncDialog?.modal === modal;
+        const set = (patch) => {
+            if (!isOpen()) return;
+            Object.assign(view, patch);
+            for (const [key, value] of Object.entries(patch)) tool.setState(`sync.${key}`, value);
+            markParts();
+        };
+        const show = (next, patch = {}) => {
+            current = next;
+            if (isOpen()) Object.assign(syncDialog, { pending: next.pending, notes: next.notes });
+            set({ ...stateOf(next), ...patch });
+        };
+        /** Say something about what is shown. When the dialog was closed in the meantime, a toast says it. */
+        const tell = (message, { kind = 'warning', cannotWrite = false } = {}) => {
+            if (!isOpen()) { notify.warning(message); return; }
+            set({ message, messageKind: kind, cannotWrite, closeLabel: t(cannotWrite ? 'code.close' : 'code.cancel') });
+        };
+        /** One thing at a time: writing twice at once, or reading while writing, would find conflicts of its own making. */
+        const alone = async (work) => {
+            if (busy) return null;
+            busy = true;
+            set({ busy: true, cannotWrite: true });
+            try { return await work(); } finally { busy = false; set({ busy: false }); }
+        };
+        const pick = (i) => { if (i >= 0) set({ active: current.rows[i].id, diff: syncDiff(current.pending[i]) }); };
+        const write = async () => {
+            if (!(await mayWrite(handle))) { tell(t('code.noPermission', { folder: handle.name })); return null; }
+            const result = await writeDirectory(handle, current.pending.map(({ path, status, before, after, bom }) => ({ path, status, before, text: after, bom })));
+            const report = writeReport(result);
+            if (!report.done) { tell(report.text, { cannotWrite: true }); return result; }
+            const said = t('code.written', { count: result.written.length, folder: handle.name });
+            const check = notesToCheck(current.notes);
+            if (check.length && isOpen()) {
+                // written, but some of it needs the user's hand: the list stays until it has been read
+                show({ ...current, pending: [], rows: [], notes: check, summary: said }, { message: t('code.writtenCheck') });
+                return result;
+            }
+            modal.close();
+            notify.success(said);
+            return result;
+        };
+        const compareAgain = async () => {
+            let next;
+            try {
+                next = await compareFolder(await readFolder(handle), lang);
+            } catch (error) {
+                console.error('[Uml4Agent] comparing the folder again failed:', error);
+                tell(folderProblem(error), { kind: 'danger', cannotWrite: true });
+                return null;
+            }
+            if (!inSync(next)) show(next);
+            else if (isOpen()) { modal.close(); notify.info(t('code.inSync', { folder: handle.name, language: lang.label })); }
+            return next.plan;
+        };
+        const commands = {
+            'sync.pick-file': (_ctx, item) => pick(current.rows.findIndex((row) => row.id === item?.id)),
+            'sync.pick-note': (_ctx, note) => pick(current.pending.findIndex((file) => file.path === note?.source?.path)),
+            'sync.apply': () => (view.cannotWrite ? null : alone(write)),
+            'sync.compare': () => alone(compareAgain),
             'sync.cancel': () => modal.close(),
         };
-        const page = new DynamicPageRenderer({
-            definition: localize(syncPage),
-            mode: 'tool',
-            commandRegistry: registry,
-            state: {
-                sync: {
-                    summary: t('code.syncSummary', { changed: pending.filter((f) => f.status === 'changed').length, created: plan.stats.created, added: plan.stats.added, updated: plan.stats.updated, removed: plan.stats.removed }),
-                    files: rows, active: rows[0].id, diff: diffOf(0), notes: noteText,
-                },
-            },
-        });
+        const page = new DynamicPageRenderer({ definition: localize(syncPage), mode: 'tool', commandRegistry: commands, state: { sync: { ...view } } });
         await page.init();
         page.mount(host);
+        markParts();
         tool = page.getRenderer();
         modal.setContent(host);
         modal.mount();
         modal.open();
-        syncDialog = { modal, pending, apply: registry['sync.apply'] };
+        syncDialog = { modal, tool, commands, pending: first.pending, notes: first.notes, apply: commands['sync.apply'] };
         return modal;
     }
 
@@ -1211,21 +1499,51 @@ export function createStudioController({
     const IMPORT_NOTE_LIMIT = 300;
 
     /**
-     * Add the diagrams of PlantUML / Mermaid / Markdown files to the document, as one edit: one undo step, rolled
-     * back when the result would not be valid. Then show the first new diagram and say what was left out.
-     * @param {{ name: string, text: string }[]} sources
+     * Add what one file holds, or throw and leave the document as it was: a reader that fails half-way, a result that
+     * would not be valid and a diagram that cannot be drawn are that file's, not the other files'.
+     */
+    function importSource(source) {
+        if (source.error) throw source.error;
+        const before = JSON.stringify(doc);
+        const words = (issue) => `${issue.path || ''} ${issue.message}`.trim();
+        const known = errorsOf().map(words);
+        try {
+            const result = importDiagramText(doc, source.text, {
+                path: source.name, rules, defaults, notation, measurer: canvas._measurer, shapes: shapeLibrary, grid: 10,
+            });
+            const errors = errorsOf().map(words);
+            if (errors.length > known.length) throw new Error(errors.find((text) => !known.includes(text)) || errors[0]);
+            for (const diagram of result.diagrams) drawDiagram(doc, diagram.diagramId, { notation, rules, measurer: canvas._measurer });
+            return result;
+        } catch (error) {
+            // (the same object: the canvas and the edit in progress hold on to it)
+            for (const key of Object.keys(doc)) delete doc[key];
+            Object.assign(doc, JSON.parse(before));
+            throw error;
+        }
+    }
+
+    /**
+     * Add the diagrams of PlantUML / Mermaid / Markdown files to the document, as one edit: one undo step. A file that
+     * fails is listed in the report with its reason, the others are imported. Then show the first new diagram and say
+     * what was left out.
+     * @param {{ name: string, text: string, error?: Error }[]} sources  error = the file could not even be read
      */
     async function importDiagramFiles(sources) {
         if (!doc || !sources?.length) return null;
+        keepEdits();
         const report = { files: sources.length, diagrams: [], skipped: [] };
         const ok = edit(() => {
             for (const source of sources) {
-                const result = importDiagramText(doc, source.text, {
-                    path: source.name, rules, defaults, notation, measurer: canvas._measurer, shapes: shapeLibrary, grid: 10,
-                });
-                report.diagrams.push(...result.diagrams.map((diagram) => ({ ...diagram, file: source.name })));
-                report.skipped.push(...result.skipped.map((entry) => ({ ...entry, file: source.name })));
-                if (!result.format) report.skipped.push({ file: source.name, reason: 'unrecognised', detail: '' });
+                try {
+                    const result = importSource(source);
+                    report.diagrams.push(...result.diagrams.map((diagram) => ({ ...diagram, file: source.name })));
+                    report.skipped.push(...result.skipped.map((entry) => ({ ...entry, file: source.name })));
+                    if (!result.format) report.skipped.push({ file: source.name, reason: 'unrecognised', detail: '' });
+                } catch (error) {
+                    console.warn(`[Uml4Agent] import of ${source.name} failed:`, error);
+                    report.skipped.push({ file: source.name, reason: 'failed', detail: String(error?.message ?? error) });
+                }
             }
             return report.diagrams.length > 0;
         });
@@ -1258,7 +1576,7 @@ export function createStudioController({
             secondary: t('import.row', { file: diagram.file, nodes: diagram.nodes, links: diagram.links + diagram.messages, issues: diagram.issues.filter((issue) => issue.code !== 'note-detached').length }),
         }));
         const lines = [];
-        for (const entry of report.skipped) lines.push(`${entry.file}: ${importLabel('skipped', entry.reason)}${entry.detail ? ` (${entry.detail})` : ''}`);
+        for (const entry of report.skipped) lines.push(`${entry.file}${entry.line ? `:${entry.line}` : ''}: ${importLabel('skipped', entry.reason)}${entry.detail ? ` (${entry.detail})` : ''}`);
         for (const diagram of report.diagrams) {
             for (const issue of diagram.issues) lines.push(`${diagram.file}${issue.line ? `:${issue.line}` : ''}  ${importLabel('issue', issue.code)}${issue.detail ? ` — ${issue.detail}` : ''}`);
         }
@@ -1297,15 +1615,138 @@ export function createStudioController({
         return modal;
     }
 
-    function confirmDiscard(action) {
+    function confirmDiscard(action, otherwise = () => {}) {
         if (!dirty) { action(); return; }
         ModalPanel.confirm({
             message: t('docs.unsaved'),
             confirmText: t('docs.discard'),
             cancelText: t('docs.keep'),
             onConfirm: () => action(),
+            onCancel: () => otherwise(),
         });
     }
+
+    /** The same question for code that waits for the answer. @returns {Promise<boolean>} whether to go on */
+    const mayDiscard = () => new Promise((resolve) => { confirmDiscard(() => resolve(true), () => resolve(false)); });
+
+    /** A yes or no question. @returns {Promise<boolean>} */
+    const ask = (message, confirmText, cancelText) => new Promise((resolve) => {
+        ModalPanel.confirm({ message, confirmText, cancelText, manageFocus: true, onConfirm: () => resolve(true), onCancel: () => resolve(false) });
+    });
+
+    /**
+     * The dialog for a document that was not opened (document-refused.page.json). It can be corrected and tried again
+     * there; closing it changes nothing, and asks first when that would throw a correction away.
+     * @param {object} refused { text, name, reason, issues, stored: the record of a stored document,
+     *                           held: what safe-start.js did not open, entry: the document it is kept as (null = no room) }
+     */
+    async function openRefused({ text, name = '', reason, issues = [], stored = null, held = null, entry: kept = null }) {
+        const title = name || t('refused.document');
+        const inWords = (why) => (why.code === 'unfinished' ? refusalText(why) : t('refused.because', { name: title, reason: refusalText(why) }));
+        refusedDialog?.close();
+        const host = document.createElement('div');
+        host.className = 'uml-refused';
+        let tool = null;
+        let entry = kept;
+        let leaving = false;          // closing is meant: nothing was corrected, or the question was answered
+        const current = () => String(tool?.getComponent('refused-text')?.getValue?.() ?? '');
+        const lineEnds = (value) => value.replace(/\r\n?/g, '\n');
+        const typed = () => !!tool && lineEnds(current()) !== lineEnds(text);
+        const noteOf = () => (!held ? t('refused.unchanged') : entry ? t('refused.kept', { name: entry.name }) : t('refused.notKept'));
+        const askToLeave = async () => { if (await ask(t('refused.leave'), t('refused.leaveYes'), t('refused.stay'))) close(); };
+        // (a click beside the dialog does not close it: what was corrected in it would be gone. It takes the focus, so
+        // that no key meant for it reaches the drawing behind it)
+        const modal = new ModalPanel({
+            title: t(reason.code === 'unfinished' ? 'refused.titleUnfinished' : 'refused.title'), closable: true, autoClose: false, destroyOnClose: true, manageFocus: true,
+            onClose: () => {
+                if (!leaving && typed()) {
+                    // A dialog cannot be asked before it closes. It is opened again as soon as it has closed (before the
+                    // next picture, and before it would be taken apart), with the question on top of it.
+                    queueMicrotask(() => { modal.open(); askToLeave(); });
+                    return;
+                }
+                if (refusedDialog?.modal === modal) refusedDialog = null;
+            },
+        });
+        const close = () => { leaving = true; modal.close(); };
+        const downloadText = (value) => downloadBlob(new Blob([value], { type: 'application/json' }), /\.json$/i.test(name) ? name : `${safeFileName(name, 'document')}.uml.json`);
+        /**
+         * The autosave slot may hold the only copy of what was not opened. A corrected version takes its place there, so
+         * the original is kept first: as a document if there is room by now, else as a file. @returns whether to go on
+         */
+        const keepOriginal = async () => {
+            entry = holdBack(local, held, { name: rescueName(held.content) });
+            if (entry) { tool.setState('refused.note', noteOf()); return true; }
+            if (!(await ask(t('refused.noRoom'), t('refused.downloadFirst'), t('refused.stay')))) return false;
+            downloadText(text);
+            return true;
+        };
+        const explain = (why, found) => {
+            if (refusedDialog) refusedDialog.reason = why;
+            tool.setState('refused.reason', inWords(why));
+            tool.setState('refused.issues', refusalDetails(why, found));
+        };
+        const commands = {
+            'refused.retry': async () => {
+                const changed = typed();
+                const verdict = judge(current());
+                if (!verdict.ok) {
+                    // the check came to its end: the next start need not ask, it can say what is wrong
+                    if (held && !entry) endRestore(local);
+                    explain(verdict.reason, verdict.issues);
+                    return false;
+                }
+                if (!(await mayDiscard())) return false;
+                if (held && !entry && changed && !(await keepOriginal())) return false;
+                const failure = switchDocument(verdict.next, { stored, markDirty: changed || !!held?.dirty, trouble: verdict.trouble });
+                if (failure) { explain(failure, verdict.issues); return false; }
+                if (held) {
+                    if (held.diagramId && getDiagram(doc, held.diagramId)) switchDiagram(held.diagramId);
+                    autosaveOff = false;        // the slot may be written again: what it holds is open now, or kept elsewhere
+                    endRestore(local);
+                    flushAutosave();
+                    refreshStatus();
+                }
+                close();
+                notify.success(changed ? t('refused.opened') : t('refused.openedAgain', { name: doc.meta?.name || title }));
+                tellFlaws(verdict.placed);
+                return true;
+            },
+            'refused.copy': async () => {
+                try {
+                    await navigator.clipboard.writeText(current());
+                    notify.success(t('refused.copied'));
+                } catch (error) {
+                    notify.error(t('msg.copyFailed', { message: error.message }));
+                }
+            },
+            'refused.download': () => downloadText(current()),
+            'refused.close': () => modal.close(),
+        };
+        const page = new DynamicPageRenderer({
+            definition: localize(refusedPage),
+            mode: 'tool',
+            commandRegistry: commands,
+            state: {
+                refused: { reason: inWords(reason), issues: refusalDetails(reason, issues), text, note: noteOf() },
+            },
+        });
+        await page.init();
+        page.mount(host);
+        tool = page.getRenderer();
+        modal.setContent(host);
+        modal.mount();
+        modal.open();
+        refusedDialog = { modal, tool, commands, reason, typed, close };
+        return modal;
+    }
+
+    /** openRefused for callers that do not wait for it: not even the dialog can stop what goes on. */
+    const showRefused = (refused) => openRefused(refused).catch((error) => {
+        console.error('[Uml4Agent] the dialog of a refused document failed:', error);
+        notify.error(refusalText(refused.reason));
+        return null;
+    });
 
     async function fetchText(relative) {
         const response = await fetch(new URL(relative, baseUrl));
@@ -1313,14 +1754,57 @@ export function createStudioController({
         return response.text();
     }
 
+    /** @returns {Promise<boolean>} whether the sample is open now */
     async function loadSample(name) {
         const entry = SAMPLES.includes(name) ? name : SAMPLES[0];
         try {
-            openDocument(parseDocument(await fetchText(`./samples/${entry}.uml.json`)));
+            return openDocument(parseDocument(await fetchText(`./samples/${entry}.uml.json`)), { name: t(`sample.${entry}`) });
         } catch (error) {
             console.error('[Uml4Agent] load sample failed:', error);
             notify.error(t('msg.loadFailed', { message: error.message }));
+            return false;
         }
+    }
+
+    const newDocument = () => openDocument(createEmptyDocument({ name: t('untitled'), diagramType: 'class', diagramName: defaults.diagrams.class.name }));
+
+    /** Until the next picture is on screen, or a second when there is none (a tab in the background is not painted). */
+    const painted = () => new Promise((resolve) => {
+        if (document.hidden) { resolve(); return; }
+        setTimeout(resolve, 1000);
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+    });
+
+    /** What the Studio starts with: the document of the last session, or a sample — always something that can be worked with. */
+    async function start() {
+        const saved = beginRestore(local);
+        let issues = [];
+        if (saved && !saved.reason) {
+            const verdict = judge(saved.text);
+            issues = verdict.issues;
+            saved.reason = verdict.reason || switchDocument(verdict.next, { stored: saved.record, markDirty: saved.dirty, trouble: verdict.trouble });
+            if (!saved.reason) {
+                if (saved.diagramId && getDiagram(doc, saved.diagramId)) switchDiagram(saved.diagramId);
+                if (autosaveTimer) { clearTimeout(autosaveTimer); autosaveTimer = null; }
+                untouched = canvas.getDiagramId();        // (the slot holds just this: there is nothing to write yet)
+                if (saved.dirty) notify.info(t('docs.restored'));
+                tellFlaws(verdict.placed);
+                // a reload before the first picture is not a freeze: a page that can still be told about it is alive
+                const over = () => endRestore(local);
+                window.addEventListener('pagehide', over);
+                await painted();
+                over();
+                window.removeEventListener('pagehide', over);
+                return;
+            }
+        }
+        const entry = saved ? holdBack(local, saved, { name: rescueName(saved.content) }) : null;
+        autosaveOff = !!saved && !entry;
+        if (!(await loadSample(SAMPLES[0]))) newDocument();
+        if (!saved) return;
+        await refreshDocs();
+        const text = (saved.content ? textOf(saved.content) : null) ?? saved.text;
+        await showRefused({ text, name: nameOf(saved.content), reason: saved.reason, issues, stored: saved.record, held: saved, entry });
     }
 
     /* ───────────────────────── selection / navigation ───────────────────────── */
@@ -1354,34 +1838,28 @@ export function createStudioController({
     /* ───────────────────────── commands ───────────────────────── */
 
     const commands = {
-        'uml.new-document': () => confirmDiscard(() => {
-            openDocument(createEmptyDocument({ name: t('untitled'), diagramType: 'class', diagramName: defaults.diagrams.class.name }));
-        }),
+        'uml.new-document': () => confirmDiscard(() => { newDocument(); }),
+        // the commands that open something return whether it is open now, for scripted callers (browser smoke)
         'uml.import-file': async (_ctx, files) => {
             const file = Array.isArray(files) ? files[0] : files;
-            if (!file) return;
+            if (!file) return false;
+            let text;
             try {
-                const parsed = parseDocument(await file.text());
-                if (parsed.format !== FORMAT) { notify.error(t('msg.notUml')); return; }
-                confirmDiscard(() => openDocument(parsed, { markDirty: false }));
+                text = await file.text();
             } catch (error) {
-                notify.error(t('json.parseError', { message: error.message }));
+                notify.error(t('msg.loadFailed', { message: error.message }));
+                return false;
             }
+            const verdict = judge(text);
+            if (verdict.next && verdict.next.format !== FORMAT) { notify.error(t('msg.notUml')); return false; }
+            return offerDocument(verdict, { text, name: file.name });
         },
         'uml.save': () => save(),
         'uml.save-as': () => save({ asNew: true }),
-        // returns the load promise so scripted callers (browser smoke) can await it; the tool renderer ignores it
-        'uml.open-sample': (ctx, value) => {
-            if (!value) return undefined;
+        'uml.open-sample': async (ctx, value) => {
+            if (!value) return false;
             ctx?.component?.setValue?.(null);
-            return new Promise((resolve) => {
-                if (!dirty) { loadSample(value).then(resolve); return; }
-                ModalPanel.confirm({
-                    message: t('docs.unsaved'), confirmText: t('docs.discard'), cancelText: t('docs.keep'),
-                    onConfirm: () => loadSample(value).then(resolve),
-                    onCancel: () => resolve(),
-                });
-            });
+            return (await mayDiscard()) && loadSample(value);
         },
         'uml.switch-diagram': (_ctx, value) => switchDiagram(value),
         'uml.add-diagram': (ctx, value) => {
@@ -1614,7 +2092,7 @@ export function createStudioController({
             const list = (Array.isArray(files) ? files : [files]).filter(Boolean);
             const sources = [];
             for (const file of list) {
-                try { sources.push({ name: file.name, text: await file.text() }); } catch (error) { notify.error(t('msg.loadFailed', { message: error.message })); }
+                try { sources.push({ name: file.name, text: await file.text() }); } catch (error) { sources.push({ name: file.name, text: '', error }); }
             }
             return importDiagramFiles(sources);
         },
@@ -1627,28 +2105,29 @@ export function createStudioController({
         },
         'uml.issue-select': (_ctx, issue) => {
             const id = issue?.source?.id;
-            if (id) showItem(id);
+            if (id && getDiagram(doc, id)) switchDiagram(id);
+            else if (id) showItem(id);
         },
         'uml.refresh-json': () => refreshJson(),
         'uml.apply-json': () => {
-            const text = renderer.getComponent('json-text')?.getValue?.() ?? '';
-            let parsed;
-            try {
-                parsed = parseDocument(text);
-            } catch (error) {
-                notify.error(t('json.parseError', { message: error.message }));
+            const { next, ok, reason, issues, trouble, placed } = judge(renderer.getComponent('json-text')?.getValue?.() ?? '');
+            if (!next) {
+                notify.error(reason.code === 'not-json' ? t('json.parseError', { message: reason.detail }) : refusalText(reason));
                 return false;
             }
-            const { valid, issues } = validate(parsed);
-            if (!valid) {
-                const errors = issues.filter((i) => i.severity === 'error');
-                notify.error(t('msg.invalidDoc', { count: errors.length, message: `${errors[0].path || ''} ${errors[0].message}`.trim() }));
+            const errors = issues.filter((i) => i.severity === 'error');
+            if (errors.length || !ok) {
+                notify.error(errors.length ? t('msg.invalidDoc', { count: errors.length, message: `${errors[0].path || ''} ${errors[0].message}`.trim() }) : [refusalText(reason), refusalDetails(reason)].join(' '));
                 return false;
             }
-            if (JSON.stringify(parsed) === JSON.stringify(doc)) return true;
-            history.snapshot(doc);
-            replaceDocument(parsed);
+            if (JSON.stringify(next) === JSON.stringify(doc)) return true;
+            const previous = doc;
+            const failure = takeOver(() => { undrawn = undrawnOf(trouble); replaceDocument(next); });
+            if (failure) { notify.error([refusalText(failure), refusalDetails(failure)].join(' ')); return false; }
+            history.snapshot(previous);        // (once the new text is in place: a refused one leaves undo and redo alone)
+            refreshStatus();
             notify.success(t('json.applied'));
+            tellFlaws(placed);
             return true;
         },
 
@@ -1662,30 +2141,25 @@ export function createStudioController({
             await refreshDocs();
         },
         'uml.refresh-docs': async () => { await probeBackend(); await refreshDocs(); },
-        'uml.open-stored': (_ctx, item) => {
-            if (!item?.id) return undefined;
+        'uml.open-stored': async (_ctx, item) => {
+            if (!item?.id) return false;
             pendingStored = item.id;
-            setState('uml.activeDoc', String(item.id));
-            return new Promise((resolve) => {
-                const load = async () => {
-                    try {
-                        const target = adapter();
-                        const stored = await target.load(target.kind === 'api' ? Number(item.id) : item.id);
-                        openDocument(parseDocument(JSON.stringify(stored.content)), {
-                            stored: { kind: target.kind, id: stored.id, name: stored.name, version: stored.version },
-                        });
-                        notify.success(t('docs.loaded', { name: stored.name }));
-                    } catch (error) {
-                        notify.error(t('msg.loadFailed', { message: error.message }));
-                    }
-                    resolve();
-                };
-                if (!dirty) { load(); return; }
-                ModalPanel.confirm({
-                    message: t('docs.unsaved'), confirmText: t('docs.discard'), cancelText: t('docs.keep'),
-                    onConfirm: load, onCancel: () => resolve(),
-                });
-            });
+            setState('uml.activeDoc', String(item.id));        // (also when it is refused: the chosen one can be deleted)
+            const target = adapter();
+            let stored;
+            let text;
+            try {
+                stored = await target.load(target.kind === 'api' ? Number(item.id) : item.id);
+                text = textOf(stored.content) ?? stored.text ?? '';
+            } catch (error) {
+                if (!(error instanceof StorageContentError)) { notify.error(t('msg.loadFailed', { message: error.message })); return false; }
+                ({ text, record: stored } = error);
+            }
+            // (no text at all: what the backend sent is nested too deeply to be written down again)
+            const verdict = text ? judge(text) : { next: null, ok: false, reason: { code: 'too-deep' }, issues: [] };
+            const opened = await offerDocument(verdict, { text, name: stored.name, stored: { kind: target.kind, id: stored.id, name: stored.name, version: stored.version } });
+            if (opened) notify.success(t('docs.loaded', { name: stored.name }));
+            return opened;
         },
         'uml.remove-stored': () => {
             const id = getState('activeDoc') ?? pendingStored;
@@ -1697,7 +2171,7 @@ export function createStudioController({
                     try {
                         const target = adapter();
                         await target.remove(target.kind === 'api' ? Number(row.id) : row.id);
-                        if (record && record.kind === target.kind && String(record.id) === row.id) record = null;
+                        if (record && record.kind === target.kind && String(record.id) === row.id) { record = null; untouched = null; }
                         notify.success(t('docs.removed', { name: row.primary }));
                     } catch (error) {
                         notify.error(t('msg.loadFailed', { message: error.message }));
@@ -1716,31 +2190,29 @@ export function createStudioController({
         'uml.code-options': () => openCodeOptions(),
         'uml.export-code': async () => {
             if (!doc) return;
-            if (sqlMode()) {
-                const out = generatedSql();
-                if (!out.model.tables.length) { notify.warning(t('sql.empty')); return; }
-                downloadBlob(new Blob([out.text], { type: 'application/sql' }), `${safeFileName(doc.meta?.name, 'document')}-${out.dialect.id}.sql`);
-                notify.success(t('msg.exported', { what: out.dialect.label }));
-                return;
-            }
-            const { lang, files } = generatedFiles();
-            if (!files.length) { notify.warning(t('code.empty')); return; }
-            downloadBlob(await sourceZip(files), `${safeFileName(doc.meta?.name, 'document')}-${lang.id}.zip`);
-            notify.success(t('msg.exported', { what: lang.label }));
+            try { await exportCode(); } catch (error) { notify.error(t('code.failed', { message: error.message })); }
         },
         'uml.import-code': async (_ctx, files) => {
             const list = (Array.isArray(files) ? files : [files]).filter(Boolean);
             const sql = list.filter((file) => isSqlPath(dialects, file.name));
             const others = list.filter((file) => !sql.includes(file));
             let result = null;
-            if (sql.length) result = await importSqlSources(await Promise.all(sql.map(async (file) => ({ name: file.name, text: await file.text() }))));
-            if (others.length || !sql.length) result = await importSources(await readSourceFiles(others, languages));
+            if (sql.length) {
+                const texts = await Promise.all(sql.map(async (file) => {
+                    try { return { name: file.name, text: await file.text() }; } catch { return { path: file.name, reason: 'read' }; }
+                }));
+                tellSkipped(texts.filter((file) => file.reason));
+                result = await importSqlSources(texts.filter((file) => !file.reason));
+            }
+            if (others.length || !sql.length) {
+                const read = await readSourceFiles(others, languages);
+                result = await importSources(read, read.skipped);
+            }
             return result;
         },
         'uml.import-code-folder': async () => {
             if (sqlMode()) { notify.info(t('sql.noFolder')); return null; }
-            const folder = await chooseFolder('read');
-            return folder ? importSources(folder.files) : null;
+            return importFolder();
         },
         'uml.sync-code': () => {
             if (sqlMode()) { notify.info(t('sql.noFolder')); return null; }
@@ -1813,6 +2285,11 @@ export function createStudioController({
         const tag = e.target?.tagName;
         const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable;
         const key = e.key.toLowerCase();
+        if (refusedDialog) {
+            // these keys mean the document behind the dialog, and the user is looking at another one
+            if (key === 's' || key === 'f' || key === 'h') e.preventDefault();
+            return;
+        }
         if (key === 's') { e.preventDefault(); commands['uml.save'](); return; }
         if (key === 'f' || key === 'h') { e.preventDefault(); openFind(); return; }      // find / replace: the Find tab
         if (typing) return;
@@ -1857,28 +2334,24 @@ export function createStudioController({
                 onViewChange: () => refreshStatus(),
             });
             window.addEventListener('keydown', onKeyDown);
-            window.addEventListener('beforeunload', flushAutosave);
+            window.addEventListener('beforeunload', onBeforeUnload);
+            window.addEventListener('storage', onStorage);
             probeBackend().then((online) => { if (online) refreshDocs(); });
 
-            const saved = local.readAutosave();
-            // (what was being worked on before the rename is restored as well: upgradeDocument reads the former format id)
-            if (saved?.content && upgradeDocument(saved.content).format === FORMAT) {
-                openDocument(saved.content, { stored: saved.record || null, markDirty: !!saved.dirty, quiet: true });
-                if (saved.diagramId && getDiagram(doc, saved.diagramId)) switchDiagram(saved.diagramId);
-                if (saved.dirty) notify.info(t('docs.restored'));
-                return;
-            }
-            await loadSample(SAMPLES[0]);
+            await start();
+            adoptLeftovers().catch((error) => console.error('[Uml4Agent] keeping what other tabs left failed:', error));
         },
         destroy() {
             window.removeEventListener('keydown', onKeyDown);
-            window.removeEventListener('beforeunload', flushAutosave);
+            window.removeEventListener('beforeunload', onBeforeUnload);
+            window.removeEventListener('storage', onStorage);
+            tabs?.close();
             if (autosaveTimer) clearTimeout(autosaveTimer);
             destroyForm();
         },
         getDocument() { return doc; },
         getCanvas() { return canvas; },
-        /** Scripted use (tests): open a sample / document without the unsaved-changes prompt. */
+        /** Scripted use (tests): open a sample / document without the unsaved-changes prompt; both say whether it is open now. */
         loadSample,
         openDocument,
         getSelection: () => [...selection],
@@ -1898,6 +2371,8 @@ export function createStudioController({
         importDiagramFiles,
         importSqlSources,
         getImportDialog: () => importDialog,
+        /** Scripted use (tests): the open dialog of a document that was not opened: { modal, tool, commands, reason }. */
+        getRefusedDialog: () => refusedDialog,
         openShapeLibrary,
         getFindMatches: () => findMatches.map((match) => ({ ...match })),
         runFind,

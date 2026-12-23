@@ -258,11 +258,37 @@ Any edit (canvas, form, JSON) that would leave the document with more validation
   - **Backend database (SQLite)** — can be chosen when started with `npm run backend:run`. A save carries a version number; if the document has been changed elsewhere, overwriting is refused and you are told.
 - "Save as new" creates a new entry; clicking a document in the list opens it; "Delete selected" asks for confirmation first.
 - Every change is backed up automatically in the browser; after a reload, or a tab closed by accident, the unsaved work of last time is restored.
+  When the storage of the browser is full and nothing can be backed up, you are told once: use "Save to file", or delete documents you do not need in the "Docs" tab.
+- When several tabs are open at the same time, each has a backup of its own, and none overwrites another. After all of them were closed, the next start restores one; the unsaved work of the others
+  is put into the "Docs" tab under the name "Rescued" and the date, and you are told.
 - "Open file" reads a `.uml.json` file; "New" creates a blank class diagram. If there are unsaved changes, you are asked first.
 - **Files from before the renaming**: this tool used to be called UMLMaker. Old `.uml.json` files (`format` is `umlmaker`), old stencil files, and the settings and documents already in the browser are all read as usual;
   when saved again they are written with today's format code, `uml4agent`.
 - **Save to file** writes the document as a `.uml.json` file on the computer. The first time it asks where to save; pressing it again afterwards writes straight back to the same file (the
   File System Access API of Edge / Chrome); browsers that do not support it download instead. After another document is opened, it asks again.
+
+### Documents that cannot be opened
+
+When a file is damaged, or something it needs is missing, the dialog "This document cannot be opened" says where, in which diagram and at which step it went wrong, and shows the whole text of the document.
+**The document you have open is not affected.** In the dialog you can:
+
+- change the text and press "Open again with this text";
+- take it elsewhere with "Copy text" or "Download text".
+
+When you changed the text and close the dialog, you are asked first, because the changes are not kept. `Ctrl+S` does nothing while the dialog is open.
+
+Small problems (an end of a relation that does not exist, a name that is too long, an unknown field) do not keep a document from opening; they are listed in the "Issues" tab as usual. Neither do these, and you are told about them:
+
+- **A shape has no position**: it is put in the top left corner of the diagram (0, 0); move it where it belongs.
+- **One of the diagrams cannot be drawn**: the others can be used as usual. That diagram is marked "cannot be drawn" in the list of diagrams, and the reason is in the "Issues" tab. Only when no diagram at all can be drawn is the document not opened.
+- **No code can be generated**: only the "Code" tab says why; everything else works as usual.
+
+The work that is restored at start-up goes through the same check. When it cannot be opened, the Studio starts all the same, shows a sample, and explains in the same dialog;
+what was there is first kept in the "Docs" tab, under the name "Rescued" and the date, where you can delete it once you do not need it.
+
+- **A document that was not opened completely**: when the tab froze during the last start, or was reloaded at just that moment, the same document is not opened again by itself; you are asked first. "Open again with this text" opens it as usual.
+- When the browser has no room for the "Rescued" copy, what was there stays where it is, and nothing is backed up automatically during this session (the status bar says "not kept automatically"). Download that text first, and save your further work with "Save to file".
+  When you then open a corrected text from the dialog, you are asked whether to download the original as a file first, because the corrected text takes its place.
 
 ## 7. Exporting
 
@@ -312,6 +338,7 @@ The lower half of the tab is a live preview: with nothing selected it lists all 
 ### Code → diagram
 
 Only declarations are read, not method bodies, so no build environment is needed, and syntax errors in the source files do not stop the import.
+You are told which files were not read (too large, cannot be opened, not a supported language), and why. Files that are not UTF-8 are imported all the same, with a warning that characters outside plain English may be wrong.
 
 - The imported types are shown on **the current class diagram**; when the current diagram is not a class diagram (or is read-only), a new class diagram is added.
 - Classes the model already has (same package and same name; or the name occurs only once in both the model and the code) are **updated in place**; position, colour and documentation are left alone.
@@ -329,25 +356,45 @@ Only declarations are read, not method bodies, so no build environment is needed
 | TypeScript | Classes, interfaces, enums, namespaces (treated as packages), constructor parameter properties, getters / setters, overload signatures; `T[]` is `[*]`, `T | null` and `?` are `[0..1]` |
 | JavaScript | Classes and `#private` members; types come from JSDoc (`@type`, `@param`, `@returns`, `@implements`, `@interface`, `@abstract`…) and from `this.x = …` in the constructor; a constant object of `Object.freeze({…})` is read as an enumeration |
 
-### Write back to folder (method bodies are kept)
+### Write back to folder (only what differs is changed)
 
-"Write back to folder" asks you to choose a folder (Edge or Chrome is needed), compares the source files of the chosen language in it with the diagram one by one, and then lists **the files that would change and the differences**.
-Nothing is changed before you press "Write files".
+"Write back to folder" asks you to choose a folder (Edge or Chrome is needed, and editing has to be allowed when the browser asks), compares the source files of the chosen language in it with the diagram one by one,
+and then lists **the files that would change, the differences and the notes**. Nothing is changed before you press "Write files". What has been written cannot be undone from the Studio, so put the folder under version control or make a backup first.
 
-- Only the pieces of declarations that differ are changed: modifiers, types, parameter lists, inheritance lists. Method bodies, initial values, comments, annotations and formatting are left exactly as they are.
-- A member the diagram has and the code does not is added as an empty shell; for a class the code does not have, a new file is created beside the other files of the same package, with the `import` / `using` it needs.
-- Members the code has and the diagram does not are **kept by default**, because a diagram usually draws only the main points. They are deleted only when "delete members the diagram does not have" is turned on under "Options"; constructors and accessors are never deleted.
-- When the diagram marks a method abstract but it has a body in the code, the body is not deleted for you; there is only a reminder at the bottom of the dialog.
+**What is changed**
+
+- Of an existing member only the piece that differs is replaced: one modifier, one type, one parameter, one entry of the inheritance list. Its method body, initial value, comments, annotations and formatting are left alone.
+  A default value that was changed on the diagram for an existing member is not written back either.
+- A member the diagram has and the code does not is added as an empty shell; for a class the code does not have, a new file is created beside the other files of the same package. The `import` / `using` they need are added as well.
+- Members the code has and the diagram does not are **kept by default**, because a diagram usually draws only the main points. They are deleted only when "delete members the diagram does not have" is turned on under "Options", together with their method bodies, comments and annotations; constructors and accessors are never deleted.
+  When it is turned on, the members that were not deleted are listed in the notes, with the reason.
+- Line ends (LF / CRLF) and the byte order mark at the beginning of a file stay as they are.
 - For a diagram that has just been imported from code, writing back to the same folder straight away produces no change.
+
+**Notes** — where it is not certain that a change is right, nothing is changed; it is listed, with the reason in brackets, and you decide. The notes are shown even when there is no file to write.
+
+| Marked | Meaning |
+|---|---|
+| Left as it is | It is not certain that the change would be right, or the language does not allow it, so the code stays as it is. For example: several classes or methods have the same name and it is not clear which is which; the name is in use already; the diagram and the code disagree on the kind (class / interface / enumeration); a method the diagram marks abstract has a body in the code; a required parameter would follow one that has a default value; the brackets of the file do not match (the note says from which line on) |
+| Not read | This file was not read, so it is not written either: it is not UTF-8 (Big5, for example), larger than 1 MB, or cannot be opened. No new file is created for a class that seems to be declared in such a file |
+| Check after writing | This is written but needs a look: an import that could not be added automatically, a parameter that was renamed while the method body still uses the old name. After writing the dialog stays open and lists only these |
+
+**When writing**
+
+- Every file is read again first. If even one of them has changed since the preview, **nothing at all is written**, and those files are named. "Compare again" makes a new preview from what the files hold now.
+- Writing starts only after this check. When a file cannot be written (read-only, locked by another program, the disk is full), the others are written all the same; the dialog lists which were written, which were not, and why.
+- When writing was not allowed, nothing is written.
 
 ### Limitations
 
 - Only the content of class diagrams is handled. The logic inside methods is not on the diagram, so the methods generated are all empty shells.
 - Code cannot tell aggregation from composition, nor whether a field should be drawn as an attribute or as an association — the latter is decided by the rule above.
 - Renames cannot be tracked: a member renamed on the diagram is, on write-back, a new member added under the new name, and the old one stays in the code.
-- JavaScript has no type syntax: write-back does not change JSDoc; it only adds members and adjusts `static`, parameter names and `extends`.
-- TypeScript / JavaScript have no packages, so folders are not treated as packages; JSX (`.tsx`, `.jsx`) is not supported. In these two languages nested types are written after the outer type
+- JavaScript has no type syntax: write-back does not change JSDoc; it only adds members and adjusts `static`, parameter names and `extends` (with the `import` this needs).
+- TypeScript / JavaScript have no packages, so folders are not treated as packages. In these two languages nested types are written after the outer type
   (`export namespace Outer { … }`, `Outer.Inner = class … { }`), and are recognised in the same way when read back.
+- `.tsx`, `.jsx` and `.d.ts` files are not read, and you are not told about them. A class declared in one of them counts as missing from the code, so write-back may create a second file of the same name; look through the list before you write.
+- At most 2,000 source files of a folder are read. When there are more, you are told, and no new files are created.
 - In a browser without the API for reading and writing folders, use "Import source files" and "Export ZIP" instead.
 
 ## 9. Custom shapes and the shape library
@@ -468,6 +515,23 @@ Things to know:
 - Styling (`skinparam`, colours, `classDef`, `style`) is always skipped.
 - What cannot be imported yet (Gantt charts, pie charts, Git graphs, user journeys…) is left out; the result says so.
 - Every diagram type can contain only the elements and relations its rules allow; what does not fit is listed, not forced in.
+- When one diagram fails to be read, the others are imported all the same; the one that failed is listed in the result.
+
+### How much can be imported at once
+
+A very small text can describe a very large diagram (one line `a & b & … --> c & d & …` stands for thousands of lines), so there are limits that keep the tab from freezing.
+**What is over a limit is not imported; the result says what it was, from which line on, and how much was left out.** Ordinary files are far below the limits.
+
+| What | Limit |
+|---|---|
+| One file | 1,000,000 characters (of a Markdown file only the diagrams in it count, not the prose and not embedded pictures) and 500 diagrams; once all its diagrams together have 3,000 shapes or 4,000 lines, the remaining ones are not imported |
+| One line of text | 10,000 characters |
+| One diagram | 1,500 shapes (lifelines and notes included), 2,000 lines (in a sequence diagram: messages, `ref` and fragments) |
+| Nesting | 60 levels; what is deeper is moved outwards |
+| Automatic routing | When too many lines have to go around shapes, the rest are drawn straight |
+| SQL | 1,500 tables, 2,000 foreign keys; the length of the file is not limited |
+
+A file that reaches the limits takes a few seconds, and about ten when the names in it are as long as is allowed, too.
 
 ### Bulk testing
 
@@ -642,6 +706,7 @@ Importing a `.sql` with the "TXT" upload button on the toolbar is another use: e
 
 Limitations: unique keys of several columns, check constraints, indexes, `ON DELETE` actions and auto-numbering have no place on the diagram and are skipped on import (and listed);
 the constraint names of foreign keys are not kept and are always `fk_table_column` on output; there is no feature that compares two structures and produces an `ALTER TABLE` migration script.
+At most 1,500 tables and 2,000 foreign keys are imported at once; you are told about the rest (see section 10).
 
 ## 14. Diagrams for other purposes: hierarchy chart, organisation chart, logic circuit, Gantt chart
 

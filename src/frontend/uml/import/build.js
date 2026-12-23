@@ -13,10 +13,13 @@ import {
 import { getDiagram, createIndex } from '../model/document.js';
 import { autoLayout, rerouteBlocked } from '../layout/auto-layout.js';
 import { layoutDiagram } from '../layout/layout.js';
+import { unionRects, expandRect } from '../layout/geometry.js';
 import { parseTransitionLabel } from '../render/text-parse.js';
+import { LIMITS } from './limits.js';
 
 const WITH_ENDS = new Set(['association', 'link', 'communicationPath']);
 const NOTE_GAP = 16;
+const SMALL_WORK = 1_000_000;         // up to here the search for ways round is not worth measuring (a hundredth of a second)
 
 function clean(value) {
     if (Array.isArray(value)) return value.map(clean).filter((v) => v !== undefined && v !== '' && !(Array.isArray(v) && !v.length));
@@ -70,17 +73,62 @@ function withoutDefaults(doc, id, kind, given, defaults) {
     if (Object.keys(patch).length) updateItem(doc, id, patch);
 }
 
-/** After the auto layout: a line that would run through another node goes round (see rerouteBlocked). */
-export function untangle(doc, diagramId, tables) {
-    return rerouteBlocked(doc, diagramId, tables);
+/** How each line of a diagram is routed, to be handed to untangle: taken before the auto layout. */
+export function routingsOf(diagram) {
+    return new Map((diagram.edges || []).map((view) => [view.ref, view.routing]));
+}
+
+/**
+ * After the auto layout: a line that would run through another node goes round (see rerouteBlocked).
+ *
+ * The way round is searched on a grid of the outlines of all shapes near the line, whenever the diagram is laid out:
+ * the 500 lines of a star with 500 points would keep the tab busy for ten seconds and more. So the lines that have the
+ * fewest shapes near them go round, as many as `limits.routeWork` allows, and the others keep the routing they had
+ * before (they then run through a shape, which is reported).
+ * @param {object} options { notation, rules, measurer, before: see routingsOf, limits }
+ * @returns {{ rerouted: number, straight: number, work: number }} how many lines go round, how many should but do
+ *          not, and how much of limits.routeWork the search takes
+ */
+export function untangle(doc, diagramId, { notation, rules, measurer, before = new Map(), limits = LIMITS }) {
+    const edges = getDiagram(doc, diagramId).edges || [];
+    const takeBack = (views) => { for (const view of views) { const was = before.get(view.ref); view.routing = was && was !== 'auto' ? was : 'straight'; } };
+    takeBack(edges.filter((view) => view.routing === 'auto'));            // the layout of a flowchart with lanes looks for them as well
+    rerouteBlocked(doc, diagramId, { notation, rules, measurer });
+    const round = edges.filter((view) => view.routing === 'auto');
+    const most = 4 * getDiagram(doc, diagramId).nodes.length ** 3;        // every shape has two outlines each way
+    if (round.length * most <= Math.min(SMALL_WORK, limits.routeWork)) return { rerouted: round.length, straight: 0, work: round.length * most };
+
+    takeBack(round);
+    const layout = layoutDiagram(doc, diagramId, { notation, rules, measurer, showFrame: false });
+    const rects = new Map(layout.nodes.map((node) => [node.id, node.anchorRect || node.rect]));
+    const all = [...rects.values()];
+    const nearOf = (edge) => {                                            // the shapes the router of layout.js would look at
+        const ends = [rects.get(edge.sourceNode.id), rects.get(edge.targetNode.id)];
+        const span = unionRects(ends);
+        const region = expandRect(span, Math.max(160, (span.w + span.h) / 4));
+        return all.filter((r) => r.x < region.x + region.w && region.x < r.x + r.w && r.y < region.y + region.h && region.y < r.y + r.h);
+    };
+    const wanted = new Map(round.map((view) => [view.ref, view]));
+    const lines = layout.edges.filter((edge) => wanted.has(edge.id)).map((edge) => ({ edge, near: nearOf(edge).length })).sort((a, b) => a.near - b.near);
+    let work = 0;
+    let rerouted = 0;
+    for (const { edge } of lines) {
+        const near = nearOf(edge);
+        const more = new Set(near.flatMap((r) => [r.x, r.x + r.w])).size * new Set(near.flatMap((r) => [r.y, r.y + r.h])).size * near.length;
+        if (work + more > limits.routeWork) break;
+        work += more;
+        wanted.get(edge.id).routing = 'auto';
+        rerouted += 1;
+    }
+    return { rerouted, straight: round.length - rerouted, work };
 }
 
 /**
  * Add the described diagram to the document.
- * @param {object} options { rules, defaults, notation, measurer, shapes: shape definitions the nodes may use, grid, name }
- * @returns {{ diagramId, type, name, nodes, links, messages, notes, issues: { code, line, detail }[] }}
+ * @param {object} options { rules, defaults, notation, measurer, shapes: shape definitions the nodes may use, grid, name, limits }
+ * @returns {{ diagramId, type, name, nodes, links, messages, notes, rerouted?, routeWork?, issues: { code, line, detail }[] }}
  */
-export function buildDiagram(doc, ir, { rules, defaults, notation, measurer, shapes = [], grid = 10, name = null } = {}) {
+export function buildDiagram(doc, ir, { rules, defaults, notation, measurer, shapes = [], grid = 10, name = null, limits = LIMITS } = {}) {
     const issues = [];
     const issue = (code, line, detail = '') => issues.push({ code, line: line || 0, detail: String(detail).slice(0, 160) });
     const tables = { rules, defaults, notation };
@@ -223,7 +271,11 @@ export function buildDiagram(doc, ir, { rules, defaults, notation, measurer, sha
     // the direction the source asked for, for this layout only
     const layoutRules = ir.direction && rules?.autoLayout
         ? { ...rules, autoLayout: { ...rules.autoLayout, direction: { ...(rules.autoLayout.direction || {}), [ir.type]: ir.direction } } } : rules;
+    const before = routingsOf(diagram);
     autoLayout(doc, diagramId, { notation, rules: layoutRules, measurer, grid });
-    result.rerouted = untangle(doc, diagramId, { notation, rules, measurer });
+    const { rerouted, straight, work } = untangle(doc, diagramId, { notation, rules, measurer, before, limits });
+    result.rerouted = rerouted;
+    result.routeWork = work;
+    if (straight) issue('straight-lines', 0, String(straight));
     return result;
 }

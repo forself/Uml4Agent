@@ -39,11 +39,14 @@
   用「一般連接線」接到任何圖形。文件自帶用到的定義。
 - **屬性表單**：成員以 UML 文字語法編輯（`- id : UUID {readOnly}`、`+ add(item : T) : void`）。
 - **儲存**：瀏覽器（localStorage，含自動備份）或後端 SQLite（樂觀鎖）；開啟 `.uml.json`、存成檔案並直接回存。
+  打不開的文件會說明哪裡有問題、可以當場修正，不影響目前開啟的文件，也不會讓 Studio 啟動不了。
 - **匯出**：JSON、PNG、複製圖片到剪貼簿、PDF（列印）、ZIP（JSON + 每張圖的 PNG）；倍率、範圍、主題、紙張可在「匯出選項」調整。
 - **程式碼互轉**：類別圖產生 Java／C#／TypeScript／JavaScript 骨架；由原始碼匯入成類別圖（只讀宣告，不需編譯環境）；
-  把圖的變更寫回既有原始檔時只改宣告、保留方法本體，寫入前先看差異。解析器手寫，沒有第三方相依。
+  把圖的變更寫回既有原始檔時只改不同的地方，保留方法本體、註解與標註，寫入前先看差異；沒有把握的不改、只列出來，預覽後變動過的檔案不會被蓋掉。
+  解析器手寫，沒有第三方相依。
 - **匯入**：PlantUML（`.puml`）、Mermaid（`.mmd`）、Markdown 裡的圖區塊與 SQL（`.sql`），轉成對應的圖
-  （Mermaid 的 `flowchart`、`mindmap`、`timeline`、`kanban` 成為流程圖、心智圖、時間軸、看板）；讀不懂或放不進去的逐筆列出。
+  （Mermaid 的 `flowchart`、`mindmap`、`timeline`、`kanban` 成為流程圖、心智圖、時間軸、看板）；讀不懂或放不進去的逐筆列出，
+  非常大的內容只匯入到上限為止，不會讓分頁停住。
   `npm run import:corpus -- <資料夾>` 可以不開瀏覽器把整個資料夾跑一遍（匯入、驗證、排版）並輸出統計。
 - **介面**：繁體中文 / English、亮色 / 深色主題。
 
@@ -63,6 +66,7 @@ Studio 顯示什麼、允許什麼都寫在 JSON 定義裡，不在程式裡：
 | `src/frontend/studio/code-sync.page.json` | 「寫回資料夾」的預覽對話框 |
 | `src/frontend/studio/shape-library.page.json` | 圖形庫對話框 |
 | `src/frontend/studio/import-report.page.json` | 匯入 PlantUML／Mermaid 後的結果對話框 |
+| `src/frontend/studio/document-refused.page.json` | 「無法開啟這份文件」對話框：原因、可修改的全文 |
 | `src/frontend/stencils/basic.stencil.json` | 圖形庫一開始有的自訂圖形（每個圖形是一串繪圖步驟） |
 
 ## 結構
@@ -75,7 +79,8 @@ Uml4Agent\
 │   └── custom_components\ JSON 客製元件(definitions + registry)
 ├── src\frontend\        應用(index.html / app.js / uml-studio.page.json / styles\)
 │   ├── studio\          controller(指令)、history(復原)、storage(兩種儲存)、form-codec + uml-element-forms.json(屬性表單)、exporters、locale、
-│   │                    code-options / code-io(程式碼分頁的設定與檔案讀寫)、code-sync.page.json(寫回預覽對話框)
+│   │                    code-options / code-io / code-views(程式碼分頁的設定、檔案讀寫與顯示的文字)、code-sync.page.json(寫回預覽對話框)、
+│   │                    document-check(開啟前先檢查文件)、safe-start(啟動時的還原)、document-views(清單的內容)、document-refused.page.json
 │   ├── samples\         全符號範例 *.uml.json(隨 app 出貨,也是測試輸入)
 │   ├── stencils\        內建的自訂圖形 basic.stencil.json
 │   └── uml\             UML 引擎(純模組):
@@ -84,8 +89,9 @@ Uml4Agent\
 │       ├── layout\      量測、邊線(直線 / 直角 / 自動繞線 / 曲線)、跳線、循序 / 時序語意排版、auto-layout
 │       ├── render\      RenderPlan、Canvas painter、UML 文字的格式化與解析、自訂圖形的繪製與擷取
 │       ├── sql\         ER 圖 ↔ SQL:parse-sql(讀 DDL)、sql-model(模型 → 資料表,外鍵欄位的推斷)、emit-sql、to-er(合併進模型)、sql-dialects.json
-│       ├── import\      PlantUML / Mermaid / SQL 匯入:plantuml、mermaid(文字 → 中介描述)、build(中介描述 → 圖,全部經過 edit.js)
-│       ├── code\        程式碼互轉:code-languages.json、tokenizer、parse-clike(Java / C#)、parse-script(TS / JS)、spec、emit、to-uml、sync、diff
+│       ├── import\      PlantUML / Mermaid / SQL 匯入:plantuml、mermaid(文字 → 中介描述)、build(中介描述 → 圖,全部經過 edit.js)、limits(匯入上限)
+│       ├── code\        程式碼互轉:code-languages.json、tokenizer、parse-clike(Java / C#)、parse-script(TS / JS)、spec、emit、to-uml、diff、
+│       │                sync(寫回計畫)與它的 match / type-edit / modifiers / params-edit / placement / source-scan、folder(資料夾讀寫)
 │       └── components\UmlDiagram\   Canvas 元件(檢視 + editor.js 編輯互動)
 ├── backend\             .NET 10 Minimal API + BaseOrm + SQLite(文件儲存,同源供應前端)
 ├── scripts\             dev-link / dev / sync-lib / publish / verify-sealed(範本) + check-samples / audit-project / static-server / sync-backend-lib / build-docs-html / add-kinds / import-corpus(本專案)

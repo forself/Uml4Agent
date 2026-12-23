@@ -1231,7 +1231,7 @@ export async function runEditChecks({ page, check, only = null }) {
                 let dir = project;
                 for (const part of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(part, { create: true });
                 const writable = await (await dir.getFileHandle(parts[parts.length - 1], { create: true })).createWritable();
-                await writable.write(text);
+                await writable.write(typeof text === 'string' ? text : Uint8Array.from(text));      // a list of numbers = bytes that are no UTF-8
                 await writable.close();
             }
             window.__picked = [];
@@ -1316,6 +1316,180 @@ export async function runEditChecks({ page, check, only = null }) {
         await page.click('.uml-sync [data-tool-node="sync-cancel"] button');
         await page.waitForFunction(() => !document.querySelector('.uml-sync'), null, { timeout: 10000 });
         check('Cancel writes nothing', !(await readProject())['src/shop/Customer.java'].includes('email'));
+
+        // ── nobody's work is lost: other encodings, marks, annotations, files that changed, files that cannot be written ──
+        const rawProject = () => S(async () => {
+            const project = await (await navigator.storage.getDirectory()).getDirectoryHandle('project');
+            const out = {};
+            const walk = async (dir, prefix) => {
+                for await (const [name, entry] of dir.entries()) {
+                    if (entry.kind === 'directory') await walk(entry, `${prefix}${name}/`);
+                    else out[`${prefix}${name}`] = [...new Uint8Array(await (await entry.getFile()).arrayBuffer())];
+                }
+            };
+            await walk(project, '');
+            return out;
+        });
+        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const utf8 = (bytes) => new TextDecoder('utf-8', { ignoreBOM: true }).decode(Uint8Array.from(bytes));
+        const sync = async () => {
+            await quiet();
+            await page.click('[data-tool-node="code-sync"] button');
+            await page.waitForSelector('.uml-sync [data-tool-node="sync-cancel"] button', { timeout: 10000 });
+            await settle();
+        };
+        const part = (id) => `.uml-sync [data-tool-node="${id}"]`;
+        const closed = () => page.waitForFunction(() => !document.querySelector('.uml-sync'), null, { timeout: 10000 });
+        const state = () => S(() => {
+            const visible = (id) => { const node = document.querySelector(`.uml-sync [data-tool-node="${id}"]`); return !!node && node.getClientRects().length > 0; };
+            const text = (id) => document.querySelector(`.uml-sync [data-tool-node="${id}"]`)?.textContent || '';
+            return {
+                open: !!document.querySelector('.uml-sync'), summary: text('sync-summary'), message: visible('sync-message') ? text('sync-message') : '', diff: visible('sync-diff') ? text('sync-diff') : '',
+                rows: [...document.querySelectorAll('.uml-sync [data-tool-node="sync-files"] button')].map((b) => b.textContent.trim()),
+                notes: visible('sync-notes') ? [...document.querySelectorAll('.uml-sync .cl-issue-list__body [role="button"]')].map((row) => row.textContent.trim()) : [],
+                canWrite: document.querySelector('.uml-sync [data-tool-node="sync-apply"] button')?.disabled === false, close: text('sync-cancel').trim(),
+            };
+        });
+        const big5 = [...Buffer.from('// '), 0xb4, 0xe4, 0xa4, 0x66, ...Buffer.from('\r\npublic class Lost {\r\n}\r\n')];      // a comment of two characters in Big5
+        const berth = '\ufeffimport javax.inject.Inject;\r\n\r\npublic class Berth {\r\n    @Inject @Named("depth")\r\n    private int depth = 4; // 水深\r\n\r\n    /** 靠泊 */\r\n    @Deprecated(since = "2")\r\n    public void moor(@NotNull Ship ship) {\r\n        ship.tie(4); // 繫纜\r\n    }\r\n}\r\n';
+        const op = (name, params = []) => ({ visibility: '+', name, params });
+        const harbour = {
+            ...emptyDocument(), meta: { name: 'Harbour' },
+            model: {
+                elements: [
+                    { id: 'b', kind: 'class', name: 'Berth', attributes: [{ visibility: '-', name: 'depth', type: 'int', default: '4' }], operations: [op('moor', [{ name: 'ship', type: 'Ship' }, { name: 'days', type: 'int' }]), op('leave')] },
+                    { id: 's', kind: 'class', name: 'Ship', operations: [op('tie', [{ name: 'lines', type: 'int' }])] }, { id: 'l', kind: 'class', name: 'Lost', operations: [op('search')] },
+                ],
+                relations: [],
+            },
+        };
+        const start = { 'src/Berth.java': berth, 'src/Lost.java': big5 };
+        await S(() => window.__umlStudio.controller.setCodeOptions({ language: 'java' }));
+        await openDocument(harbour);
+        await prepare(start);
+        const atFirst = await rawProject();
+        await sync();
+        let seen = await state();
+        check('a file that is not UTF-8 is listed with the reason, and its class is not written a second time',
+            seen.rows.length === 2 && seen.rows[0].startsWith('src/Berth.java') && seen.rows[1].startsWith('src/Ship.java')
+            && seen.notes.some((text) => text.includes('Lost') && text.includes('src/Lost.java') && text.includes('沒有更動')) && seen.notes.some((text) => text.includes('沒有讀取 · src/Lost.java') && text.includes('UTF-8')),
+            `${seen.rows.join(' | ')} · ${seen.notes.join(' | ')}`);
+
+        // somebody saves the file while the preview is open: nothing at all is written, and what they wrote stays
+        const mine = berth.replace('ship.tie(4);', 'ship.tie(6);');
+        await S(async (text) => {
+            const project = await (await navigator.storage.getDirectory()).getDirectoryHandle('project');
+            const writable = await (await (await project.getDirectoryHandle('src')).getFileHandle('Berth.java')).createWritable();
+            await writable.write(text);
+            await writable.close();
+        }, mine);
+        await page.click(`${part('sync-apply')} button`);
+        await page.waitForFunction(() => document.querySelector('.uml-sync .cl-alert-body')?.textContent, null, { timeout: 10000 }).catch(() => {});
+        await settle();
+        seen = await state();
+        let raw = await rawProject();
+        check('a file that changed after the preview stops the whole write: nothing is written, the dialog names it and stays',
+            seen.open && seen.message.includes('什麼都沒有寫入') && /有變動[^：]*：\s*src\/Berth\.java/.test(seen.message) && /也沒有寫入[^：]*：\s*src\/Ship\.java/.test(seen.message) && !seen.canWrite
+            && same(Object.keys(raw).sort(), ['src/Berth.java', 'src/Lost.java']) && utf8(raw['src/Berth.java']) === mine, seen.message.replace(/\n/g, ' ⏎ '));
+        await page.click(`${part('sync-compare')} button`);
+        await page.waitForFunction(() => document.querySelector('.uml-sync [data-tool-node="sync-apply"] button')?.disabled === false, null, { timeout: 10000 });
+        await settle();
+        seen = await state();
+        check('Compare again makes a new preview from what is in the file now', seen.canWrite && !seen.message && seen.rows.length === 2 && seen.diff.includes('ship.tie(6);'), `${seen.rows.join(' | ')} · message "${seen.message}"`);
+        await page.click(`${part('sync-apply')} button`);
+        await closed();
+        raw = await rawProject();
+        const now = utf8(raw['src/Berth.java']);
+        check('…and writing then keeps their change, the byte order mark, the line ends, the comments and the annotations',
+            now.startsWith('\ufeffimport javax.inject.Inject;\r\n') && !/[^\r]\n/.test(now) && now.includes('    @Inject @Named("depth")\r\n    private int depth = 4; // 水深\r\n')
+            && now.includes('    /** 靠泊 */\r\n    @Deprecated(since = "2")\r\n    public void moor(@NotNull Ship ship, int days) {\r\n        ship.tie(6); // 繫纜\r\n    }\r\n') && now.includes('public void leave() {'), JSON.stringify(now.slice(0, 400)));
+        check('the Big5 file is the same, byte for byte', same(raw['src/Lost.java'], big5) && same(atFirst['src/Lost.java'], big5), `${raw['src/Lost.java'].length} bytes`);
+
+        // nothing to write, but something to say: the notes are shown on their own
+        await sync();
+        seen = await state();
+        check('with nothing to write the notes are shown all the same, and Write is off', seen.open && !seen.rows.length && !seen.diff && !seen.canWrite && seen.notes.length === 2 && seen.close === '關閉' && seen.summary.includes('沒有需要寫入'), `${seen.summary} · ${seen.notes.join(' | ')}`);
+        await page.click(`${part('sync-cancel')} button`);
+        await closed();
+
+        // one file cannot be written: the others are, and the dialog says which is which
+        await prepare({ 'Berth.java': 'public class Berth {\n}\n', 'Lost.java': 'public class Lost {\n}\n', 'Ship.java': 'public class Ship {\n}\n' });
+        await S(() => {
+            const plain = FileSystemFileHandle.prototype.createWritable;
+            window.__restore = () => { FileSystemFileHandle.prototype.createWritable = plain; };
+            FileSystemFileHandle.prototype.createWritable = function createWritable(...args) { return this.name === 'Lost.java' ? Promise.reject(new DOMException('no', 'NoModificationAllowedError')) : plain.apply(this, args); };
+        });
+        await sync();
+        await page.click(`${part('sync-apply')} button`);
+        await page.waitForFunction(() => document.querySelector('.uml-sync .cl-alert-body')?.textContent, null, { timeout: 10000 }).catch(() => {});
+        await settle();
+        seen = await state();
+        raw = await rawProject();
+        check('when one file cannot be written the dialog stays and says which were written, which was not, and why',
+            seen.open && /無法寫入[^：]*：\s*Lost\.java（檔案是唯讀的/.test(seen.message) && /已經寫入[^：]*：\s*Berth\.java\s*Ship\.java/.test(seen.message) && !seen.canWrite
+            && utf8(raw['Lost.java']) === 'public class Lost {\n}\n' && utf8(raw['Berth.java']).includes('leave()') && utf8(raw['Ship.java']).includes('tie('), seen.message.replace(/\n/g, ' ⏎ '));
+        await S(() => window.__restore());
+        await page.click(`${part('sync-compare')} button`);
+        await page.waitForFunction(() => document.querySelector('.uml-sync [data-tool-node="sync-apply"] button')?.disabled === false, null, { timeout: 10000 });
+        await settle();
+        seen = await state();
+        await page.click(`${part('sync-apply')} button`);
+        await closed();
+        check('comparing again leaves only the file that is missing, and it can be written now', seen.rows.length === 1 && seen.rows[0].startsWith('Lost.java') && utf8((await rawProject())['Lost.java']).includes('search()'), seen.rows.join(' | '));
+
+        // a script with functions only has the name a new class would get: it is somebody's file
+        const fees = '/** 泊位費 */\nexport function fee(days) {\n    return days * 12;\n}\n';
+        await S(() => window.__umlStudio.controller.setCodeOptions({ language: 'javascript' }));
+        await prepare({ 'berth.js': fees });
+        await sync();
+        seen = await state();
+        await page.click(`${part('sync-apply')} button`);
+        await closed();
+        raw = await rawProject();
+        check('a file of functions that has the name of a new class is not overwritten; the other classes are created',
+            utf8(raw['berth.js']) === fees && same(Object.keys(raw).sort(), ['Lost.js', 'Ship.js', 'berth.js']) && seen.notes.some((text) => text.includes('Berth.js 已經存在')), `${Object.keys(raw).sort().join(', ')} · ${seen.notes.join(' | ')}`);
+
+        // the user says no
+        await S(() => window.__umlStudio.controller.setCodeOptions({ language: 'java' }));
+        await prepare({ 'Ship.java': 'public class Ship {\n}\n' });
+        await quiet();
+        await S(() => {
+            const { queryPermission, requestPermission } = FileSystemHandle.prototype;
+            window.__restore = () => Object.assign(FileSystemHandle.prototype, { queryPermission, requestPermission });
+            Object.assign(FileSystemHandle.prototype, { queryPermission: async () => 'prompt', requestPermission: async () => window.__answer });
+            window.__answer = 'denied';
+        });
+        await page.click('[data-tool-node="code-sync"] button');
+        await page.waitForFunction(() => !!document.querySelector('.notification-item.warning'), null, { timeout: 5000 }).catch(() => {});
+        const refusal = await toasts();
+        check('a folder the page may not write to: that is said, and no preview is opened', !(await state()).open && refusal.some((text) => text.includes('寫入權限') && text.includes('project')), refusal.join(' | '));
+        await S(() => { window.__answer = 'granted'; });
+        await sync();
+        await S(() => { window.__answer = 'denied'; });       // taken back while the preview is open
+        await page.click(`${part('sync-apply')} button`);
+        await page.waitForFunction(() => document.querySelector('.uml-sync .cl-alert-body')?.textContent, null, { timeout: 10000 }).catch(() => {});
+        await settle();
+        seen = await state();
+        check('a permission that is taken back before writing: the dialog says so, stays, and nothing is written',
+            seen.open && seen.message.includes('寫入權限') && seen.canWrite && same(Object.keys(await rawProject()), ['Ship.java']) && utf8((await rawProject())['Ship.java']) === 'public class Ship {\n}\n', seen.message);
+        await page.click(`${part('sync-cancel')} button`);
+        await closed();
+        await S(() => { window.__restore(); window.showDirectoryPicker = async () => { throw new DOMException('aborted', 'AbortError'); }; });
+        await quiet();
+        await page.click('[data-tool-node="code-sync"] button');
+        await page.waitForFunction(() => !!document.querySelector('.notification-item'), null, { timeout: 5000 }).catch(() => {});
+        check('closing the folder picker, or refusing in it, is answered with "nothing was changed"', (await toasts()).some((text) => text.includes('什麼都沒有變更')), (await toasts()).join(' | '));
+
+        // importing a folder: what could not be read is named; what is not UTF-8 is read as well as it can be
+        await openDocument(emptyDocument());
+        await prepare({ 'Lost.java': big5, 'Ship.java': 'public class Ship {\n}\n', 'Huge.java': `public class Huge { /* ${'x'.repeat(1100000)} */ }\n` });
+        await quiet();
+        await page.click('[data-tool-node="code-import-folder"] button');
+        await page.waitForFunction(() => window.__umlStudio.controller.getDocument().model.elements.length >= 2, null, { timeout: 10000 });
+        await settle();
+        const told = await toasts();
+        check('Import folder names the files it did not read, and the ones whose text may have suffered',
+            kindsOf(await model()) === 'class:Lost class:Ship' && told.some((text) => text.includes('Huge.java（太大')) && told.some((text) => text.includes('UTF-8') && text.includes('Lost.java')), told.join(' | '));
 
         // without the File System Access API the folder commands say so instead of failing
         await quiet();
@@ -2617,6 +2791,24 @@ export async function runEditChecks({ page, check, only = null }) {
         m = await model();
         check('…and undone in one step', !m.elements.some((e) => e.name === 'Fine') && !el(m, 'e_branch').attributes.some((a) => a.name === 'phone'));
 
+        // a script with more tables than are read, chosen together with one that has gone since: neither stops anything
+        await quiet();
+        const many = await S(async () => {
+            const controller = window.__umlStudio.controller;
+            const text = Array.from({ length: 1502 }, (_, i) => `CREATE TABLE Shelf${i} (id int PRIMARY KEY, besideId int REFERENCES Shelf${Math.max(0, i - 1)} (id));`).join('\n');
+            const gone = new File(['CREATE TABLE Lost (id int);'], 'gone.sql');
+            gone.text = () => Promise.reject(new DOMException('gone', 'NotFoundError'));
+            const start = performance.now();
+            const result = await controller.commands['uml.import-code'](null, [gone, new File([text], 'shelves.sql')]);
+            return { ms: Math.round(performance.now() - start), created: result.created.length, issues: result.issues.map((issue) => `${issue.code} ${issue.line} ${issue.detail}`) };
+        });
+        const manyTold = await toasts();
+        check('a script with too many tables is merged up to the limit in seconds, and the rest is told; a file that cannot be read is told by name',
+            many.created === 1500 && many.issues.join() === 'too-many-nodes 1501 2' && many.ms < 10000
+            && manyTold.some((text) => text.includes('gone.sql')) && manyTold.some((text) => text.includes('圖形太多')), `${JSON.stringify(many)} · ${JSON.stringify(manyTold)}`);
+        await S(() => window.__umlStudio.controller.commands['uml.undo']());
+        await settle();
+
         // SQL has no folder to write back to
         await quiet();
         await page.click('[data-tool-node="code-sync"] button');
@@ -2738,5 +2930,504 @@ export async function runEditChecks({ page, check, only = null }) {
         await page.waitForFunction(() => window.__appReady === true || Boolean(window.__umlBootError), null, { timeout: 30000 });
         const zh = await S(() => document.querySelector('[data-tool-node="undo"] button')?.textContent.trim());
         check('…and back to Traditional Chinese', zh === '復原', zh);
+    });
+
+    /* ── a broken document or autosave stops nothing and is not thrown away ── */
+    await section('safe start', async () => {
+        const good = (name) => ({
+            format: 'uml4agent', formatVersion: 1, meta: { name },
+            model: { elements: [{ id: 'c_boat', kind: 'class', name: 'Boat' }, { id: 'c_pier', kind: 'class', name: 'Pier' }], relations: [{ id: 'r_1', kind: 'association', source: 'c_boat', target: 'c_pier' }] },
+            diagrams: [
+                { id: 'd_1', type: 'class', name: 'Harbour', nodes: [{ ref: 'c_boat', x: 40, y: 40 }, { ref: 'c_pier', x: 300, y: 40 }], edges: [{ ref: 'r_1' }] },
+                { id: 'd_2', type: 'class', name: 'Boats', nodes: [{ ref: 'c_boat', x: 80, y: 80 }], edges: [] },
+            ],
+        });
+        const BROKEN = '{"format":"uml4agent"}';
+        /** What a page shows: the document, the dialog of a refused one, the messages, the documents tab. */
+        const shown = (p = page) => p.evaluate(() => {
+            const { controller } = window.__umlStudio;
+            const canvas = controller.getCanvas();
+            const refused = controller.getRefusedDialog();
+            const textOf = (id) => document.querySelector(`.uml-refused [data-tool-node="${id}"]`)?.textContent.trim() ?? '';
+            return {
+                name: controller.getDocument()?.meta?.name, diagram: canvas.getDiagramId(), ops: canvas._ensurePlan()?.ops.length ?? 0,
+                undo: controller.getHistory().size, dirty: controller.isDirty(), selection: controller.getSelection().join(','), record: controller.getRecord()?.id ?? null,
+                refused: refused ? { code: refused.reason.code, reason: textOf('refused-reason'), note: textOf('refused-note'), details: textOf('refused-issues'), text: document.querySelector('.uml-refused textarea').value } : null,
+                toasts: [...document.querySelectorAll('.notification-item .notification-message')].map((n) => n.textContent),
+                questions: [...document.querySelectorAll('.modal-backdrop [role="dialog"] button')].filter((b) => b.textContent.trim() === '放棄變更').length,
+                docs: controller.state.uml.docs.map((row) => row.primary), status: controller.state.uml.status,
+                slot: localStorage.getItem('uml4agent.autosave'), mark: localStorage.getItem('uml4agent.restoring'),
+            };
+        });
+        const refusedOn = (p) => p.waitForFunction(() => !!window.__umlStudio?.controller.getRefusedDialog(), null, { timeout: 15000 }).then(() => p.evaluate(frames));
+        const goneOn = (p) => p.waitForFunction(() => !window.__umlStudio.controller.getRefusedDialog(), null, { timeout: 10000 }).then(() => p.evaluate(frames));
+        const press = (p, id) => p.click(`.uml-refused [data-tool-node="${id}"] button`);
+        const file = (name, text) => ({ name, mimeType: 'application/json', buffer: Buffer.from(text) });
+
+        // ── opening a file ──
+        await load('class-diagram');
+        await click(await centre('c_product'));
+        await page.keyboard.press('ArrowDown');
+        await settle();
+        await S(() => window.__umlStudio.controller.getCanvas().setView({ scale: 0.8, tx: 33, ty: 44 }));
+        const before = await shown();
+        const contents = await S(() => JSON.stringify(window.__umlStudio.controller.getDocument()));
+        const untouched = async (now) => now.name === before.name && now.undo === before.undo && now.dirty === before.dirty && now.selection === before.selection
+            && (await S(() => JSON.stringify(window.__umlStudio.controller.getDocument()))) === contents;
+        await page.setInputFiles('[data-tool-node="open-file"] input[type="file"]', [file('harbour.uml.json', BROKEN)]);
+        await refusedOn(page);
+        let now = await shown();
+        check('a 22-byte file without a model is not opened: the dialog says what is missing and shows the text',
+            now.refused?.code === 'missing' && now.refused.reason.includes('model') && now.refused.reason.includes('harbour.uml.json') && now.refused.text === BROKEN, now.refused?.reason);
+        check('…while the document that was open stays, with its undo history, selection and unsaved mark; nobody is asked to give it up', (await untouched(now)) && now.questions === 0 && before.undo === 1 && before.dirty,
+            `${now.name}, undo ${now.undo}, dirty ${now.dirty}`);
+        check('…and no message says it was opened', !now.toasts.some((text) => text.includes('已開啟')), JSON.stringify(now.toasts));
+        await page.keyboard.press('Escape');
+        await goneOn(page);
+        check('Escape closes the dialog and changes nothing', await untouched(await shown()));
+
+        await page.setInputFiles('[data-tool-node="open-file"] input[type="file"]', [file('harbour.uml.json', '{"format": "uml4agent", ')]);
+        await refusedOn(page);
+        now = await shown();
+        check('a file that is no JSON goes to the same dialog', now.refused?.code === 'not-json' && (await untouched(now)), now.refused?.reason);
+        await page.mouse.click(5, 5);
+        await settle();
+        check('a click beside the dialog does not close it (what was corrected would be gone)', !!(await shown()).refused);
+        await page.fill('.uml-refused textarea', BROKEN);
+        await press(page, 'refused-retry');
+        await page.waitForFunction(() => window.__umlStudio.controller.getRefusedDialog()?.reason.code === 'missing', null, { timeout: 5000 });
+        now = await shown();
+        check('trying again with a text that is still wrong says what is wrong now', now.refused.reason.includes('model') && (await untouched(now)), now.refused.reason);
+        const [download] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }), press(page, 'refused-download')]);
+        const stream = await download.createReadStream();
+        const downloaded = await new Promise((resolve) => { let text = ''; stream.on('data', (part) => { text += part; }); stream.on('end', () => resolve(text)); });
+        check('the text can be downloaded as it stands in the dialog', downloaded === BROKEN && download.suggestedFilename() === 'harbour.uml.json', download.suggestedFilename());
+
+        await page.fill('.uml-refused textarea', JSON.stringify(good('Corrected harbour'), null, 2));
+        await press(page, 'refused-retry');
+        const discard = await page.waitForSelector('.modal-backdrop [role="dialog"] button:has-text("放棄變更")', { timeout: 5000 }).catch(() => null);
+        check('the corrected text opens — after the question about the unsaved changes', !!discard && (await untouched(await shown())));
+        if (discard) await discard.click();
+        await goneOn(page);
+        now = await shown();
+        check('…then it is the document that is open: drawn, without undo history, marked as unsaved', now.name === 'Corrected harbour' && now.ops >= 5 && now.undo === 0 && now.dirty === true && now.record === null, `${now.name}, ${now.ops} ops, undo ${now.undo}`);
+
+        // small errors: opened, and listed
+        const small = good('One loose end');
+        small.model.relations[0].target = 'c_sunk';
+        small.model.elements[0].colourOfHull = 'blue';
+        const opened = await S((doc) => window.__umlStudio.controller.openDocument(doc), small);
+        const issues = await S(() => window.__umlStudio.controller.state.uml.issues.filter((i) => i.severity === 'error').length);
+        now = await shown();
+        check('a document with small errors opens, and the Issues tab lists them', opened === true && now.name === 'One loose end' && !now.refused && issues >= 1, `${issues} error(s)`);
+
+        // something fails although the check found nothing: everything is put back
+        await load('class-diagram');
+        await click(await centre('c_product'));
+        await page.keyboard.press('ArrowDown');
+        await settle();
+        await S(() => window.__umlStudio.controller.getCanvas().setView({ scale: 0.8, tx: 33, ty: 44 }));
+        const back = await S(async (doc) => {
+            const { controller } = window.__umlStudio;
+            const canvas = controller.getCanvas();
+            const state = () => JSON.stringify([controller.getDocument(), controller.getHistory().size, controller.isDirty(), controller.getSelection(), canvas.getView(), canvas.getDiagramId()]);
+            const was = state();
+            const setTool = canvas.setTool;
+            canvas.setTool = () => { canvas.setTool = setTool; throw new Error('the tool is stuck'); };
+            const result = controller.openDocument(doc);
+            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            return { result, same: state() === was, view: canvas.getView() };
+        }, good('Never shown'));
+        await refusedOn(page);
+        now = await shown();
+        check('when switching itself fails, the document before is back with its history, selection and view', back.result === false && back.same && now.refused?.details.includes('the tool is stuck') && now.refused.reason.includes('Never shown'), `${JSON.stringify(back.view)} · ${now.refused?.reason}`);
+        await press(page, 'refused-close');
+        await goneOn(page);
+        await page.keyboard.press('Control+z');
+        await settle();
+        check('…and Undo still works', (await model()).undo === 0);
+
+        // ── importing: one bad file among good ones ──
+        await load('class-diagram');
+        const imported = await S(async () => {
+            const { controller } = window.__umlStudio;
+            const measurer = controller.getCanvas()._measurer;
+            const width = measurer.width;
+            measurer.width = (text, font) => { if (String(text).includes('Unmeasurable')) throw new RangeError('this name cannot be measured'); return width.call(measurer, text, font); };
+            const count = () => [controller.getDocument().diagrams.length, controller.getDocument().model.elements.length];
+            const was = count();
+            try {
+                const file = (name, text) => new File([text], name);
+                const report = await controller.commands['uml.import-diagrams'](null, [
+                    file('first.mmd', 'flowchart LR\n  a[Cast off] --> b[Sail]'),
+                    file('bad.mmd', 'flowchart LR\n  a[Fine] --> b[Unmeasurable]'),
+                    { name: 'gone.mmd', text: () => Promise.reject(new Error('the file was moved')) },
+                    file('last.mmd', 'flowchart LR\n  c[Moor] --> d[Unload]'),
+                ]);
+                return { was, now: count(), files: report.diagrams.map((d) => d.file), skipped: report.skipped.map((s) => `${s.file}:${s.reason}:${s.detail}`), undo: controller.getHistory().size,
+                    leftovers: JSON.stringify(controller.getDocument()).includes('Unmeasurable'), notes: controller.getImportDialog()?.tool.state.report.notes ?? '' };
+            } finally {
+                measurer.width = width;
+            }
+        });
+        check('one file that fails does not stop the others: they are imported, it is listed with its reason and leaves nothing behind',
+            JSON.stringify(imported.files) === '["first.mmd","last.mmd"]' && imported.skipped.length === 2 && imported.skipped.every((text) => text.includes(':failed:')) && !imported.leftovers && imported.now[0] === imported.was[0] + 2,
+            JSON.stringify(imported.skipped));
+        check('…the report names both files, and the whole import is one undo step', imported.undo === 1 && imported.notes.includes('bad.mmd') && imported.notes.includes('gone.mmd'), imported.notes.replace(/\n/g, ' / '));
+        await S(() => window.__umlStudio.controller.getImportDialog()?.commands['report.close']());
+        await run('uml.undo');
+        check('…which takes all of it back', (await model()).diagrams === imported.was[0]);
+
+        // ── starts: each in a browser context of its own, with what is in its storage before the Studio is loaded ──
+        const base = page.url().replace(/index\.html.*$/, '');
+        const session = async (fn, { storage = {}, route = null, permissions = [] } = {}) => {
+            const context = await page.context().browser().newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1, permissions });
+            try {
+                const p = await context.newPage();
+                p.troubles = [];
+                p.on('pageerror', (error) => p.troubles.push(error.message));
+                await p.addInitScript(() => {
+                    window.__cspViolations = [];
+                    window.addEventListener('securitypolicyviolation', (event) => window.__cspViolations.push(event.violatedDirective));
+                });
+                await p.goto(`${base}uml-studio.page.json`);          // the same origin, without the Studio
+                await p.evaluate((entries) => { for (const [key, value] of Object.entries(entries)) localStorage.setItem(key, value); }, storage);
+                if (route) await route(p);
+                return await fn(p, async () => {
+                    await p.goto(`${base}index.html`, { waitUntil: 'load' });
+                    await p.waitForFunction(() => window.__appReady === true || Boolean(window.__umlBootError), null, { timeout: 30000 });
+                });
+            } finally {
+                await context.close();
+            }
+        };
+        const autosave = (content, more = {}) => JSON.stringify({ savedAt: '2026-01-02T03:04:05.000Z', content, record: null, dirty: true, diagramId: null, ...more });
+        const ready = (p) => p.evaluate(() => window.__appReady === true && !window.__umlBootError);
+
+        await session(async (p, start) => {
+            await start();
+            const first = await shown(p);
+            check('an autosave from before this check existed is restored: document, diagram and unsaved mark', first.name === 'Old harbour' && first.diagram === 'd_2' && first.dirty && !first.refused && first.mark === '0', JSON.stringify([first.name, first.diagram, first.mark]));
+        }, { storage: { 'uml4agent.autosave': autosave(good('Old harbour'), { diagramId: 'd_2' }) } });
+
+        await session(async (p, start) => {
+            const starts = [];
+            for (let i = 0; i < 3; i += 1) {
+                await start();
+                if (i === 0) await refusedOn(p);
+                else await p.evaluate(() => window.__umlStudio.controller.commands['uml.refresh-docs']());        // (what choosing the tab does)
+                starts.push({ ready: await ready(p), ...(await shown(p)) });
+            }
+            check('a broken autosave does not stop the Studio: three starts, each with a document that is drawn', starts.every((s) => s.ready && s.name === 'Order System' && s.ops > 20), starts.map((s) => `${s.ready} ${s.name}`).join(' · '));
+            check('…the first one says so and keeps what was there in the documents tab, under a name with "rescued" and the date',
+                starts[0].refused?.code === 'missing' && starts[0].refused.text.replace(/\s/g, '') === BROKEN && starts[0].docs.length === 1 && starts[0].docs[0].startsWith('救回 ') && /\d/.test(starts[0].docs[0]) && starts[0].refused.note.includes(starts[0].docs[0]) && starts[0].slot === null,
+                `${starts[0].docs.join()} · ${starts[0].refused?.note}`);
+            check('…the next ones are ordinary starts, and the rescued document is still there', !starts[1].refused && !starts[2].refused && starts[2].docs.length === 1 && starts[2].docs[0] === starts[0].docs[0], starts[2].docs.join());
+
+            await p.click('[data-tool-node="side"] .tab-button:has-text("文件")');
+            const row = '[data-tool-node="docs-list"] button[data-item-id="local-1"]';
+            await p.click(row);
+            await refusedOn(p);
+            check('choosing it there shows the dialog, not a success message', (await shown(p)).refused?.code === 'missing' && !(await shown(p)).toasts.some((text) => text.includes('已開啟')));
+            await p.fill('.uml-refused textarea', JSON.stringify(good('Rescued harbour')));
+            await press(p, 'refused-retry');
+            await goneOn(p);
+            const open = await shown(p);
+            check('…corrected there it opens as that document, so that Save puts it right', open.name === 'Rescued harbour' && open.record === 'local-1' && open.dirty, JSON.stringify([open.name, open.record]));
+            await p.evaluate(() => window.__umlStudio.controller.commands['uml.save']());
+            await start();
+            const after = await shown(p);
+            check('…and from then on it is restored like any other', after.name === 'Rescued harbour' && !after.refused && after.dirty === false, after.name);
+            check('no error reached the page in all of this', p.troubles.length === 0 && (await p.evaluate(() => window.__cspViolations.length)) === 0, p.troubles.join(' / '));
+        }, { storage: { 'uml4agent.autosave': autosave(JSON.parse(BROKEN)) } });
+
+        await session(async (p, start) => {
+            await start();
+            await refusedOn(p);
+            const first = await shown(p);
+            check('an autosave cut off in the middle is kept letter by letter', (await ready(p)) && first.refused?.code === 'not-json' && first.refused.text === '{"content":{"format":"uml4agent","mod' && first.docs.length === 1, first.refused?.reason);
+            await press(p, 'refused-copy');
+            const copied = await p.waitForFunction(() => navigator.clipboard.readText(), null, { timeout: 5000 }).then((handle) => handle.jsonValue()).catch(() => '');
+            check('the text can be copied', copied === first.refused.text, copied);
+            await press(p, 'refused-close');
+            await goneOn(p);
+            await p.click('[data-tool-node="side"] .tab-button:has-text("文件")');
+            await p.click('[data-tool-node="docs-list"] button[data-item-id="local-1"]');
+            await refusedOn(p);
+            await press(p, 'refused-close');
+            await goneOn(p);
+            await p.evaluate(() => { window.__umlStudio.controller.commands['uml.remove-stored'](); });
+            await p.click('.modal-backdrop [role="dialog"] button:has-text("確")');
+            await p.waitForFunction(() => window.__umlStudio.controller.state.uml.docs.length === 0, null, { timeout: 5000 });
+            check('the rescued document can be deleted in the documents tab', (await p.evaluate(() => localStorage.getItem('uml4agent.doc.local-1'))) === null);
+        }, { storage: { 'uml4agent.autosave': '{"content":{"format":"uml4agent","mod' }, permissions: ['clipboard-read', 'clipboard-write'] });
+
+        await session(async (p, start) => {
+            await start();
+            await refusedOn(p);
+            const first = await shown(p);
+            check('a start that never came to its end is not repeated: the sample is open, the document is kept, and the dialog asks',
+                (await ready(p)) && first.name === 'Order System' && first.refused?.code === 'unfinished' && first.docs.length === 1 && first.docs[0].includes('Slow harbour') && first.slot === null && first.mark === '0', first.refused?.reason);
+            await press(p, 'refused-retry');
+            await goneOn(p);
+            const open = await shown(p);
+            check('…opening it again brings back the document, its diagram and its unsaved mark', open.name === 'Slow harbour' && open.diagram === 'd_2' && open.dirty && open.slot !== null, JSON.stringify([open.name, open.diagram]));
+            await start();
+            const next = await shown(p);
+            check('…and the next start restores it without a question', next.name === 'Slow harbour' && next.dirty && !next.refused, next.name);
+        }, { storage: { 'uml4agent.autosave': autosave(good('Slow harbour'), { diagramId: 'd_2' }), 'uml4agent.restoring': '1' } });
+
+        // a full storage: the broken document stays where it is, and nothing is written over it
+        await session(async (p, start) => {
+            const slot = await p.evaluate(() => {
+                const fill = (size) => { let n = 0; while (size >= 1) { try { localStorage.setItem(`filler.${n}`, 'x'.repeat(size)); n += 1; } catch { size = Math.floor(size / 2); } } };
+                fill(1024 * 1024);
+                return localStorage.getItem('uml4agent.autosave');
+            });
+            await start();
+            await refusedOn(p);
+            const first = await shown(p);
+            check('with no room for a copy the Studio starts all the same, leaves the document where it is and says that nothing is kept automatically',
+                (await ready(p)) && first.name === 'Order System' && first.slot === slot && first.docs.length === 0 && first.refused?.note.includes('不會自動保存') && first.status.includes('未自動保存'), first.refused?.note);
+            await press(p, 'refused-close');
+            await goneOn(p);
+            await p.evaluate(() => { const { controller } = window.__umlStudio; controller.getCanvas().setSelection(['c_product']); controller.getCanvas().canvas.focus(); });
+            await p.keyboard.press('ArrowDown');
+            await p.waitForTimeout(700);
+            const edited = await shown(p);
+            check('…an edit is not written over it', edited.dirty && edited.slot === slot);
+        }, { storage: { 'uml4agent.autosave': autosave({ format: 'uml4agent', meta: { name: 'n'.repeat(3000) } }), 'uml4agent.restoring': '0' } });
+
+        await session(async (p, start) => {
+            await start();
+            const edit = async () => {
+                await p.evaluate(() => { const { controller } = window.__umlStudio; controller.getCanvas().setSelection(['c_product']); controller.getCanvas().canvas.focus(); });
+                await p.keyboard.press('ArrowDown');
+                await p.waitForTimeout(700);
+                return shown(p);
+            };
+            await p.evaluate(() => { let size = 1024 * 1024; let n = 0; while (size >= 1) { try { localStorage.setItem(`filler.${n}`, 'x'.repeat(size)); n += 1; } catch { size = Math.floor(size / 2); } } });
+            const one = await edit();
+            const told = (state) => state.toasts.filter((text) => text.includes('沒有自動保存')).length;
+            const two = await edit();
+            check('an edit that cannot be kept because the storage is full is said once, and the status line keeps saying it', told(one) === 1 && told(two) <= 1 && two.status.includes('未自動保存') && one.slot === null, JSON.stringify([one.toasts, two.status]));
+            await p.evaluate(() => { window.__umlStudio.controller.dismissNotifications(); for (const key of Object.keys(localStorage)) if (key.startsWith('filler.')) localStorage.removeItem(key); });
+            const three = await edit();
+            check('…until there is room again', three.slot !== null && !three.status.includes('未自動保存') && told(three) === 0, three.status);
+        });
+
+        // ── a correction typed in the dialog is work, too ──
+        const HALF = '{"format": "uml4agent", "meta": {"name": "Half"}';
+        const openOn = (p, name, text) => p.evaluate(([fileName, body]) => window.__umlStudio.controller.commands['uml.import-file'](null, new File([body], fileName)), [name, text]);
+        /** The question on top of the dialog, the text in the dialog, and which of the two has the focus. */
+        const asked = (p) => p.evaluate(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 150));
+            const question = [...document.querySelectorAll('.modal-backdrop')].find((n) => !n.querySelector('.uml-refused') && n.textContent.includes('修改'));
+            const dialog = document.querySelector('.uml-refused')?.closest('.modal-backdrop') ?? null;
+            return { question: question?.querySelector('p')?.textContent ?? null, typed: dialog?.querySelector('textarea').value ?? null, focus: question?.contains(document.activeElement) ? 'question' : dialog?.contains(document.activeElement) ? 'dialog' : 'elsewhere' };
+        });
+        const choose = (p, label) => p.click(`.modal-backdrop [role="dialog"] button:has-text("${label}")`);
+        await session(async (p, start) => {
+            await start();
+            await openOn(p, 'half.uml.json', HALF);
+            await refusedOn(p);
+            const mended = JSON.stringify(good('Mended harbour'));
+            await p.fill('.uml-refused textarea', mended);
+            const stored = () => p.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+            const was = await stored();
+            await p.keyboard.press('Control+s');
+            await p.waitForTimeout(200);
+            check('Ctrl+S in the dialog of a refused document does not store the document behind it', (await stored()) === was && !(await shown(p)).toasts.length && (await shown(p)).docs.length === 0);
+            await p.keyboard.press('Escape');
+            const first = await asked(p);
+            check('closing the dialog after the text was corrected asks first, and the correction is still there', !!first.question && first.typed === mended && first.focus === 'question', JSON.stringify([first.question, first.focus]));
+            await choose(p, '繼續修改');
+            const second = await asked(p);
+            check('…going on goes on where it was', second.question === null && second.typed === mended && second.focus === 'dialog', second.focus);
+            await press(p, 'refused-close');
+            check('…the button in the dialog asks as well', !!(await asked(p)).question);
+            await choose(p, '關閉，不保留修改');
+            await goneOn(p);
+            const after = await shown(p);
+            check('…and closing it all the same leaves the open document as it was', after.name === 'Order System' && !after.dirty && (await p.evaluate(() => !document.querySelector('.modal-backdrop') && document.body.style.overflow !== 'hidden')), after.name);
+        });
+
+        // no room for a copy of what could not be restored: a corrected text must not be written over the only one there is
+        const precious = good('Precious harbour');
+        precious.model.relations = 'none';
+        precious.model.elements[0].documentation = 'p'.repeat(1_500_000);
+        await session(async (p, start) => {
+            await start();
+            await refusedOn(p);
+            const slot = (await shown(p)).slot;
+            await p.fill('.uml-refused textarea', JSON.stringify(good('Mended harbour')));
+            await press(p, 'refused-retry');
+            const first = await asked(p);
+            const kept = await shown(p);
+            check('opening the corrected text while the original could not be kept asks before anything is written over it', !!first.question && kept.slot === slot && kept.name === 'Order System', first.question);
+            await choose(p, '繼續修改');
+            const second = await shown(p);
+            check('…going on leaves the original where it is', !!second.refused && second.slot === slot);
+            await press(p, 'refused-retry');
+            await asked(p);
+            const [saved] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }), choose(p, '下載原來的內容並開啟')]);
+            const text = readFileSync(await saved.path(), 'utf8');
+            await goneOn(p);
+            const open = await shown(p);
+            check('…or the original is downloaded first, whole, and then the corrected one is open and kept', JSON.stringify(JSON.parse(text)) === JSON.stringify(precious) && open.name === 'Mended harbour' && open.slot.includes('Mended harbour') && !open.status.includes('未自動保存'), `${text.length} characters, ${open.name}`);
+        }, { storage: { 'uml4agent.autosave': autosave(precious), filler: 'f'.repeat(2_400_000) } });
+
+        // ── a mistake in one place does not cost the rest of the document ──
+        await session(async (p, start) => {
+            await start();
+            const doc = good('Small mistakes');
+            doc.diagrams[0].edges[0].waypoints = [null];
+            doc.diagrams[1].edges = null;
+            delete doc.diagrams[1].nodes[0].x;
+            const result = await openOn(p, 'small.uml.json', JSON.stringify(doc));
+            await p.evaluate(frames);
+            const first = await shown(p);
+            const state = await p.evaluate(() => { const { uml } = window.__umlStudio.controller.state; const canvas = window.__umlStudio.controller.getCanvas(); return { diagrams: uml.diagrams.map((d) => d.label), issues: uml.issues.map((i) => i.title), view: canvas.getDiagram().nodes[0], error: canvas.getDrawError() }; });
+            check('a document with one diagram that cannot be drawn opens and shows the first one that can', result === true && !first.refused && first.name === 'Small mistakes' && first.diagram === 'd_2' && first.ops >= 1 && state.error === null, `${first.diagram}, ${first.ops} ops`);
+            check('…the list of diagrams and the Issues tab name the one that stays empty', state.diagrams[0].includes('畫不出來') && !state.diagrams[1].includes('畫不出來') && state.issues.some((title) => title.includes('Harbour') && title.includes('畫不出來')) && first.toasts.some((text) => text.includes('Harbour')), JSON.stringify(state.diagrams));
+            check('…and a shape without a position is given one, which is said', state.view.x === 0 && state.view.y === 80 && first.toasts.some((text) => text.includes('沒有位置')), JSON.stringify([state.view, first.toasts]));
+            await p.evaluate(() => window.__umlStudio.controller.commands['uml.switch-diagram'](null, 'd_1'));
+            await p.evaluate(frames);
+            const why = await p.evaluate(() => String(window.__umlStudio.controller.getCanvas().getDrawError()?.message ?? ''));
+            check('…choosing the empty one stops nothing', (await shown(p)).diagram === 'd_1' && why !== '' && p.troubles.length === 0, `${why} ${p.troubles.join(' / ')}`);
+
+            // a failed import takes nothing away, an edit just before opening a file is written down before the file is looked at
+            const redo = await p.evaluate(async (text) => {
+                const { controller } = window.__umlStudio;
+                controller.openDocument(JSON.parse(text), { quiet: true });
+                controller.getCanvas().setSelection(['c_boat']);
+                controller.getCanvas().canvas.focus();
+                return controller.getHistory().canRedo;
+            }, JSON.stringify(good('Two ways')));
+            await p.keyboard.press('ArrowDown');
+            await p.keyboard.press('Control+z');
+            const can = () => p.evaluate(() => [window.__umlStudio.controller.getHistory().canRedo, window.__umlStudio.controller.state.uml.cannotRedo]);
+            const was = await can();
+            await p.evaluate(() => window.__umlStudio.controller.importDiagramFiles([{ name: 'empty.puml', text: '@startgantt\n@endgantt' }]));
+            check('an import that finds nothing leaves what can be redone', redo === false && was[0] === true && JSON.stringify(await can()) === JSON.stringify(was), JSON.stringify(await can()));
+            const order = await p.evaluate(async (text) => {
+                const { controller } = window.__umlStudio;
+                const measurer = controller.getCanvas()._measurer;
+                const width = measurer.width;
+                const held = () => JSON.parse(localStorage.getItem('uml4agent.autosave') || 'null')?.content?.model.elements[0].name;
+                controller.getCanvas().options.onBeforeChange();
+                controller.getDocument().model.elements[0].name = 'Boat of this second';
+                controller.getCanvas().options.onChange(controller.getDocument(), { type: 'edit' });
+                const before = held();
+                let first = null;
+                measurer.width = (...args) => { first ??= held(); return width.apply(measurer, args); };
+                try { controller.commands['uml.import-file'](null, new File([text], 'next.uml.json')); await new Promise((resolve) => setTimeout(resolve, 200)); } finally { measurer.width = width; }
+                return { before, first };
+            }, JSON.stringify(good('Next harbour')));
+            check('an edit made just before a file is opened is kept before the file is looked at', order.before !== 'Boat of this second' && order.first === 'Boat of this second', JSON.stringify(order));
+        });
+
+        // ── two tabs: neither writes over the work of the other ──
+        await session(async (p, start) => {
+            const names = (page_) => page_.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('uml4agent.autosave')).map((key) => JSON.parse(localStorage.getItem(key)).content.model.elements[0].name).sort().join());
+            const edit = async (page_, name) => {
+                await page_.evaluate((value) => {
+                    const { controller } = window.__umlStudio;
+                    controller.getCanvas().options.onBeforeChange();
+                    controller.getDocument().model.elements[0].name = value;
+                    controller.getCanvas().options.onChange(controller.getDocument(), { type: 'edit' });
+                }, name);
+                await page_.waitForTimeout(600);
+            };
+            await start();
+            await openOn(p, 'first.uml.json', JSON.stringify(good('First harbour')));
+            await edit(p, 'Ferry');
+            const two = await p.context().newPage();
+            await two.goto(`${base}index.html`, { waitUntil: 'load' });
+            await two.waitForFunction(() => window.__appReady === true, null, { timeout: 30000 });
+            check('a second tab begins with the work of the first', (await shown(two)).name === 'First harbour');
+            await two.evaluate((doc) => window.__umlStudio.controller.openDocument(doc, { quiet: true }), good('Second harbour'));
+            await edit(two, 'Tug');
+            const both = await names(two);
+            await edit(p, 'Ferry and pilot');
+            check('…and when both are edited, the work of both is kept', both === 'Ferry,Tug' && (await names(p)) === 'Ferry and pilot,Tug', await names(p));
+            await two.reload({ waitUntil: 'load' });
+            await two.waitForFunction(() => window.__appReady === true, null, { timeout: 30000 });
+            await two.waitForTimeout(900);
+            check('…a tab that is loaded again finds its own', (await two.evaluate(() => window.__umlStudio.controller.getDocument().model.elements[0].name)) === 'Tug' && (await shown(two)).docs.length === 0);
+            const open = async () => {
+                const tab = await p.context().newPage();
+                await tab.goto(`${base}index.html`, { waitUntil: 'load' });
+                await tab.waitForFunction(() => window.__appReady === true, null, { timeout: 30000 });
+                await tab.waitForTimeout(1000);          // (what was left by tabs that are gone is looked for after the start)
+                await tab.evaluate(() => window.__umlStudio.controller.commands['uml.refresh-docs']());
+                return tab;
+            };
+            const third = await open();
+            check('…a further tab takes nothing away from tabs that are open', (await shown(third)).docs.length === 0 && (await names(third)) === 'Ferry and pilot,Tug', await names(third));
+            await third.close({ runBeforeUnload: true });
+            await two.close({ runBeforeUnload: true });
+            await p.close({ runBeforeUnload: true });
+            await new Promise((resolve) => setTimeout(resolve, 400));
+            const next = await open();
+            const last = await shown(next);
+            check('…and after both were closed the next start opens the work of one, keeps that of the other in the documents tab, and says so',
+                last.name === 'Second harbour' && last.dirty && last.docs.length === 1 && last.docs[0].includes('First harbour') && last.toasts.some((text) => text.includes(last.docs[0])) && (await names(next)) === 'Tug', JSON.stringify([last.name, last.docs, last.toasts]));
+        });
+
+        // ── the documents tab with entries that are not as they should be ──
+        const LEVELS = 2500;
+        await session(async (p, start) => {
+            await start();
+            await p.click('[data-tool-node="side"] .tab-button:has-text("文件")');
+            await p.waitForSelector('[data-tool-node="docs-list"] button[data-item-id="local-1"]', { timeout: 5000 });
+            const docs = (await shown(p)).docs;
+            check('a stored document whose date cannot be read does not empty the list', docs.length === 3 && docs.join().includes('Bad date') && docs.join().includes('No date'), docs.join());
+            await p.click('[data-tool-node="docs-list"] button[data-item-id="local-1"]');
+            await refusedOn(p);
+            const size = (await shown(p)).refused.text.length;
+            check('a document with 2,500 levels of nesting is shown as it is, not as megabytes of blanks', size > LEVELS * 6 && size < LEVELS * 7, `${size} characters`);
+        }, {
+            storage: {
+                'uml4agent.index': JSON.stringify([{ id: 'local-1', name: 'Deep', version: 1, updatedAt: '2026-01-02T03:04:05Z' }, { id: 'local-2', name: 'Bad date', version: 3, updatedAt: 'some day' }, { id: 'local-3', name: 'No date', version: 1 }]),
+                'uml4agent.doc.local-1': `{"format":"uml4agent","meta":{"name":"Deep"},"model":{"elements":[],"relations":[]},"diagrams":[],"x":${'{"a":'.repeat(LEVELS)}1${'}'.repeat(LEVELS)}}`,
+            },
+        });
+
+        // ── the forms speak the language of the page ──
+        await session(async (p, start) => {
+            await start();
+            await openOn(p, 'form.uml.json', JSON.stringify(good('Harbour')));
+            await p.evaluate(() => window.__umlStudio.controller.getCanvas().setSelection(['r_1']));
+            await p.waitForSelector('[data-tool-node="props-form"] .form-field', { timeout: 10000 });
+            await p.evaluate(frames);
+            const found = await p.evaluate(() => {
+                const chinese = /[\u4e00-\u9fff]/;
+                const root = document.querySelector('[data-tool-node="props-form"]');
+                const out = [];
+                for (const node of [root, ...root.querySelectorAll('*')]) {
+                    for (const name of ['title', 'aria-label', 'placeholder']) if (chinese.test(node.getAttribute(name) || '')) out.push(`${name}=${node.getAttribute(name)}`);
+                    for (const child of node.childNodes) if (child.nodeType === 3 && chinese.test(child.data)) out.push(child.data.trim());
+                }
+                return { out, buttons: [...root.querySelectorAll('.dynamic-form__footer button')].map((b) => b.getAttribute('aria-label') || b.textContent.trim() || b.title), choose: root.querySelectorAll('input[placeholder="Choose…"]').length };
+            });
+            check('on the English page the property form has no Chinese in it: the buttons, and the lists nothing was chosen in', found.out.length === 0 && found.buttons.join().includes('Save') && found.choose > 0, JSON.stringify(found));
+        }, { storage: { 'uml4agent.lang': 'en' } });
+
+        // ── the start fails for another reason ──
+        const broken = async (what, pattern, respond, expected) => session(async (p, start) => {
+            await start();
+            const page_ = await p.evaluate(() => ({
+                error: window.__umlBootError || '', ready: window.__appReady === true, alert: document.querySelector('[role="alert"]')?.innerText || '',
+                visible: (document.querySelector('[role="alert"]')?.getBoundingClientRect().height || 0) > 60, kept: localStorage.getItem('uml4agent.autosave') !== null, csp: window.__cspViolations.length,
+            }));
+            check(`${what}: the page says so in both languages, with the error, and that the documents are still there`,
+                !page_.ready && page_.error.includes(expected) && page_.alert.includes(page_.error) && page_.alert.includes('無法啟動') && page_.alert.includes('could not start') && page_.alert.includes('都還在瀏覽器裡') && page_.alert.includes('still in the browser') && page_.visible && page_.kept && page_.csp === 0,
+                page_.error);
+        }, { storage: { 'uml4agent.autosave': autosave(good('Kept harbour')) }, route: (p) => p.route(pattern, respond) });
+        await broken('a definition file that is missing', '**/studio/uml-element-forms.json', (route) => route.fulfill({ status: 404, body: '' }), 'uml-element-forms.json');
+        await broken('a definition file that is no JSON', '**/model/diagram-rules.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"half":' }), 'diagram-rules.json');
+        await broken('a page definition nobody can render', '**/uml-studio.page.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"name":"?"}' }), '');
+        await broken('the scaffold is not there', '**/lib/**/*.js', (route) => route.fulfill({ status: 404, body: '' }), '');
     });
 }

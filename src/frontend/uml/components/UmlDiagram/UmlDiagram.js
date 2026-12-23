@@ -145,6 +145,9 @@ export class UmlDiagram extends CanvasChart {
 
     getDiagramId() { return this.options.diagramId; }
 
+    /** Why the current diagram cannot be drawn (the canvas stays empty then), or null. */
+    getDrawError() { this._ensurePlan(); return this._drawError || null; }
+
     getDiagram() { return getDiagram(this.options.document, this.options.diagramId); }
 
     getDiagramIds() {
@@ -501,6 +504,7 @@ export class UmlDiagram extends CanvasChart {
     _invalidate() {
         this._layout = null;
         this._plan = null;
+        this._drawError = null;
         this._hover = null;
     }
 
@@ -509,7 +513,8 @@ export class UmlDiagram extends CanvasChart {
         const id = this.options.diagramId;
         if (!doc || !id || !this.options.notation || !getDiagram(doc, id)) return null;
         const key = `${this._docVersion}|${id}|${this._fontFamily()}|${this.options.showFrame}`;
-        if (this._layout && this._layoutKey === key) return this._layout;
+        if ((this._layout || this._drawError) && this._layoutKey === key) return this._layout;      // (what failed is not tried at every repaint)
+        this._drawError = null;
         try {
             this._layout = layoutDiagram(doc, id, {
                 notation: this.options.notation,
@@ -520,6 +525,7 @@ export class UmlDiagram extends CanvasChart {
         } catch (error) {
             console.error('[UmlDiagram] layout failed:', error);
             this._layout = null;
+            this._drawError = error;
         }
         this._layoutKey = key;
         this._plan = null;
@@ -529,7 +535,14 @@ export class UmlDiagram extends CanvasChart {
     _ensurePlan() {
         const layout = this._ensureLayout();
         if (!layout) return null;
-        if (!this._plan) this._plan = buildRenderPlan(layout, { notation: this.options.notation });
+        if (!this._plan && !this._drawError) {
+            try {
+                this._plan = buildRenderPlan(layout, { notation: this.options.notation });
+            } catch (error) {
+                console.error('[UmlDiagram] drawing failed:', error);
+                this._drawError = error;
+            }
+        }
         return this._plan;
     }
 

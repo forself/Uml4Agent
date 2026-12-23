@@ -2,6 +2,7 @@
 // connection points, reconnecting, reversing, automatic routing, and associations that carry their own members.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import {
     copyItems, pasteItems, alignNodes, distributeNodes, setLabelOffset, setAnchor, reconnectRelation, reverseRelation, resetEdge,
     EditError, CLIPBOARD_FORMAT, EDGE_LABEL_KEYS, assignContainer, addDiagram,
@@ -88,6 +89,22 @@ test('paste: containers keep their members, notes their anchors; what the diagra
     assert.equal(code(() => pasteItems(sequence, sequence.diagrams[0].id, copyItems(sample('class-diagram'), 'd_domain', ['c_order']), { rules })), 'diagram-kind');
     assert.equal(code(() => pasteItems(target, 'd_1', null)), 'clipboard');
     assert.equal(code(() => pasteItems(target, 'd_1', { format: 'something else' })), 'clipboard');
+});
+
+test('a clip is what the storage of the browser holds: places that are none do not get into the document', () => {
+    const doc = createEmptyDocument({ name: 'Harbour' });
+    const clip = {
+        format: CLIPBOARD_FORMAT,
+        elements: [{ id: 'a', kind: 'class', name: 'Berth' }, { id: 'b', kind: 'class', name: 'Pier' }, { id: 'c', kind: 'class', name: 'Crane' }],
+        relations: [{ id: 'r', kind: 'association', source: 'a', target: 'b' }, { id: 's', kind: 'association', source: 'b', target: 'c' }],
+        nodes: [{ ref: 'a', y: 30 }, { ref: 'b', x: 'left', y: null }, { ref: 'c', x: 200, y: 100 }],
+        edges: [{ ref: 'r', routing: 'auto', waypoints: [null, { x: 5, y: 6 }, { x: 5 }] }, { ref: 's', waypoints: 'none' }],
+    };
+    pasteItems(doc, 'd_1', clip, { rules, dx: 20, dy: 20 });
+    assert.deepEqual(doc.diagrams[0].nodes.map(({ x, y }) => [x, y]), [[20, 50], [20, 20], [220, 120]]);
+    assert.deepEqual(doc.diagrams[0].edges.map((edge) => edge.waypoints), [[{ x: 25, y: 26 }], []]);
+    valid(doc);
+    assert.equal(lay(doc).edges.length, 2);
 });
 
 /* ───────────────────────── arranging ───────────────────────── */
@@ -275,6 +292,26 @@ test('routeAround: the shortest right-angled path that stays clear of everything
     // no way through: every side of the target is walled in
     const ring = [{ x: 280, y: -40, w: 140, h: 30 }, { x: 280, y: 70, w: 140, h: 30 }, { x: 250, y: -40, w: 40, h: 140 }, { x: 410, y: -40, w: 40, h: 140 }];
     assert.equal(routeAround({ source: a, target: facing, obstacles: ring }), null);
+});
+
+test('routeAround: a box that is nowhere has no way to it and is in nobody’s way; the search ends', () => {
+    // in a process of its own: the mistake this looks for is a search that never comes to an end
+    const script = `
+        import { routeAround } from ${JSON.stringify(new URL('../../src/frontend/uml/layout/auto-route.js', import.meta.url).href)};
+        const a = { x: 0, y: 0, w: 100, h: 60 };
+        const b = { x: 300, y: 0, w: 100, h: 60 };
+        const wall = { x: 180, y: -20, w: 40, h: 100 };
+        const lost = [{ ...b, x: NaN }, { ...b, y: undefined }, { ...b, w: 'wide' }, { ...b, h: Infinity }, { ...b, x: '300' }];
+        const straight = JSON.stringify(routeAround({ source: a, target: b }));
+        console.log(JSON.stringify([
+            lost.map((box) => routeAround({ source: a, target: box })), lost.map((box) => routeAround({ source: box, target: b, obstacles: [wall] })),
+            lost.map((box) => JSON.stringify(routeAround({ source: a, target: b, obstacles: [box] })) === straight),
+            routeAround({ source: a, target: b, sourceExit: { side: 'right', t: 'half' } }),
+        ]));`;
+    const { stdout, status, error } = spawnSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8', timeout: 20000 });
+    assert.equal(status, 0, String(error || 'failed'));
+    const none = Array(5).fill(null);
+    assert.deepEqual(JSON.parse(stdout), [none, none, Array(5).fill(true), null]);
 });
 
 test('routing auto: the edge goes around the nodes in its way, but not around what holds its own ends', () => {

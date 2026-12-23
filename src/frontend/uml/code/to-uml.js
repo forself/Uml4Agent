@@ -22,10 +22,11 @@ import {
 import { autoLayout } from '../layout/auto-layout.js';
 import { layoutDiagram } from '../layout/layout.js';
 import { unionRects } from '../layout/geometry.js';
-import { cardOf, multiplicityFor, typeShape, renderType, sameType, simpleName, parseGeneric, toIdentifier, isVoid } from './types.js';
+import { cardOf, multiplicityFor, typeShape, renderType, sameType, simpleName, parseGeneric, toIdentifier, nameKey, isVoid } from './types.js';
 import {
-    specsFromModel, resolveBases, qualifiedName, localName, packageOf, pairMembers, sameReturn, accessorNames, visibilityAsWritten, sameTemplateParams,
+    specsFromModel, resolveBases, qualifiedName, localName, packageOf, pairMembers, sameReturn, accessorNames, visibilityAsWritten, sameTemplateParams, memberKey, sameParameters, isPartialTwin,
 } from './spec.js';
+import { formOneType } from './match.js';
 
 const ATTRIBUTE_DEFAULT = '-';
 const OPERATION_DEFAULT = '+';
@@ -36,22 +37,40 @@ const setText = (target, key, value) => { if (value === undefined || value === n
 /** Whether two multiplicity classes are written the same way in the language (Java cannot say 0..1). */
 const sameCard = (modelCard, codeCard, lang) => typeShape(renderType('T', modelCard, lang), lang).card === codeCard;
 
-/** Several declarations of one type (C# partial classes) become one spec. */
-function mergeDuplicates(specs) {
+/**
+ * Several declarations of one type (C# partial classes, merged TypeScript interfaces) become one spec. Its operations may
+ * be overloads that are spread over the parts, so there the parameter types are compared; the definition and the
+ * implementation of a partial method are one operation.
+ */
+function mergeDuplicates(specs, lang) {
     const byName = new Map();
+    const parts = new Map();
+    for (const spec of specs) parts.set(qualifiedName(spec), [...(parts.get(qualifiedName(spec)) || []), spec]);
     for (const spec of specs) {
         const key = qualifiedName(spec);
         const first = byName.get(key);
-        if (!first) { byName.set(key, { ...spec, attributes: [...spec.attributes], operations: [...spec.operations], literals: [...spec.literals] }); continue; }
+        const isOneType = formOneType(parts.get(key), lang.dialect);
+        const sameTypes = (x, o) => !isOneType || sameParameters(x, o);
+        if (!first) {
+            const operations = spec.operations.filter((o, i) => !spec.operations.slice(0, i).some((x) => isPartialTwin(x, o)));
+            byName.set(key, { ...spec, attributes: [...spec.attributes], operations, literals: [...spec.literals] });
+            continue;
+        }
         first.isAbstract = first.isAbstract || spec.isAbstract;
         for (const s of spec.stereotypes) if (!first.stereotypes.includes(s)) first.stereotypes.push(s);
         for (const key2 of ['supers', 'interfaces', 'literals']) for (const v of spec[key2]) if (!first[key2].includes(v)) first[key2].push(v);
         if (spec.bases) first.bases = [...new Set([...(first.bases || []), ...spec.bases])];
         for (const a of spec.attributes) if (!first.attributes.some((x) => x.name === a.name)) first.attributes.push(a);
-        for (const o of spec.operations) if (!first.operations.some((x) => x.name === o.name && x.params.length === o.params.length)) first.operations.push(o);
+        for (const o of spec.operations) if (!first.operations.some((x) => x.name === o.name && x.params.length === o.params.length && sameTypes(x, o))) first.operations.push(o);
     }
     return [...byName.values()];
 }
+
+/** Whether an operation of the code has the parameter types of one in the model (one without types matches nothing for sure). */
+const sameParameterTypes = (lang) => (code, model) => code.params.every((p, i) => {
+    const q = model.params[i];
+    return !!q.type && sameType({ type: q.type, card: cardOf(q.multiplicity) }, p, lang);
+});
 
 /** name → classifier of the model, preferring the given package. */
 function createResolver(modelSpecs) {
@@ -127,7 +146,7 @@ function mergeOperation(prev, code, lang, inInterface) {
 export function importCode(doc, diagramId, codeSpecs, { lang, rules = null, defaults = null, notation = null, associations = true } = {}) {
     const before = JSON.stringify(doc);
     const result = { diagramId, createdDiagram: false, created: [], shown: [], updated: [], relations: { added: 0, removed: 0 }, notes: [], changed: false, wasEmpty: false };
-    const specs = mergeDuplicates(codeSpecs);
+    const specs = mergeDuplicates(codeSpecs, lang);
     if (!specs.length) return result;
 
     let diagram = getDiagram(doc, diagramId);
@@ -224,19 +243,19 @@ export function importCode(doc, diagramId, codeSpecs, { lang, rules = null, defa
             const rel = index.relations.get(id);
             const refs = new Set((specOf.get(id)?.attributes || []).filter((a) => a.endOf).map((a) => a.name));
             const before = rel.attributes || [];
-            const byName = new Map(before.map((a) => [toIdentifier(a.name), a]));
+            const byName = new Map(before.map((a) => [nameKey(a.name), a]));
             const kept = new Map();
             const added = [];
             for (const a of code.attributes) {
                 if (refs.has(a.name)) continue;
-                const prev = byName.get(a.name);
+                const prev = byName.get(memberKey(a));
                 if (prev) kept.set(prev, mergeAttribute(prev, a, lang, false)); else added.push(mergeAttribute(null, a, lang, false));
             }
             const nextAttributes = [...before.filter((a) => kept.has(a)).map((a) => kept.get(a)), ...added];
             if (!sameJson(nextAttributes, before)) updateItem(doc, id, { attributes: nextAttributes });
             const beforeOps = rel.operations || [];
-            const shadowOps = beforeOps.map((o) => ({ name: toIdentifier(o.name || ''), params: (o.params || []).filter((p) => p.direction !== 'return'), raw: o }));
-            const paired = pairMembers(code.operations.filter((o) => !o.isConstructor), shadowOps, { operations: true });
+            const shadowOps = beforeOps.map((o) => ({ name: o.name || '', params: (o.params || []).filter((p) => p.direction !== 'return'), raw: o }));
+            const paired = pairMembers(code.operations.filter((o) => !o.isConstructor), shadowOps, { operations: true, same: sameParameterTypes(lang) });
             const keptOps = new Map(paired.pairs.map(([c, m]) => [m.raw, mergeOperation(m.raw, c, lang, false)]));
             const nextOps = [...beforeOps.filter((o) => keptOps.has(o)).map((o) => keptOps.get(o)), ...paired.onlyA.map((c) => mergeOperation(null, c, lang, false))];
             if (!sameJson(nextOps, beforeOps)) updateItem(doc, id, { operations: nextOps });
@@ -247,23 +266,24 @@ export function importCode(doc, diagramId, codeSpecs, { lang, rules = null, defa
         const inInterface = el.kind === 'interface';
         const mine = specOf.get(id);
         const pkg = mine?.package ?? code.package;
-        const ends = new Map((mine?.attributes || []).filter((a) => a.relation).map((a) => [a.name, a]));
+        const ends = new Map((mine?.attributes || []).filter((a) => a.relation).map((a) => [memberKey(a), a]));
         const prevAttributes = el.attributes || [];
-        const prevByName = new Map(prevAttributes.map((a) => [toIdentifier(a.name), a]));
+        const prevByName = new Map(prevAttributes.map((a) => [nameKey(a.name), a]));
         const merged = new Map();
         const fresh = [];
         const usedEnds = new Set();
         let operations = [...code.operations];
 
         for (const a of code.attributes) {
-            let other = a.isStatic || a.isDerived || prevByName.has(a.name) ? null : resolve(a.type, pkg);
+            const key = memberKey(a);
+            let other = a.isStatic || a.isDerived || prevByName.has(key) ? null : resolve(a.type, pkg);
             if (other?.relation) other = null;                           // a field typed by an association class stays an attribute
-            const end = ends.get(a.name);
+            const end = ends.get(key);
             if (end && other) {
                 const rel = index.relations.get(end.relation.id);
                 const otherId = end.relation.end === 'targetEnd' ? rel.target : rel.source;
                 if (otherId === other.id) {
-                    usedEnds.add(a.name);
+                    usedEnds.add(key);
                     const current = rel[end.relation.end] || {};
                     if (!sameCard(cardOf(current.multiplicity), a.card, lang)) {
                         const next = { ...current };
@@ -282,7 +302,7 @@ export function importCode(doc, diagramId, codeSpecs, { lang, rules = null, defa
                 result.relations.added += 1;
                 continue;
             }
-            const prev = prevByName.get(a.name) || null;
+            const prev = prevByName.get(key) || null;
             if (prev) merged.set(prev, mergeAttribute(prev, a, lang, inInterface)); else fresh.push(mergeAttribute(null, a, lang, inInterface));
         }
         // attributes the code states through an accessor or an operation of the same name stay as they are
@@ -318,8 +338,8 @@ export function importCode(doc, diagramId, codeSpecs, { lang, rules = null, defa
         }
 
         const prevOperations = el.operations || [];
-        const shadow = prevOperations.map((o) => ({ name: toIdentifier(o.name || ''), params: (o.params || []).filter((p) => p.direction !== 'return'), raw: o }));
-        const { pairs, onlyA } = pairMembers(operations, shadow, { operations: true });
+        const shadow = prevOperations.map((o) => ({ name: o.name || '', params: (o.params || []).filter((p) => p.direction !== 'return'), raw: o }));
+        const { pairs, onlyA } = pairMembers(operations, shadow, { operations: true, same: sameParameterTypes(lang) });
         const mergedOps = new Map(pairs.map(([c, m]) => [m.raw, mergeOperation(m.raw, c, lang, inInterface)]));
         const nextOps = [...prevOperations.filter((o) => mergedOps.has(o)).map((o) => mergedOps.get(o)), ...onlyA.map((c) => mergeOperation(null, c, lang, inInterface))];
         if (!sameJson(nextOps, prevOperations)) updateItem(doc, id, { operations: nextOps });

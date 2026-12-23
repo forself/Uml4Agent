@@ -39,11 +39,12 @@ const UNWRITTEN = new Set(['no-primary-key', 'no-foreign-key', 'bad-foreign-key'
 
 /** Parents before children; what is left over (cycles) keeps its order. */
 function ordered(tables) {
+    const known = new Set(tables.map((table) => table.id));
     const done = new Set();
     const out = [];
     let rest = [...tables];
     while (rest.length) {
-        const ready = rest.filter((table) => table.foreignKeys.every((key) => key.refId === table.id || done.has(key.refId) || !tables.some((t) => t.id === key.refId)));
+        const ready = rest.filter((table) => table.foreignKeys.every((key) => key.refId === table.id || done.has(key.refId) || !known.has(key.refId)));
         const next = ready.length ? ready : [rest[0]];
         for (const table of next) { done.add(table.id); out.push(table); }
         rest = rest.filter((table) => !done.has(table.id));

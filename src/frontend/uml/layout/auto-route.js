@@ -9,6 +9,8 @@
  *
  * `source` / `target` are rectangles; a path leaves and enters at the middle of a side (or at `…Exit`:
  * { side, t } when that end is fixed). null means there is no way through — the caller falls back to a plain route.
+ * A rectangle that is nowhere (a position or a size that is no number, as in a damaged document) has no way to it and
+ * is in nobody's way: no length can be compared with one that is not a number, and the search would never end.
  */
 
 const SIDES = ['top', 'right', 'bottom', 'left'];
@@ -104,10 +106,14 @@ export function routeAround(args) {
 
 function searchRoute({ source, target, obstacles = [], sourceExit = null, targetExit = null, margin = 14, bend = 30 }) {
     // everything the path must stay out of, pushed out by the margin; a point on such an outline is still free
-    const walls = [source, target, ...obstacles].map((r) => ({ x1: r.x - margin, y1: r.y - margin, x2: r.x + r.w + margin, y2: r.y + r.h + margin }));
+    const wall = (r) => ({ x1: r.x - margin, y1: r.y - margin, x2: r.x + r.w + margin, y2: r.y + r.h + margin });
+    const somewhere = (shape) => Object.values(shape).every(Number.isFinite);
+    if (![source, target].every((r) => somewhere(wall(r)))) return null;
+    const walls = [source, target, ...obstacles].map(wall).filter(somewhere);
     const inside = (p) => walls.some((w) => p.x > w.x1 && p.x < w.x2 && p.y > w.y1 && p.y < w.y2);
-    const starts = exits(source, sourceExit, margin).filter((e) => !inside(e.stub));
-    const ends = exits(target, targetExit, margin).filter((e) => !inside(e.stub));
+    const free = (e) => somewhere(e.stub) && somewhere(e.border) && !inside(e.stub);
+    const starts = exits(source, sourceExit, margin).filter(free);
+    const ends = exits(target, targetExit, margin).filter(free);
     if (!starts.length || !ends.length) return null;
 
     const xs = [...new Set([...walls.flatMap((w) => [w.x1, w.x2]), ...starts.map((e) => e.stub.x), ...ends.map((e) => e.stub.x)])].sort((a, b) => a - b);

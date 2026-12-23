@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "UmlCodeSyncPage",
   "type": "tool",
-  "description": "Preview of \"write back to folder\" (Code tab). The controller opens it in a ModalPanel with its own state (sync.*) and command registry: the files that would change, the diff of the chosen one, what was left alone and why, and the two buttons. Nothing is written until Write is pressed.",
+  "description": "Preview of \"write back to folder\" (Code tab). The controller opens it in a ModalPanel with its own state (sync.*) and command registry: the files that would change, the diff of the chosen one, what was left alone or not read and why, and the buttons. Nothing is written until Write is pressed. When not everything could be written, the message says which files were and which were not, and Compare again makes a new preview from what the folder holds now. With nothing to write only the notes are shown (class uml-sync--notes-only).",
   "root": {
     "type": "group",
     "id": "sync-shell",
@@ -10,6 +10,7 @@
     "layout": { "mode": "stack", "gap": "sm", "align": "stretch" },
     "children": [
       { "type": "component", "id": "sync-summary", "component": "Text", "options": { "tag": "div", "variant": "body", "text": "" }, "bindings": { "text": "sync.summary" } },
+      { "type": "component", "id": "sync-message", "component": "Alert", "options": { "variant": "warning", "message": "" }, "bindings": { "variant": "sync.messageKind", "message": "sync.message" } },
       {
         "type": "group",
         "id": "sync-body",
@@ -38,15 +39,26 @@
           }
         ]
       },
-      { "type": "component", "id": "sync-notes", "component": "Text", "options": { "tag": "div", "variant": "caption", "text": "" }, "bindings": { "text": "sync.notes" } },
+      {
+        "type": "group",
+        "id": "sync-notes-pane",
+        "class_names": ["uml-sync-notes"],
+        "aria_label": "i18n:umlStudio.code.notes",
+        "layout": { "mode": "stack", "gap": "xs", "align": "stretch" },
+        "children": [
+          { "type": "component", "id": "sync-notes-title", "component": "Text", "options": { "tag": "div", "variant": "label", "text": "" }, "bindings": { "text": "sync.notesTitle" } },
+          { "type": "component", "id": "sync-notes", "component": "IssueList", "options": { "issues": [], "showSummary": false, "ariaLabel": "i18n:umlStudio.code.notes" }, "bindings": { "issues": "sync.notes" }, "events": { "onSelect": "sync.pick-note" } }
+        ]
+      },
       {
         "type": "group",
         "id": "sync-actions",
         "class_names": ["uml-actions"],
         "layout": { "mode": "row", "gap": "sm", "align": "center" },
         "children": [
-          { "type": "component", "id": "sync-apply", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.write", "variant": "primary", "size": "small" }, "events": { "onClick": "sync.apply" } },
-          { "type": "component", "id": "sync-cancel", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.cancel", "variant": "secondary", "size": "small" }, "events": { "onClick": "sync.cancel" } }
+          { "type": "component", "id": "sync-apply", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.write", "variant": "primary", "size": "small" }, "bindings": { "disabled": "sync.cannotWrite" }, "events": { "onClick": "sync.apply" } },
+          { "type": "component", "id": "sync-compare", "component": "BasicButton", "options": { "type": "custom", "customLabel": "i18n:umlStudio.code.compare", "variant": "secondary", "size": "small" }, "bindings": { "disabled": "sync.busy" }, "events": { "onClick": "sync.compare" } },
+          { "type": "component", "id": "sync-cancel", "component": "BasicButton", "options": { "type": "custom", "customLabel": "", "variant": "secondary", "size": "small" }, "bindings": { "customLabel": "sync.closeLabel" }, "events": { "onClick": "sync.cancel" } }
         ]
       }
     ]

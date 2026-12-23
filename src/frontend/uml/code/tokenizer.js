@@ -5,18 +5,19 @@
  * must get right is what is NOT code: comments, strings, character literals, text blocks, verbatim / interpolated /
  * raw strings (C#), template literals and regular expressions (JS / TS), preprocessor lines (C#).
  *
- * Token: { k: 'id' | 'num' | 'str' | 'op', v, s, e, nl, lead, doc }
+ * Token: { k: 'id' | 'num' | 'str' | 'op', v, s, e, nl, lead, doc, open? }
  *   s, e   offsets into the source (the parsers keep them, so edits can be spliced into the original text)
  *   nl     a line break precedes the token
  *   lead   offset of the comment block attached to the token (comments on the lines right above it), or -1
  *   doc    the last block comment of that group when it is a doc comment, else null
+ *   open   a literal whose closing quote was not found: valid source has none, so what follows may have been misread
  * Operators are single characters; `=>`, `::`, `...` are recognised by the parsers from adjacent tokens.
  */
 
 const SCRIPT = { templates: true, regex: true, hashNames: true };
 const DIALECTS = {
     'java': { textBlocks: true },
-    'csharp': { textBlocks: true, prefixedStrings: true, preprocessor: true, atIdentifiers: true },
+    'csharp': { prefixedStrings: true, preprocessor: true, atIdentifiers: true },
     'typescript': SCRIPT,
     'javascript': SCRIPT,
 };
@@ -24,6 +25,8 @@ const DIALECTS = {
 const REGEX_AFTER_WORD = new Set([
     'return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw', 'case', 'do', 'else', 'yield', 'await',
 ]);
+/** `if (…) /x/.test(s)`: behind the brackets of these a statement starts, not the second operand of a division. */
+const BRACKETS_BEFORE_STATEMENT = new Set(['if', 'while', 'for', 'with']);
 
 const ID_START_WIDE = /[\p{L}\p{Nl}]/u;
 const ID_PART_WIDE = /[\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}‌‍]/u;
@@ -38,7 +41,42 @@ function isIdPart(code, ch) {
     return ID_PART_WIDE.test(ch);
 }
 
-/** @returns {{ k: string, v: string, s: number, e: number, nl: boolean, lead: number, doc: string|null }[]} */
+/**
+ * What came before a slash decides whether it starts a regular expression or divides. One of these is kept for the file
+ * and one for the code inside each `${ … }`: { take(k, v, s, e), regexAllowed() }.
+ */
+function createHistory() {
+    const last = [];                                                       // the last three tokens, the newest first
+    const brackets = [];
+    let statementFollows = false;                                          // the last token is the `)` of `if (…)`
+    const isOp = (t, v) => !!t && t.k === 'op' && t.v === v;
+    /** A name that is a property (`a.in`) is no keyword; behind `...` it may be one. */
+    const isWord = (i) => last[i]?.k === 'id' && !(isOp(last[i + 1], '.') && !isOp(last[i + 2], '.'));
+    const isValue = (t) => !!t && (t.k !== 'op' || t.v === ')' || t.v === ']');
+    return {
+        take(k, v, s, e) {
+            const word = isWord(0) ? last[0].v : '';
+            last.unshift({ k, v, s, e });
+            last.length = Math.min(last.length, 4);
+            statementFollows = false;
+            if (k !== 'op') return;
+            if (v === '(') brackets.push(BRACKETS_BEFORE_STATEMENT.has(word));
+            else if (v === ')') statementFollows = brackets.pop() === true;
+        },
+        regexAllowed() {
+            const [prev, before, first] = last;
+            if (!prev) return true;
+            if (prev.k === 'num' || prev.k === 'str') return false;
+            if (prev.k === 'id') return isWord(0) && REGEX_AFTER_WORD.has(prev.v);
+            if (prev.v === ')') return statementFollows;
+            if (prev.v === ']' || prev.v === '<') return false;
+            if ((prev.v === '+' || prev.v === '-') && isOp(before, prev.v) && before.e === prev.s && isValue(first)) return false;      // i++ / 2
+            return !(prev.v === '!' && isValue(before) && before.e === prev.s && !(before.k === 'id' && REGEX_AFTER_WORD.has(before.v)));     // value! / 2
+        },
+    };
+}
+
+/** @returns {{ k: string, v: string, s: number, e: number, nl: boolean, lead: number, doc: string|null, open?: true }[]} */
 export function tokenize(source, dialect) {
     const text = String(source ?? '');
     const n = text.length;
@@ -51,10 +89,17 @@ export function tokenize(source, dialect) {
     let breaks = 0;          // consecutive line breaks in the current run of white space
     let lineStart = true;    // only white space since the last line break
 
+    let unclosed = false;    // the literal read last has no end
+    const history = createHistory();
+
     const push = (k, s, e) => {
-        tokens.push({ k, v: text.slice(s, e), s, e, nl, lead, doc });
-        nl = false; lead = -1; doc = null; breaks = 0; lineStart = false;
+        const token = { k, v: text.slice(s, e), s, e, nl, lead, doc };
+        if (k === 'str' && unclosed) token.open = true;
+        tokens.push(token);
+        history.take(k, token.v, s, e);
+        nl = false; lead = -1; doc = null; breaks = 0; lineStart = false; unclosed = false;
     };
+    const unterminated = (at) => { unclosed = true; return at; };
 
     /** A quoted literal with backslash escapes; an unterminated one ends at the line break. */
     const quoted = (at, quote) => {
@@ -63,27 +108,49 @@ export function tokenize(source, dialect) {
             const ch = text[j];
             if (ch === '\\') { j += 2; continue; }
             if (ch === quote) return j + 1;
-            if (ch === '\n') return j;
+            if (ch === '\n') return unterminated(j);
             j += 1;
         }
-        return n;
+        return unterminated(n);
     };
 
-    /** Code inside `${ … }` of a template literal: up to the matching brace. */
+    const numberEnd = (at) => {
+        let j = at + 1;
+        while (j < n) {
+            const c = text[j];
+            if (/[0-9A-Za-z_]/.test(c)) { j += 1; continue; }
+            if (c === '.' && /[0-9]/.test(text[j + 1] || '')) { j += 1; continue; }
+            if ((c === '+' || c === '-') && /[eE]/.test(text[j - 1]) && !/^0[xX]/.test(text.slice(at, at + 2))) { j += 1; continue; }
+            break;
+        }
+        return j;
+    };
+    const isDigit = (code) => code >= 48 && code <= 57;
+
+    /** Code inside `${ … }` of a template literal: up to the matching brace. It is read like the code around it. */
     const templateHole = (at) => {
+        const seen = createHistory();
         let j = at;
         let depth = 1;
         while (j < n) {
             const ch = text[j];
-            if (ch === '{') depth += 1;
+            const code = text.charCodeAt(j);
+            if (ch === '/' && text[j + 1] === '/') { const end = text.indexOf('\n', j); j = end < 0 ? n : end; continue; }
+            if (ch === '/' && text[j + 1] === '*') { const end = text.indexOf('*/', j + 2); j = end < 0 ? n : end + 2; continue; }
+            let kind = 'op';
+            let end = j + 1;
+            if (ch === '"' || ch === "'") { kind = 'str'; end = quoted(j, ch); }
+            else if (ch === '`') { kind = 'str'; end = template(j); }
+            else if (ch === '/') { const stop = regexEnd(j, seen); if (stop > 0) { kind = 'str'; end = stop; } }
+            else if (isDigit(code)) { kind = 'num'; end = numberEnd(j); }
+            else if (isIdStart(code, ch)) { kind = 'id'; while (end < n && isIdPart(text.charCodeAt(end), text[end])) end += 1; }
+            else if (/\s/.test(ch)) { j += 1; continue; }
+            else if (ch === '{') depth += 1;
             else if (ch === '}') { depth -= 1; if (depth === 0) return j + 1; }
-            else if (ch === '"' || ch === "'") { j = quoted(j, ch); continue; }
-            else if (ch === '`') { j = template(j); continue; }
-            else if (ch === '/' && text[j + 1] === '/') { const end = text.indexOf('\n', j); j = end < 0 ? n : end; continue; }
-            else if (ch === '/' && text[j + 1] === '*') { const end = text.indexOf('*/', j + 2); j = end < 0 ? n : end + 2; continue; }
-            j += 1;
+            seen.take(kind, text.slice(j, end), j, end);
+            j = end;
         }
-        return n;
+        return unterminated(n);
     };
 
     function template(at) {
@@ -95,15 +162,24 @@ export function tokenize(source, dialect) {
             if (ch === '$' && text[j + 1] === '{') { j = templateHole(j + 2); continue; }
             j += 1;
         }
-        return n;
+        return unterminated(n);
     }
 
-    /** `"""…"""` (Java text block, C# raw string): closes with as many quotes as it opened with. */
-    const tripleQuoted = (at) => {
+    /** `"""…"""` of Java: three quotes on both sides, and `\"""` inside is text. */
+    const textBlock = (at) => {
+        for (let j = at + 3; j < n; j += 1) {
+            if (text[j] === '\\') j += 1;
+            else if (text.startsWith('"""', j)) return j + 3;
+        }
+        return unterminated(n);
+    };
+
+    /** A raw string of C#: closes with as many quotes as it opened with; a backslash means nothing in it. */
+    const rawString = (at) => {
         let quotes = 0;
         while (text[at + quotes] === '"') quotes += 1;
         const end = text.indexOf('"'.repeat(quotes), at + quotes);
-        if (end < 0) return n;
+        if (end < 0) return unterminated(n);
         let j = end + quotes;
         while (text[j] === '"') j += 1;
         return j;
@@ -136,7 +212,8 @@ export function tokenize(source, dialect) {
         let interpolated = false;
         let verbatim = false;
         while (text[j] === '$' || text[j] === '@') { if (text[j] === '$') interpolated = true; else verbatim = true; j += 1; }
-        if (text.startsWith('"""', j)) return tripleQuoted(j);
+        // behind an @ two quotes are one quote of the text: @"""x""" is not a raw string
+        if (!verbatim && text.startsWith('"""', j)) return rawString(j);
         j += 1;
         while (j < n) {
             const ch = text[j];
@@ -145,7 +222,7 @@ export function tokenize(source, dialect) {
             } else {
                 if (ch === '\\') { j += 2; continue; }
                 if (ch === '"') return j + 1;
-                if (ch === '\n') return j;
+                if (ch === '\n') return unterminated(j);
             }
             if (interpolated && ch === '{') {
                 if (text[j + 1] === '{') { j += 2; continue; }
@@ -154,17 +231,12 @@ export function tokenize(source, dialect) {
             }
             j += 1;
         }
-        return n;
+        return unterminated(n);
     }
 
-    /** End of a regular expression literal starting at `at`, or -1 when the slash is a division. */
-    const regexEnd = (at) => {
-        const prev = tokens[tokens.length - 1];
-        if (prev) {
-            if (prev.k === 'num' || prev.k === 'str') return -1;
-            if (prev.k === 'id' && !REGEX_AFTER_WORD.has(prev.v)) return -1;
-            if (prev.k === 'op' && (prev.v === ')' || prev.v === ']' || prev.v === '<')) return -1;
-        }
+    /** End of a regular expression literal starting at `at`, or -1 when the slash is a division. `before`: what precedes it. */
+    const regexEnd = (at, before) => {
+        if (!before.regexAllowed()) return -1;
         let j = at + 1;
         let inClass = false;
         while (j < n) {
@@ -222,13 +294,14 @@ export function tokenize(source, dialect) {
         if (flags.preprocessor && ch === '#' && lineStart) {
             const end = text.indexOf('\n', i);
             i = end < 0 ? n : end;
+            lead = -1; doc = null;                        // a comment above `#region` is not about the member below it
             continue;
         }
 
         if (flags.prefixedStrings && (ch === '$' || ch === '@') && csharpStringAt(i)) { const end = csharpString(i); push('str', i, end); i = end; continue; }
         if (ch === '"') {
             let end;
-            if (flags.textBlocks && text.startsWith('"""', i)) end = tripleQuoted(i);
+            if (flags.textBlocks && text.startsWith('"""', i)) end = textBlock(i);
             else end = flags.prefixedStrings ? csharpString(i) : quoted(i, '"');
             push('str', i, end);
             i = end;
@@ -237,23 +310,11 @@ export function tokenize(source, dialect) {
         if (ch === "'") { const end = quoted(i, "'"); push('str', i, end); i = end; continue; }
         if (ch === '`' && flags.templates) { const end = template(i); push('str', i, end); i = end; continue; }
         if (ch === '/' && flags.regex) {
-            const end = regexEnd(i);
+            const end = regexEnd(i, history);
             if (end > 0) { push('str', i, end); i = end; continue; }
         }
 
-        if ((code >= 48 && code <= 57) || (ch === '.' && text.charCodeAt(i + 1) >= 48 && text.charCodeAt(i + 1) <= 57)) {
-            let j = i + 1;
-            while (j < n) {
-                const c = text[j];
-                if (/[0-9A-Za-z_]/.test(c)) { j += 1; continue; }
-                if (c === '.' && /[0-9]/.test(text[j + 1] || '')) { j += 1; continue; }
-                if ((c === '+' || c === '-') && /[eE]/.test(text[j - 1]) && !/^0[xX]/.test(text.slice(i, i + 2))) { j += 1; continue; }
-                break;
-            }
-            push('num', i, j);
-            i = j;
-            continue;
-        }
+        if (isDigit(code) || (ch === '.' && isDigit(text.charCodeAt(i + 1)))) { const end = numberEnd(i); push('num', i, end); i = end; continue; }
 
         const prefixed = (flags.hashNames && ch === '#') || (flags.atIdentifiers && ch === '@');
         if (isIdStart(code, ch) || (prefixed && isIdStart(text.charCodeAt(i + 1), text[i + 1] || ''))) {
@@ -294,6 +355,20 @@ export class Cursor {
     /** Offset where the previous token ended. */
     get lastEnd() { const t = this.tokens[this.p - 1]; return t ? t.e : 0; }
     slice(s, e) { return this.text.slice(s, e); }
+    /** The tokens from `from` up to `to` (exclusive) as text without the comments between them. */
+    join(from, to = this.p) {
+        let out = '';
+        for (let i = from; i < to; i += 1) {
+            const t = this.tokens[i];
+            out += (i > from && this.tokens[i - 1].e !== t.s ? ' ' : '') + t.v;
+        }
+        return out;
+    }
+    /** Whether nothing but white space stands between those tokens: no comment, no preprocessor line. */
+    clean(from, to = this.p) {
+        for (let i = from + 1; i < to; i += 1) if (this.text.slice(this.tokens[i - 1].e, this.tokens[i].s).trim()) return false;
+        return true;
+    }
 
     /** At an opening ( [ or {: move past its matching closer. */
     skipBalanced() {

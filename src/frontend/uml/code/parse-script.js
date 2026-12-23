@@ -19,9 +19,13 @@
  *   optional   `name?:`                       ret { text, s, e }   the `: Type` after a parameter list
  *   accessor   'get' | 'set' | null            implicit            found in the constructor body, not declared
  *   params[].access   parameter-property modifiers (`constructor(private x: number)`)
+ *   expression (of a type)   it is the value of something: `const Name = class … { }`
+ * and literals carry `value`: 'str' | 'num' | 'other' | null — what kind of value the constant has. In a ParamItem
+ * the type range covers the type alone (not its colon), `words` are the parameter-property modifiers.
  */
 import { tokenize, Cursor } from './tokenizer.js';
 import { normalizeType, splitTop, simpleName } from './types.js';
+import { isSimpleValue } from './parse-clike.js';
 
 const MEMBER_MODS = new Set(['public', 'private', 'protected', 'static', 'abstract', 'override', 'readonly', 'declare', 'accessor', 'async']);
 const PARAM_ACCESS = new Set(['public', 'private', 'protected', 'readonly', 'override']);
@@ -36,6 +40,8 @@ function unquote(text) {
     const s = String(text);
     return s.length >= 2 ? s.slice(1, -1) : s;
 }
+
+const skipDecorators = (c) => { while (c.is('@')) skipDecorator(c); };
 
 function skipDecorator(c) {
     c.p += 1;                                                              // @
@@ -113,6 +119,7 @@ function skipInitializer(c) {
 /** A heritage entry: `Base`, `ns.Base<T>`, `mixin(A, B)`. */
 function readHeritage(c) {
     const s = c.offset();
+    const from = c.p;
     if (c.is('(')) c.skipBalanced();
     else if (c.isId()) {
         c.p += 1;
@@ -120,8 +127,8 @@ function readHeritage(c) {
     } else return null;
     if (c.is('<')) c.skipAngles();
     if (c.is('(')) c.skipBalanced();
-    const text = normalizeType(c.slice(s, c.lastEnd));
-    return { text, name: simpleName(text) };
+    const text = normalizeType(c.join(from));
+    return { text, name: simpleName(text), raw: c.slice(s, c.lastEnd) };
 }
 
 function readHeritageList(c, out) {
@@ -133,42 +140,76 @@ function readHeritageList(c, out) {
     }
 }
 
+/** Over a default value, up to the next parameter: the comma in `new Map<string, number>()` does not end it. */
+function skipDefault(c, to) {
+    while (c.p < to && !c.is(',')) {
+        if (c.is('(') || c.is('[') || c.is('{')) { c.skipBalanced(); continue; }
+        if (c.is('new') && c.isId(1)) {
+            c.p += 2;
+            while (c.is('.') && c.isId(1)) c.p += 2;
+            if (c.is('<')) c.skipAngles();
+            continue;
+        }
+        c.p += 1;
+    }
+}
+
+/** { params, items } between two token indices; `items` also lists what is no parameter to a diagram (`{ a, b }`, `this`). */
 function parseParams(ctx, from, to) {
     const { c } = ctx;
     const saved = c.p;
     const params = [];
+    const items = [];
     c.p = from;
     while (c.p < to) {
         const before = c.p;
-        while (c.is('@')) skipDecorator(c);
-        const access = [];
-        while (c.p < to && c.isId() && PARAM_ACCESS.has(c.peek().v) && (c.isId(1) || c.is('{', 1) || c.is('[', 1))) { access.push(c.peek().v); c.p += 1; }
-        let rest = false;
-        if (c.is('.') && c.is('.', 1) && c.is('.', 2)) { rest = true; c.p += 3; }
-        let name = '';
-        if (c.p < to && c.isId()) { name = c.peek().v; c.p += 1; } else if (c.is('{') || c.is('[')) c.skipBalanced();
-        const optional = c.p < to && c.eat('?');
+        const item = { name: '', s: c.offset(), e: 0, type: null, nameRange: null, mark: null, words: [], rest: false, dims: false, hasDefault: false, plain: true };
+        if (c.is('@')) { skipDecorators(c); item.plain = false; }
+        while (c.p < to && c.isId() && PARAM_ACCESS.has(c.peek().v) && (c.isId(1) || c.is('{', 1) || c.is('[', 1) || c.is('@', 1))) {
+            const t = c.peek();
+            item.words.push({ v: t.v, s: t.s, e: t.e });
+            item.plain = false;
+            c.p += 1;
+            skipDecorators(c);
+        }
+        if (c.is('.') && c.is('.', 1) && c.is('.', 2)) { item.rest = true; item.plain = false; c.p += 3; }
+        if (c.p < to && c.isId()) {
+            const t = c.peek();
+            item.name = t.v;
+            item.nameRange = { s: t.s, e: t.e };
+            c.p += 1;
+        } else if (c.p < to && (c.is('{') || c.is('['))) c.skipBalanced();
+        if (c.p < to && c.is('?')) { item.mark = { s: c.peek().s, e: c.peek().e }; c.p += 1; }
         let typeText = '';
         if (c.p < to && c.is(':')) {
             c.p += 1;
+            const at = c.p;
             const s = c.offset();
             scanType(c);
-            typeText = normalizeType(c.slice(s, c.lastEnd));
+            typeText = normalizeType(c.join(at));
+            item.type = { s, e: c.lastEnd };
         }
         let value = null;
         if (c.p < to && c.is('=') && !c.isArrow()) {
             c.p += 1;
+            const at = c.p;
             const s = c.offset();
-            while (c.p < to && !c.is(',')) { if (c.is('(') || c.is('[') || c.is('{')) c.skipBalanced(); else c.p += 1; }
+            skipDefault(c, to);
             value = c.slice(s, c.lastEnd).trim();
+            item.hasDefault = true;
+            if (!isSimpleValue(c.tokens.slice(at, c.p))) item.plain = false;
         }
-        if (name && name !== 'this') params.push({ name, typeText, mods: [], access, default: value, rest, optional });
+        const read = c.p;
         while (c.p < to && !c.is(',')) { if (c.is('(') || c.is('[') || c.is('{')) c.skipBalanced(); else c.p += 1; }
+        if (item.name === 'this') { item.name = ''; item.receiver = true; }   // the type of `this`, not a parameter
+        if (c.p > read || !item.name || !c.clean(before, c.p)) item.plain = false;
+        if (c.p > before) { item.e = c.lastEnd; items.push(item); }
+        if (item.name) params.push({ name: item.name, typeText, mods: [], access: item.words.map((w) => w.v), default: value, rest: item.rest, optional: !!item.mark, item });
         if (c.p < to) c.p += 1;
         if (c.p === before) c.p += 1;
     }
     c.p = saved;
-    return params;
+    return { params, items };
 }
 
 /** What `this.name = value` in a JavaScript constructor declares. */
@@ -205,7 +246,7 @@ function constructorFields(c, open, close) {
 
 function newMember(start, doc, declStart) {
     return {
-        kind: 'field', name: '', mods: [], typeText: '', type: null, params: [], paramsRange: null, hasBody: false, init: null,
+        kind: 'field', name: '', mods: [], typeText: '', type: null, params: [], paramsRange: null, paramItems: [], hasBody: false, init: null,
         accessors: null, accessor: null, optional: false, ret: null, shared: false, implicit: false, doc,
         range: { start, declStart, modsEnd: declStart, nameEnd: 0, afterName: 0, afterParams: -1, bodyStart: -1, end: 0 },
     };
@@ -215,10 +256,11 @@ function parseMember(ctx, type, inInterface) {
     const { c } = ctx;
     const first = c.peek();
     const start = leadOf(first);
-    while (c.is('@')) skipDecorator(c);
+    skipDecorators(c);
     const member = newMember(start, first.doc, c.offset());
     const range = member.range;
     for (;;) {
+        if (member.mods.length) skipDecorators(c);
         const t = c.peek();
         if (!t || t.k !== 'id' || !MEMBER_MODS.has(t.v)) break;
         const next = c.peek(1);
@@ -267,15 +309,17 @@ function parseMember(ctx, type, inInterface) {
         c.skipBalanced();
         const close = c.p - 1;
         member.kind = member.name === 'constructor' ? 'constructor' : 'method';
-        member.params = parseParams(ctx, open + 1, close);
+        const list = parseParams(ctx, open + 1, close);
+        member.params = list.params;
+        member.paramItems = list.items;
         member.paramsRange = { s: c.tokens[open].e, e: c.tokens[close].s };
         range.afterParams = c.lastEnd;
         if (c.is(':')) {
             const colon = c.offset();
             c.p += 1;
-            const s = c.offset();
+            const from = c.p;
             scanType(c);
-            member.typeText = normalizeType(c.slice(s, c.lastEnd));
+            member.typeText = normalizeType(c.join(from));
             member.ret = { s: colon, e: c.lastEnd };
         }
         range.bodyStart = c.offset();
@@ -300,9 +344,9 @@ function parseMember(ctx, type, inInterface) {
     if (c.is(':')) {
         const colon = c.offset();
         c.p += 1;
-        const s = c.offset();
+        const from = c.p;
         scanType(c);
-        member.typeText = normalizeType(c.slice(s, c.lastEnd));
+        member.typeText = normalizeType(c.join(from));
         member.type = { s: colon, e: c.lastEnd };
     }
     if (c.is('=') && !c.isArrow()) {
@@ -347,6 +391,7 @@ function readTypeParams(c, type) {
 function parseClassOrInterface(ctx, pkg, head, kind, nameOverride = null) {
     const { c } = ctx;
     const type = newType(kind, nameOverride || '', pkg, head);
+    type.expression = nameOverride !== null;
     type.range.keywordStart = c.offset();
     c.p += 1;                                                              // class / interface
     if (c.isId() && !c.is('extends') && !c.is('implements')) {
@@ -396,8 +441,15 @@ function parseEnum(ctx, pkg, head) {
         const t = c.peek();
         if (t.k === 'id' || t.k === 'str') {
             c.p += 1;
-            if (c.is('=')) { c.p += 1; c.skipUntil((x) => isOp(x, ',')); }
-            type.literals.push({ name: t.k === 'str' ? unquote(t.v) : t.v, s: t.s, e: c.lastEnd });
+            let value = null;
+            if (c.is('=')) {
+                c.p += 1;
+                const from = c.p;
+                c.skipUntil((x) => isOp(x, ','));
+                const k = c.p - from === 1 ? c.tokens[from].k : '';
+                value = k === 'str' || k === 'num' ? k : 'other';
+            }
+            type.literals.push({ name: t.k === 'str' ? unquote(t.v) : t.v, s: t.s, e: c.lastEnd, value });
         }
         c.eat(',');
         if (c.p === before) c.p += 1;
@@ -424,12 +476,12 @@ function parseFrozenEnum(ctx, pkg, head, nameTok, open) {
         const value = c.tokens[i + 2];
         const after = c.tokens[i + 3];
         if (!key || !(key.k === 'id' || key.k === 'str') || !isOp(c.tokens[i + 1], ':') || !value || !(value.k === 'str' || value.k === 'num')) return null;
-        type.literals.push({ name: key.k === 'str' ? unquote(key.v) : key.v, s: key.s, e: value.e });
+        type.literals.push({ name: key.k === 'str' ? unquote(key.v) : key.v, s: key.s, e: value.e, value: value.k });
         if (isOp(after, ',')) { i += 4; continue; }
         if (isOp(after, '}')) { i += 3; break; }
         return null;
     }
-    if (!type.literals.length) return null;
+    if (!type.literals.length && !/@enum\b/.test(head.doc || '')) return null;   // an empty object says nothing by itself
     type.range.bodyClose = c.tokens[i].s;
     c.p = i + 1;
     c.eat(')');
@@ -448,12 +500,13 @@ function parseScope(ctx, pkg, closing, outer = []) {
         const first = c.peek();
         const mark = c.p;
         const start = leadOf(first);
-        while (c.is('@')) skipDecorator(c);
+        skipDecorators(c);
         const declStart = c.offset();
         const mods = [];
-        while (c.isId() && ['export', 'default', 'declare', 'abstract'].includes(c.peek().v) && c.isId(1) && !c.peek(1).nl) {
+        while (c.isId() && ['export', 'default', 'declare', 'abstract'].includes(c.peek().v) && (c.isId(1) || c.is('@', 1)) && !c.peek(1).nl) {
             mods.push({ v: c.peek().v, s: c.peek().s, e: c.peek().e });
             c.p += 1;
+            skipDecorators(c);                                            // export @Entity() class …
         }
         const head = { start, doc: first.doc, declStart, mods, modsEnd: c.offset() };
         const prev = c.peek(-1);
@@ -535,12 +588,12 @@ function defaultTypeName(path) {
 /**
  * @param {string} source
  * @param {{ dialect: 'typescript'|'javascript', path?: string }} options
- * @returns {{ path: string, dialect: string, package: string, types: object[] }}
+ * @returns {{ path: string, dialect: string, package: string, types: object[], tokens: object[] }}
  */
 export function parseScript(source, { dialect, path = '' } = {}) {
     const text = String(source ?? '');
     const c = new Cursor(text, tokenize(text, dialect));
     const ctx = { c, dialect, types: [], defaultName: defaultTypeName(path) };
     parseScope(ctx, '', false);
-    return { path, dialect, package: '', types: ctx.types };
+    return { path, dialect, package: '', types: ctx.types, tokens: c.tokens };
 }

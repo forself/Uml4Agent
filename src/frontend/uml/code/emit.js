@@ -5,6 +5,8 @@
  *   memberLines(spec, member, lang)   the lines of one attribute / operation (sync.js inserts these into existing code)
  *   baseClause(spec, lang, …)         ` extends A implements B` / ` : A, B`
  *   emitNested(specs, lang)           types nested in a type that already exists in the code
+ *   moduleLiteral(path)               a module path as a string literal; importPath(from, to, suffix) the path itself
+ *   createRefs()                      what emitted text refers to, for the import lines: { used, values, library }
  *
  * A nested type is written inside its outer type in Java and C#. TypeScript and JavaScript cannot declare a class
  * inside a class body, so there it follows the outer type: `export namespace Outer { export class Inner … }`
@@ -17,6 +19,7 @@
 import { renderType, mapTypeText, isVoid, referencedNames, parseTemplateParam, upperFirst } from './types.js';
 import { localName, isAbstractType } from './spec.js';
 import { jsDocBlock } from './jsdoc.js';
+import { tokenize } from './tokenizer.js';
 
 const ATTRIBUTE_DEFAULT = '-';
 const OPERATION_DEFAULT = '+';
@@ -28,27 +31,42 @@ const isRecord = (spec) => spec.kind === 'class' && spec.stereotypes.some((s) =>
 const isStruct = (spec) => spec.kind === 'datatype' || spec.stereotypes.some((s) => s.toLowerCase() === 'struct');
 const isUtility = (spec) => spec.stereotypes.some((s) => ['utility', 'static'].includes(s.toLowerCase()));
 
-function typeOf(ctx, type, card) {
-    const text = renderType(type, card, ctx.lang);
-    for (const name of referencedNames(text)) ctx.used.add(name);
+/**
+ * What a piece of emitted text refers to: `used` type names the model wrote, `library` names this file put in by itself
+ * (the List around a `*`, the exception of a stub), `values` names that must exist when the code runs — a superclass,
+ * the type a default takes its value from.
+ */
+export const createRefs = () => ({ used: new Set(), library: new Set(), values: new Set() });
+
+function noteType(ctx, source, text) {
+    const own = new Set(referencedNames(source));
+    for (const name of referencedNames(text)) (!own.has(name) && ctx.lang.imports[name] ? ctx.library : ctx.used).add(name);
     return text;
 }
 
-function returnOf(ctx, type) {
-    if (isVoid(type, ctx.lang)) return ctx.lang.void;
-    const text = mapTypeText(type, ctx.lang);
-    for (const name of referencedNames(text)) ctx.used.add(name);
+const typeOf = (ctx, type, card) => noteType(ctx, type, renderType(type, card, ctx.lang));
+const returnOf = (ctx, type) => (isVoid(type, ctx.lang) ? ctx.lang.void : noteType(ctx, type, mapTypeText(type, ctx.lang)));
+
+/** ` = value`, taking down which names the value starts from (`Status.OPEN` needs Status when it runs). */
+function valueOf(ctx, value) {
+    const text = assigned(value);
+    if (text) tokenize(String(value), ctx.lang.dialect).forEach((t, i, all) => { if (t.k === 'id' && all[i - 1]?.v !== '.') ctx.values.add(t.v); });
     return text;
 }
 
 function stub(ctx) {
-    for (const name of ctx.lang.stubUses || []) ctx.used.add(name);
+    for (const name of ctx.lang.stubUses || []) ctx.library.add(name);
     return ctx.lang.stub;
 }
 
 function refs(ctx, names) {
     for (const name of names) for (const part of referencedNames(name)) ctx.used.add(part);
     return names;
+}
+
+/** The class after `extends` is evaluated when the module loads. */
+function superclass(ctx, supers) {
+    if (supers.length) ctx.values.add(referencedNames(supers[0])[0]);
 }
 
 function genericList(spec, style) {
@@ -93,7 +111,7 @@ const java = {
         }
         if (isRecord(spec) && !a.isStatic) return [];
         if (a.isDerived) return [`${prefix(ctx.lang.visibility[a.visibility ?? OPERATION_DEFAULT], a.isStatic && 'static')}${type} ${getter}() {`, ctx.lang.indent + stub(ctx), '}'];
-        return [`${prefix(ctx.lang.visibility[a.visibility ?? ATTRIBUTE_DEFAULT], a.isStatic && 'static', a.isReadOnly && 'final')}${type} ${a.name}${assigned(a.default)};`];
+        return [`${prefix(ctx.lang.visibility[a.visibility ?? ATTRIBUTE_DEFAULT], a.isStatic && 'static', a.isReadOnly && 'final')}${type} ${a.name}${valueOf(ctx, a.default)};`];
     },
     params(o, ctx) { return o.params.map((p) => `${typeOf(ctx, p.type, p.card)} ${p.name}`).join(', '); },
     operation(spec, o, ctx) {
@@ -110,11 +128,13 @@ const java = {
     },
     file(spec, body, ctx) {
         const imports = new Set();
+        const own = ctx.packageOf(spec);
         for (const name of ctx.used) {
             const other = ctx.resolve(name, spec);
-            if (other) { if (other.package && other.package !== spec.package) imports.add(`${other.package}.${localName(other).split('.')[0]}`); }
-            else if (ctx.lang.imports[name]) imports.add(ctx.lang.imports[name]);     // a model type of that name shadows the library's
+            if (other) { const pkg = ctx.importedPackage(name, other, own); if (pkg) imports.add(`${pkg}.${localName(other).split('.')[0]}`); }
+            else if (!ctx.known(name) && ctx.lang.imports[name]) imports.add(ctx.lang.imports[name]);     // a model type of that name shadows the library's
         }
+        for (const name of ctx.library) if (!ctx.hides(name, spec)) imports.add(ctx.lang.imports[name]);
         const lines = [];
         if (spec.package) lines.push(`package ${spec.package};`, '');
         if (imports.size) lines.push(...[...imports].sort().map((i) => `import ${i};`), '');
@@ -159,10 +179,10 @@ const csharp = {
             const value = a.default === undefined ? '' : ` = ${a.default};`;
             return [`${prefix(ctx.lang.visibility[visibility], a.isStatic && 'static')}${type} ${a.name} { get;${a.isReadOnly ? '' : ' set;'} }${value}`];
         }
-        return [`${prefix(ctx.lang.visibility[visibility], a.isStatic && 'static', a.isReadOnly && 'readonly')}${type} ${a.name}${assigned(a.default)};`];
+        return [`${prefix(ctx.lang.visibility[visibility], a.isStatic && 'static', a.isReadOnly && 'readonly')}${type} ${a.name}${valueOf(ctx, a.default)};`];
     },
     params(o, ctx) {
-        return o.params.map((p) => `${p.direction === 'out' ? 'out ' : p.direction === 'inout' ? 'ref ' : ''}${typeOf(ctx, p.type, p.card)} ${p.name}${assigned(p.default)}`).join(', ');
+        return o.params.map((p) => `${p.direction === 'out' ? 'out ' : p.direction === 'inout' ? 'ref ' : ''}${typeOf(ctx, p.type, p.card)} ${p.name}${valueOf(ctx, p.default)}`).join(', ');
     },
     operation(spec, o, ctx) {
         const params = csharp.params(o, ctx);
@@ -178,11 +198,13 @@ const csharp = {
     },
     file(spec, body, ctx) {
         const usings = new Set();
+        const own = ctx.packageOf(spec);
         for (const name of ctx.used) {
             const other = ctx.resolve(name, spec);
-            if (other) { if (other.package && other.package !== spec.package) usings.add(other.package); }
-            else if (ctx.lang.imports[name]) usings.add(ctx.lang.imports[name]);
+            if (other) { const pkg = ctx.importedPackage(name, other, own); if (pkg) usings.add(pkg); }
+            else if (!ctx.known(name) && ctx.lang.imports[name]) usings.add(ctx.lang.imports[name]);
         }
+        for (const name of ctx.library) if (!ctx.hides(name, spec)) usings.add(ctx.lang.imports[name]);
         const order = (a, b) => (a.startsWith('System') === b.startsWith('System') ? a.localeCompare(b) : a.startsWith('System') ? -1 : 1);
         const lines = usings.size ? [...[...usings].sort(order).map((u) => `using ${u};`), ''] : [];
         if (!spec.package) return [...lines, ...body];
@@ -192,7 +214,14 @@ const csharp = {
 
 /* ───────────────────────── TypeScript ───────────────────────── */
 
-function relativeImport(fromPath, toPath, suffix) {
+/** A module path between quotes: `%`, `#`, `?` and `\` would be read as something else in it, a quote would end it. */
+export function moduleLiteral(path) {
+    const text = String(path).replace(/[%#?\\\u0000-\u001f\u2028\u2029]/g, (ch) => encodeURIComponent(ch));
+    return `'${text.replace(/'/g, () => "\\'")}'`;
+}
+
+/** `./Order`, `../shop/Order.js`: from the file `fromPath` to the file `toPath`, with `suffix` for its extension. */
+export function importPath(fromPath, toPath, suffix) {
     const from = fromPath.split('/').slice(0, -1);
     const to = toPath.replace(/\.[^./]+$/, '').split('/');
     let common = 0;
@@ -209,7 +238,9 @@ function scriptImports(spec, ctx, names) {
         if (!other) continue;
         const top = ctx.topOf(other);
         if (top === ctx.topOf(spec)) continue;
-        lines.set(top.name, `import { ${top.name} } from '${relativeImport(ctx.pathOf(spec), ctx.pathOf(top), ctx.lang.importSuffix || '')}';`);
+        const place = ctx.placeOf(top);
+        if (!place) { ctx.missing(name); continue; }                       // it has no file: an import would point at nothing
+        lines.set(top.name, `import { ${top.name} } from ${moduleLiteral(importPath(ctx.placeOf(spec).path, place.path, ctx.lang.importSuffix || ''))};`);
     }
     return [...lines.keys()].sort().map((key) => lines.get(key));
 }
@@ -222,6 +253,7 @@ const typescript = {
         const interfaces = [...spec.interfaces, ...extra.interfaces];
         refs(ctx, [...supers, ...interfaces]);
         if (spec.kind === 'interface') { const all = [...supers, ...interfaces]; return all.length ? ` extends ${all.join(', ')}` : ''; }
+        superclass(ctx, supers);
         const rest = [...supers.slice(1), ...interfaces];
         return `${supers.length ? ` extends ${supers[0]}` : ''}${rest.length ? ` implements ${rest.join(', ')}` : ''}`;
     },
@@ -242,9 +274,9 @@ const typescript = {
             return [`${head}get ${a.name}(): ${typeOf(ctx, a.type, a.card)} {`, ctx.lang.indent + stub(ctx), '}'];
         }
         const head = prefix(ctx.lang.visibility[a.visibility ?? ATTRIBUTE_DEFAULT], a.isStatic && 'static', a.isReadOnly && 'readonly');
-        return [`${head}${a.name}${optional ? '?' : ''}: ${type}${assigned(a.default)};`];
+        return [`${head}${a.name}${optional ? '?' : ''}: ${type}${valueOf(ctx, a.default)};`];
     },
-    params(o, ctx) { return o.params.map((p) => `${p.name}: ${typeOf(ctx, p.type, p.card)}${assigned(p.default)}`).join(', '); },
+    params(o, ctx) { return o.params.map((p) => `${p.name}: ${typeOf(ctx, p.type, p.card)}${valueOf(ctx, p.default)}`).join(', '); },
     operation(spec, o, ctx) {
         const params = typescript.params(o, ctx);
         const visibility = ctx.lang.visibility[o.visibility ?? OPERATION_DEFAULT];
@@ -258,7 +290,7 @@ const typescript = {
         return [`${prefix(visibility, o.isStatic && 'static')}${signature} {`, ctx.lang.indent + stub(ctx), '}'];
     },
     file(spec, body, ctx) {
-        const imports = scriptImports(spec, ctx, ctx.used);
+        const imports = scriptImports(spec, ctx, new Set([...ctx.used, ...ctx.values]));
         return imports.length ? [...imports, '', ...body] : body;
     },
 };
@@ -275,7 +307,7 @@ const javascript = {
     base(spec, ctx, extra = { supers: [], interfaces: [] }) {
         const supers = [...spec.supers, ...extra.supers];
         refs(ctx, supers.slice(0, 1));
-        ctx.runtime?.add(supers[0]);
+        superclass(ctx, supers);
         return supers.length ? ` extends ${supers[0]}` : '';
     },
     header(spec, ctx, nested, owner) {
@@ -291,7 +323,8 @@ const javascript = {
     },
     enumeration(spec, ctx, owner) {
         const opening = owner ? `${owner}.${spec.name}` : `export const ${spec.name}`;
-        return [`${opening} = Object.freeze({`, ...spec.literals.map((l) => `${ctx.lang.indent}${l}: '${l}',`), '});'];
+        // without a constant yet, only the tag says that the empty object is an enumeration
+        return [...(spec.literals.length ? [] : ['/** @enum {string} */']), `${opening} = Object.freeze({`, ...spec.literals.map((l) => `${ctx.lang.indent}${l}: '${l}',`), '});'];
     },
     name(member, fallback) { return (member.visibility ?? fallback) === '-' ? `#${member.name}` : member.name; },
     attribute(spec, a, ctx) {
@@ -303,9 +336,9 @@ const javascript = {
         }
         const doc = jsDocBlock([`@type {${type}}`, access, a.isReadOnly && '@readonly']);
         const name = spec.kind === 'interface' ? a.name : javascript.name(a, ATTRIBUTE_DEFAULT);
-        return [...doc, `${prefix(a.isStatic && 'static')}${name}${assigned(a.default)};`];
+        return [...doc, `${prefix(a.isStatic && 'static')}${name}${valueOf(ctx, a.default)};`];
     },
-    params(o) { return o.params.map((p) => `${p.name}${assigned(p.default)}`).join(', '); },
+    params(o, ctx) { return o.params.map((p) => `${p.name}${valueOf(ctx, p.default)}`).join(', '); },
     operation(spec, o, ctx) {
         const params = javascript.params(o, ctx);
         const tags = o.params.map((p) => {
@@ -323,7 +356,7 @@ const javascript = {
         return [...jsDocBlock(tags), `${prefix(o.isStatic && 'static')}${javascript.name(o, OPERATION_DEFAULT)}(${params}) {`, ctx.lang.indent + stub(ctx), '}'];
     },
     file(spec, body, ctx) {
-        const imports = scriptImports(spec, ctx, [...(ctx.runtime || [])].filter(Boolean));
+        const imports = scriptImports(spec, ctx, ctx.values);
         return imports.length ? [...imports, '', ...body] : body;
     },
 };
@@ -332,7 +365,13 @@ const DIALECTS = { java, csharp, typescript, javascript };
 
 /* ───────────────────────── assembling ───────────────────────── */
 
-function createContext(lang, all, paths = null) {
+/**
+ * @param {Function|null} where   spec → { path, package } of the file it is or will be in, null when it has none; without
+ *                                this function every type is where a fresh project puts it
+ * @param {boolean} strict         files that exist are updated: one of several types of a name is not picked on a guess
+ * @param {Function} report       told about a name that could not be given an import line: (code, name)
+ */
+function createContext(lang, all, { where = null, strict = false, report = () => {} } = {}) {
     const byLocal = new Map();
     for (const spec of all) {
         const key = localName(spec);
@@ -341,33 +380,57 @@ function createContext(lang, all, paths = null) {
         if (spec.outer && !byLocal.has(spec.name)) byLocal.set(spec.name, [spec]);        // a nested type by its short name
     }
     const ctx = {
-        lang, used: new Set(), runtime: new Set(),
+        lang, ...createRefs(),
+        known: (name) => byLocal.has(name),
         resolve(name, from) {
             const candidates = byLocal.get(name);
             if (!candidates) return null;
-            return candidates.find((s) => s.package === from.package) || candidates[0];
+            const near = candidates.find((s) => s.package === from.package);
+            if (!near && strict && candidates.length > 1) { ctx.missing(name); return null; }
+            return near || candidates[0];
         },
+        /** A type of the model stands where the library's was meant: `List<Item>` next to a class List of its own. */
+        hides(name, from) {
+            const hidden = (byLocal.get(name) || []).some((s) => ctx.packageOf(s) === ctx.packageOf(from));
+            if (hidden) report('hidden', name);
+            return hidden;
+        },
+        missing: (name) => report('import', name),
         topOf(spec) {
             if (!spec.outer) return spec;
             const outer = spec.outer.split('.')[0];
             return all.find((s) => !s.outer && s.name === outer && s.package === spec.package) || spec;
         },
-        pathOf(spec) { const top = ctx.topOf(spec); return paths?.(top) || filePath(top, lang); },
+        placeOf(spec) { const top = ctx.topOf(spec); return where ? where(top) : { path: filePath(top, lang), package: top.package }; },
+        packageOf(spec) { return (where && where(ctx.topOf(spec))?.package) ?? spec.package; },
+        /** The package to import a type from: '' when it is the same one, or when the type is in no file. */
+        importedPackage(name, spec, own) {
+            const pkg = ctx.packageOf(spec);
+            if (!pkg || pkg === own) return '';
+            if (ctx.placeOf(spec)) return pkg;
+            ctx.missing(name);
+            return '';
+        },
     };
     return ctx;
 }
 
 export function filePath(spec, lang) {
     const packagePath = spec.package ? `${spec.package.split('.').join('/')}/` : '';
-    return lang.filePath.replace('{packagePath}', packagePath).replace('{name}', spec.name);
+    return lang.filePath.replace(/\{(packagePath|name)\}/g, (slot, key) => (key === 'name' ? spec.name : packagePath));
 }
 
-/** The lines of one attribute or operation, not indented. */
-export function memberLines(spec, member, lang, { used = null } = {}) {
+function handOver(ctx, used, refs) {
+    if (used) for (const name of [...ctx.library, ...ctx.used]) used.add(name);
+    if (refs) for (const key of ['used', 'library', 'values']) for (const name of ctx[key]) refs[key].add(name);
+}
+
+/** The lines of one attribute or operation, not indented. `refs` (createRefs) takes down what they refer to. */
+export function memberLines(spec, member, lang, { used = null, refs: into = null } = {}) {
     const ctx = createContext(lang, [spec]);
     const dialect = DIALECTS[lang.dialect];
     const lines = member.params ? dialect.operation(spec, member, ctx) : dialect.attribute(spec, member, ctx);
-    if (used) for (const name of ctx.used) used.add(name);
+    handOver(ctx, used, into);
     return lines;
 }
 
@@ -377,10 +440,10 @@ export function baseClause(spec, lang, extra = { supers: [], interfaces: [] }) {
 }
 
 /** Parameter list text of an operation (inside the parentheses). */
-export function paramsText(operation, lang, { used = null } = {}) {
+export function paramsText(operation, lang, { used = null, refs: into = null } = {}) {
     const ctx = createContext(lang, []);
     const text = DIALECTS[lang.dialect].params(operation, ctx);
-    if (used) for (const name of ctx.used) used.add(name);
+    handOver(ctx, used, into);
     return text;
 }
 
@@ -439,7 +502,7 @@ function childrenOf(specs) {
  * @returns {{ spec: object, inside: boolean, lines: string[] }[]} `inside`: the lines belong in the outer type's body;
  *          otherwise they follow the outer type
  */
-export function emitNested(specs, lang, { all = specs, used = null } = {}) {
+export function emitNested(specs, lang, { all = specs, used = null, refs: into = null } = {}) {
     const dialect = DIALECTS[lang.dialect];
     const { children, tops } = childrenOf(specs);
     const out = [];
@@ -447,7 +510,7 @@ export function emitNested(specs, lang, { all = specs, used = null } = {}) {
         if (!spec.outer) continue;
         const ctx = createContext(lang, all);
         const lines = dialect.detached ? detachedLines(spec, spec.outer, ctx, children).slice(1) : typeLines(spec, ctx, children, true);
-        if (used) for (const name of ctx.used) used.add(name);
+        handOver(ctx, used, into);
         out.push({ spec, inside: !dialect.detached, lines });
     }
     return out;
@@ -456,26 +519,35 @@ export function emitNested(specs, lang, { all = specs, used = null } = {}) {
 /**
  * @param {object[]} specs  the types to write
  * @param {object} lang     createLanguage(...)
- * @param {{ all?: object[], paths?: Function }} options  `all`: every known type, for resolving references to types
- *        that are not written; `paths(spec)`: where a type's file is when that is not the conventional place
+ * @param {{ all?: object[], where?: Function, report?: Function }} options  `all`: every known type, for resolving
+ *        references to types that are not written; `where(spec)` → { path, package } | null: which file a type is in when
+ *        that is not the conventional place (null: in none, so nothing may import it); `report(code, name, spec)` is told
+ *        about names that got no import line for that reason
  * @returns {{ path: string, text: string, keys: string[] }[]}
  */
-export function emitFiles(specs, lang, { all = specs, paths = null } = {}) {
+export function emitFiles(specs, lang, { all = specs, where = null, report = () => {} } = {}) {
     const dialect = DIALECTS[lang.dialect];
     const { children, tops } = childrenOf(specs);
-    const files = [];
+    // every path first: an import has to name the file as it will be called, also when a name was taken
+    const paths = new Map();
     const taken = new Set();
     for (const spec of tops) {
-        const ctx = createContext(lang, all, paths);
-        const body = declarationLines(spec, ctx, children);
-        const lines = dialect.file(spec, body, ctx);
-        let path = paths?.(spec) || filePath(spec, lang);
-        for (let n = 2; taken.has(path.toLowerCase()); n += 1) path = filePath({ ...spec, name: `${spec.name}_${n}` }, lang);
+        const natural = where?.(spec)?.path || filePath(spec, lang);
+        let path = natural;
+        for (let n = 2; taken.has(path.toLowerCase()); n += 1) path = natural.replace(/(\.[^./]*)?$/, (ext) => `_${n}${ext}`);
         taken.add(path.toLowerCase());
+        paths.set(spec.key, path);
+    }
+    const place = (spec) => {
+        const known = where ? where(spec) : { path: filePath(spec, lang), package: spec.package };
+        return known && paths.has(spec.key) ? { ...known, path: paths.get(spec.key) } : known;
+    };
+    return tops.map((spec) => {
+        const ctx = createContext(lang, all, { where: place, strict: !!where, report: (code, name) => report(code, name, spec) });
+        const lines = dialect.file(spec, declarationLines(spec, ctx, children), ctx);
         const keys = [spec.key];
         const collect = (s) => { for (const child of children.get(s) || []) { keys.push(child.key); collect(child); } };
         collect(spec);
-        files.push({ path, text: `${lines.join('\n')}\n`, keys });
-    }
-    return files;
+        return { path: paths.get(spec.key), text: `${lines.join('\n')}\n`, keys };
+    });
 }

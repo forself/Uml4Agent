@@ -9,20 +9,25 @@
  * the number of * + - says how deep a line is); other kinds (@startgantt, salt …) are reported as unsupported.
  * Every line that is not understood becomes an issue: nothing is dropped silently and nothing throws.
  */
-import { createIssues, createNodes, unquote, plain, nameOf, textOf, takeStereotypes, endLabel, addMember, splitTop } from './common.js';
+import {
+    createIssues, createNodes, unquote, plain, nameOf, textOf, takeStereotypes, endLabel, addMember, splitTop,
+    oneLineEnd, shortEnough, replaceMarks, GUILLEMETS, HYPERLINKS, searcher, readSafely, limitsOf,
+} from './common.js';
+import { deepestParent } from './limits.js';
 
-/** The diagrams of a PlantUML text: [{ kind: 'uml' | 'mindmap' | …, name, lines: [{ n, text }] }]. */
+/** The diagrams of a PlantUML text: [{ kind: 'uml' | 'mindmap' | …, name, line, lines: [{ n, text }] }]. */
 export function plantUmlBlocks(text) {
-    const source = String(text ?? '').replace(/\r\n?/g, '\n').replace(/\/'[\s\S]*?'\//g, (m) => m.replace(/[^\n]/g, ''));
-    const explicit = /^\s*@start/m.test(source);
+    // comments go, but not their line ends; one that is never closed is none (the pattern then takes in the whole rest)
+    const source = oneLineEnd(text).replace(/\/'[\s\S]*?('\/|$)/g, (m, close) => (close ? m.replace(/[^\n]/g, '') : m));
+    const explicit = /^[^\S\n]*@start/m.test(source);
     const blocks = [];
     let current = null;
     source.split('\n').forEach((raw, i) => {
         const line = raw.trim();
         const start = /^@start(\w+)\b\s*(.*)$/.exec(line);
-        if (start) { current = { kind: start[1].toLowerCase(), name: unquote(start[2]), lines: [] }; blocks.push(current); return; }
+        if (start) { current = { kind: start[1].toLowerCase(), name: unquote(start[2]), line: i + 1, lines: [] }; blocks.push(current); return; }
         if (/^@end\w+/.test(line)) { current = null; return; }
-        if (!explicit && !current) { current = { kind: 'uml', name: '', lines: [] }; blocks.push(current); }
+        if (!explicit && !current) { current = { kind: 'uml', name: '', line: i + 1, lines: [] }; blocks.push(current); }
         if (current && line && !line.startsWith("'")) current.lines.push({ n: i + 1, text: line });
     });
     return blocks;
@@ -55,8 +60,15 @@ function prepare(block) {
 
 /* ───────────────────────── which kind of diagram ───────────────────────── */
 
+/** `[Name]` right behind an arrow or a dot: a component. (A pattern would look for the bracket's end from every opening.) */
+function pointsAtComponent(text) {
+    const end = searcher(text, /[\]*]/g);
+    for (const m of text.matchAll(/[-.>]\s*\[/g)) { const from = m.index + m[0].length; if (text[end(from)] === ']' && end(from) > from) return true; }
+    return false;
+}
+
 const SIGNS = {
-    activity: /^(start|stop|endif|endwhile|repeat|fork|fork again|end fork|endfork|split|split again|end split|detach|kill|backward\b.*)$|^(?!:[^:]*:\s*(as\s|<<|[-.<]|$))#?\w*:.*[;|/\]}]$|^(if|elseif|while|repeat while|switch|case)\s*\(|^\(\*\)\s*-|-+>\s*\(\*\)$/i,
+    activity: /^(start|stop|endif|endwhile|repeat|fork|fork again|end fork|endfork|split|split again|end split|detach|kill|backward\b.*)$|^(?!:[^:]*:\s*(as\s|<<|[-.<]|$))#?\w*:.*[;|/\]}]$|^(if|elseif|while|repeat while|switch|case)\s*\(|^\(\*\)\s*-|->\s*\(\*\)$/i,
     statemachine: /\[\*\]|^state\s/i,
     sequence: /^(participant|collections)\s|^(activate|deactivate|destroy|return|create)\b|^(alt|opt|loop|par|break|critical|group)(\s|$)|^(ref|note|hnote|rnote)\s+over\b|^==.*==$|^\.\.\..*|^\|\|\|/i,
     classes: /^(abstract\s+class|abstract|class|enum|annotation|struct|exception|protocol|metaclass)\s/i,
@@ -64,7 +76,7 @@ const SIGNS = {
     classLike: /^interface\s|<\|[-.]|[-.]\|>|[-.]\s*\*(\s|$)|\s\*[-.]|\so[-.]{2}|[-.]{2}o\s/i,
     object: /^(object|map|json)\s/i,
     usecase: /^usecase\s|\([^()*]+\)|^:[^:]+:|\s:[^:\s][^:]*:(\s|$)/i,
-    component: /^component\s|^\[[^\]*]+\]|[-.>]\s*\[[^\]*]+\]|^\(\)\s/i,
+    component: { test: (text) => /^component\s|^\[[^\]*]+\]|^\(\)\s/i.test(text) || pointsAtComponent(text) },
     deployment: /^(node|artifact|device)\s/i,
     description: /^(cloud|folder|frame|rectangle|package|storage|file|card|agent|stack|hexagon|person|database|queue|actor|boundary|control|entity)\s/i,
     // the C4 macros of the PlantUML standard library: Person(…), System(…), Container(…), Rel(…)
@@ -72,7 +84,10 @@ const SIGNS = {
 };
 /** Kinds that are written inside @startuml but have no UML counterpart here: [what the line looks like, its name]. */
 const FOREIGN = [[/^(robust|concise|clock|binary|analog)\s/i, 'timing diagram'], [/^salt$/i, 'salt wireframe'], [/^nwdiag\s*\{/i, 'network diagram'], [/^(listsprites?|listopeniconic|stdlib|version|colors|testdot|help\b)/i, 'built-in listing']];
-const SEQ_ARROW = /^\[?\s*("[^"]+"|[^\s"<>\-\\/:([.*]+)?\s*(<-{1,2}>?|-{1,2}>{1,2})[xo]?\s*("[^"]+"|[^\s"<>\-\\/:([.*]+)?\s*\]?\s*(\+\+|--|\*\*|!!)?\s*(:.*)?$/;
+const SEQ_ARROW = /^\[?\s*(?:("[^"]+"|[^\s"<>\-\\/:([.*]+)\s*)?(<-{1,2}>?|-{1,2}>{1,2})[xo]?\s*(?:("[^"]+"|[^\s"<>\-\\/:([.*]+)\s*)?(?:\]\s*)?(?:(\+\+|--|\*\*|!!)\s*)?(:.*)?$/;
+const SEQ_TEXTED = /^\[?\s*(?:("[^"]+"|[^\s"<>\-\\/:]+)\s*)?<?-{1,2}>{1,2}\s*(?:("[^"]+"|[^\s"<>\-\\/:]+)\s*)?(?:\]\s*)?(?:(\+\+|--|\*\*|!!)\s*)?:/;       // an arrow with a text
+/** Whether a line has an arrow or a line in it: `->`, `<-`, `--`, or `-[#red]>` with a style in the middle. */
+const hasArrow = (text) => /[-.=]>|<[-.=]|[-.]{2}/.test(text) || text.split(']').some((part, i, parts) => /^>/.test(parts[i + 1] ?? '') && /[-.=]\[/.test(part));
 
 /** The UML diagram type a PlantUML block describes, or null when nothing recognisable is in it. */
 export function plantUmlType(lines) {
@@ -84,12 +99,12 @@ export function plantUmlType(lines) {
         for (const [sign, name] of FOREIGN) if (sign.test(text)) return `foreign:${name}`;
         if (SEQ_ARROW.test(text)) plainArrows += 1;
         for (const [key, sign] of Object.entries(SIGNS)) if (sign.test(text)) count[key] += 1;
-        if (/[-.=]+(\[[^\]]*\])?[-.=]*>|<[-.=]+|[-.]{2,}/.test(text)) arrows += 1;
-        if (/^\[?\s*("[^"]+"|[^\s"<>\-\\/:]+)?\s*<?-{1,2}>{1,2}\s*("[^"]+"|[^\s"<>\-\\/:]+)?\s*\]?\s*(\+\+|--|\*\*|!!)?\s*:/.test(text)) messages += 1;
+        if (hasArrow(text)) arrows += 1;
+        if (SEQ_TEXTED.test(text)) messages += 1;
     }
     // crow's foot ends make an entity diagram — unless the text declares classes or enumerations: some class
     // diagrams borrow those ends for their associations, and they stay class diagrams
-    if (!count.classes && lines.some(({ text }) => { const m = ER_LINE.exec(text); return !!m && !!(m[2] || m[4]); })) return 'er';
+    if (!count.classes && lines.some(({ text }) => { const m = readErLine(text); return !!m && !!(m.sourceEnd || m.targetEnd); })) return 'er';
     if (count.c4) return 'component';
     if (count.activity && !count.statemachine && !count.classes) return 'activity';
     if (count.statemachine && !count.classes && !count.sequence) return 'statemachine';
@@ -113,9 +128,42 @@ export function plantUmlType(lines) {
 // Information Engineering relations: `A ||--o{ B : label` — an end says how many: || one, |o zero or one, }| one or
 // many, }o zero or many (mirrored on the right: ||, o|, |{, o{). `..` instead of `--` = not identifying.
 const ER_REF = '("[^"]+"|[\\p{L}\\p{N}_.]+)';
-const ER_LINE = new RegExp(`^${ER_REF}\\s*(?:"[^"]*"\\s*)?(\\|\\||\\|o|\\}\\||\\}o)?([-.]+(?:(?:up|down|left|right|[udlr])[-.]+)?)(\\|\\||o\\||\\|\\{|o\\{)?\\s*(?:"[^"]*"\\s*)?${ER_REF}\\s*(?::\\s*(.*))?$`, 'u');
+// a name may hold dots and the line may be made of dots, so where they touch there is more than one way to read them:
+// the line is a whole run of - and . or, when the name behind it needs the last dot, that run without it
+const ER_RUN = '(?:[-.]+(?![-.])|[-.]+(?=\\.(?![-.])))';
+const ER_REST = new RegExp(`^\\s*(?:"[^"]*"\\s*)?(\\|\\||\\|o|\\}\\||\\}o)?(${ER_RUN}(?:(?:up|down|left|right|[udlr])${ER_RUN})?)(\\|\\||o\\||\\|\\{|o\\{)?\\s*(?:"[^"]*"\\s*)?${ER_REF}\\s*(?::\\s*(.*))?$`, 'u');
+
+/**
+ * A relation of an entity diagram → { source, sourceEnd, line, targetEnd, target, label }, or null. The first name
+ * is as long as it can be. `A..B` has no blank between the name and the dots, so the name may end at a dot: the last
+ * one, the one before it, or the last dot further left — if none of these works, no other does either, because what
+ * follows is then read the same way.
+ */
+function readErLine(text) {
+    const first = /^(?:"[^"]+"|[\p{L}\p{N}_.]+)/u.exec(text)?.[0];
+    if (!first) return null;
+    const ends = [first.length];
+    if (first[0] !== '"') {
+        const dot = first.lastIndexOf('.');
+        let run = dot;
+        while (run > 0 && first[run - 1] === '.') run -= 1;
+        ends.push(...[dot, run < dot ? dot - 1 : 0, run > 0 ? first.lastIndexOf('.', run - 1) : 0].filter((end) => end > 0));
+    }
+    for (const end of ends) {
+        const m = ER_REST.exec(text.slice(end));
+        if (m) return { source: text.slice(0, end), sourceEnd: m[1], line: m[2], targetEnd: m[3], target: m[4], label: m[5] };
+    }
+    return null;
+}
 const ER_ENDS = { '||': 'one', '|o': 'zeroOrOne', 'o|': 'zeroOrOne', '}|': 'oneOrMany', '|{': 'oneOrMany', '}o': 'zeroOrMany', 'o{': 'zeroOrMany' };
 const ER_KEYS = [['PK', /^(PK|PRIMARY(\s*KEY)?)$/i], ['FK', /^(FK|FOREIGN(\s*KEY)?)$/i], ['UK', /^(UK|UNIQUE(\s*KEY)?)$/i]];
+
+/** The `<<PK>>` … of an attribute line, and the line without them. */
+function takeMarks(text) {
+    const marks = [];
+    const rest = text.replace(GUILLEMETS, (m, end) => { if (end !== '>>') return m; if (m.length > 4) marks.push(m.slice(2, -2).trim()); return ''; });
+    return { marks, rest };
+}
 
 /** An entity diagram: `entity Name { * id : int -- name : text }` and relations in Information Engineering style. */
 function parseErd(lines, issues) {
@@ -144,9 +192,9 @@ function parseErd(lines, issues) {
                 above = null;
                 continue;
             }
-            const marks = [...text.matchAll(/<<\s*([^>]+?)\s*>>/g)].map((mark) => mark[1]);
-            const body = text.replace(/<<[^>]*>>/g, '').replace(/^[*+#~-]\s*/, '').trim();      // `*` = mandatory; visibility signs
-            const typed = /^([^:]+?)\s*:\s*(.+)$/.exec(body);
+            const { marks, rest } = takeMarks(text);
+            const body = rest.replace(/^[*+#~-]\s*/, '').trim();      // `*` = mandatory; visibility signs
+            const typed = /^([^:]+):(.+)$/.exec(body);
             const attribute = typed ? { name: nameOf(typed[1]), type: nameOf(typed[2]) } : { name: nameOf(body) };
             if (!attribute.name) { issues.add('unparsed', n, text); continue; }
             const keys = ER_KEYS.filter(([, sign]) => marks.some((mark) => sign.test(mark))).map(([key]) => key);
@@ -162,17 +210,17 @@ function parseErd(lines, issues) {
             if (m[3]) { open = node; above = []; }
             continue;
         }
-        if ((m = ER_LINE.exec(text))) {
-            const from = entity(m[1], n);
-            const to = entity(m[5], n);
+        if ((m = readErLine(text))) {
+            const from = entity(m.source, n);
+            const to = entity(m.target, n);
             links.push({
-                from: from.key, to: to.key, kinds: ['relationship'], label: nameOf(unquote(m[6] || '')), dashed: m[3].includes('.'),
-                cardinality: { source: ER_ENDS[m[2]] || null, target: ER_ENDS[m[4]] || null }, line: n,
+                from: from.key, to: to.key, kinds: ['relationship'], label: nameOf(unquote(m.label || '')), dashed: m.line.includes('.'),
+                cardinality: { source: ER_ENDS[m.sourceEnd] || null, target: ER_ENDS[m.targetEnd] || null }, line: n,
             });
             continue;
         }
         if ((m = /^note\s+(?:left|right|top|bottom)\s+of\s+("[^"]+"|[\p{L}\p{N}_.]+)\s*(?::\s*(.*))?$/iu.exec(text))) {
-            const entry = { text: textOf(m[2] || ''), target: entity(m[1], n).key };
+            const entry = { text: textOf(m[2] || ''), target: entity(m[1], n).key, line: n };
             notes.push(entry);
             if (m[2] === undefined) { entry.rows = []; note = entry; }
             continue;
@@ -188,11 +236,11 @@ function parseErd(lines, issues) {
 /* ───────────────────────── sequence ───────────────────────── */
 
 const LIFELINE = /^(participant|actor|boundary|control|entity|database|collections|queue)\s+(.+)$/i;
-const MESSAGE = /^(\[|\?)?\s*("[^"]+"|[^\s"<>\-\\/:[\]]+)?\s*((?:[xo](?=[<-]))?[<\\/]*-+(?:\[[^\]]*\])?-*[>\\/]*(?:[xo](?![^\s:]))?)\s*("[^"]+"|[^\s"<>\-\\/:+*![\]]+)?\s*(\]|\?)?\s*(\+\+|--|\*\*|!!)?\s*(?::\s*(.*))?$/;
+const MESSAGE = /^(\[|\?)?\s*(?:("[^"]+"|[^\s"<>\-\\/:[\]]+)\s*)?((?:[xo](?=[<-]))?[<\\/]*-+(?:\[[^\]]*\]-*)?[>\\/]*(?:[xo](?![^\s:]))?)\s*(?:("[^"]+"|[^\s"<>\-\\/:+*![\]]+)\s*)?(?:(\]|\?)\s*)?(?:(\+\+|--|\*\*|!!)\s*)?(?::\s*(.*))?$/;
 const OPERATORS = { alt: 'alt', opt: 'opt', loop: 'loop', par: 'par', break: 'break', critical: 'critical', group: 'opt' };
 
 function aliasOf(tail) {
-    const text = tail.replace(/\[\[[^\]]*\]\]/g, ' ').replace(/\s#{1,2}[^\s{]+/g, ' ').replace(/\sorder\s+-?\d+/i, ' ').trim();
+    const text = replaceMarks(tail, HYPERLINKS, ']]', ' ').replace(/\s#{1,2}[^\s{]+/g, ' ').replace(/\sorder\s+-?\d+/i, ' ').trim();
     const { stereotypes, rest } = takeStereotypes(text);
     let m;
     if ((m = /^"([^"]*)"\s+as\s+(\S+)/.exec(rest))) return { key: m[2], name: nameOf(m[1]), stereotypes };
@@ -213,13 +261,17 @@ function parseSequence(lines, issues) {
     let pendingCreate = null;
     let noteBlock = null;
     let refBlock = null;
+    let at = 0;                       // the line being read
     const ensure = (raw) => {
         const key = unquote(raw);
-        return lifelines.ensure(key, () => ({ props: { name: nameOf(key) } })).key;
+        return lifelines.ensure(key, () => ({ props: { name: nameOf(key) }, line: at })).key;
     };
+    /** The innermost activation of a lifeline ends. */
+    const release = (key) => { for (let i = calls.length - 1; i >= 0; i -= 1) if (calls[i].to === key) { calls.splice(i, 1); return; } };
     for (const { n, text } of lines) {
+        at = n;
         if (noteBlock) {
-            if (/^end\s?(note|hnote|rnote)$/i.test(text)) { notes.push({ text: textOf(noteBlock.lines.join('\n')), target: noteBlock.target }); noteBlock = null; } else noteBlock.lines.push(text);
+            if (/^end\s?(note|hnote|rnote)$/i.test(text)) { notes.push({ text: textOf(noteBlock.lines.join('\n')), target: noteBlock.target, line: noteBlock.n }); noteBlock = null; } else noteBlock.lines.push(text);
             continue;
         }
         if (refBlock) {
@@ -231,7 +283,7 @@ function parseSequence(lines, issues) {
             const sort = m[1].toLowerCase();
             const { key, name, stereotypes } = aliasOf(m[2]);
             if (!key) { issues.add('unparsed', n, text); continue; }
-            const node = lifelines.ensure(key, () => ({ props: {} }));
+            const node = lifelines.ensure(key, () => ({ props: {}, line: n }));
             node.props.name = name;
             if (sort === 'actor') node.props.isActor = true;
             else if (sort !== 'participant') stereotypes.unshift(sort);
@@ -240,7 +292,7 @@ function parseSequence(lines, issues) {
         }
         if ((m = /^create\s+(?:(participant|actor|boundary|control|entity|database|collections|queue)\s+)?(.+)$/i.exec(text))) {
             const { key, name } = aliasOf(m[2]);
-            pendingCreate = lifelines.ensure(key, () => ({ props: { name } })).key;
+            pendingCreate = lifelines.ensure(key, () => ({ props: { name }, line: n })).key;
             if (m[1] && m[1].toLowerCase() === 'actor') lifelines.get(key).props.isActor = true;
             continue;
         }
@@ -251,15 +303,15 @@ function parseSequence(lines, issues) {
         }
         if ((m = /^(else|also)(?:\s+(.*))?$/i.exec(text))) { if (depth) timeline.push({ t: 'else', guard: nameOf(m[2] || ''), line: n }); else issues.add('unparsed', n, text); continue; }
         if (/^end(\s+(alt|opt|loop|par|break|critical|group))?$/i.test(text)) { if (depth) { timeline.push({ t: 'close', line: n }); depth -= 1; } continue; }
-        if ((m = /^ref\s+over\s+([^:]+?)(?:\s*:\s*(.*))?$/i.exec(text))) {
+        if ((m = /^ref\s+over\s+([^:]+)(?::\s*(.*))?$/i.exec(text))) {
             const covered = m[1].split(',').map((name) => ensure(name.trim()));
             if (m[2] !== undefined) timeline.push({ t: 'ref', covered, name: nameOf(m[2]), line: n }); else refBlock = { covered, lines: [], n };
             continue;
         }
-        if ((m = /^[hr]?note\s+(left|right|over|across)(?:\s+of)?\s*([^:]*?)(?:\s*:\s*(.*))?$/i.exec(text))) {
+        if ((m = /^[hr]?note\s+(left|right|over|across)(?:\s+of)?\s*([^:]*)(?::\s*(.*))?$/i.exec(text))) {
             const first = m[2].split(',').map((name) => name.replace(/\s#\S+/g, '').trim()).filter(Boolean)[0];
             const target = first ? ensure(first) : null;
-            if (m[3] !== undefined) notes.push({ text: textOf(m[3]), target }); else noteBlock = { target, lines: [] };
+            if (m[3] !== undefined) notes.push({ text: textOf(m[3]), target, line: n }); else noteBlock = { target, lines: [], n };
             continue;
         }
         if ((m = /^return(?:\s+(.*))?$/i.exec(text))) {
@@ -271,7 +323,7 @@ function parseSequence(lines, issues) {
         if ((m = /^(activate|deactivate)\s+(.+)$/i.exec(text))) {
             const key = unquote(m[2].replace(/\s#\S+/g, '').trim());
             if (m[1].toLowerCase() === 'activate') { if (lastCall && lastCall.to === key) calls.push(lastCall); }
-            else { const at = calls.map((call) => call.to).lastIndexOf(key); if (at >= 0) calls.splice(at, 1); }
+            else release(key);
             continue;
         }
         if (/^destroy\s/i.test(text) || /^==.*==$/.test(text) || /^\.\.\./.test(text) || /^\|\|/.test(text) || /^(box\b|end box$)/i.test(text)) continue;
@@ -295,7 +347,7 @@ function parseSequence(lines, issues) {
                 lastCall = { from: left, to: right };
                 if (m[6] === '++') calls.push(lastCall);
             }
-            if (m[6] === '--') { const at = calls.map((call) => call.to).lastIndexOf(left); if (at >= 0) calls.splice(at, 1); }
+            if (m[6] === '--') release(left);
             continue;
         }
         issues.add('unparsed', n, text);
@@ -305,6 +357,26 @@ function parseSequence(lines, issues) {
 }
 
 /* ───────────────────────── activity ───────────────────────── */
+
+/**
+ * The questions of an activity: `if (…) then (…)`, `while (…) is (…)`, `repeat while (…) is (…) not (…)`. An answer in
+ * brackets reaches to the end of the line; a line that does not end with a bracket has none, and is not searched for
+ * one from every bracket in it — that is what the second pattern of each is for.
+ */
+const QUESTIONS = Object.fromEntries(Object.entries({
+    if: ['if', '(?:then|is|equals)', '(?:(\\(.*\\))\\s*)?', '(?:then)?'],
+    elseif: ['else\\s*if', '(?:then|is|equals)', '(?:(\\(.*\\))\\s*)?', '(?:then)?'],
+    while: ['while', '(?:is|equals)', '(\\(.*\\))?', ''],
+    repeat: ['repeat\\s*while', '(?:is|equals)', '(?:(\\(.*?\\))\\s*)?(?:not\\s*(\\(.*\\)))?', ''],
+}).map(([name, [head, word, answer, last]]) => [name, {
+    answered: new RegExp(`\\)\\s*${last}$`, 'i'),
+    full: new RegExp(`^${head}\\s*\\((.*?)\\)\\s*(?:${word}\\s*)?${answer}${last}$`, 'i'),
+    bare: new RegExp(`^${head}\\s*\\((.*?)\\)\\s*(?:${word}\\s*)?${last}$`, 'i'),
+}]));
+function readQuestion(name, text) {
+    const { answered, full, bare } = QUESTIONS[name];
+    return (answered.test(text) ? full : bare).exec(text);
+}
 
 function parseActivity(lines, issues) {
     const nodes = [];
@@ -317,9 +389,12 @@ function parseActivity(lines, issues) {
     let pending = null;               // an action whose text runs over several lines
     let noteBlock = null;
     let last = null;
+    const firstOf = new Map();        // the first node of a kind and name: `kind:name` → its key
     const add = (kinds, props = {}, line = 0) => {
         const node = { key: `n${nodes.length + 1}`, kinds, props, parent: partition, line };
         nodes.push(node);
+        const known = `${kinds[0]}:${props.name ?? ''}`;
+        if (!firstOf.has(known)) firstOf.set(known, node.key);
         return node.key;
     };
     const connect = (key) => {
@@ -330,22 +405,21 @@ function parseActivity(lines, issues) {
     };
     // |Lane| is a swim lane of the whole diagram; `partition X { }` is a box around some of its nodes
     const partitionNamed = (name, line, lane = true) => {
-        const existing = nodes.find((node) => node.kinds[0] === 'partition' && node.props.name === name && node.parent === null);
-        if (existing) return existing.key;
+        if (firstOf.has(`partition:${name}`)) return firstOf.get(`partition:${name}`);
         const node = { key: `p${nodes.length + 1}`, kinds: ['partition'], props: lane ? { name } : { name, orientation: 'horizontal' }, parent: null, line };
         nodes.push(node);
+        firstOf.set(`partition:${name}`, node.key);
         return node.key;
     };
     const label = (text) => nameOf(String(text ?? '').replace(/^\(|\)$/g, ''));
     const oldRef = (raw, line) => {                         // the old syntax: (*), "Activity", bare words
         const text = raw.trim();
         if (text === '(*)') return null;
-        const name = nameOf(unquote(text.replace(/\s+as\s+\S+$/, '')));
-        const found = nodes.find((node) => node.kinds[0] === 'action' && node.props.name === name);
-        return found ? found.key : add(['action'], { name }, line);
+        const name = nameOf(unquote(text.replace(/^(.*\S)\s+as\s+\S+$/, '$1')));
+        return firstOf.get(`action:${name}`) ?? add(['action'], { name }, line);
     };
     for (const { n, text } of lines) {
-        if (noteBlock) { if (/^end\s?note$/i.test(text)) { notes.push({ text: textOf(noteBlock.join('\n')), target: last }); noteBlock = null; } else noteBlock.push(text); continue; }
+        if (noteBlock) { if (/^end\s?note$/i.test(text)) { notes.push({ text: textOf(noteBlock.lines.join('\n')), target: last, line: noteBlock.n }); noteBlock = null; } else noteBlock.lines.push(text); continue; }
         if (pending) {
             pending.text += `\n${text}`;
             if (!/[;|<>/\]}]$/.test(text)) continue;
@@ -362,14 +436,14 @@ function parseActivity(lines, issues) {
             connect(add(['action'], { name: nameOf(m[1].replace(/[;|<>/\]}]$/, '')) }, n));
             continue;
         }
-        if ((m = /^if\s*\((.*?)\)\s*(?:then|is|equals)?\s*(\(.*\))?\s*(?:then)?$/i.exec(text))) {
+        if ((m = readQuestion('if', text))) {
             const key = add(['decision'], { name: label(m[1]) }, n);
             connect(key);
             frames.push({ type: 'if', decision: key, ends: [], hasElse: false });
             tails = [{ key, label: label(m[2]) }];
             continue;
         }
-        if ((m = /^else\s*if\s*\((.*?)\)\s*(?:then|is|equals)?\s*(\(.*\))?\s*(?:then)?$/i.exec(text))) {
+        if ((m = readQuestion('elseif', text))) {
             const frame = frames[frames.length - 1];
             if (!frame || frame.type !== 'if') { issues.add('unparsed', n, text); continue; }
             frame.ends.push(...tails);
@@ -396,7 +470,7 @@ function parseActivity(lines, issues) {
             if (ends.length > 1) connect(add(['merge'], {}, n));
             continue;
         }
-        if ((m = /^while\s*\((.*?)\)\s*(?:is|equals)?\s*(\(.*\))?$/i.exec(text))) {
+        if ((m = readQuestion('while', text))) {
             const key = add(['decision'], { name: label(m[1]) }, n);
             connect(key);
             frames.push({ type: 'while', decision: key });
@@ -411,7 +485,7 @@ function parseActivity(lines, issues) {
             continue;
         }
         if (/^repeat$/i.test(text)) { const key = add(['merge'], {}, n); connect(key); frames.push({ type: 'repeat', head: key }); continue; }
-        if ((m = /^repeat\s*while\s*\((.*?)\)\s*(?:is|equals)?\s*(\(.*?\))?\s*(?:not\s*(\(.*\)))?$/i.exec(text))) {
+        if ((m = readQuestion('repeat', text))) {
             const frame = frames.pop();
             if (!frame || frame.type !== 'repeat') { issues.add('unparsed', n, text); continue; }
             const key = add(['decision'], { name: label(m[1]) }, n);
@@ -436,14 +510,14 @@ function parseActivity(lines, issues) {
             continue;
         }
         if ((m = /^\|(?:#\w+\|)?([^|]+)\|$/.exec(text))) { partition = partitionNamed(nameOf(m[1]), n); continue; }
-        if ((m = /^(partition|package|rectangle|group|card)\s+(.+?)\s*\{$/i.exec(text))) { frames.push({ type: 'partition', outer: partition }); partition = partitionNamed(nameOf(unquote(m[2].replace(/\s#\S+/g, ''))), n, false); continue; }
+        if ((m = /^(partition|package|rectangle|group|card)\s(.+)\{$/i.exec(text))) { frames.push({ type: 'partition', outer: partition }); partition = partitionNamed(nameOf(unquote(m[2].trim().replace(/\s#\S+/g, ''))), n, false); continue; }
         if (text === '}') { const frame = frames[frames.length - 1]; if (frame && frame.type === 'partition') { frames.pop(); partition = frame.outer; } continue; }
-        if ((m = /^-+(?:\[[^\]]*\])?-*>\s*(.*?);$/.exec(text))) { nextLabel = nameOf(m[1]); continue; }       // -> label;
-        if ((m = /^(?:floating\s+)?note\s+(?:left|right|top|bottom)?\s*(?::\s*(.*))?$/i.exec(text))) { if (m[1] !== undefined) notes.push({ text: textOf(m[1]), target: last }); else noteBlock = []; continue; }
+        if ((m = /^-+(?:\[[^\]]*\]-*)?>(.*);$/.exec(text))) { nextLabel = nameOf(m[1]); continue; }       // -> label;
+        if ((m = /^(?:floating\s+)?note\s+(?:(?:left|right|top|bottom)\s*)?(?::\s*(.*))?$/i.exec(text))) { if (m[1] !== undefined) notes.push({ text: textOf(m[1]), target: last, line: n }); else noteBlock = { lines: [], n }; continue; }
         // the old syntax: (*) --> "First", "First" -->[label] "Second", --> (*)
-        if ((m = /^(\(\*\)|"[^"]+"|[\w.]+)?\s*-+(?:\[([^\]]*)\])?-*(?:up|down|left|right)?-*>\s*(?:\[([^\]]*)\]\s*)?(\(\*\)|"[^"]+"(?:\s+as\s+\S+)?|[\w.]+)$/.exec(text))) {
+        if ((m = /^(\(\*\)|"[^"]+"|[\w.]+)?\s*-+(?:\[([^\]]*)\]-*)?(?:(?:up|down|left|right)-*)?>\s*(?:\[([^\]]*)\]\s*)?(\(\*\)|"[^"]+"(?:\s+as\s+\S+)?|[\w.]+)$/.exec(text))) {
             let from = m[1] ? oldRef(m[1], n) : last;
-            if (m[1] === '(*)') from = nodes.find((node) => node.kinds[0] === 'initial')?.key ?? add(['initial'], {}, n);
+            if (m[1] === '(*)') from = firstOf.get('initial:') ?? add(['initial'], {}, n);
             const to = m[4] === '(*)' ? add(['activityFinal'], {}, n) : oldRef(m[4], n);
             if (from) links.push({ from, to, kinds: ['controlFlow'], label: nameOf(m[2] || m[3] || ''), line: n });
             last = to;
@@ -499,7 +573,7 @@ function readRef(text) {
 
 /** `Name<T>`, `"Shown" as Key`, `Key as "Shown"`, stereotypes, extends / implements, a body brace. */
 function parseDeclaration(tail) {
-    let text = tail.replace(/\[\[[^\]]*\]\]/g, ' ').trim();
+    let text = replaceMarks(tail, HYPERLINKS, ']]', ' ').trim();
     const opens = /\{\s*$/.test(text);
     if (opens) text = text.replace(/\{\s*$/, '').trim();
     text = text.replace(/\s#{1,2}[^\s{]+/g, ' ');
@@ -581,10 +655,11 @@ export function parseDescription(lines, type, issues) {
     const nodes = createNodes();
     const links = [];
     const notes = [];
-    const stack = [];                 // open blocks: { type: 'container' | 'members' | 'group' | 'note', key }
+    const stack = [];                 // open blocks: { type: 'container' | 'members' | 'group' | 'note', key, holder: the container around it }
     const noteKeys = new Map();       // note alias → index in notes
     let last = null;
-    const scope = () => { for (let i = stack.length - 1; i >= 0; i -= 1) if (stack[i].type === 'container') return stack[i]; return null; };
+    const scope = () => { const top = stack[stack.length - 1]; return top ? (top.type === 'container' ? top : top.holder) : null; };
+    const open = (block) => { block.holder = scope(); stack.push(block); };
     const make = (sort, name, hint = null) => () => ({ sort, hint, props: { name }, parent: scope()?.key ?? null, region: scope()?.region ?? 0, body: false, line: 0 });
     const touch = (ref, n) => {
         if (ref.hint === 'pseudo') return null;           // resolved by the caller, which knows the side of the arrow
@@ -604,14 +679,14 @@ export function parseDescription(lines, type, issues) {
         return node;
     };
     const describe = (node, text) => {
-        const annotation = /^<<\s*([^<>]+?)\s*>>$/.exec(text.trim());
-        if (annotation) { node.props.stereotypes = [...(node.props.stereotypes || []), annotation[1]]; return; }
+        const annotation = /^<<([^<>]+)>>$/.exec(text.trim());
+        if (annotation) { (node.props.stereotypes = node.props.stereotypes || []).push(annotation[1].trim() || annotation[1].slice(-1)); return; }
         if (type === 'statemachine') {
             const activity = /^(entry|exit|do)\s*\/\s*(.*)$/i.exec(text);
             if (activity) node.props[activity[1].toLowerCase()] = nameOf(activity[2]);
             else node.props.documentation = [node.props.documentation, textOf(text)].filter(Boolean).join('\n').slice(0, 4000);
         } else if (type === 'object' || node.sort === 'object' || node.sort === 'map' || node.sort === 'json') {
-            const slot = /^([^=]+?)\s*(?:=>?|:)\s*(.*)$/.exec(plain(text));
+            const slot = /^([^=][^=:]*)(?:=>?|:)(.*)$/.exec(plain(text));
             (node.props.slots = node.props.slots || []).push(slot ? { name: nameOf(slot[1]), value: nameOf(slot[2]) } : { name: nameOf(text) });
         } else if (node.sort === 'enum') {
             const literal = plain(text).replace(/[;,]$/, '');
@@ -623,7 +698,7 @@ export function parseDescription(lines, type, issues) {
     for (const { n, text } of lines) {
         const top = stack[stack.length - 1];
         if (top?.type === 'note') {
-            if (/^end\s?note$/i.test(text)) { notes.push({ text: textOf(top.lines.join('\n')), target: top.target }); if (top.alias) noteKeys.set(top.alias, notes.length - 1); stack.pop(); } else top.lines.push(text);
+            if (/^end\s?note$/i.test(text)) { notes.push({ text: textOf(top.lines.join('\n')), target: top.target, line: top.n }); if (top.alias) noteKeys.set(top.alias, notes.length - 1); stack.pop(); } else top.lines.push(text);
             continue;
         }
         if (text === '}') {
@@ -634,16 +709,16 @@ export function parseDescription(lines, type, issues) {
         if (top?.type === 'container' && type === 'statemachine' && /^(--+|\|\|)$/.test(text)) { top.region += 1; continue; }
         let m;
         // notes
-        if ((m = /^note\s+"([^"]*)"\s+as\s+(\S+)/i.exec(text))) { notes.push({ text: textOf(m[1]), target: null }); noteKeys.set(m[2], notes.length - 1); continue; }
-        if ((m = /^note\s+as\s+(\S+)$/i.exec(text))) { stack.push({ type: 'note', lines: [], target: null, alias: m[1] }); continue; }
-        if ((m = /^note\s+(?:left|right|top|bottom)(?:\s+of\s+([^:]+?))?\s*(?::\s*(.*))?$/i.exec(text))) {
+        if ((m = /^note\s+"([^"]*)"\s+as\s+(\S+)/i.exec(text))) { notes.push({ text: textOf(m[1]), target: null, line: n }); noteKeys.set(m[2], notes.length - 1); continue; }
+        if ((m = /^note\s+as\s+(\S+)$/i.exec(text))) { open({ type: 'note', lines: [], target: null, alias: m[1], n }); continue; }
+        if ((m = /^note\s+(?:left|right|top|bottom)(?:\s+of\s+([^:]+))?\s*(?::\s*(.*))?$/i.exec(text))) {
             const ref = m[1] ? readRef(m[1].replace(/\s#\S+/g, '')) : null;
             const target = ref ? touch(ref, n)?.key ?? null : last;
-            if (m[2] !== undefined) notes.push({ text: textOf(m[2]), target }); else stack.push({ type: 'note', lines: [], target });
+            if (m[2] !== undefined) notes.push({ text: textOf(m[2]), target, line: n }); else open({ type: 'note', lines: [], target, n });
             continue;
         }
-        if (/^note\s+on\s+link/i.test(text)) { if (!/:/.test(text)) stack.push({ type: 'note', lines: [], target: null }); else notes.push({ text: textOf(text.replace(/^[^:]*:/, '')), target: null }); continue; }
-        if (/^(together|rectangle|package|frame|folder|node|cloud|card)\s*\{$/i.test(text)) { stack.push({ type: 'group' }); continue; }      // a box without a name only arranges
+        if (/^note\s+on\s+link/i.test(text)) { if (!/:/.test(text)) open({ type: 'note', lines: [], target: null, n }); else notes.push({ text: textOf(text.replace(/^[^:]*:/, '')), target: null, line: n }); continue; }
+        if (/^(together|rectangle|package|frame|folder|node|cloud|card)\s*\{$/i.test(text)) { open({ type: 'group' }); continue; }      // a box without a name only arranges
         // C4 (PlantUML standard library): the macros are read as what they draw — Person / System / Container /
         // Component(alias, "Label", …) as elements, …_Boundary(alias, "Label") { } as packages, Rel(a, b, "Label") as arrows
         if ((m = C4_ELEMENT.exec(text))) {
@@ -659,7 +734,7 @@ export function parseDescription(lines, type, issues) {
             const marks = [holds ? null : base.replace(/(Db|Queue)$/, '').toLowerCase(), m[2] ? 'external' : null].filter((mark) => mark && mark !== 'person');
             if (marks.length && sort === 'component') node.props.stereotypes = marks;
             if (holds) node.body = true;
-            if (m[4]) stack.push(holds ? { type: 'container', key: args[0], region: 0 } : { type: 'group' });
+            if (m[4]) open(holds ? { type: 'container', key: args[0], region: 0 } : { type: 'group' });
             last = args[0];
             continue;
         }
@@ -675,7 +750,7 @@ export function parseDescription(lines, type, issues) {
         // state pseudo-kinds: state x <<choice>>
         // declarations
         if ((m = DECLARATION.exec(text)) && !parseLink(text)) {
-            let sort = m[1].toLowerCase().replace(/\s+class$/, '');
+            let sort = m[1].toLowerCase().replace(/^(\S+)\s+class$/, '$1');
             const decl = parseDeclaration(m[2]);
             if (!decl.key) { issues.add('unparsed', n, text); continue; }
             const marker = type === 'statemachine' ? decl.stereotypes.map((s) => s.toLowerCase()).find((s) => ['choice', 'fork', 'join', 'end', 'entrypoint', 'exitpoint', 'history', 'history*', 'start'].includes(s)) : null;
@@ -696,7 +771,7 @@ export function parseDescription(lines, type, issues) {
             if (decl.opens) {
                 const holds = CONTAINERS.has(sort) && !MEMBER_SORTS.has(sort);
                 if (holds) node.body = true;
-                stack.push(holds ? { type: 'container', key: decl.key, region: 0 } : { type: 'members', key: decl.key });
+                open(holds ? { type: 'container', key: decl.key, region: 0 } : { type: 'members', key: decl.key });
             }
             last = decl.key;
             continue;
@@ -716,7 +791,7 @@ export function parseDescription(lines, type, issues) {
             const a = link.left.hint === 'pseudo' ? pseudo('in', n) : touch(link.left, n);
             const b = link.right.hint === 'pseudo' ? pseudo(/</.test(link.leftHead) && !/>/.test(link.rightHead) ? 'in' : 'out', n) : touch(link.right, n);
             const dashed = /[.]/.test(link.body);
-            const label = nameOf(link.label.replace(/^[<>]\s+|\s+[<>]$/g, ''));
+            const label = nameOf(link.label.replace(/^[<>]\s+|\s[<>]$/g, ''));
             const entry = { from: a.key, to: b.key, dashed, label, line: n };
             const pointsLeft = /</.test(link.leftHead);
             const pointsRight = />/.test(link.rightHead);
@@ -745,7 +820,7 @@ export function parseDescription(lines, type, issues) {
         }
         // a bare element: [Component], (Use case), :Actor:, () Interface
         const lone = readRef(text);
-        if (lone && lone.hint && lone.hint !== 'pseudo' && !lone.rest.replace(/\s#\S+|<<[^>]*>>/g, '').trim()) { last = touch(lone, n).key; continue; }
+        if (lone && lone.hint && lone.hint !== 'pseudo' && !lone.rest.replace(/\s#\S+|<<[^>]*(>>|>|$)/g, (m, end) => (end === undefined || end === '>>' ? '' : m)).trim()) { last = touch(lone, n).key; continue; }
         issues.add('unparsed', n, text);
     }
 
@@ -819,15 +894,10 @@ export function parseDescription(lines, type, issues) {
 /* ───────────────────────── entry ───────────────────────── */
 
 /**
- * Every diagram of a PlantUML text.
- * @returns {{ source: 'plantuml', name: string, ir: object|null, issues: { code, line, detail }[] }[]}
- *          ir = null when the block is of a kind that has no UML counterpart here (the issue says which)
- */
-/**
  * An outline (@startmindmap, @startwbs): one item per line, as deep as its marker is long (`**`, `++`, `--`, or `##`);
  * `*_` is an item without a box, `[#colour]` a colour, `:text … ;` a text of several lines. Everything is one tree.
  */
-function parseOutline(lines, issues) {
+function parseOutline(lines, issues, limits) {
     const nodes = createNodes();
     const links = [];
     const open = [];                  // [{ depth, key }], the way down to the line before
@@ -837,8 +907,16 @@ function parseOutline(lines, issues) {
         while (open.length && open[open.length - 1].depth >= depth) open.pop();
         const key = `item:${n}`;
         nodes.ensure(key, () => ({ kinds: ['treeNode'], props: { name: nameOf(text) }, line: n }));
-        if (open.length) links.push({ from: open[open.length - 1].key, to: key, kinds: ['parentOf'], label: '', line: n });
+        const above = deepestParent(open, limits);
+        if (above) links.push({ from: above.key, to: key, kinds: ['parentOf'], label: '', line: n });
+        if (open.length >= limits.depth) issues.count('too-deep', n);
         open.push({ depth, key });
+    };
+    /** An item without the `<<class>>` at its end. */
+    const unmarked = (text) => {
+        if (!text.endsWith('>>')) return text;
+        const start = text.indexOf('<<', text.lastIndexOf('>', text.length - 3) + 1);
+        return start < 0 || start + 2 > text.length - 2 ? text : text.slice(0, start).trimEnd();
     };
     for (const { n, text } of lines) {
         if (skipUntil) { if (skipUntil.test(text)) skipUntil = null; continue; }
@@ -855,7 +933,7 @@ function parseOutline(lines, issues) {
         if ((m = /^title\s+(.+)$/i.exec(text))) { issues.title = nameOf(m[1]); continue; }
         if (/^(left|right|top|bottom) (side|to)\b/i.test(text) || SETTING.test(text)) continue;
         if ((m = /^([*+\-#]+)(_)?\s*(?:\[#[^\]]*\])?\s*(?:<<[^>]*>>)?\s*(.*)$/.exec(text)) && m[3]) {
-            const body = m[3].replace(/\s*<<[^>]*>>\s*$/, '');
+            const body = unmarked(m[3]);
             if (/^:/.test(body) && !/;\s*$/.test(body)) { pending = { depth: m[1].length, text: body.slice(1), n }; continue; }
             item(m[1].length, body.replace(/^:/, '').replace(/;\s*$/, ''), n);
             continue;
@@ -866,34 +944,44 @@ function parseOutline(lines, issues) {
     return { nodes: nodes.list(), links, notes: [] };
 }
 
-export function parsePlantUml(text) {
+/**
+ * Every diagram of a PlantUML text.
+ * @param {object} [options] { limits }: other limits than those of limits.js
+ * @returns {{ source: 'plantuml', name: string, ir: object|null, issues: { code, line, detail }[] }[]}
+ *          ir = null when the block is of a kind that has no UML counterpart here (the issue says which), or failed
+ */
+export function parsePlantUml(text, { limits = null } = {}) {
+    const within = limitsOf(limits);
     return plantUmlBlocks(text).map((block) => {
         const issues = createIssues();
-        if (block.kind === 'mindmap' || block.kind === 'wbs') {
-            // an outline: a mind map, or (work breakdown structure) a hierarchy chart
-            const body = parseOutline(block.lines, issues);
-            if (!body.nodes.length) {
-                issues.add('empty', block.lines[0]?.n ?? 0, '');
-                return { source: 'plantuml', name: block.name, ir: null, issues: issues.list };
-            }
-            const name = block.name || issues.title || '';
-            return { source: 'plantuml', name, ir: { type: block.kind === 'wbs' ? 'hierarchy' : 'mindmap', name, direction: null, nodes: [], links: [], lifelines: [], timeline: [], notes: [], ...body }, issues: issues.list };
-        }
-        if (block.kind !== 'uml') {
-            issues.add('unsupported', block.lines[0]?.n ?? 0, `@start${block.kind}`);
-            return { source: 'plantuml', name: block.name, ir: null, issues: issues.list };
-        }
-        const { lines, title, direction } = prepare(block);
-        const type = plantUmlType(lines);
-        if (!type) {
-            issues.add(lines.length ? 'unrecognised' : 'empty', lines[0]?.n ?? 0, lines[0]?.text ?? '');
-            return { source: 'plantuml', name: title, ir: null, issues: issues.list };
-        }
-        if (type.startsWith('foreign:')) {
-            issues.add('unsupported', lines[0]?.n ?? 0, type.slice(8));
-            return { source: 'plantuml', name: title, ir: null, issues: issues.list };
-        }
-        const body = type === 'sequence' ? parseSequence(lines, issues) : type === 'activity' ? parseActivity(lines, issues) : type === 'er' ? parseErd(lines, issues) : parseDescription(lines, type, issues);
-        return { source: 'plantuml', name: title, ir: { type, name: title, direction, nodes: [], links: [], lifelines: [], timeline: [], notes: [], ...body }, issues: issues.list };
+        return readSafely('plantuml', block.name, block.line, issues, within, () => readBlock(block, issues, within));
     });
+}
+
+function readBlock(block, issues, limits) {
+    const nothing = (name) => ({ source: 'plantuml', name, ir: null, issues: issues.list });
+    if (!['uml', 'mindmap', 'wbs'].includes(block.kind)) {
+        issues.add('unsupported', block.lines[0]?.n ?? 0, `@start${block.kind}`);
+        return nothing(block.name);
+    }
+    block.lines = block.lines.filter(({ n, text }) => shortEnough(text, n, issues, limits));
+    const described = (type, name, direction, body) => ({ source: 'plantuml', name, ir: { type, name, direction, nodes: [], links: [], lifelines: [], timeline: [], notes: [], ...body }, issues: issues.list });
+    if (block.kind !== 'uml') {
+        // an outline: a mind map, or (work breakdown structure) a hierarchy chart
+        const body = parseOutline(block.lines, issues, limits);
+        if (body.nodes.length) return described(block.kind === 'wbs' ? 'hierarchy' : 'mindmap', block.name || issues.title || '', null, body);
+        issues.add('empty', block.lines[0]?.n ?? 0, '');
+        return nothing(block.name);
+    }
+    const { lines, title, direction } = prepare(block);
+    const type = plantUmlType(lines);
+    if (!type) {
+        issues.add(lines.length ? 'unrecognised' : 'empty', lines[0]?.n ?? 0, lines[0]?.text ?? '');
+        return nothing(title);
+    }
+    if (type.startsWith('foreign:')) {
+        issues.add('unsupported', lines[0]?.n ?? 0, type.slice(8));
+        return nothing(title);
+    }
+    return described(type, title, direction, type === 'sequence' ? parseSequence(lines, issues) : type === 'activity' ? parseActivity(lines, issues) : type === 'er' ? parseErd(lines, issues) : parseDescription(lines, type, issues));
 }

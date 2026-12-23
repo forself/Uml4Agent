@@ -125,6 +125,11 @@ export function importSql(doc, diagramId, parsed, { rules = null, defaults = nul
 
     // foreign keys → relationships
     const wanted = [];                  // { relationId, pairs } — to check that the names tell the same columns
+    const claimed = new Set();          // the relationships in it: each stands for one key
+    // which columns carry each relationship now. Looked up only when some relationship could be the one, and again only
+    // after a change: for every key it would take minutes in a script of two thousand
+    let resolved = null;
+    const columnsNow = () => { resolved = resolved || resolveForeignKeys(doc); return resolved; };
     const weak = new Set();
     for (const table of parsed.tables) {
         if (own(table)) continue;
@@ -147,38 +152,41 @@ export function importSql(doc, diagramId, parsed, { rules = null, defaults = nul
             const childEnd = alone ? 'zeroOrOne' : 'zeroOrMany';
 
             // a relationship that already stands for this key keeps its name and its direction
-            const resolved = resolveForeignKeys(doc);
+            const joins = (r) => (r.source === parentId && r.target === childId) || (r.source === childId && r.target === parentId);
             const match = doc.model.relations.find((r) => {
-                if (r.kind !== 'relationship' || wanted.some((w) => w.relationId === r.id)) return false;
-                const found = resolved.get(r.id);
+                if (r.kind !== 'relationship' || !joins(r) || claimed.has(r.id)) return false;
+                const found = columnsNow().get(r.id);
                 return !!found && found.parent === parentId && found.child === childId && Array.isArray(found.pairs)
                     && found.pairs.length === pairs.length && found.pairs.every((pair, i) => lower(pair.column) === lower(pairs[i].column) && lower(pair.references) === lower(pairs[i].references));
             });
             if (match) {
                 // an end changes only when the key became mandatory / optional, or unique / not
-                const ends = resolved.get(match.id).parentEnd === 'source' ? ['sourceCardinality', 'targetCardinality'] : ['targetCardinality', 'sourceCardinality'];
+                const ends = columnsNow().get(match.id).parentEnd === 'source' ? ['sourceCardinality', 'targetCardinality'] : ['targetCardinality', 'sourceCardinality'];
                 const patch = {};
                 if ((match[ends[0]] === 'one') !== mandatory) patch[ends[0]] = parentEnd;
                 if (['oneOrMany', 'zeroOrMany'].includes(match[ends[1]]) === alone || !match[ends[1]]) patch[ends[1]] = childEnd;
                 if (wasIdentifying(match.id) !== identifying) patch.isIdentifying = identifying ? null : false;
-                if (Object.keys(patch).length) { updateItem(doc, match.id, patch); result.relations.updated.push(match.id); }
+                if (Object.keys(patch).length) { updateItem(doc, match.id, patch); result.relations.updated.push(match.id); resolved = null; }
                 if (!(diagram.edges || []).some((view) => view.ref === match.id)) showRelation(doc, diagram.id, match.id);
                 wanted.push({ relationId: match.id, pairs });
+                claimed.add(match.id);
                 continue;
             }
             const made = addRelation(doc, diagram.id, 'relationship', parentId, childId, {
                 rules, defaults, props: { sourceCardinality: parentEnd, targetCardinality: childEnd, ...(identifying ? {} : { isIdentifying: false }) },
             });
+            resolved = null;
             result.relations.created.push(made.id);
             wanted.push({ relationId: made.id, pairs });
+            claimed.add(made.id);
         }
     }
     // where the names of the columns would tell another story, the relationship says its columns itself
     for (let round = 0; round < 3; round += 1) {
-        const resolved = resolveForeignKeys(doc);
+        const now = resolveForeignKeys(doc);
         let fixed = 0;
         for (const { relationId, pairs } of wanted) {
-            const found = resolved.get(relationId);
+            const found = now.get(relationId);
             const tells = !!found && Array.isArray(found.pairs) && found.pairs.length === pairs.length
                 && found.pairs.every((pair, i) => lower(pair.column) === lower(pairs[i].column) && lower(pair.references) === lower(pairs[i].references));
             if (tells) continue;
