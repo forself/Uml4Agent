@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { createEmptyDocument, serializeDocument } from '../src/frontend/uml/model/document.js';
 import { removeDiagram } from '../src/frontend/uml/model/edit.js';
 import { validateDocument } from '../src/frontend/uml/model/validate.js';
+import { assertSchema } from '../src/frontend/uml/model/mini-schema.js';
 import { layoutDiagram } from '../src/frontend/uml/layout/layout.js';
 import { buildRenderPlan } from '../src/frontend/uml/render/render-plan.js';
 import { createFixedMeasurer } from '../src/frontend/uml/layout/text.js';
@@ -26,7 +27,7 @@ import { mergeNotation, legendFiles } from '../src/frontend/uml/notation/merge.j
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (rel) => JSON.parse(readFileSync(path.join(root, rel), 'utf8'));
 const tables = {
-    schema: json('src/frontend/uml/model/uml-document.schema.json'),
+    schema: assertSchema(json('src/frontend/uml/model/uml-document.schema.json'), 'uml-document.schema.json'),
     rules: json('src/frontend/uml/model/diagram-rules.json'),
     defaults: json('src/frontend/uml/model/element-defaults.json'),
     notation: mergeNotation(...legendFiles(json('src/frontend/uml/notation/legends.json')).map((file) => json(`src/frontend/uml/notation/${file}`))),

@@ -44,8 +44,8 @@ test('operation syntax: parameters with direction / default, return type, flags'
 });
 
 test('members of every sample survive text → model → text and stay schema-valid', () => {
-    const attributeSchema = { ...schema, $ref: '#/$defs/attribute' };
-    const operationSchema = { ...schema, $ref: '#/$defs/operation' };
+    const attributeSchema = { $defs: schema.$defs, $ref: '#/$defs/attribute' };
+    const operationSchema = { $defs: schema.$defs, $ref: '#/$defs/operation' };
     let attributes = 0, operations = 0;
     for (const name of SAMPLE_NAMES) {
         for (const el of sample(name).model.elements) {

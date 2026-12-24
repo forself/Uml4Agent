@@ -54,7 +54,7 @@ async function main() {
     window.__umlBootPhase = 'modules';
     const [
         { ComponentFactory }, { DynamicPageRenderer }, { UmlDiagram }, { mergeNotation, legendFiles },
-        { createStudioController }, { initLanguage, localize }, { carryOverStorage }, { readAsset },
+        { createStudioController }, { initLanguage, localize }, { carryOverStorage }, { readAsset }, { assertSchema },
     ] = await Promise.all([
         import('../../lib/ui_components/binding/index.js'),
         import('../../lib/page-generator/index.js'),
@@ -64,6 +64,7 @@ async function main() {
         import('./studio/locale.js'),
         import('./studio/storage-keys.js'),
         import('./asset-text.js'),
+        import('./uml/model/mini-schema.js'),
     ]);
     ComponentFactory.register('UmlDiagram', UmlDiagram);
 
@@ -74,6 +75,8 @@ async function main() {
     const names = Object.keys(DEFINITIONS);
     const loaded = await Promise.all(names.map((name) => fetchJson(readAsset, DEFINITIONS[name])));
     const { page, legends, rules, schema, defaults, forms, languages, dialects, syncPage, libraryPage, importPage, refusedPage, stencil } = Object.fromEntries(names.map((name, i) => [name, loaded[i]]));
+    // documents are checked against it: with a rule in it that nothing applies, a wrong one would pass unnoticed
+    assertSchema(schema, DEFINITIONS.schema.pathname);
 
     // the notation table: the UML legend and every other legend legends.json lists, merged
     const notation = mergeNotation(...await Promise.all(legendFiles(legends).map((file) => fetchJson(readAsset, url(`./uml/notation/${file}`)))));

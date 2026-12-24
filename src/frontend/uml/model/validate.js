@@ -7,7 +7,7 @@
  *      nesting without loops, custom shapes (document.shapes), layers and groups of each diagram.
  * Returns issues the Studio can show in an IssueList: { severity, message, path?, id? }.
  */
-import { validateAgainstSchema } from './mini-schema.js';
+import { validateAgainstSchema, schemaProblems } from './mini-schema.js';
 import { ganttIssues } from './gantt.js';
 import { wireIssues } from './logic.js';
 import { shapeIssues } from './stencil.js';
@@ -16,7 +16,9 @@ const LOOP_NAMES = 8;         // how many elements of a loop the message about i
 const PLACEMENTS = new Set(['node', 'lifeline', 'message', 'timelineItem', 'fragment', 'span', 'task', 'none']);
 
 export function validateTables({ schema, rules, notation, defaults = null }) {
-    const errors = [];
+    // everything below is compared with the schema: when it is no good, that is all there is to say
+    const errors = schemaProblems(schema).map(({ path, message }) => `uml-document.schema.json: #${path}: ${message}`);
+    if (errors.length) return errors;
     const elementKinds = new Set(schema.$defs.elementKind.enum);
     const relationKinds = new Set(schema.$defs.relationKind.enum);
     for (const kind of elementKinds) if (!notation.elements[kind]) errors.push(`uml2-notation.json: no element entry for "${kind}"`);
