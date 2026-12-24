@@ -1,6 +1,6 @@
 # Uml4Agent 分析與規劃書（基於 Bricks4Agent）
 
-- 版本：v0.16（2026-12-22；寫回資料夾、打不開的文件與匯入上限，見第 14.18 節。v0.15：加上 CI，見第 14.17 節。v0.14：產品更名為 Uml4Agent 並加上英文文件，見第 14.16 節。v0.13：以 Visio 與 Mermaid 為準補齊圖種的第一批：流程圖、方塊圖、心智圖、時間軸、看板、網路圖，見第 14.15 節。v0.12：階層圖、組織圖、邏輯電路圖、甘特圖，見第 14.14 節。v0.11：ER 圖的 Chen 記法，見第 14.13 節。v0.10：ER 圖與 SQL 互轉，見第 14.12 節。v0.9：目標由「UML 2.0 繪圖工具」擴大為「UML 的擴充集」：標準家族、功能分類與 ER 圖，見第 14.11 節。v0.8：新增 PlantUML／Mermaid 匯入與大量測試工具，見第 14.10 節。v0.7：群組、圖層、上下層順序、跳線、曲線、尋找取代與自訂圖形庫，見第 14.9 節。v0.6：編輯便利性與連接線實體化，見第 14.8 節。v0.5：程式碼與類別圖互轉，見第 14.7 節。v0.4：Phase 0–5 全部完成，實作結果與原規劃的差異見第 14 節。v0.3 納入使用者決議：後端 SQLite、`editable` 圖屬性，見第 13 節；v0.1 誤將 B4A 解讀為 Basic4Android 已整份重寫）
+- 版本：v0.17（2026-12-24；schema 檢查器遇到不認得的規則就停下，見第 14.19 節。v0.16：寫回資料夾、打不開的文件與匯入上限，見第 14.18 節。v0.15：加上 CI，見第 14.17 節。v0.14：產品更名為 Uml4Agent 並加上英文文件，見第 14.16 節。v0.13：以 Visio 與 Mermaid 為準補齊圖種的第一批：流程圖、方塊圖、心智圖、時間軸、看板、網路圖，見第 14.15 節。v0.12：階層圖、組織圖、邏輯電路圖、甘特圖，見第 14.14 節。v0.11：ER 圖的 Chen 記法，見第 14.13 節。v0.10：ER 圖與 SQL 互轉，見第 14.12 節。v0.9：目標由「UML 2.0 繪圖工具」擴大為「UML 的擴充集」：標準家族、功能分類與 ER 圖，見第 14.11 節。v0.8：新增 PlantUML／Mermaid 匯入與大量測試工具，見第 14.10 節。v0.7：群組、圖層、上下層順序、跳線、曲線、尋找取代與自訂圖形庫，見第 14.9 節。v0.6：編輯便利性與連接線實體化，見第 14.8 節。v0.5：程式碼與類別圖互轉，見第 14.7 節。v0.4：Phase 0–5 全部完成，實作結果與原規劃的差異見第 14 節。v0.3 納入使用者決議：後端 SQLite、`editable` 圖屬性，見第 13 節；v0.1 誤將 B4A 解讀為 Basic4Android 已整份重寫）
 - 基礎：**B4A = Bricks4Agent**（`D:\work\Tim2026\packages\Bricks4Agent`，commit `8454ee6`，2026-10-21）
 - 核心原則：**JSON 是唯一真相來源**。UML 圖由 JSON 文件渲染產生；工具 UI 本身也由 JSON（ToolPageDefinition）產生；UML 2.0 的圖例（記法）也以 JSON 表格驅動；編輯結果以 JSON 儲存，PNG 只是匯出副產品。
 
@@ -495,7 +495,7 @@ command 命名：`uml.<動詞-受詞>`。全部指令都是「讀 state / 文件
 | 元件 | Vitest + jsdom（B4A 既有設定） | `UmlDiagram` 的 mount / destroy 無殘留、事件回拋、`setDocument` 不重建 DOM |
 | 瀏覽器 | `npm run test:browser`（`tests/browser/studio-smoke.mjs`；仿 B4A `studio-integration-smoke.mjs`：自架靜態伺服 + playwright-core devDependency + 系統 Edge，不下載瀏覽器） | Studio 在嚴格 CSP 下啟動；頁面定義的每個元件都是已掛載的實例且畫布是 `UmlDiagram`；五張範例逐一載入、螢幕畫布確實有畫、`exportPNG` 與 `tests/golden/png/*.png` 比對（絕對像素預算，預設最多 20 px，同機重跑為 0）；命中測試、縮放、符合視窗、提示文字；深色模式重繪且切回後影像完全相同；CSP 違規、console 錯誤、頁面錯誤、失敗請求皆為零。`--update` 重建黃金圖，`--headed` 看得到瀏覽器 |
 | 政策 | `scripts/audit-project.mjs` | 複用 B4A A–G 規則掃 `src/`（含 SVG 硬零）、散裝 hex 檢查 |
-| 格式 | `scripts/check-samples.mjs` | 範例通過 schema（零依賴子集驗證器 `src/frontend/uml/model/mini-schema.js`，app 與腳本共用 `validate.js`）；id 唯一、參照完整、圖規則；記法表與規則表涵蓋 schema 全部 kind；（Phase 3 起）`uml-element-forms.json` 每個 kind 有表單、欄位名對得上 schema、欄位型別在 B4A 允許清單內 |
+| 格式 | `scripts/check-samples.mjs` | 範例通過 schema（零依賴子集驗證器 `src/frontend/uml/model/mini-schema.js`，app 與腳本共用 `validate.js`；schema 本身先檢查，有它不支援的規則就停下，見第 14.19 節）；id 唯一、參照完整、圖規則；記法表與規則表涵蓋 schema 全部 kind；（Phase 3 起）`uml-element-forms.json` 每個 kind 有表單、欄位名對得上 schema、欄位型別在 B4A 允許清單內 |
 | 後端 | `dotnet test backend.Tests`（xunit，仿 SPA 範本 `backend.Tests`） | 文件 CRUD、版本衝突 409、內容驗證拒絕非 uml4agent JSON、SQLite 檔案自動建立 |
 | 發佈 | `node scripts/publish.mjs` | 封閉驗證、`SNAPSHOT.json`、`b4a.lock.json` 釘版 |
 
@@ -1367,3 +1367,47 @@ Chen 記法的圖是概念模型，通常不列外鍵欄位，照第 14.12 節�
 - 時序圖的時間軸非常長（例如到一億）時，開啟仍會讓分頁停住；時間軸的範圍屬於後面的步驟。內容不會不見，下次啟動會先問。
 - 第二個分頁還原了第一個分頁的工作、之後兩邊都關掉時，「文件」分頁可能多出一份較舊的副本。寧可多一份，不可少一份。
 - 寫回時，介面成員的可見性，以及 TypeScript 沒有對應寫法的套件可見性（`~`），不會寫入也不會提醒。
+
+### 14.19 2026-12-24 追加：schema 裡不認得的規則是錯誤，不是略過
+
+第 14.18 節之後的第二步。使用者只同意這一步（「Uml4Agent 先做第 2 步」）；輸出關卡、其他上限、其餘定義檔的檢查都還沒開始。
+
+**原來的問題**：`mini-schema.js` 只支援 JSON Schema 的一部分，遇到不認得的關鍵字就跳過。規則明明寫在 schema 裡，它該擋下的文件卻照樣通過，而且沒有人會發現。
+新的檢查器一上線就找到一個：`$defs.safeKeyPattern` 是一段文字，根本不是 schema，也沒有人用它，已刪除。
+
+**現在**：schema 在第一次使用之前先整份看過一遍。有任何一處是檢查器不會照做的，整份就不能用（`SchemaError`，說出檔名、位置與原因）；看過的 schema 會凍結，所以檢查過的就是實際套用的。
+
+| 拒絕什麼 | 例子 |
+|---|---|
+| 不在 `KEYWORDS` 表裡的關鍵字，包括拼錯的 | `format`、`if`、`maxlength` |
+| 關鍵字的值不是這種規則，或什麼都符合 | `"required": "name"`、`"required": []`、忘了 `$` 的 `"^[a-z]*"` |
+| `$ref` 旁邊的條件（兩個一起放進 `allOf`） | `{ "$ref": "#/$defs/name", "maxLength": 3 }` |
+| `$ref` 指向 `#/$defs/<名稱>` 以外的地方；只認定義自己的名稱 | `#/$defs/toString`、`#/properties/a`、`#` |
+| 用不到的規則：值是別的型別，或這裡沒有寫明型別（也看 `allOf`、`oneOf`、`$ref` 帶來的型別） | `{ "type": "string", "maximum": 3 }`、`{ "maximum": 3 }` |
+| 條件裡寫了這個物件不可能有的屬性；`anyOf` 裡有一個什麼都放行，其他的就沒有作用 | 條件把 `op` 寫成 `opp`；`anyOf: [{ … }, true]` |
+| 什麼都沒說的 schema（真的都可以就寫 `true`） | `{}`、只剩 `description` |
+| 放錯一層的關鍵字，變成一個叫這個名字的屬性 | `properties` 裡面的 `"additionalProperties": false` |
+| 繞回自己而沒有往值的裡面走；巢狀超過 100 層 | `a → allOf → a` |
+| 沒有人用的定義（只在檢查整份檔案時）：`$ref` 指錯對象時留下來的就是它 | |
+
+同一個位置寫了兩次的名稱在讀 JSON 時就只剩後一個，檢查器看不到，所以由單元測試比對檔案的文字；`add-kinds.mjs` 會整份重寫檔案，動手前也先比對。
+
+**這個檢查比標準嚴格**：標準允許的寫法有些在這裡被拒絕。寧可在寫 schema 的時候被擋下來，也不要默默放行。要增加關鍵字，在 `KEYWORDS` 加一行，並在 `check()` 裡實作；`schema.test.mjs` 會要求每一個關鍵字都真的擋得住東西。
+有條件的規則用 `oneOf`／`anyOf` 寫（標準的 `if`／`then` 不支援）。
+
+**在哪裡檢查**：Studio 啟動時（`app.js`；schema 壞掉就停在啟動失敗的頁面，說出原因，文件與自動備份都不動）、`check-samples.mjs`、`add-kinds.mjs`（寫入之前）、`import-corpus.mjs`。
+`checkDocument` 遇到壞掉的 schema 不再說成「這份文件打不開」。
+
+**對文件的判斷**只有這些改變：長度以字元計算（😀 算一個，標準也是這樣算，原來算兩個）；記憶體裡的 `NaN` 與 `Infinity` 不符合任何型別，也不等於 `null`；錯誤的位置是正確的 JSON pointer（名稱裡的 `/` 寫成 `~1`）。
+有小錯的文件照樣打得開並列出問題。
+
+**怎麼驗證的**：與業界常用的 ajv 比對隨機產生的 schema 與值，最後的版本 90 萬組，加上範例的隨機修改 8 萬份，判斷都相同，除了兩種已知的差別：不安全的屬性名稱（`__proto__` 等）只有這裡會擋，以及 ajv 自己處理 `toString`、`__proto__` 與空白名稱時的錯誤。
+兩輪獨立的攻擊找到的漏洞都已補上；最後把檢查器弄壞 63 種，單元測試抓到其中 61 種，另外兩種不影響判斷。
+
+單元測試由 461 項增為 484 項（新檔 `schema`），瀏覽器檢查由 489 項增為 491 項（`--section "safe start"`）。
+
+已知的限制：
+
+- 只有文件的 schema 有這個檢查；圖規則、圖例、表單、頁面等其他定義檔是後面的步驟。
+- 檢查器看得出「用不到的規則」，看不出「寫得太鬆的規則」：上限寫成 5000 而不是 500，仍然要靠人看。
+- 一個定義在條件的兩個分支裡都包含自己時，檢查文件的時間會隨深度倍增。目前的 schema 沒有這種寫法；要寫時把遞迴的屬性放在 `oneOf` 外面。

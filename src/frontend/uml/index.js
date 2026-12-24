@@ -1,7 +1,7 @@
 // UML engine barrel (pure modules; the Canvas component lives in ./components/UmlDiagram/).
 export * from './model/document.js';
 export { validateDocument, validateTables, semanticIssues } from './model/validate.js';
-export { validateAgainstSchema } from './model/mini-schema.js';
+export { validateAgainstSchema, assertSchema, schemaProblems, SchemaError } from './model/mini-schema.js';
 export * from './layout/geometry.js';
 export { font, createMeasurer, createFixedMeasurer, wrapText } from './layout/text.js';
 export { layoutDiagram, resolveHeads, edgeLabels, specFor } from './layout/layout.js';

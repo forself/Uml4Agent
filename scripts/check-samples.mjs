@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateDocument, validateTables } from '../src/frontend/uml/model/validate.js';
+import { schemaProblems } from '../src/frontend/uml/model/mini-schema.js';
 import { parseDocument } from '../src/frontend/uml/model/document.js';
 import { mergeNotation, legendFiles } from '../src/frontend/uml/notation/merge.js';
 
@@ -29,6 +30,10 @@ function main() {
     if (tableErrors.length) {
         failures += tableErrors.length;
         for (const e of tableErrors) console.error(`✗ ${e}`);
+        if (schemaProblems(schema).length) {
+            console.error(`\n${failures} problem(s) found. The samples were not checked: there is no schema to check them against.`);
+            process.exit(1);
+        }
     } else {
         console.log(`✓ notation / rules / defaults tables cover all ${schema.$defs.elementKind.enum.length} element kinds, ${schema.$defs.relationKind.enum.length} relation kinds, ${schema.$defs.diagramType.enum.length} diagram types`);
     }

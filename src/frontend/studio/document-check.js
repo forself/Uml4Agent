@@ -2,7 +2,8 @@
  * document-check.js — can the Studio work with this document? (pure, no DOM; everything it needs is passed in)
  *
  *   readDocument(text)                  → { doc, reason, placed }  the text of a file as a document, or why it is none
- *   checkDocument(doc, tables)          → { ok, reason, issues, trouble }   never throws, never changes the document
+ *   checkDocument(doc, tables)          → { ok, reason, issues, trouble }   never changes the document, never throws because
+ *                                       of it (only a SchemaError: with a broken schema nothing can be said about it)
  *   drawDiagram(doc, diagramId, tables) lay one diagram out and build its drawing, as the canvas does (throws)
  *   kindOfValue(value)                  'null' | 'text' | 'number' | 'boolean' | 'list' | 'object' | 'missing'
  *
@@ -25,6 +26,7 @@
  */
 import { parseDocument, serializeDocument, getDiagram, createIndex } from '../uml/model/document.js';
 import { validateDocument } from '../uml/model/validate.js';
+import { SchemaError } from '../uml/model/mini-schema.js';
 import { paletteFor, foreignItems } from '../uml/model/edit.js';
 import { findText, textsOf } from '../uml/model/find.js';
 import { layoutDiagram, relationSpecFor } from '../uml/layout/layout.js';
@@ -263,6 +265,7 @@ export function checkDocument(doc, { schema = null, rules = null, notation = nul
         if (undrawn.length && undrawn.length === doc.diagrams.length) return refused(undrawn[0]);
         return { ok: true, reason: null, issues, trouble };
     } catch (error) {
+        if (error instanceof SchemaError) throw error;
         if (error instanceof NowhereError) return refused({ code: 'nowhere', path: error.path, diagram: at.diagram });
         return refused(broken || failure(at, error));
     }

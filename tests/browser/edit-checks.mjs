@@ -3427,6 +3427,10 @@ export async function runEditChecks({ page, check, only = null }) {
         }, { storage: { 'uml4agent.autosave': autosave(good('Kept harbour')) }, route: (p) => p.route(pattern, respond) });
         await broken('a definition file that is missing', '**/studio/uml-element-forms.json', (route) => route.fulfill({ status: 404, body: '' }), 'uml-element-forms.json');
         await broken('a definition file that is no JSON', '**/model/diagram-rules.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"half":' }), 'diagram-rules.json');
+        const schemaText = readFileSync(new URL('../../src/frontend/uml/model/uml-document.schema.json', import.meta.url), 'utf8');
+        const withRule = (change) => { const schema = JSON.parse(schemaText); change(schema); return (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(schema) }); };
+        await broken('a document schema with a rule nobody applies', '**/model/uml-document.schema.json', withRule((schema) => { schema.$defs.shortText.format = 'email'; }), '/src/frontend/uml/model/uml-document.schema.json cannot be used:\n#/$defs/shortText: unknown keyword "format"');
+        await broken('a document schema that leads nowhere', '**/model/uml-document.schema.json', withRule((schema) => { schema.properties.model = { $ref: '#/$defs/toString' }; }), '/src/frontend/uml/model/uml-document.schema.json cannot be used:\n#/properties/model: "$ref" leads to no definition');
         await broken('a page definition nobody can render', '**/uml-studio.page.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"name":"?"}' }), '');
         await broken('the scaffold is not there', '**/lib/**/*.js', (route) => route.fulfill({ status: 404, body: '' }), '');
     });

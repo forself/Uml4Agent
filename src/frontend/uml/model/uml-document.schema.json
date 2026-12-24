@@ -74,7 +74,6 @@
     }
   },
   "$defs": {
-    "safeKeyPattern": "^(?!(__proto__|prototype|constructor)$)[A-Za-z_$][A-Za-z0-9_$.-]*$",
     "id": {
       "type": "string",
       "minLength": 1,

@@ -7,7 +7,7 @@
  * carries definitions from one place to another:
  *   { format: 'uml4agent-stencil', formatVersion: 1, name, shapes: [ … ] }
  */
-import { validateAgainstSchema } from './mini-schema.js';
+import { validateAgainstSchema, assertSchema } from './mini-schema.js';
 import { cloneJson } from './document.js';
 
 export const STENCIL_FORMAT = 'uml4agent-stencil';
@@ -42,12 +42,22 @@ export function shapeIssues(definition) {
     return issues;
 }
 
-/** The schema of one shape definition / of a stencil file, built on the document schema's definitions. */
-export function shapeSchema(documentSchema) {
-    return { $ref: '#/$defs/shapeDefinition', $defs: documentSchema.$defs };
+/**
+ * Made once for a document schema: a schema is looked through before its first use, and a library has many shapes. The
+ * document schema is looked through (and frozen) first: what is wrong in it is reported as the file it is in.
+ */
+function madeOnce(make) {
+    const made = new WeakMap();
+    return (documentSchema) => {
+        if (!made.has(documentSchema)) made.set(documentSchema, make(assertSchema(documentSchema, 'uml-document.schema.json')));
+        return made.get(documentSchema);
+    };
 }
 
-export function stencilSchema(documentSchema) {
+/** The schema of one shape definition / of a stencil file, built on the document schema's definitions. */
+export const shapeSchema = madeOnce((documentSchema) => ({ $ref: '#/$defs/shapeDefinition', $defs: documentSchema.$defs }));
+
+export const stencilSchema = madeOnce((documentSchema) => {
     return {
         type: 'object',
         required: ['format', 'shapes'],
@@ -62,7 +72,7 @@ export function stencilSchema(documentSchema) {
         },
         $defs: documentSchema.$defs,
     };
-}
+});
 
 /** Problems of one definition: the schema's, then the per-step ones. [{ message, path }] */
 export function validateShape(definition, { schema }) {

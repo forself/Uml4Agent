@@ -22,6 +22,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertSchema } from '../src/frontend/uml/model/mini-schema.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const files = {
@@ -135,6 +136,8 @@ export function applySpec(spec, { dry = false } = {}) {
 
     // ── schema: the lists of kinds and types (kept as JSON.stringify writes it) ──
     const schema = JSON.parse(text.schema);
+    // (it is written anew from what was read: of a name that stands twice in one place only the second would be left)
+    if (text.schema.replace(/\r\n/g, '\n') !== `${JSON.stringify(schema, null, 2)}\n`) throw new Error(`${files.schema} is not written the way JSON.stringify writes it, or has a name twice in one place: put that right first`);
     // a description is applied once: applying it again would write its strings a second time
     const known = [
         ...elements.map(([kind]) => kind).filter((kind) => schema.$defs.elementKind.enum.includes(kind)),
@@ -150,6 +153,7 @@ export function applySpec(spec, { dry = false } = {}) {
     for (const [, v] of variants) schema.$defs.element.properties[v.property] = { type: 'string', enum: Object.keys(v.values) };
     for (const [name, definition] of Object.entries(spec.schema?.element || {})) schema.$defs.element.properties[name] = definition;
     for (const [name, definition] of Object.entries(spec.schema?.relation || {})) schema.$defs.relation.properties[name] = definition;
+    assertSchema(schema, 'the schema with this description added');        // (nothing is written yet)
     text.schema = `${JSON.stringify(schema, null, 2)}\n`;
 
     // ── rules ──
