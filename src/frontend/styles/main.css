@@ -551,3 +551,47 @@ html, body {
         display: none;
     }
 }
+
+/* Keep the canvas visible and make the palette swipeable on narrow screens. */
+@media screen and (max-width: 980px) {
+    #app, #app > .dynamic-tool, .uml-shell {
+        height: auto;
+        min-height: 100dvh;
+    }
+    .uml-body {
+        flex-direction: column;
+        flex: 1 0 auto;
+        min-width: 0;
+    }
+    .uml-canvas-host {
+        flex: 1 0 max(20rem,54svh);
+    }
+    .uml-palette {
+        flex: none;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        align-items: center;
+        border-right: none;
+        border-bottom: 1px solid var(--cl-border);
+        padding-block: 0.5rem;
+    }
+    .uml-palette [data-tool-node$="-title"] { margin: 0; }
+    .uml-palette ul { display: flex; }
+    .uml-palette li { flex: none; }
+    .uml-palette li button, .uml-toolbar button, [data-tool-node="side"] .tab-button {
+        min-height: 2.75rem;
+    }
+    [data-tool-node="side"] {
+        box-sizing: border-box;
+        flex: 1 0 max(24rem,54svh);
+        max-width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--cl-border);
+    }
+    [data-tool-node="side"] .tab-list { overflow-x: auto; }
+    [data-tool-node="side"] .tab-button { flex-shrink: 0; }
+    .uml-toolbar { gap: 0.25rem 0.5rem; }
+    .uml-toolbar .dynamic-tool__component { min-width: 0; max-width: 100%; }
+    .uml-toolbar [data-tool-node="doc-title"] { min-width: 6rem; }
+}

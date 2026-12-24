@@ -58,7 +58,13 @@ img { max-width:100%; height:auto; } blockquote { margin-left:0; padding-left:1r
 └── dist\                發佈產物(gitignored;publish.mjs 產生)
 </code></pre>
 <h2 id="快速開始">快速開始</h2>
-<pre><code class="language-powershell">npm install                    # 只有 playwright-core(devDependency,不下載瀏覽器)
+<p><a href="https://bricks4agent.japaneast.cloudapp.azure.com/uml4agent/">線上開啟</a> · <a href="https://github.com/forself/Uml4Agent/releases/latest/download/Uml4Agent.zip">下載離線 ZIP</a></p>
+<p>離線使用時請先完整解壓縮，在 Chrome 或 Edge 直接開啟 <code>index.html</code>。31 份範例及 Bricks4Agent 元件已內附，使用者無需安裝 Node.js。離線版停用伺服器連線，請定期匯出 JSON 備份。窄螢幕可左右滑動工具盤，畫布下方可編輯屬性。</p>
+<p>開發者可將 Bricks4Agent 放在相鄰目錄，本版以 <code>0420b3d591e5db1d57f0452f74f56726f21326d0</code> 驗證。下列指令由專案根目錄執行。</p>
+<pre><code class="language-powershell">npm ci                         # 安裝測試與打包工具
+npm run dev:link               # 連結 Bricks4Agent
+npm run pack:browser           # 產生 out/web、離線 ZIP 與 SHA-256 校驗檔
+npm run test:packed            # 測試打包網頁、斷網載入、位移與範例匯出
 npm run dev                    # 純前端:http://127.0.0.1:8123(儲存在瀏覽器)
 npm run backend:run            # 後端 + 前端同源:http://127.0.0.1:5080(SQLite 於 backend\App_Data\uml4agent.db)
 

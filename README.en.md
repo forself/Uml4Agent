@@ -102,8 +102,17 @@ Uml4Agent\
 
 ## Quick start
 
+[Open the studio](https://bricks4agent.japaneast.cloudapp.azure.com/uml4agent/) · [Download the offline ZIP](https://github.com/forself/Uml4Agent/releases/latest/download/Uml4Agent.zip)
+
+Extract the entire archive, then open `index.html` in Chrome or Edge. The browser edition includes Bricks4Agent components and all 31 samples. No Node.js installation is required to use it. The offline edition disables server access. Export JSON to keep backups. On narrow screens, swipe the palette and scroll below the canvas for properties.
+
+For development, place Bricks4Agent next to this repository. The browser packages were tested with `0420b3d591e5db1d57f0452f74f56726f21326d0`. Run the following commands from the project root.
+
 ```powershell
-npm install                    # only playwright-core (a devDependency; no browser is downloaded)
+npm ci                         # install testing and packaging tools
+npm run dev:link               # link Bricks4Agent
+npm run pack:browser           # build out/web, the offline ZIP and checksums
+npm run test:packed            # exercise the web build and offline ZIP, measure shifts and verify exports
 npm run dev                    # frontend only: http://127.0.0.1:8123 (documents are kept in the browser)
 npm run backend:run            # backend + frontend on one origin: http://127.0.0.1:5080 (SQLite at backend\App_Data\uml4agent.db)
 

@@ -1,3 +1,4 @@
+import { readAsset, serverEnabled } from '../asset-text.js';
 /**
  * Studio controller. Owns the document, the undo history and the storage adapters; exposes the trusted command
  * ids that uml-studio.page.json refers to and pushes small state slices to the tool renderer.
@@ -900,7 +901,7 @@ export function createStudioController({
     }
 
     async function probeBackend() {
-        apiOnline = await api.available();
+        apiOnline = serverEnabled && await api.available();
         setState('uml.storages', [
             { value: 'local', label: t('docs.local') },
             { value: 'api', label: apiOnline ? t('docs.api') : t('docs.apiOffline') },
@@ -1749,9 +1750,7 @@ export function createStudioController({
     });
 
     async function fetchText(relative) {
-        const response = await fetch(new URL(relative, baseUrl));
-        if (!response.ok) throw new Error(`${relative}: HTTP ${response.status}`);
-        return response.text();
+        return readAsset(new URL(relative, baseUrl));
     }
 
     /** @returns {Promise<boolean>} whether the sample is open now */

@@ -1,6 +1,6 @@
 {
   "name": "uml4agent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "UML 2.0 drawing tool built on Bricks4Agent — JSON-defined diagrams rendered on Canvas, saved as JSON.",
   "type": "module",
   "private": true,
@@ -22,12 +22,16 @@
     "test:dist": "node scripts/publish.mjs && node tests/browser/studio-smoke.mjs --dist --only class-diagram",
     "test:backend": "npm run backend:build && node --test \"tests/backend/**/*.test.mjs\"",
     "test:all": "npm test && npm run test:browser && npm run test:backend",
-    "import:corpus": "node scripts/import-corpus.mjs"
+    "import:corpus": "node scripts/import-corpus.mjs",
+    "pack:browser": "node scripts/pack-browser.mjs",
+    "test:packed": "node tests/browser/packed.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
+    "jszip": "3.10.1",
     "playwright-core": "^1.61.1"
   }
 }

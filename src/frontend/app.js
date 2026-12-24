@@ -28,11 +28,10 @@ const DEFINITIONS = {
     stencil: url('./stencils/basic.stencil.json'),
 };
 
-async function fetchJson(target) {
-    const response = await fetch(target);
-    if (!response.ok) throw new Error(`${target.pathname}: HTTP ${response.status}`);
+async function fetchJson(readAsset, target) {
+    const data = await readAsset(target);
     try {
-        return JSON.parse(await response.text());
+        return JSON.parse(data);
     } catch (error) {
         throw new Error(`${target.pathname}: ${error.message}`);
     }
@@ -55,7 +54,7 @@ async function main() {
     window.__umlBootPhase = 'modules';
     const [
         { ComponentFactory }, { DynamicPageRenderer }, { UmlDiagram }, { mergeNotation, legendFiles },
-        { createStudioController }, { initLanguage, localize }, { carryOverStorage },
+        { createStudioController }, { initLanguage, localize }, { carryOverStorage }, { readAsset },
     ] = await Promise.all([
         import('../../lib/ui_components/binding/index.js'),
         import('../../lib/page-generator/index.js'),
@@ -64,6 +63,7 @@ async function main() {
         import('./studio/controller.js'),
         import('./studio/locale.js'),
         import('./studio/storage-keys.js'),
+        import('./asset-text.js'),
     ]);
     ComponentFactory.register('UmlDiagram', UmlDiagram);
 
@@ -72,11 +72,11 @@ async function main() {
     carryOverStorage(storage);         // settings and documents kept under the product's former name
     document.documentElement.lang = initLanguage(storage) === 'en' ? 'en' : 'zh-Hant';
     const names = Object.keys(DEFINITIONS);
-    const loaded = await Promise.all(names.map((name) => fetchJson(DEFINITIONS[name])));
+    const loaded = await Promise.all(names.map((name) => fetchJson(readAsset, DEFINITIONS[name])));
     const { page, legends, rules, schema, defaults, forms, languages, dialects, syncPage, libraryPage, importPage, refusedPage, stencil } = Object.fromEntries(names.map((name, i) => [name, loaded[i]]));
 
     // the notation table: the UML legend and every other legend legends.json lists, merged
-    const notation = mergeNotation(...await Promise.all(legendFiles(legends).map((file) => fetchJson(url(`./uml/notation/${file}`)))));
+    const notation = mergeNotation(...await Promise.all(legendFiles(legends).map((file) => fetchJson(readAsset, url(`./uml/notation/${file}`)))));
     const controller = createStudioController({
         notation, rules, schema, defaults, forms, languages, dialects, syncPage, libraryPage, importPage, refusedPage, stencil, baseUrl: import.meta.url,
         storage, session: browserStorage('sessionStorage'),
