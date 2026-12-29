@@ -112,7 +112,7 @@ Uml4Agent\
 
 離線使用時請先完整解壓縮，在 Chrome 或 Edge 直接開啟 `index.html`。61 份範例及 Bricks4Agent 元件已內附，使用者無需安裝 Node.js。離線版停用伺服器連線，請定期匯出 JSON 備份。窄螢幕可左右滑動工具盤，畫布下方可編輯屬性。
 
-開發者可將 Bricks4Agent 放在相鄰目錄，本版以 `0420b3d591e5db1d57f0452f74f56726f21326d0` 驗證。下列指令由專案根目錄執行。
+開發者可將 Bricks4Agent 放在相鄰目錄，本版以 `94c0747a71fd6581c6784191b1cf6e8492003b56` 驗證。下列指令由專案根目錄執行。
 
 ```powershell
 npm ci                         # 安裝測試與打包工具

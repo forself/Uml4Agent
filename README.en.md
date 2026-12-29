@@ -112,7 +112,7 @@ Uml4Agent\
 
 Extract the entire archive, then open `index.html` in Chrome or Edge. The browser edition includes Bricks4Agent components and all 61 samples. No Node.js installation is required to use it. The offline edition disables server access. Export JSON to keep backups. On narrow screens, swipe the palette and scroll below the canvas for properties.
 
-For development, place Bricks4Agent next to this repository. The browser packages were tested with `0420b3d591e5db1d57f0452f74f56726f21326d0`. Run the following commands from the project root.
+For development, place Bricks4Agent next to this repository. The browser packages were tested with `94c0747a71fd6581c6784191b1cf6e8492003b56`. Run the following commands from the project root.
 
 ```powershell
 npm ci                         # install testing and packaging tools

@@ -24,6 +24,7 @@ const shared={
     'uml.css':css.outputFiles[0].contents,
     'PrintLayout.css':read(lib+'layout/PrintLayout/PrintLayout.css'),
     'licenses/Apache-2.0.txt':read('scripts/pack/Apache-2.0.txt'),
+    'licenses/Bricks4Agent-MIT.txt':read('scripts/pack/Bricks4Agent-MIT.txt'),
     'licenses/esbuild-MIT.txt':read('node_modules/esbuild/LICENSE.md'),
 };
 async function bundle(offline){

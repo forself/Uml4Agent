@@ -1,6 +1,8 @@
 Uml4Agent 與 Bricks4Agent 的權利由原權利人保有。本包將公開網頁版的模組、設定與範例整合，供瀏覽器離線使用，並停用伺服器連線。未另行授予原始專案的再散布權。
 Rights in Uml4Agent and Bricks4Agent remain with their respective owners. This package bundles the published browser modules, configuration and examples for offline use, with server connections disabled. It grants no additional redistribution rights.
 https://github.com/forself/Bricks4Agent
+Bricks4Agent 以 MIT 授權提供，授權原文收錄於 licenses/Bricks4Agent-MIT.txt。
+Bricks4Agent is provided under the MIT License. See licenses/Bricks4Agent-MIT.txt for its text.
 
 Google Material Design Icons — Apache License 2.0
 Google LLC · https://github.com/google/material-design-icons
