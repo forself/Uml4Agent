@@ -57,6 +57,17 @@ export const sample = (name) => readJson(`src/frontend/samples/${name}.uml.json`
 
 export const measurer = createFixedMeasurer();
 
+/**
+ * What is expected, with the numbers of `actual` where the two differ in the last digits only: JavaScript engines do
+ * not round powers and angles alike there (Node 22 and Node 24 do not), and no picture shows it.
+ */
+function settled(expected, actual) {
+    if (typeof expected === 'number' && typeof actual === 'number') return Math.abs(expected - actual) <= 1e-9 ? actual : expected;
+    if (!expected || !actual || typeof expected !== 'object' || typeof actual !== 'object') return expected;
+    if (Array.isArray(expected)) return expected.map((value, i) => settled(value, actual[i]));
+    return Object.fromEntries(Object.entries(expected).map(([key, value]) => [key, settled(value, actual[key])]));
+}
+
 /** Golden JSON: compare, or write on first run / when UPDATE_GOLDEN=1. Returns { created, expected }. */
 export function golden(name, actual) {
     const dir = path.join(root, 'tests', 'golden');
@@ -67,5 +78,5 @@ export function golden(name, actual) {
         writeFileSync(file, `${JSON.stringify(normalized, null, 2)}\n`);
         return { created: true, expected: normalized };
     }
-    return { created: false, expected: JSON.parse(readFileSync(file, 'utf8')) };
+    return { created: false, expected: settled(JSON.parse(readFileSync(file, 'utf8')), normalized) };
 }
