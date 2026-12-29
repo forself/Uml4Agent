@@ -2,7 +2,7 @@
  * mermaid-kinds.js — the kinds of Mermaid diagrams that have a reader of their own, by the word their text begins with.
  *
  * A reader is a function ({ first, line, lines, setting, issues, limits }) → a part of the IR of common.js:
- *   first, line   the line with the word (`pie showData title Pets`) and its number
+ *   first, line   the line with the word (`pie showData title Shelves`) and its number
  *   lines         what follows: [{ n, text, indent }] — without comments, directives, front matter and blank lines
  *   rest          what follows, line by line as it is written — for a reader with `raw`, which gets no `lines`
  *   setting(name) what the front matter or a directive sets under that name (`bitsPerRow: 16`), as text, or null

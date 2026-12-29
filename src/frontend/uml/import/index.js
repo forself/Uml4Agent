@@ -36,7 +36,7 @@ const MERMAID_KIND = new RegExp(`^(sequenceDiagram|classDiagram|stateDiagram|erD
  * PlantUML), and some that anybody may begin a text with only alone or with a title (`block the road at noon`).
  */
 const namesKind = (line) => MERMAID_KIND.test(line) && !/^(?:usecase|json|yaml)(?:-beta)?(?:\s+[^\s%]|[^\s\w-])/.test(line)
-    && !/^(?:block|packet|journey|pie|gantt|radar|venn|railroad|architecture|treemap)(?:\s+(?!title\b|showData\b|%)\S|[^\s\w-])/.test(line);
+    && !/^(?:block(?!\s+columns\s+(?:\d+|auto)\b)|packet|journey|pie|gantt|radar|venn|railroad|architecture|treemap)(?:\s+(?!title\b|showData\b|%)\S|[^\s\w-])/.test(line);
 
 /** Whether a text begins like a Mermaid diagram: front matter (`--- … ---`), blank lines and %% comments, then the name of a kind. */
 function beginsLikeMermaid(source) {

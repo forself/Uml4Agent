@@ -352,8 +352,9 @@ export function addElement(doc, diagramId, kind, opts = {}) {
         diagram.nodes.push({ ref: element.id, x: 0, y: 0 });
         try {
             if (opts.at) created.push(...placeItem(doc, diagramId, element.id, opts.at, { rules, defaults }).created);
-        } catch (error) {                                                // it cannot stand there
-            removeItems(doc, created);
+        } catch (error) {                                                // it cannot stand there: take back these two, and nothing else
+            doc.model.elements.pop();
+            diagram.nodes.pop();
             throw error;
         }
         return { id: element.id, created };
@@ -681,18 +682,27 @@ function placeBefore(doc, diagram, id, beforeId, rules) {
     return !!order || !!members;
 }
 
+/** Whether a node or a line of a diagram is on a hidden layer: the picture is drawn as if it were not there. */
+const isHidden = (doc, diagramId, ref) => layerOf(doc, diagramId, ref)?.visible === false;
+
 /** Hang an arranged item on another one in the tree of its diagram (null: on none). */
 function placeUnder(doc, diagramId, id, parentId, { rules, defaults }) {
     const none = { changed: false, created: [] };
     const diagram = requireDiagram(doc, diagramId);
     const kind = treeRelationOf(rules, diagram.type);
     if (!kind) return none;
-    const up = new Map((doc.model.relations || []).filter((r) => r.kind === kind).map((r) => [r.target, r]));
+    // the tree is made of the lines this diagram shows (of two to one item the first, as in the picture); the model may hold others
+    const lines = new Map((doc.model.relations || []).filter((r) => r.kind === kind).map((r) => [r.id, r]));
+    const shown = (diagram.edges || []).flatMap((view) => lines.get(view.ref) || []);
+    const up = new Map([...lines.values(), ...shown.reverse()].map((r) => [r.target, r]));
     const joined = up.get(id) || null;
-    // the tree is made of the lines this diagram shows; the model may hold one that it does not
-    const isShown = !!joined && !!diagram.edges?.some((view) => view.ref === joined.id);
+    const isShown = shown.includes(joined);
     if ((isShown ? joined.source : null) === parentId) return none;
-    if (parentId === null) return { changed: removeItems(doc, [joined.id]).length > 0, created: [] };
+    if (parentId === null) {
+        // what hangs on an item of a hidden layer only looks as if it began a tree
+        if (isHidden(doc, diagramId, joined.id) || isHidden(doc, diagramId, joined.source)) return none;
+        return { changed: removeItems(doc, [joined.id]).length > 0, created: [] };
+    }
     const seen = new Set();
     for (let at = parentId; at !== undefined && !seen.has(at); at = up.get(at)?.source) { if (at === id) return none; seen.add(at); }
     if (joined && !isShown) {
@@ -729,7 +739,9 @@ export function placeItem(doc, diagramId, id, at = {}, { rules = null, defaults 
         changed = hung.changed || changed;
         created.push(...hung.created);
     }
-    if (container === null || (index.elements.has(container) && !descendantsOf(doc, [id]).has(container))) changed = assignContainer(doc, id, container) || changed;
+    // (what a hidden element holds only looks as if nothing did)
+    const isFree = container === null && !isHidden(doc, diagramId, containerOf(doc, id));
+    if (isFree || (index.elements.has(container) && !descendantsOf(doc, [id]).has(container))) changed = assignContainer(doc, id, container) || changed;
     if (before !== undefined && before !== id) changed = placeBefore(doc, diagram, id, before, rules) || changed;
     if (props) changed = updateItem(doc, id, props) || changed;
     return { changed, created };

@@ -104,8 +104,13 @@ function readMessage(text) {
     return { from: text.slice(0, arrow.index), arrow: arrow[1], to, sign: sign || '', label: colon < 0 ? '' : rest.slice(colon + 1) };
 }
 
-/** A statement without the ; it may end with (the one of a sign like #infin; belongs to that). */
-const withoutEnd = (text) => (text.endsWith(';') && !/[#&]\w+;$/.test(text) ? text.slice(0, -1).trimEnd() : text);
+/** A statement without the ; it may end with (the one of a sign like #infin; or &amp; belongs to that, the one of R&D; does not). */
+const withoutEnd = (text) => (text.endsWith(';') && !/(?:#\w+|&(?:amp|lt|gt|quot|nbsp));$/.test(text) ? text.slice(0, -1).trimEnd() : text);
+
+/** The statements of a line that begins with one about an execution: `activate B; B-->>A: ho; deactivate B`. Any other line is one. */
+const statementsOf = (line) => (/^(?:de)?activate\s/i.test(line.text)
+    ? line.text.match(/(?:(?:#\w+|&(?:amp|lt|gt|quot|nbsp));|[^;])+/g).map((text) => ({ ...line, text: text.trim() })).filter(({ text }) => text)
+    : [line]);
 
 function parseSequence(lines, issues) {
     const lifelines = createNodes();
@@ -118,7 +123,7 @@ function parseSequence(lines, issues) {
         const key = raw.trim();
         return lifelines.ensure(key, () => ({ props: { name: nameOf(key) }, line: at })).key;
     };
-    for (const { n, text: written } of lines) {
+    for (const { n, text: written } of lines.flatMap(statementsOf)) {
         const text = withoutEnd(written);
         let m;
         at = n;
@@ -252,7 +257,8 @@ const FLOW_NAMED = [
     [/^(trap-t|manual|inv-trapezoid|trapezoid-top)$/, 'manualOperation'], [/^(sl-rect|manual-input|sloped-rectangle)$/, 'manualInput'],
 ];
 const FLOW_EDGE = /^\s*[<ox]?(?:-{2,}|={2,}|-\.+-?|~{3,})[>ox]?/;
-const FLOW_TEXT_START = /\s*(?:--|==|-\.)(?![-=.>]|[ox]\s)/y;      // (A --o B: a line that ends in a dot)
+// (A --o B, A--oB: a line that ends in a dot; an o before a small letter begins a text, A --one--> B. A dotted line ends in .-o)
+const FLOW_TEXT_START = /\s*(?:(?:--|==)(?![-=.>]|[ox][\s\p{Lu}\p{Lo}\d])|-\.(?![-=.>]))/yu;
 const FLOW_TEXT_END = /-{2,}[>xo]?|={2,}[>xo]?|\.-+[>xo]?/y;
 
 /**
@@ -279,6 +285,7 @@ function readTextEdge(text, from, search) {
     const start = FLOW_TEXT_START.lastIndex;
     const end = search.textEnd(start);
     if (end <= start) return null;                         // no end, or nothing between the two
+    if (text[start - 1] === '.' && text[end] !== '.' && /^[ox]\s/.test(text.slice(start, start + 2))) return null;      // A -.x B --> C: no text, B is a step
     FLOW_TEXT_END.lastIndex = end;
     if (!FLOW_TEXT_END.test(text)) return null;            // a | or a > comes first: not a text
     return { drawn: text.slice(from, FLOW_TEXT_END.lastIndex), label: text.slice(start, end) };
@@ -315,6 +322,10 @@ function openMeta(text, from) {
     return open < from || text.slice(from, open).split('"').length % 2 === 0 || metaEnd(text, open + 2, state) >= 0 ? null : state;
 }
 
+// the first " of a line, and behind it what cannot follow the end of a text in metadata: it begins a text of its own, B{"Ready?"}
+// (`"one" shape: doc` can: a comma was forgotten)
+const OWN_QUOTE = /^(?:[^"\\]|\\.)*"(?:#|(?!\s+[\w-]+:)\s*[^\s,}\]:#])/;
+
 /** The lines, with a statement whose metadata go over several of them as one. Metadata that are never closed stay as they are. */
 function wholeMeta(lines) {
     const out = [];
@@ -328,7 +339,7 @@ function wholeMeta(lines) {
             let end = -1;
             while (end < 0 && line + 1 < lines.length) {
                 line += 1;
-                if (open.quote && lines[line].text.includes('@{')) break;    // the quote was never closed: the next metadata begin here
+                if (open.quote && (lines[line].text.includes('@{') || OWN_QUOTE.test(lines[line].text))) break;    // the quote was never closed
                 end = metaEnd(`\n${lines[line].text}`, 0, open);
             }
             if (end < 0) break;
@@ -358,10 +369,18 @@ function inWords(value, room) {
 function readMeta(inner) {
     const read = (text) => { const { value } = parseData(text); return value?.type === 'map' ? value.entries : null; };
     const lines = inner.split('\n').map((line) => line.trim()).filter(Boolean);
-    // a key on every line, as in a file; with commas between them, as in braces; and with a comma that was forgotten
-    const file = lines.length < 2 ? null : read(inner);
-    const entries = file && !file.some(({ value }) => value.text?.endsWith(',')) ? file
-        : read(`{${inner}\n}`) || read(`{${lines.map((line) => (line.endsWith(',') ? line.slice(0, -1) : line)).join(', ')}}`) || file;
+    // over several lines they are a file, in which a comma belongs to its text …
+    const file = inner.includes('\n') ? read(inner) : null;
+    // … unless commas part the entries, as in braces: the shape ends in one then, or every entry but the last
+    const hasComma = ({ value }) => value.text?.endsWith(',');
+    const isParted = file && (file.some((entry) => entry.key === 'shape' && hasComma(entry)) || (file.length > 1 && file.slice(0, -1).every(hasComma)));
+    // (the keys are the same either way; with others, a comma within a text was taken for one between two entries)
+    const keys = (found) => found.map(({ key }) => key).join('\n');
+    const braced = (text) => { const found = read(`{${text}}`); return found && (!file || keys(found) === keys(file)) ? found : null; };
+    const entries = file && !isParted ? file
+        : braced(`${inner}\n`) || braced(lines.map((line) => line.replace(/,$/, '')).join(', '))
+        // (a text with a [ or a { in it does not go into braces: a file, without the commas the lines end with)
+        || read(inner.replace(/^([ \t]*[\w-]+:(?![ \t]*[[{]).*),$/gm, '$1')) || file;
     const looks = (key) => META_LOOKS.has(key.split(':')[0]);            // (`shape:doc` without a blank is one word of YAML)
     const said = (key) => entries.find((entry) => entry.key === key)?.value.text || null;
     let label, shape;

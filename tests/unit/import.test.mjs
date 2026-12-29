@@ -55,8 +55,8 @@ test('formats are recognised by file name and by content; a Markdown file gives 
     assert.equal(importFormatOf('', 'just text'), null);
     assert.deepEqual(['usecase\nA --> B', 'usecase-beta\nA --> B', 'usecase %% ours\nA --> B', 'usecase "Log in" as UC1\nactor User\nUser --> UC1', 'usecase UC1'].map((source) => importFormatOf('', source)),
         ['mermaid', 'mermaid', 'mermaid', null, null], 'the word is the name of a kind only when it stands alone: a use case of PlantUML begins the same way');
-    assert.deepEqual(['block the road at noon', 'packet loss is high', 'journey to the west', 'pie: recipes', 'gantt chart for the hall'].map((source) => importFormatOf('', source)), [null, null, null, null, null], 'words people use');
-    assert.deepEqual(['pie\n"a": 1', 'pie showData\n"a": 1', 'pie title Pets', 'gantt %% ours\ntitle x', 'block\na b', 'block-beta columns 3', 'radar-beta title x', '\n---\ntitle: x\n---\n\npie title Pets'].map((source) => importFormatOf('', source)), new Array(8).fill('mermaid'));
+    assert.deepEqual(['block the road at noon', 'block columns of the building', 'packet loss is high', 'journey to the west', 'pie: recipes', 'gantt chart for the hall'].map((source) => importFormatOf('', source)), [null, null, null, null, null, null], 'words people use');
+    assert.deepEqual(['pie\n"a": 1', 'pie showData\n"a": 1', 'pie title Shelves', 'gantt %% ours\ntitle x', 'block\na b', 'block-beta columns 3', 'block columns 3\na b c', 'block columns auto', 'radar-beta title x', '\n---\ntitle: x\n---\n\npie title Shelves'].map((source) => importFormatOf('', source)), new Array(10).fill('mermaid'));
     assert.deepEqual(['-----------\n-- tables\n--- block list\nCREATE TABLE a (id int);', '---\n--- timeline\nCREATE TABLE a (id int);'].map((source) => importFormatOf('', source)), ['sql', 'sql'], 'a line of dashes above a comment is no front matter');
     assert.deepEqual(parseDiagramText('just text'), []);
 
@@ -196,6 +196,9 @@ test('sequence diagrams: lifelines, message kinds, fragments with their operands
     const ended = parseMermaid('sequenceDiagram;\nparticipant A as Ann;\nparticipant B;\nA->>B: How are you?;\nactivate B;\nB-->>A: Well &amp; fine #infin;\ndeactivate B;\nNote over A: later;')[0];
     assert.deepEqual([ended.issues, ended.ir.lifelines.map((l) => l.props.name), ended.ir.timeline.map((entry) => entry.label ?? entry.t), ended.ir.notes.map((n) => n.text)],
         [[], ['Ann', 'B'], ['How are you?', 'activate', 'Well & fine #infin;', 'deactivate'], ['later']], 'a semicolon ends a line and belongs to no name; that of a character does');
+    const talk = (...lines) => { const [{ ir, issues }] = parseMermaid(['sequenceDiagram', ...lines].join('\n')); return [ir.lifelines.map((l) => l.props.name), ir.timeline.map((e) => (e.t === 'message' ? e.label : `${e.t} ${e.key}`)), issues.length]; };
+    assert.deepEqual(talk('participant A as R&D;', 'participant B as Sales&Co;', 'A->>B: Q&A;', 'B-->>A: a &lt;', 'A->>B: C#;'), [['R&D', 'Sales&Co'], ['Q&A', 'a <', 'C#'], 0], 'an & within a name begins no character');
+    assert.deepEqual(talk('A->>B: hi', 'activate B; B-->>A: ho #9829;; deactivate B', 'activate A; deactivate A;'), [['A', 'B'], ['hi', 'activate B', 'ho \u2665', 'deactivate B', 'activate A', 'deactivate A'], 0], 'several statements on one line');
     assert.deepEqual(kinds(mermaid, 'fragment').map((f) => [f.operator, f.operands.map((o) => o.guard)]),
         [['alt', ['approved', 'declined']], ['loop', ['every minute']], ['par', ['notify warehouse', 'notify customer']]], 'rect … end is a colour, not a fragment');
 });
@@ -380,6 +383,9 @@ test('Mermaid flowcharts: what @{ … } says about a step, a line or a subgraph,
     assert.deepEqual(nodes('A@{ shape: doc', 'B --> C')[1], [[2, 'A@{ shape: doc']], 'what is never closed costs its own line only');
     const chained = parseMermaid('flowchart LR\nA --o B --o C\nC --x D --x E --> F\nF ==o G & H\nH -- o --> I')[0];
     assert.deepEqual([chained.issues, chained.ir.links.map((l) => `${l.from}>${l.to} ${l.heads.target} ${l.label}`.trim())], [[], ['A>B filledCircle', 'B>C filledCircle', 'C>D cross', 'D>E cross', 'E>F filledTriangle', 'F>G filledCircle', 'F>H filledCircle', 'H>I filledTriangle o']], 'a sign at the end of a line does not begin a text');
+    const lines = (text) => { const [{ ir, issues }] = parseMermaid(`flowchart LR\n${text}`); return [...ir.links.map((l) => `${l.from}>${l.to} ${l.heads.target}${l.dashed ? ' dashed' : ''} ${l.label}`.trim()), ...issues.map((i) => i.detail)]; };
+    assert.deepEqual(['A--oB--oC', 'A --xB ==> C', 'A ==o1==> B', 'A --o\u66f8--> B'].map(lines), [['A>B filledCircle', 'B>C filledCircle'], ['A>B cross', 'B>C filledTriangle'], ['A>1 filledCircle', '1>B filledTriangle'], ['A>\u66f8 filledCircle', '\u66f8>B filledTriangle']], 'without a blank before the step');
+    assert.deepEqual(['A --one--> B', 'A --x-ray--> B', 'A -.x marks.-> B', 'A -.o clock.-> B', 'A -.x B --> C'].map(lines), [['A>B filledTriangle one'], ['A>B filledTriangle x-ray'], ['A>B filledTriangle dashed x marks'], ['A>B filledTriangle dashed o clock'], ['A>B cross dashed', 'B>C filledTriangle']], 'a text that begins with an o or an x');
     const heads = parseMermaid('flowchart LR\nA -- fails --x B\nB -. held .-o C\nC == big ==> D\nD -- so --- x')[0].ir.links.map((l) => [l.label, l.heads.target, l.dashed]);
     assert.deepEqual(heads, [['fails', 'cross', false], ['held', 'filledCircle', true], ['big', 'filledTriangle', false], ['so', false, false]]);
 });
@@ -393,6 +399,16 @@ test('Mermaid: @{ … } is read as the YAML it is; what is none is kept as it st
     assert.deepEqual(step('  shape: tool', '  params: [', '    words,', '    most', '  ]'), ['Ask', 'subprocess', 'params: words, most']);
     assert.deepEqual(step('  shape: tool', '  instruction: |', '    Be brief.', "    'Tis enough."), ['Ask', 'subprocess', "instruction: Be brief.\n'Tis enough."]);
     assert.deepEqual(step('  shape: tool,', '  label: "Paper"', '  note: one'), ['Paper', 'subprocess', 'note: one'], 'one comma of three forgotten');
+    assert.deepEqual(step('  shape: tool,', '  label: Order [copy],', '  note: one'), ['Order [copy]', 'subprocess', 'note: one'], 'commas, and a text that does not go into braces');
+    assert.deepEqual(step('  shape: tool,', '  label: "Order,",', '  params: [words,', '    most]', '  note: see [1]'), ['Order,', 'subprocess', 'params: words, most\nnote: see [1]'], 'a comma within quotes or within a list belongs to it');
+    assert.deepEqual(step('  shape: tool, # what it is', '  label: Order, # the name', '  note: "one,', '    two"'), ['Order', 'subprocess', 'note: one, two'], 'commas, comments, a quoted text over two lines');
+    assert.deepEqual(step('  shape: tool,', '  params: [words,', '    most],', '  label: "Paper"', '  note: one'), ['Paper', 'subprocess', 'params: words, most\nnote: one'], 'a list over two lines, and a comma that was forgotten');
+    assert.deepEqual(step('  shape: tool', '  label: Ask', '  instruction: |-', '    Read it,', '    then stop,', '  note: one'), ['Ask', 'subprocess', 'instruction: Read it,\nthen stop,\nnote: one'], 'a text that ends in a comma');
+    assert.deepEqual(step('  shape: tool', '  label: Order, then pay', '  note: "Look here,"'), ['Order, then pay', 'subprocess', 'note: Look here,'], 'no line ends in a comma: a file');
+    assert.deepEqual([step('  shape: tool', '  label: Well,', '  note: one'), step('  label: Well,')], [['Well,', 'subprocess', 'note: one'], ['Well,', 'process', '']], 'a comma at the end of one text, none at the others: it belongs to the text');
+    assert.deepEqual(step('  label: Paper,', '  model: large,', '  shape: tool'), ['Paper', 'subprocess', 'model: large'], 'a comma behind every entry but the last');
+    assert.deepEqual(step('  greeting: Dear Ann,', '  instruction: Write a letter, then send it'), ['Ask', 'process', 'greeting: Dear Ann\ninstruction: Write a letter, then send it'], 'a comma within a text begins no entry');
+    assert.deepEqual([step('  instruction: Ask where to go, when, and how.'), step('  label: Yes, please')], [['Ask', 'process', 'instruction: Ask where to go, when, and how.'], ['Yes, please', 'process', '']], 'one entry on a line of its own is a file as well');
     assert.deepEqual(step('  shape: tool', '  code: |', '    x = 1; print(x);'), ['Ask', 'subprocess', 'code: x = 1; print(x);']);
     assert.deepEqual(step(' shape: tool, instruction: Note: be brief'), ['Ask', 'subprocess', 'shape: tool, instruction: Note: be brief'], 'no YAML: as it stands');
     assert.deepEqual(read('agentflow TB', 'a["Ask"]@{ shape: tool, instruction: Be brief; then stop. }', 'flow f["All"]@{ description: one; two }', 'a --> b; b --> c;', 'end').nodes.map((n) => [n[1], n[3]]),
@@ -401,6 +417,17 @@ test('Mermaid: @{ … } is read as the YAML it is; what is none is kept as it st
     // a quote that is never closed costs its own line only
     const { nodes, links, issues } = read('flowchart TD', 'A@{ shape: rect, label: "Paper }', 'B[Pack] --> C[Send]', 'C --> D[Bill]', 'E@{ shape: doc, label: "Receipt" }', 'D --> E');
     assert.deepEqual([nodes.map((n) => n[1]), links, issues], [['Pack', 'Send', 'Bill', 'Receipt'], ['B>C', 'C>D', 'D>E'], [[2, 'A@{ shape: rect, label: "Paper }']]]);
+    for (const text of ['Ready?', '#35; one']) {
+        const later = read('flowchart TD', 'A@{ shape: rect, label: "Paper }', `B{"${text}"} --> C["Send"]`, 'A --> B');
+        assert.deepEqual([later.nodes.map((n) => [n[1], n[2]]), later.links, later.issues.map(([line]) => line)], [[[text.replace('#35;', '#'), 'decision'], ['Send', 'process'], ['A', 'process']], ['B>C', 'A>B'], [2]], 'the quote of a later step does not close it');
+    }
+    assert.deepEqual([['A@{ label: "first', '  \\"second\\", and', '  third", shape: doc }'], ['A@{ label: "first', '  second" shape: doc }']].map((lines) => read('flowchart TD', ...lines, 'A --> B').nodes[0]),
+        [['A', 'first "second", and third', 'document', ''], ['A', 'first second', 'document', '']], 'one that is closed further down is a text, also when a comma is forgotten behind it');
+    // and so do metadata that are never closed
+    assert.deepEqual(read('agentflow TB', 'a["Ask"]@{', '  shape: task', '  instruction: |', '    Write a { first.', '}', 'b["Book"]@{', '  shape: tool', '  description: "books the trip"', '}', 'a --> b').nodes.find(([key]) => key === 'b'),
+        ['b', 'Book', 'subprocess', 'description: books the trip'], 'what is said of the steps after it stays');
+    assert.equal(read('agentflow TB', 'flow f["All"]@{ description: one }', 'a --> b', 'end', 'f@{ model: big }').nodes[0][3], 'description: one\nmodel: big', 'of a flow in two statements');
+    assert.deepEqual(read('graph TD; A --> B; B --> C;').links, ['A>B', 'B>C'], 'the diagram may begin on the line of the word');
     // said twice, it adds up; what a line cannot keep is said
     const twice = read('agentflow TB', 'a["Ask"]@{ shape: tool, description: "Looks up" }', 'a@{ model: big }', 'a@{ model: big } --> b', 'a e1@--> b', 'e1@{ condition: "x < 3", label: "again" }', 'e1@{ animate: true }');
     assert.deepEqual([twice.nodes[0][3], twice.issues], ['description: Looks up\nmodel: big', [[6, 'e1@{ condition: "x < 3", label: "again" }']]]);

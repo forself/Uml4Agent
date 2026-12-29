@@ -1,9 +1,9 @@
 /**
  * mermaid-charts.js — the statistical charts of Mermaid → diagram descriptions (the IR of common.js). Pure, no DOM.
  *
- *   pie       `pie showData title Pets`, then `"Dogs" : 386`
+ *   pie       `pie showData title Shelves`, then `"Novels" : 412`
  *   xychart   `x-axis "Month" [jan, feb]`, `y-axis "Loans" 0 --> 500`, `bar "2025" [120, 95]`, `line [100, 100]`
- *   radar     `axis m["Maths"], s["Sport"]`, `curve a["Ann"]{4, 5}` or `{s: 5, m: 4}`, `max 5`
+ *   radar     `axis r["Rooms"], s["Staff"]`, `curve a["Ann"]{4, 5}` or `{s: 5, r: 4}`, `max 5`
  *   sankey    `source,target,value` (RFC 4180: a field may be in quotes, a quote in it is doubled)
  *   treemap   `"Section"`, and indented under it `"Leaf": 12`
  */

@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cloneJson, createEmptyDocument } from '../../src/frontend/uml/model/document.js';
-import { EditError, addBranch, addDiagram, addElement, addRelation, convertDiagram, copyItems, pasteItems, placeItem, removeItems, updateDiagram, updateItem } from '../../src/frontend/uml/model/edit.js';
+import { EditError, addBranch, addDiagram, addElement, addLayer, addRelation, convertDiagram, copyItems, pasteItems, placeItem, removeItems, setLayer, updateDiagram, updateItem, updateLayer } from '../../src/frontend/uml/model/edit.js';
 import { layoutDiagram } from '../../src/frontend/uml/layout/layout.js';
 import { autoLayout } from '../../src/frontend/uml/layout/auto-layout.js';
 import { opsBounds } from '../../src/frontend/uml/layout/charts/common.js';
@@ -454,7 +454,61 @@ test('an item whose line to its parent the diagram does not show stands by itsel
         placeItem(own, id, c, { parent: null, before: a }, { rules, defaults });
         assert.deepEqual([parentIn(own, c), order(own.diagrams.find((d) => d.id === id))], [a, [c, a, b]]);
         assert.equal(diagram.edges.length, 1);
+        const note = addElement(doc, id, 'note', { ...T, x: 0, y: 0, props: { text: 'why' } }).id;
+        const [refused] = hidden();
+        const before = cloneJson(refused);
+        assert.throws(() => placeItem(refused, id, c, { parent: note }, { rules, defaults }), EditError);
+        assert.deepEqual(refused, before, `${type}: a parent that is refused changes nothing`);
     }
+});
+
+test('an item with a line to its parent in another diagram as well: what is done to it here is done to the line of this diagram', () => {
+    const { doc, id, ids: [effect, a, b], diagram } = make('fishbone', 'treeNode', [{ name: 'Effect' }, { name: 'A' }, { name: 'B' }]);
+    for (const to of [a, b]) addRelation(doc, id, 'parentOf', effect, to, { rules, defaults });
+    const { id: elsewhere } = addDiagram(doc, 'hierarchy', { rules, defaults });
+    const other = doc.diagrams.find((d) => d.id === elsewhere);
+    other.nodes = [effect, a, b].map((ref) => ({ ref, x: 0, y: 0 }));
+    other.edges = [a, b].map((ref) => ({ ref: `other_${ref}`, routing: 'orthogonal' }));
+    doc.model.relations.push(...[a, b].map((ref) => ({ id: `other_${ref}`, kind: 'parentOf', source: effect, target: ref })));
+    assertValid(doc, 'two lines to one item');
+    placeItem(doc, id, b, lay(doc, id).chart.nudge(b, 0, -1), { rules, defaults });
+    assert.deepEqual(order(diagram), [effect, b, a]);
+    placeItem(doc, id, b, { parent: null }, { rules, defaults });
+    assert.deepEqual([diagram.edges.length, other.edges.length], [1, 2]);
+    // of two lines that one diagram shows the first counts, as in the picture
+    diagram.edges.push({ ref: `other_${b}`, routing: 'straight' }, { ref: 'second', routing: 'straight' });
+    doc.model.relations.push({ id: 'second', kind: 'parentOf', source: a, target: b });
+    const before = cloneJson(doc.model.relations);
+    placeItem(doc, id, b, { parent: effect, before: null }, { rules, defaults });
+    assert.deepEqual([order(diagram), doc.model.relations], [[effect, a, b], before]);
+});
+
+test('what a hidden item holds keeps its place under it when it is put in another order', () => {
+    const hide = (doc, id, refs) => { const layer = addLayer(doc, id, { defaults }).id; setLayer(doc, id, refs, layer); updateLayer(doc, id, layer, { visible: false }); };
+    for (const what of ['the parent', 'the line to it']) {
+        const { doc, id, ids: [effect, a, b, cause] } = make('fishbone', 'treeNode', [{ name: 'Effect' }, { name: 'A' }, { name: 'B' }, { name: 'Cause' }]);
+        const [, , line] = [[effect, a], [effect, b], [b, cause]].map(([from, to]) => addRelation(doc, id, 'parentOf', from, to, { rules, defaults }).id);
+        hide(doc, id, [what === 'the parent' ? b : line]);
+        const at = lay(doc, id).chart.nudge(cause, 0, -1);
+        assert.equal(at.parent, null, `without ${what} it stands by itself in the picture`);
+        assert.equal(placeItem(doc, id, cause, at, { rules, defaults }).changed, true);
+        assert.equal(parentIn(doc, cause), b);
+    }
+    // the same goes for what an element holds
+    const trip = make('journey', 'journeyTask', [{ name: 'Ask' }, { name: 'Book' }]);
+    const section = addElement(trip.doc, trip.id, 'journeySection', { ...T, props: { name: 'Before', members: [...trip.ids] } }).id;
+    hide(trip.doc, trip.id, [section]);
+    placeItem(trip.doc, trip.id, trip.ids[1], { container: null, before: trip.ids[0] }, { rules, defaults });
+    assert.deepEqual(element(trip.doc, section).members, [trip.ids[1], trip.ids[0]]);
+});
+
+test('an item that cannot stand where it is asked for is taken back alone: the rest of the document is not tidied', () => {
+    const { doc, id } = make('treemap', 'treeNode', [{ name: 'A' }]);
+    const note = addElement(doc, id, 'note', { ...T, x: 0, y: 0, props: { text: 'why' } }).id;
+    doc.model.elements.push({ id: 'empty', kind: 'package', name: 'P', members: [] });
+    const before = cloneJson(doc);
+    assert.throws(() => addElement(doc, id, 'treeNode', { ...T, at: { parent: note } }), EditError);
+    assert.deepEqual(doc, before);
 });
 
 test('fishbone: it grows from the keyboard as a mind map does; a new one begins with an effect and four categories', () => {

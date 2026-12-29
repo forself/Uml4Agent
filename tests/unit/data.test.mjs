@@ -262,6 +262,8 @@ test('how far in a line stands is seen: in a text that cannot be read, and in a 
     assert.deepEqual(cardsOf('run: |\n  if ready:\n      start()\n  else:\n      stop()').ops.filter((op) => op.op === 'text').map((op) => op.text), ['run', 'if ready:', '    start()', 'else:', '    stop()']);
     const { box } = cardsOf(`text: |\n  a\n${' '.repeat(90)}b`).cards[0];
     assert.ok(box.w < 480, `${box.w} wide`);
+    const [far, near] = [20, 0].map((blanks) => cardsOf(`run: |\n  a\n  ${' '.repeat(blanks)}begin`).cards[0].box.w);
+    assert.ok(Math.abs(far - near - 20 * blank) < 1.1, `the card is wide enough for them: ${near}, ${far}`);
 });
 
 test('several texts stand below each other in their order, each under its name', () => {
@@ -295,10 +297,10 @@ test('Mermaid yaml: statements stand before the data; comments and blank lines w
     assert.deepEqual(read('mermaid', 'yaml', '  # look', '  direction LR', '  accDescr {', '    what it', '    says }', '  jobs.build["on push"]@{ view: "collapsed" }', '  name@{ view: expanded }', '  # what it is', '  name: web', '', '  steps:', '    - run: |', '        a', '', '        b'),
         [{ type: 'data', name: '', content: '# what it is\nname: web\n\nsteps:\n  - run: |\n      a\n\n      b', folded: ['jobs.build["on push"]'], line: 9, issues: [] }]);
     assert.deepEqual(read('mermaid', 'yaml-beta', 'style: bold', 'class: a', 'direction: up')[0].content, 'style: bold\nclass: a\ndirection: up', 'keys that are called like a statement');
-    for (const key of ['class size: 30', 'class name : Algebra', 'style guide: house', 'direction of travel: north', 'class list:\n  - Ann', '"class a": b']) {
+    for (const key of ['class size: 30', 'class name : Algebra', 'style guide: house', 'direction of travel: north', 'class list:\n  - Ann', '"class a": b', "class teacher's name: Ann", "style of the '80s: loud", 'class C# size: 30']) {
         assert.deepEqual(read('mermaid', 'yaml', key, 'room: 5').map(({ content, issues }) => [content, issues]), [[`${key}\nroom: 5`, []]], 'keys that begin like a statement');
     }
-    for (const line of ['classDef hot fill: #fee', 'style a color: red', 'style a stroke-width: 3px', 'class a,b hot', 'accTitle: Rooms']) {
+    for (const line of ['classDef hot fill: #fee', 'style a color: red', 'style a stroke-width: 3px', 'classDef hot rx: 5', 'class a,b hot', 'class a["b: c"] hot', 'accTitle: Rooms']) {
         assert.deepEqual(read('mermaid', 'yaml', line, 'room: 5').map(({ content, issues }) => [content, issues]), [['room: 5', []]], line);
     }
     assert.equal(read('mermaid', 'json', 'style a rx: 5', '{"a": 1}')[0].content, '{"a": 1}', 'JSON never begins with a word');

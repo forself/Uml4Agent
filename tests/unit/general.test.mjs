@@ -190,6 +190,41 @@ test('a box around some steps of a lane has its rows to itself: what shares one 
     }
 });
 
+test('boxes that follow each other in a lane stand clear of each other, and in the lane', () => {
+    for (const orientation of ['vertical', 'horizontal']) {
+        const { doc, id, add, join, lay } = start('flowchart');
+        const lane = add('flowLane', { name: 'Desk', orientation });
+        const inside = (holder, kind, props) => { const made = add(kind, props); assignContainer(doc, made, holder); return made; };
+        const box = (name, holder) => inside(holder, 'boundary', { name });
+        const [first, second] = [box('First', lane), box('Second', lane)];
+        const [one, two, three] = [box('Inner', first), first, box('Inner', second)].map((holder, i) => inside(holder, 'flowStep', { name: `Step ${i}`, stepType: 'process' }));
+        join('flow', one, two);
+        join('flow', two, three);
+        autoLayout(doc, id, T);
+        const [p, q, l] = [first, second, lane].map((ref) => lay().nodes.find((node) => node.id === ref).rect);
+        assert.ok(orientation === 'vertical' ? p.y + p.h <= q.y : p.x + p.w <= q.x, `${orientation}: apart`);
+        for (const r of [p, q]) assert.ok(r.x >= l.x && r.y >= l.y && r.x + r.w <= l.x + l.w && r.y + r.h <= l.y + l.h, `${orientation}: in the lane`);
+    }
+});
+
+test('a box in a lane is as wide as its name, and what stands beside it makes room for that', () => {
+    for (const orientation of ['vertical', 'horizontal']) for (const name of ['Wrap', 'Packing and labelling of goods for abroad']) {
+        const { doc, id, add, join, view, lay } = start('flowchart');
+        const lanes = ['Warehouse', 'Office'].map((lane, i) => add('flowLane', { name: lane, orientation }, { x: i * 300, y: i * 300 }));
+        const inside = (holder, kind, props) => { const made = add(kind, props); assignContainer(doc, made, holder); return made; };
+        const box = inside(lanes[0], 'boundary', { name });
+        const [take, wrap, ask, file, send] = [lanes[0], box, lanes[0], lanes[0], lanes[1]].map((holder, i) => inside(holder, 'flowStep', { name: `Step ${i}`, stepType: 'process' }));
+        for (const step of [wrap, ask, file]) { join('flow', take, step); join('flow', step, send); }
+        autoLayout(doc, id, T);
+        const rects = new Map(lay().nodes.map((node) => [node.id, node.rect]));
+        const [b, l] = [box, lanes[0]].map((ref) => rects.get(ref));
+        for (const step of [take, ask, file, send]) { const r = rects.get(step); assert.ok(r.x >= b.x + b.w || r.x + r.w <= b.x || r.y >= b.y + b.h || r.y + r.h <= b.y, `${orientation}, ${name}: beside the box`); }
+        assert.ok(b.x >= l.x && b.x + b.w <= l.x + l.w && b.y >= l.y && b.y + b.h <= l.y + l.h, `${orientation}, ${name}: in its lane`);
+        assert.equal(view(box).w, b.w, 'it is kept as wide as it is drawn');
+        assert.equal(autoLayout(doc, id, T), false, 'arranging again changes nothing');
+    }
+});
+
 test('a line that would run through a node goes round it; a line meets a slanting side where the side is', () => {
     const { doc, id, add, join, diagram, view, lay } = start('flowchart');
     const [a, b, c] = ['A', 'B', 'C'].map((name) => add('flowStep', { name, stepType: 'data' }));

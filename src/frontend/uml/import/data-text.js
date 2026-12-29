@@ -16,10 +16,11 @@ export const MAX_DATA = 100_000;
 const MAX_FOLDED = 500;
 
 /**
- * Whether YAML reads a line as a key with its colon: `class size: 30` is data although it begins like a statement
- * (`style a color: red` sets a look all the same). JSON never begins with a word, so there it is always a statement.
+ * Whether YAML reads a line as a key with its colon: `class size: 30` and `class C# size: 30` are data although they begin
+ * like a statement (`style a color: red` and `classDef a rx: 5` set a look all the same; a # behind a blank begins a
+ * comment). JSON never begins with a word, so there it is always a statement.
  */
-const isKey = (text) => /^[^"'#!{[]*?:(?:\s|$)/.test(text) && !/^(?:classDef|style)\s+\S+\s+(?:fill|stroke|color|font|opacity)\b/i.test(text);
+const isKey = (text) => /^(?:[\p{L}\p{N}]#|[^"#!{[])*?:(?:\s|$)/u.test(text) && !/^(?:classDef\s|style\s+\S+\s+(?:fill|stroke|color|font|opacity)\b)/i.test(text);
 
 /**
  * @param {string[]} rest         the lines behind the one that names the diagram, as they are written

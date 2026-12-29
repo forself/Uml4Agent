@@ -405,6 +405,11 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
     }));
     const edge = gap.box + grid;
     const top = edge + BOX_HEADING;
+    /** How wide the name of a box is: it is never drawn narrower. */
+    const nameWidth = (id) => {
+        const { lines = [], padding = 0 } = nodeOf.get(id)?.content || {};
+        return Math.max(0, ...lines.map((line) => Math.ceil(measurer.width(line.text, line.font) + padding * 2)));
+    };
     /** Where the steps of a lane, or of a box `depth` boxes deep in it, begin across it: { size, at: step → where }. */
     const pack = (ids, depth = 0) => {
         const parts = new Map();                              // a row of steps, or a box with all it holds
@@ -422,7 +427,7 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
                 const inner = pack(held, depth + 1);
                 const before = sideways ? top : edge;
                 for (const [id, at] of inner.at) part.at.set(id, before + at);
-                part.size = before + inner.size + edge;
+                part.size = Math.max(before + inner.size + edge, sideways ? 0 : nameWidth(box) + grid);
             }
             // beside whatever is there already and goes through one of its rows, as far in front as there is room
             for (const other of placed.filter((one) => one.from <= part.to && part.from <= one.to).sort((a, b) => a.start - b.start)) {
@@ -461,11 +466,14 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
     const columnStart = [];
     columnSize.reduce((offset, size, c) => { columnStart[c] = offset + (c === lanes.length && lanes.length ? gap.padding * 2 : 0); return columnStart[c] + size; }, origin);
     const rowStart = [];
+    /** Where the name of a box ends when the lanes lie flat: it runs the way of the flow, from in front of the first step on. */
+    const nameEnd = (box) => nameWidth(box) - gap.box + Math.min(...steps.filter((id) => around.get(id).includes(box)).map((id) => rowStart[row.get(id)] + (rowSize[row.get(id)] - across(id)) / 2));
     let cursor = origin + head + Math.max(gap.padding, (lead[0] || 0) + grid / 2);
     let end = cursor - gap.row;
     for (let r = 0; r < rowSize.length; r += 1) {
         rowStart[r] = cursor;
         end = cursor + (rowSize[r] || 0);
+        if (sideways) for (const [box, [, last]] of reach) if (last === r) end = Math.max(end, nameEnd(box));
         cursor = end + Math.max(gap.row, tail[r] + grid + (lead[r + 1] || 0));
     }
     const length = snapUp(Math.max(end + Math.max(gap.padding, (tail.at(-1) || 0) + grid / 2) - origin, head + gap.padding * 2 + 60), grid);
@@ -493,7 +501,7 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
         const u = unionRects(inside);
         view.x = snapTo(u.x - gap.box - grid / 2, grid);
         view.y = snapTo(u.y - gap.box - BOX_HEADING - grid / 2, grid);
-        view.w = snapUp(u.x + u.w + gap.box - view.x, grid);
+        view.w = snapUp(Math.max(u.x + u.w + gap.box - view.x, nameWidth(view.ref)), grid);
         view.h = snapUp(u.y + u.h + gap.box - view.y, grid);
     }
     // a flow that skips rows may meet a step on its way: it goes round
