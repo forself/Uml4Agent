@@ -691,16 +691,20 @@ function placeUnder(doc, diagramId, id, parentId, { rules, defaults }) {
     const diagram = requireDiagram(doc, diagramId);
     const kind = treeRelationOf(rules, diagram.type);
     if (!kind) return none;
-    // the tree is made of the lines this diagram shows (of two to one item the first, as in the picture); the model may hold others
+    // the tree is made of the lines this diagram shows (of two to one item the first that is seen, as in the picture); the model may hold others
     const lines = new Map((doc.model.relations || []).filter((r) => r.kind === kind).map((r) => [r.id, r]));
     const shown = (diagram.edges || []).flatMap((view) => lines.get(view.ref) || []);
-    const up = new Map([...lines.values(), ...shown.reverse()].map((r) => [r.target, r]));
-    const joined = up.get(id) || null;
+    const up = new Map([...lines.values(), ...[...shown].reverse()].map((r) => [r.target, r]));
+    const isCovered = (r) => isHidden(doc, diagramId, r.id) || isHidden(doc, diagramId, r.source);
+    const joined = shown.find((r) => r.target === id && !isCovered(r)) || up.get(id) || null;
     const isShown = shown.includes(joined);
-    if ((isShown ? joined.source : null) === parentId) return none;
+    // what is hung on an item is to be seen there: its line goes to the layer of the item when it is new here, or on a hidden one
+    const layer = layerOf(doc, diagramId, id);
+    const show = (line, isNew = false) => !!layer && (isNew || (layer.visible !== false && isHidden(doc, diagramId, line))) && setLayer(doc, diagramId, [line], layer.id).length > 0;
+    if ((isShown ? joined.source : null) === parentId) return parentId === null ? none : { changed: show(joined.id), created: [] };
     if (parentId === null) {
         // what hangs on an item of a hidden layer only looks as if it began a tree
-        if (isHidden(doc, diagramId, joined.id) || isHidden(doc, diagramId, joined.source)) return none;
+        if (isCovered(joined)) return none;
         return { changed: removeItems(doc, [joined.id]).length > 0, created: [] };
     }
     const seen = new Set();
@@ -709,10 +713,13 @@ function placeUnder(doc, diagramId, id, parentId, { rules, defaults }) {
         const check = canConnect(doc, diagramId, kind, parentId, id, { rules, except: joined.id });
         if (!check.ok) throw new EditError(check.reason, check.message);
         diagram.edges = [...(diagram.edges || []), { ref: joined.id, routing: 'straight' }];
+        show(joined.id, true);
         if (joined.source === parentId) return { changed: true, created: [] };
     }
-    if (joined) return { changed: reconnectRelation(doc, diagramId, joined.id, 'source', parentId, { rules }), created: [] };
-    return { changed: true, created: [addRelation(doc, diagramId, kind, parentId, id, { rules, defaults }).id] };
+    if (joined) { const turned = reconnectRelation(doc, diagramId, joined.id, 'source', parentId, { rules }); return { changed: show(joined.id) || turned, created: [] }; }
+    const made = addRelation(doc, diagramId, kind, parentId, id, { rules, defaults }).id;
+    show(made, true);
+    return { changed: true, created: [made] };
 }
 
 /**

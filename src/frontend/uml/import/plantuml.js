@@ -41,7 +41,40 @@ export function plantUmlBlocks(text) {
     return blocks;
 }
 
-const SETTING = /^(skinparam|hide|show|scale|!|header|footer|center |left header|left footer|right header|right footer|caption|autonumber|newpage|page|rotate|sprite|allow_?mixing|set |remove |mainframe|skin |autoactivate|!pragma|!theme|!include|<style>|url |footbox|hide footbox)/i;
+const SETTING = /^(?:!|<style>|(?:hide|show)_\w+\(|(?:center|set|remove|skin|url)\s|(?:skinparam|hide|show|scale|(?:left |right )?(?:header|footer)|caption|autonumber|newpage|page|rotate|sprite|allow_?mixing|mainframe|autoactivate|footbox)(?![\p{L}\p{N}_.]))/iu;
+/** Whether a line only sets something, `hide footbox`; a relation or a message of something that is called so does not, `Set <|-- HashSet`. */
+function isSetting(text) {
+    if (!SETTING.test(text)) return false;
+    const link = parseLink(text);
+    const message = MESSAGE.exec(text);
+    return !(link && (link.leftHead || link.rightHead)) && !(message?.[2] && message[4] && /[<>\\/]/.test(message[3]));
+}
+
+/** A line for the preprocessor, which takes it out of a class or a note as well: `!if ($all)`, `!$x = 1`. (`!important` is none.) */
+const PREPROCESSOR = /^!(?:(?:(?:local|global)\s+)?\$?[\p{L}\p{N}_]+\s*\??=|(?:if|ifn?def|else(?:if)?|endif|foreach|endfor|(?:end)?while|include\w*|import|define(?:long)?|undef|(?:start|end)sub|(?:(?:unquoted|final)\s+)*(?:procedure|function)|end\s?(?:procedure|function|definelong)|return|log|assert|pragma|theme|exit|dump_memory)(?![\p{L}\p{N}_]))/iu;
+/** A note over several lines, `note left of A`. */
+const NOTE_BEGINS = /^(?:floating\s+)?[hr]?note\s+(?:left|right|top|bottom|over|across|on\s+link|as)\b[^:]*$/i;
+const NOTE_ENDS = /^end\s?[hr]?note$/i;
+/** Where the next lines are texts, whatever they begin with, and what ends them: members and values, a note, a reference, an action over several lines. */
+const TEXTS = [
+    [/^(?:abstract\s+class|abstract|class|interface|enum|annotation|struct|entity|exception|protocol|metaclass|object|map|json)\s.*\{$/i, /^\}$/],
+    [NOTE_BEGINS, NOTE_ENDS],
+    [/^ref\s+over\s[^:]*$/i, /^end\s?ref$/i],
+    [/^(?:#\w+|repeat\s*)?:(?![^:]+:(?:\/?[^\p{L}\p{N}/\\]|\/?$))(?:.*[^;|<>/\]}])?$/iu, /[;|<>/\]}]$/],    // (:Ann:-->(Buy) is none)
+];
+
+/** The line that closes a block of settings, `skinparam sequence {`: its own }, behind those of the blocks in it, or the first } where one is missing. */
+function settingsEnd(lines, from) {
+    let open = 1;
+    let first = -1;
+    for (let i = from + 1; i < lines.length; i += 1) {
+        const { text } = lines[i];
+        if (/^(?:skinparam|sprite)\b/i.test(text)) break;               // never inside another one
+        if (text.endsWith('{')) open += 1;
+        else if (text === '}') { if (first < 0) first = i; open -= 1; if (!open) return i; }
+    }
+    return first < 0 ? lines.length : first;
+}
 
 /** Drop styling and layout settings; pick up the title and the direction. */
 function prepare(block) {
@@ -49,18 +82,23 @@ function prepare(block) {
     let title = block.name || '';
     let direction = null;
     let skipUntil = null;
-    for (const line of block.lines) {
+    let textUntil = null;
+    let settled = -1;                                                   // the last line of a block of settings
+    for (const [i, line] of block.lines.entries()) {
         const { text } = line;
+        if (i <= settled) continue;
         if (skipUntil) { if (skipUntil.test(text)) skipUntil = null; continue; }
+        if (textUntil && !PREPROCESSOR.test(text)) { if (textUntil.test(text)) textUntil = null; lines.push(line); continue; }
         if (/^left to right direction$/i.test(text)) { direction = 'LR'; continue; }
         if (/^top to bottom direction$/i.test(text)) { direction = 'TB'; continue; }
         const titled = /^title\s+(.+)$/i.exec(text);
         if (titled) { title = title || nameOf(titled[1]); continue; }
-        if (/^(title|legend|header|footer|caption)(\s+(top|bottom|left|right|center))*$/i.test(text)) { skipUntil = /^end\s?(title|legend|header|footer|caption)$/i; continue; }
-        if (/^(skinparam\b.*|sprite\b.*)\{\s*$/i.test(text)) { skipUntil = /^\}$/; continue; }
+        if (/^(?:(?:left|right|center)\s+(?:header|footer)|(?:title|legend|header|footer|caption)(?:\s+(?:top|bottom|left|right|center))*)$/i.test(text)) { skipUntil = /^end\s?(title|legend|header|footer|caption)$/i; continue; }
+        if (/^(skinparam\b.*|sprite\b.*)\{\s*$/i.test(text)) { settled = settingsEnd(block.lines, i); continue; }
         if (/^<style>/i.test(text)) { if (!/<\/style>/i.test(text)) skipUntil = /<\/style>/i; continue; }
         if (/^!(procedure|function|definelong)\b/i.test(text)) { skipUntil = /^!end/i; continue; }
-        if (SETTING.test(text)) continue;
+        if (isSetting(text)) continue;
+        textUntil = TEXTS.find(([begins]) => begins.test(text))?.[1] ?? null;
         lines.push(line);
     }
     return { lines, title, direction };
@@ -97,13 +135,34 @@ const SEQ_TEXTED = /^\[?\s*(?:("[^"]+"|[^\s"<>\-\\/:]+)\s*)?<?-{1,2}>{1,2}\s*(?:
 /** Whether a line has an arrow or a line in it: `->`, `<-`, `--`, or `-[#red]>` with a style in the middle. */
 const hasArrow = (text) => /[-.=]>|<[-.=]|[-.]{2}/.test(text) || text.split(']').some((part, i, parts) => /^>/.test(parts[i + 1] ?? '') && /[-.=]\[/.test(part));
 
+/** What no sequence diagram has: a box, `rectangle "Web Shop" as Shop`, a body behind a word of its own, `entity User {`, a note with a name, … */
+const BOX = /^(?:(?:cloud|folder|frame|rectangle|package|namespace|storage|file|card|agent|stack|hexagon|person|circle|label)\s+(?:"|[^\s\-.=~<>:*]).*|(?:actor|boundary|control|entity|database|queue)\s.*\{|note\s+(?:"[^"]*"\s+)?as\s.*)$/i;
+/** … a line of dots, one with a direction, `-down->`, `-left[#red]->`, or one without a head. */
+const BOX_LINE = /^(?:"[^"]*"|[^\s":]+)\s+(?:[<|*o]{0,2}(?:\.+|[-.]+(?:up|down|left|right|[udlr])(?:\[[^\]]*\])?[-.]+)[>|*o]{0,2}|-+)\s+["\p{L}\p{N}_]/iu;
+
+/** What a line says of the kind of diagram: all but the style of an arrow, `-[#red]>`, and the text of a message, `A -> B: login(user)`. */
+function telling(text) {
+    const bare = text.replace(/([-.=])\[[^\][]*\](?=[-.=>|])/g, '$1');
+    const m = MESSAGE.exec(bare);
+    return m?.[7] && (m[4] || m[5]) && /[<>\\/]/.test(m[3]) ? bare.slice(0, -m[7].length) : bare;
+}
+
 /** The UML diagram type a PlantUML block describes, or null when nothing recognisable is in it. */
 export function plantUmlType(lines) {
     const count = Object.fromEntries(Object.keys(SIGNS).map((key) => [key, 0]));
     let arrows = 0;
     let messages = 0;
     let plainArrows = 0;
-    for (const { text } of lines) {
+    let boxes = 0;
+    let inBody = false;                                                 // what stands in a class says nothing of the diagram
+    let inNote = false;                                                 // … neither does a note
+    for (const { text: line } of lines) {
+        const text = telling(line);
+        if (inNote) { inNote = !NOTE_ENDS.test(text); continue; }
+        if (inBody) { inBody = text !== '}'; continue; }
+        inBody = TEXTS[0][0].test(text);
+        if ((BOX.test(text) && !hasArrow(text)) || BOX_LINE.test(text)) boxes += 1;
+        inNote = NOTE_BEGINS.test(text);
         for (const [sign, name] of FOREIGN) if (sign.test(text)) return `foreign:${name}`;
         if (SEQ_ARROW.test(text)) plainArrows += 1;
         for (const [key, sign] of Object.entries(SIGNS)) if (sign.test(text)) count[key] += 1;
@@ -125,10 +184,10 @@ export function plantUmlType(lines) {
     if (count.component) return 'component';
     if (count.usecase) return 'usecase';
     if (count.classLike) return 'class';
-    if (messages && messages * 2 >= arrows) return 'sequence';
+    if (messages && messages * 2 >= arrows) return boxes ? 'component' : 'sequence';
     if (count.description) return 'deployment';
     // PlantUML itself reads `A -> B` and `A --> B` with nothing else around as messages
-    if (arrows) return messages || plainArrows * 2 >= arrows ? 'sequence' : 'class';
+    if (arrows) return !boxes && (messages || plainArrows * 2 >= arrows) ? 'sequence' : 'class';
     return null;
 }
 

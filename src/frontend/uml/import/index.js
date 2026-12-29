@@ -62,7 +62,8 @@ export function importFormatOf(path = '', text = '') {
     if (/^(`{3,}|~{3,})\s*(mermaid|plantuml|puml)\b/m.test(source)) return 'markdown';
     if (beginsLikeMermaid(source)) return 'mermaid';
     if (/\bCREATE\s+(?:\w+\s+){0,3}TABLE\b/i.test(source)) return 'sql';
-    return null;
+    // (a block that stands further in is one of a list; it is asked for last, because a diagram may show one in a text of its own)
+    return /^[ \t]+(`{3,}|~{3,})\s*(mermaid|plantuml|puml)\b/m.test(source) ? 'markdown' : null;
 }
 
 /** The tables of an SQL text as one new ER diagram (existing entities are not touched: this import only adds). */
@@ -96,26 +97,77 @@ function importSqlText(doc, text, options) {
     };
 }
 
-/** The ```mermaid and ```plantuml blocks of a Markdown text: [{ language, line, text }]. A fence that is never closed is no block. */
+/** How many columns the blanks and tabs in front of a line take. */
+function columnsOf(blanks) {
+    let n = 0;
+    for (const c of blanks) n += c === '\t' ? 4 - (n % 4) : 1;
+    return n;
+}
+
+/**
+ * The ```mermaid and ```plantuml blocks of a Markdown text: [{ language, line, text }]. In a list they stand further in, and so
+ * do their lines. A block ends at the next fence like its own that stands just as far in; one up to three columns beside it is
+ * its end as well, as in Markdown, but two of them are a block that is shown in a text of the diagram. A block that is never
+ * closed ends where the list does; at the margin it is none.
+ */
 function fencedBlocks(source) {
     const lines = source.split('\n');
-    const closing = new Map();        // fence → { lines it is closed at, how many of them are behind us }
+    const alike = new Map();          // fence → every line that begins with it, in order
+    const opening = [];               // where a diagram begins
     lines.forEach((line, i) => {
-        const fence = /^(`{3,}|~{3,})[ \t]*$/.exec(line)?.[1];
-        if (!fence) return;
-        if (!closing.has(fence)) closing.set(fence, { at: [], next: 0 });
-        closing.get(fence).at.push(i);
+        const [all, blanks, mark, word] = /^([ \t]*)(`{3,}|~{3,})[ \t]*(\S*)/.exec(line) || [];
+        if (!mark || (mark[0] === '`' && (word + line.slice(all.length)).includes('`'))) return;         // (```js``` in a sentence is no fence)
+        if (!alike.has(mark)) alike.set(mark, []);
+        const fence = { i, far: columnsOf(blanks), mark, word, at: alike.get(mark).length };
+        alike.get(mark).push(fence);
+        if (/^(?:mermaid|plantuml|puml|uml)\b/.test(word)) opening.push(fence);
     });
+    /** How far in a line stands; a blank one belongs to any block. */
+    const farIn = (n) => (lines[n]?.trim() ? columnsOf(/^[ \t]*/.exec(lines[n])[0]) : Infinity);
+    /** The line at which the block of this fence ends, or null. */
+    const endOf = ({ i: from, far, mark, at }) => {
+        // the list ends with the first line that stands further out than the fence (when the first of all does, the diagram stands there)
+        let first = from + 1;
+        while (first < lines.length && !lines[first].trim()) first += 1;
+        const loose = farIn(first) < far;
+        let out = first;
+        const goesOn = (to) => { while (far && !loose && out < to && farIn(out) >= far) out += 1; return !far || loose || out >= to; };
+        const later = alike.get(mark);
+        let beside = null;                                     // the first fence up to three columns beside
+        let shown = false;                                     // in a block that is shown in the text
+        let k = at + 1;
+        for (; k < later.length; k += 1) {
+            const { i, word } = later[k];
+            const by = later[k].far - far;
+            // the list has ended, or another block begins (at the margin that is part of a text that is not closed before)
+            if (by < -3 || (word && beside !== null && (shown || by <= 0)) || (word && by <= 0 && far)) break;
+            if (by === 0 && !word) return shown ? beside ?? i : i;
+            if (by === 0 || by > 3 || !goesOn(i)) continue;
+            shown = !shown || !!word;
+            if (!word) beside ??= i;
+        }
+        if (beside !== null || !far) return beside;
+        const { i: stop = lines.length, word } = later[k] || {};
+        if (loose) return word === '' ? stop : null;
+        goesOn(stop);
+        return out > first ? out : null;
+    };
+    /** A line without the columns its block stands further in. */
+    const without = (line, far) => {
+        if (!far) return line;
+        const blanks = /^[ \t]*/.exec(line)[0];
+        return ' '.repeat(Math.max(0, columnsOf(blanks) - far)) + line.slice(blanks.length);
+    };
     const blocks = [];
-    for (let i = 0; i < lines.length; i += 1) {
-        const open = /^(`{3,}|~{3,})[ \t]*(mermaid|plantuml|puml|uml)\b/.exec(lines[i]);
-        const ends = open && closing.get(open[1]);
-        if (!ends) continue;
-        while (ends.at[ends.next] < i) ends.next += 1;
-        const end = ends.at[ends.next];
-        if (end === undefined) continue;
-        blocks.push({ language: open[2], line: i + 2, text: lines.slice(i + 1, end).join('\n') });
-        i = end;
+    const unclosed = new Set();       // fences that are not closed at the margin from here on
+    let done = 0;
+    for (const fence of opening) {
+        const { i, far, mark, word } = fence;
+        if (i < done || (!far && unclosed.has(mark))) continue;
+        const end = endOf(fence);
+        if (end === null) { if (!far) unclosed.add(mark); continue; }
+        blocks.push({ language: /^\w+/.exec(word)[0], line: i + 2, text: lines.slice(i + 1, end).map((line) => without(line, far)).join('\n') });
+        done = end;
     }
     return blocks;
 }

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { createEmptyDocument, cloneJson } from '../../src/frontend/uml/model/document.js';
 import {
     addDiagram, addElement, addRelation, addBranch, assignContainer, canConnect, descendantsOf, paletteFor, familyOfDiagram, familyOfKind, diagramCatalog, updateItem,
+    addLayer, setLayer, updateLayer,
 } from '../../src/frontend/uml/model/edit.js';
 import { validateDocument, validateTables } from '../../src/frontend/uml/model/validate.js';
 import { layoutDiagram } from '../../src/frontend/uml/layout/layout.js';
@@ -222,6 +223,78 @@ test('a box in a lane is as wide as its name, and what stands beside it makes ro
         assert.ok(b.x >= l.x && b.x + b.w <= l.x + l.w && b.y >= l.y && b.y + b.h <= l.y + l.h, `${orientation}, ${name}: in its lane`);
         assert.equal(view(box).w, b.w, 'it is kept as wide as it is drawn');
         assert.equal(autoLayout(doc, id, T), false, 'arranging again changes nothing');
+    }
+});
+
+test('a step in a box with a long name stays in line with the steps before and after it', () => {
+    for (const name of ['Wrap', 'Packing and labelling', 'Packing and labelling of goods for abroad']) {
+        const { doc, id, add, join, lay } = start('flowchart');
+        const lane = add('flowLane', { name: 'Warehouse', orientation: 'vertical' });
+        const inside = (holder, kind, props) => { const made = add(kind, props); assignContainer(doc, made, holder); return made; };
+        const step = (holder, text) => inside(holder, 'flowStep', { name: text, stepType: 'process' });
+        const steps = [step(lane, 'Take order'), step(inside(lane, 'boundary', { name }), 'Wrap'), step(lane, 'Send')];
+        join('flow', steps[0], steps[1]);
+        join('flow', steps[1], steps[2]);
+        autoLayout(doc, id, T);
+        assert.deepEqual(lay().edges.map((edge) => edge.points.length), [2, 2], `${name}: both lines are straight`);
+    }
+});
+
+test('an empty box in a box in a lane takes the room of its name, too', () => {
+    for (const orientation of ['vertical', 'horizontal']) {
+        const { doc, id, add, lay } = start('flowchart');
+        const lane = add('flowLane', { name: 'Shop', orientation });
+        const inside = (holder, kind, props) => { const made = add(kind, props); assignContainer(doc, made, holder); return made; };
+        const outer = inside(lane, 'boundary', { name: 'Outer' });
+        const empty = inside(outer, 'boundary', { name: 'What the customer gets to see of it and when' });
+        inside(outer, 'flowStep', { name: 'Step', stepType: 'process' });
+        autoLayout(doc, id, T);
+        const [o, e] = [outer, empty].map((ref) => lay().nodes.find((node) => node.id === ref).rect);
+        assert.ok(e.x >= o.x && e.y >= o.y && e.x + e.w <= o.x + o.w && e.y + e.h <= o.y + o.h, `${orientation}: in the box that holds it`);
+    }
+});
+
+/** Puts items on a layer of their own that is not shown. */
+function hide(doc, id, refs) {
+    const { id: layer } = addLayer(doc, id, { defaults });
+    setLayer(doc, id, refs, layer);
+    updateLayer(doc, id, layer, { visible: false });
+}
+
+test('auto layout of a board or a timeline: an item on a hidden layer takes no room and stays as it is', () => {
+    for (const [type, holder, kind] of [['kanban', 'kanbanColumn', 'kanbanCard'], ['timeline', 'period', 'periodEvent']]) for (const gone of [0, 1, 2]) {
+        const { doc, id, add, view, rect } = start(type);
+        const column = add(holder, { name: 'Todo' });
+        const items = ['Plan', 'Write', 'Send'].map((name, i) => { const made = add(kind, { name }, { x: 300, y: 300 - i * 100 }); assignContainer(doc, made, column); return made; });
+        hide(doc, id, [items[gone]]);
+        const before = cloneJson(view(items[gone]));
+        autoLayout(doc, id, T);
+        const seen = items.filter((ref) => ref !== items[gone]).reverse();                      // (they stood from below to above)
+        const { members } = doc.model.elements.find((e) => e.id === column);
+        assert.deepEqual([view(items[gone]), members[gone], members.filter((ref) => ref !== items[gone])], [before, items[gone], seen], type);
+        const [box, first, second] = [column, ...seen].map(rect);
+        assert.ok(first.y >= box.y && second.y >= first.y + first.h && second.y + second.h <= box.y + box.h, 'one below the other in their column');
+        assert.ok([first, second].every((r) => r.x >= box.x && r.x + r.w <= box.x + box.w));
+        assert.equal(autoLayout(doc, id, T), false, 'arranged once, nothing moves any more');
+    }
+});
+
+test('auto layout of lanes: a box is laid round what is seen in it, wherever a hidden step has stayed', () => {
+    for (const hidden of [['Knead'], ['Heat'], ['Knead', 'Heat']]) {
+        const { doc, id, add, view, rect } = start('flowchart');
+        const inside = (into, kind, props) => { const made = add(kind, props); assignContainer(doc, made, into); return made; };
+        const lane = add('flowLane', { name: 'Kitchen', orientation: 'vertical' });
+        const before = inside(lane, 'flowStep', { name: 'Buy flour' });
+        const box = inside(lane, 'boundary', { name: 'Prepare the dough and let it rest for one night' });
+        const steps = Object.fromEntries(['Knead', 'Heat'].map((name) => [name, inside(box, 'flowStep', { name })]));
+        autoLayout(doc, id, T);
+        const away = hidden.map((name) => steps[name]);
+        for (const ref of away) view(ref).x += 600;
+        hide(doc, id, away);
+        autoLayout(doc, id, T);
+        const [l, b, s] = [lane, box, before].map(rect);
+        assert.ok(b.x >= l.x && b.x + b.w <= l.x + l.w && b.y + b.h <= l.y + l.h, 'the box is in its lane');
+        assert.ok(b.x >= s.x + s.w || b.x + b.w <= s.x || b.y >= s.y + s.h || b.y + b.h <= s.y, 'and beside the other step');
     }
 });
 

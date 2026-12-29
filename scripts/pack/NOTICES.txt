@@ -7,7 +7,7 @@ Bricks4Agent is provided under the MIT License. See licenses/Bricks4Agent-MIT.tx
 Google Material Design Icons — Apache License 2.0
 Google LLC · https://github.com/google/material-design-icons
 https://github.com/google/material-design-icons/blob/master/LICENSE
-Bricks4Agent 的 Icon.js 與 NotificationCenter.js 取用 Google Material Design Icons 的向量路徑，以 Canvas Path2D 繪製。離線包將這些模組編譯、合併及壓縮至 uml.js。另保留 Bricks4Agent 依 Material Design 色階產生的編輯器色盤及 CSS 樣式。完整 Apache 2.0 授權原文收錄於 licenses/Apache-2.0.txt。
+Bricks4Agent 的 Icon.js 與 NotificationCenter.js 取用 Google Material Design Icons 的向量路徑，以 Canvas Path2D 繪製。本包將這些模組編譯、合併及壓縮至 uml.js。另保留 Bricks4Agent 依 Material Design 色階產生的編輯器色盤及 CSS 樣式。完整 Apache 2.0 授權原文收錄於 licenses/Apache-2.0.txt。
 Bricks4Agent adapts Google Material Design Icons path data for Canvas Path2D in Icon.js and NotificationCenter.js. These modules are compiled, bundled and minified in uml.js. This edition also retains the Bricks4Agent editor palette and CSS derived from Material Design colors. See licenses/Apache-2.0.txt for the complete original license.
 
 建置工具及產生的輔助程式 ／ Build tool and generated helpers

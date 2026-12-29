@@ -176,7 +176,7 @@ function toDescription(lines, type, issues) {
     let direction = null;
     let noteCount = 0;
     for (const { n, text: raw } of lines) {
-        let text = raw.replace(/:::[\w-]+/g, '');
+        let text = raw.replace(/:::(?:\w|-(?![-.]))+/g, '');
         let m;
         if ((m = /^direction\s+(TB|TD|BT|LR|RL)$/i.exec(text))) { direction = /LR|RL/i.test(m[1]) ? 'LR' : 'TB'; continue; }
         if (STYLING.test(text) || /^class\s[\w,\s]+\s\w+$/.test(text) && type === 'statemachine') continue;
@@ -256,10 +256,17 @@ const FLOW_NAMED = [
     [/^(doc|document|docs|documents|st-doc|stacked-document|lin-doc|lined-document|refdoc)$/, 'document'],
     [/^(trap-t|manual|inv-trapezoid|trapezoid-top)$/, 'manualOperation'], [/^(sl-rect|manual-input|sloped-rectangle)$/, 'manualInput'],
 ];
-const FLOW_EDGE = /^\s*[<ox]?(?:-{2,}|={2,}|-\.+-?|~{3,})[>ox]?/;
-// (A --o B, A--oB: a line that ends in a dot; an o before a small letter begins a text, A --one--> B. A dotted line ends in .-o)
-const FLOW_TEXT_START = /\s*(?:(?:--|==)(?![-=.>]|[ox][\s\p{Lu}\p{Lo}\d])|-\.(?![-=.>]))/yu;
+const FLOW_STYLE = /^:::(?:\w|-(?![-.]))+/;                 // the name of a style ends where a line begins: A:::hot-->B
+const FLOW_EDGE = /^\s*(?:~{3,}|[<ox]?(?:-{2,}|={2,}|-\.+-?)[>ox]?)/;
+// (A --o B, A--oB: a line that ends in a dot; an o before a small letter begins a text, A --one--> B, unless the line
+// begins with a dot as well, A o--ob. A dotted line ends in .-o)
+const FLOW_TEXT_START = /\s*(?:<|([ox])(?!(?:--|==)\1))?(?:(?:--|==)(?![-=.>]|[ox][\s\p{Lu}\p{Lo}\d])|-\.(?![-=.>]))/yu;
 const FLOW_TEXT_END = /-{2,}[>xo]?|={2,}[>xo]?|\.-+[>xo]?/y;
+// in quotes a text may hold what ends one, -- "x -- 3" -->. (The end of the line comes before another quote does: one that
+// belongs to the next step closes none, -- "yes --> B["Go"])
+const FLOW_TEXT_QUOTED = /\s*"[^"]*"(?=[^"]*?(?:--|==|\.-))/y;
+// … but where a quote was forgotten, what comes before the next one may be the rest of a line and the next step: "yes --> B["x == 1"]
+const FLOW_TEXT_BEGINS = /(?:[\p{L}\p{N}_][[({>][[({/\\]*|[-=>xo]\||(?:--|==|-\.)\s*)"$/u;
 
 /**
  * The searches that a chain of nodes and lines asks for again and again, from left to right: where the text of a line
@@ -269,7 +276,8 @@ const FLOW_TEXT_END = /-{2,}[>xo]?|={2,}[>xo]?|\.-+[>xo]?/y;
 function flowSearch(text) {
     const closing = new Map();
     return {
-        textEnd: searcher(text, /--|==|\.-|[|>]/g),
+        unpaired: text.split('"').length % 2 === 0,
+        textEnd: searcher(text, /--|==|\.-|\||(?<=[-=.－])>/g),        // (a > ends one only as the head of a broken line, ->)
         wordEnd: searcher(text, /[^\p{L}\p{N}_-]/gu),
         closing(mark, from) {
             if (!closing.has(mark)) closing.set(mark, remembered((at) => text.indexOf(mark, at)));
@@ -283,12 +291,23 @@ function readTextEdge(text, from, search) {
     FLOW_TEXT_START.lastIndex = from;
     if (!FLOW_TEXT_START.test(text)) return null;
     const start = FLOW_TEXT_START.lastIndex;
-    const end = search.textEnd(start);
+    const mark = text[start - 1];                          // how it is drawn: - = or .
+    FLOW_TEXT_QUOTED.lastIndex = start;
+    const quoted = FLOW_TEXT_QUOTED.test(text) ? text.slice(start, FLOW_TEXT_QUOTED.lastIndex) : '';
+    let end = search.textEnd(search.unpaired && FLOW_TEXT_BEGINS.test(quoted) && /(?:--|==)[-=>xo]|\.-/.test(quoted) ? start : start + quoted.length);
+    if (mark !== '.' && text.startsWith('.--', end)) end += 1;                // -- done.-->: the full stop belongs to the text
     if (end <= start) return null;                         // no end, or nothing between the two
-    if (text[start - 1] === '.' && text[end] !== '.' && /^[ox]\s/.test(text.slice(start, start + 2))) return null;      // A -.x B --> C: no text, B is a step
     FLOW_TEXT_END.lastIndex = end;
     if (!FLOW_TEXT_END.test(text)) return null;            // a | or a > comes first: not a text
-    return { drawn: text.slice(from, FLOW_TEXT_END.lastIndex), label: text.slice(start, end) };
+    const to = FLOW_TEXT_END.lastIndex;
+    // A -.x B --> C, A -.x B -. yes .-> C: no text, B is a step
+    if (mark === '.' && /^[ox]\s/.test(text.slice(start, start + 2)) && (text[end] !== '.' || /-\.(?![-.>]|$)/.test(text.slice(start, end)))) return null;
+    // with a sign in front it ends as it begins, A <-- text --> B; in A <-- B <-- C and A <-- B <--> C, B is a step too
+    const sign = /[<ox]/.exec(text.slice(from, start))?.[0];
+    if (sign && (text[end] !== mark || text[to - 1] !== (sign === '<' ? '>' : sign) || /<$|\s[ox]$/.test(text.slice(Math.max(start, end - 2), end)))) return null;
+    let stop = end;                                        // a dotted line may also end in -.-> or ..->
+    if (text[end] === '.') { while (text[stop - 1] === '.') stop -= 1; if (text[stop - 1] === '-') stop -= 1; }
+    return stop <= start ? null : { drawn: text.slice(from, to), label: text.slice(start, stop) };
 }
 
 /* What Mermaid calls metadata: YAML in @{ … }, behind a node, or in a statement of its own for a node, a line or a group. */
@@ -322,9 +341,9 @@ function openMeta(text, from) {
     return open < from || text.slice(from, open).split('"').length % 2 === 0 || metaEnd(text, open + 2, state) >= 0 ? null : state;
 }
 
-// the first " of a line, and behind it what cannot follow the end of a text in metadata: it begins a text of its own, B{"Ready?"}
-// (`"one" shape: doc` can: a comma was forgotten)
-const OWN_QUOTE = /^(?:[^"\\]|\\.)*"(?:#|(?!\s+[\w-]+:)\s*[^\s,}\]:#])/;
+// the first " of a line, behind a blank, a bracket or a line, where one can open, and behind it what cannot follow the end of
+// a text in metadata: it begins a text of its own, B{"Ready?"} (`you" and` ends one, `"one" shape: doc` can: a comma was forgotten)
+const OWN_QUOTE = /^(?:[^"\\]|\\.)*(?<=[\s[({>|/\\=-])"(?:#|(?!\s+[\w-]+:)\s*[^\s,}\]:#])/;
 
 /** The lines, with a statement whose metadata go over several of them as one. Metadata that are never closed stay as they are. */
 function wholeMeta(lines) {
@@ -353,6 +372,32 @@ function wholeMeta(lines) {
     return out;
 }
 
+// a " that begins a text, behind a bracket or a line, and one that ends it, in front of a bracket or a line (in "--help" and
+// "== 0" it begins one: right behind it, -- or == has to be the whole end of a line, "-->)
+const TEXT_BEGINS = /(?:[[({>|]|\[[/\\]|--|==|-\.)\s*"[^"]*$/;
+const TEXT_ENDS = /^[^"]*"(?:\s*(?:[/\\]?\]|[)}|]|-?\.+-)|\s+(?:--|==)|(?:--|==)(?:[-=>]|[xo](?!\p{Ll})))/u;
+
+/** The lines, with a text in quotes that goes over several of them on one, A["first ⏎ second"]. A quote that is never closed costs its own line only. */
+function wholeTexts(lines) {
+    const out = [];
+    for (let i = 0; i < lines.length; i += 1) {
+        const parts = [lines[i].text];
+        let last = i;
+        let behind = lines[i].text;                                      // what stands behind the text before
+        while (behind.split('"').length % 2 === 0 && TEXT_BEGINS.test(behind)) {
+            let end = last + 1;
+            while (end < lines.length && !lines[end].text.includes('"')) end += 1;
+            if (!TEXT_ENDS.test(lines[end]?.text ?? '')) break;
+            for (const { text } of lines.slice(last + 1, end + 1)) parts.push(text);
+            behind = lines[end].text.slice(lines[end].text.indexOf('"') + 1);
+            last = end;
+        }
+        out.push(last === i ? lines[i] : { ...lines[i], text: parts.join(' ') });
+        i = last;
+    }
+    return out;
+}
+
 /** A value of metadata on one line; `room` = what is left of the text it goes into. */
 function inWords(value, room) {
     room.left -= 2 + (value.text?.length ?? 0);
@@ -370,17 +415,27 @@ function readMeta(inner) {
     const read = (text) => { const { value } = parseData(text); return value?.type === 'map' ? value.entries : null; };
     const lines = inner.split('\n').map((line) => line.trim()).filter(Boolean);
     // over several lines they are a file, in which a comma belongs to its text …
-    const file = inner.includes('\n') ? read(inner) : null;
+    // (unless the blank behind a colon was forgotten, `shape: doc, label:"Order"`: YAML takes all of that for the shape)
+    const isRunOn = ({ key, value }) => (key === 'shape' ? !!value.text?.includes(':') : key === 'label' && /,\s*shape:\S/.test(value.text ?? ''));
+    const asFile = (text) => { const found = text.includes('\n') ? read(text) : null; return found?.some(isRunOn) ? null : found; };
+    const file = asFile(inner);
     // … unless commas part the entries, as in braces: the shape ends in one then, or every entry but the last
     const hasComma = ({ value }) => value.text?.endsWith(',');
     const isParted = file && (file.some((entry) => entry.key === 'shape' && hasComma(entry)) || (file.length > 1 && file.slice(0, -1).every(hasComma)));
+    const margin = /^ *(?=\S)/m.exec(inner)?.[0] ?? '';                   // how far in the entries stand
+    // a text that is all there is behind the colon, label: Rooms [1, 2]
+    const alone = (found) => {
+        const [{ key, value }, ...others] = found || [{}];
+        return key !== 'shape' && !others.length && value?.text && inner.trim().replace(/^[\w-]+:\s*/, '') === value.text && !/,\s*[\w-]+:/.test(value.text) ? found : null;
+    };
     // (the keys are the same either way; with others, a comma within a text was taken for one between two entries)
     const keys = (found) => found.map(({ key }) => key).join('\n');
     const braced = (text) => { const found = read(`{${text}}`); return found && (!file || keys(found) === keys(file)) ? found : null; };
     const entries = file && !isParted ? file
         : braced(`${inner}\n`) || braced(lines.map((line) => line.replace(/,$/, '')).join(', '))
-        // (a text with a [ or a { in it does not go into braces: a file, without the commas the lines end with)
-        || read(inner.replace(/^([ \t]*[\w-]+:(?![ \t]*[[{]).*),$/gm, '$1')) || file;
+        // (a text with a [ or a { in it does not go into braces: a file, without the commas the entries end with)
+        || asFile(inner.replace(new RegExp(`^(${margin}[\\w-]+:(?! *[[{]).*),$(?!\\n${margin} )`, 'gm'), '$1')) || file
+        || alone(read(inner));
     const looks = (key) => META_LOOKS.has(key.split(':')[0]);            // (`shape:doc` without a blank is one word of YAML)
     const said = (key) => entries.find((entry) => entry.key === key)?.value.text || null;
     let label, shape;
@@ -429,17 +484,22 @@ function readFlowNode(source, search, length) {
         if (!rest.startsWith(open)) continue;
         const inner = rest.slice(open.length);
         const from = length - inner.length;                // where the inside starts in the whole statement
-        let end;
-        if (/^\s*"/.test(inner)) {                         // quoted text may hold any bracket
-            const quote = inner.indexOf('"', inner.indexOf('"') + 1);
-            end = quote < 0 ? -1 : search.closing(close, from + quote + 1) - from;
-        } else end = search.closing(close, from) - from;
+        const quoted = /^\s*"/.test(inner);                // quoted text may hold any bracket
+        const quote = quoted ? inner.indexOf('"', inner.indexOf('"') + 1) : -1;
+        if (quoted && quote < 0) continue;
+        const endOf = (mark) => search.closing(mark, from + quote + 1) - from;
+        const end = endOf(close);
         if (end < 0) continue;
+        // [/ /] and [/ \] open alike, [\ \] and [\ /] too: it is the one that is closed first
+        const twin = FLOW_SHAPES.find((shape) => shape[0] === open && shape[1] !== close);
+        const sooner = twin ? endOf(twin[1]) : -1;
+        if (sooner >= 0 && sooner < end) continue;
         type = kind;
         label = inner.slice(0, end);
         rest = inner.slice(end + close.length);
         break;
     }
+    rest = rest.replace(FLOW_STYLE, '');
     if (rest.startsWith('@{')) {                           // A@{ shape: diam, label: "Text" }
         const end = metaEnd(rest, 2);
         if (end < 0) return null;
@@ -449,8 +509,7 @@ function readFlowNode(source, search, length) {
         about = meta.about;
         rest = rest.slice(end + 1);
     }
-    rest = rest.replace(/^:::[\w-]+/, '');
-    return { id: id[0], text: label === null ? null : flowLabel(label), type, about, rest };
+    return { id: id[0], text: label === null ? null : flowLabel(label), type, about, rest: rest.replace(FLOW_STYLE, '') };
 }
 
 /** `key [Title]` or `Title` after the word subgraph → { key, name }. */
@@ -481,7 +540,7 @@ function parseFlowchart(written, issues, limits) {
     const agents = /^agentflow/i.test(first);
     // `graph TD; A --> B`: the diagram may begin on the line of the word
     const behind = /^[\w-]+(?:\s+(?:TB|TD|BT|LR|RL))?\s*;\s*(\S.*)$/i.exec(first);
-    const lines = wholeMeta([...(behind ? [{ ...written[0], text: behind[1] }] : []), ...written.slice(1)]);
+    const lines = wholeTexts(wholeMeta([...(behind ? [{ ...written[0], text: behind[1] }] : []), ...written.slice(1)]));
     /** `subgraph Name`, in an agentflow `flow id["Name"]` → { key, name, meta } or null. */
     const groupOf = (statement) => {
         const { text, meta } = takeMeta(statement);
@@ -576,14 +635,14 @@ function parseFlowchart(written, issues, limits) {
                 const texted = readTextEdge(text, text.length - rest.length, search);
                 const arrow = texted ? texted.drawn : FLOW_EDGE.exec(rest)?.[0];
                 if (!arrow) { ok = false; break; }
-                dashed = arrow.includes('.');
+                dashed = /^\s*[<ox]?-\./.test(arrow);                      // (not a . in the text: -- v1.0 -->)
                 // what the line ends in: > an arrowhead, o a dot, x a cross — nothing: a plain line
                 const drawn = arrow.trim();
                 const head = (ch) => ({ '>': 'filledTriangle', '<': 'filledTriangle', o: 'filledCircle', x: 'cross' }[ch] || false);
                 heads = { source: /^[<ox]/.test(drawn) ? head(drawn[0]) : false, target: head(drawn[drawn.length - 1]) };
                 pendingLabel = texted ? nameOf(unquote(texted.label)) : '';
                 rest = rest.slice(arrow.length);
-                const piped = /^\s*\|([^|]*)\|/.exec(rest);
+                const piped = /^\s*\|(\s*"[^"]*"\s*|[^|]*)\|/.exec(rest);      // (in quotes it may hold a |)
                 if (piped) { pendingLabel = nameOf(unquote(piped[1].trim())); rest = rest.slice(piped[0].length); }
                 if (/~~~/.test(arrow)) previous = null;           // an invisible link only arranges
             }

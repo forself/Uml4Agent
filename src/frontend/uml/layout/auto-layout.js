@@ -220,13 +220,16 @@ function autoLayoutStack(doc, diagram, { notation, rules, measurer, grid }) {
     const holders = new Set(table[diagram.type] ?? table.default ?? []);
     const viewOf = new Map(diagram.nodes.map((view) => [view.ref, view]));
     const isColumn = (view) => holders.has(index.elements.get(view.ref)?.kind);
+    // (what is on a hidden layer takes no room and stays where it is, in the list of its container as well)
+    const layers = diagram.layers || [];
+    const isSeen = (view) => (layers.find((layer) => layer.id === view.layer) || layers[0])?.visible !== false;
     const columns = diagram.nodes.filter(isColumn).map((view, i) => ({ view, i }))
         .sort((a, b) => (a.view.x ?? 0) - (b.view.x ?? 0) || a.i - b.i).map((entry) => entry.view);
     const taken = new Set();
     const stacks = [];
     for (const view of columns) {
         const element = index.elements.get(view.ref);
-        const members = (element.members || []).filter((id) => viewOf.has(id) && !taken.has(id) && !isColumn(viewOf.get(id)));
+        const members = (element.members || []).filter((id) => viewOf.has(id) && isSeen(viewOf.get(id)) && !taken.has(id) && !isColumn(viewOf.get(id)));
         const order = new Map(members.map((id, i) => [id, i]));
         members.sort((a, b) => (viewOf.get(a).y ?? 0) - (viewOf.get(b).y ?? 0) || order.get(a) - order.get(b));
         for (const id of members) {
@@ -234,7 +237,8 @@ function autoLayoutStack(doc, diagram, { notation, rules, measurer, grid }) {
             viewOf.get(id).w = gap.width;
             delete viewOf.get(id).h;
         }
-        if (element.members) element.members = [...members, ...element.members.filter((id) => !members.includes(id))];
+        const [sorted, stacked] = [members.values(), new Set(members)];
+        if (element.members) element.members = element.members.map((id) => (stacked.has(id) ? sorted.next().value : id));
         stacks.push({ view, members });
     }
     // the sizes, now that every item is as wide as its column
@@ -351,7 +355,9 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
     const layout = layoutDiagram(doc, diagram.id, { notation, rules, measurer, showFrame: false });
     const nodeOf = new Map(layout.nodes.map((n) => [n.id, n]));
     const isBox = (view) => holders.has(elementOf(view)?.kind) && !laneKinds.has(elementOf(view)?.kind);
-    const steps = diagram.nodes.filter((view) => nodeOf.has(view.ref) && !laneKinds.has(elementOf(view)?.kind) && !(isBox(view) && elementOf(view).members?.length)).map((view) => view.ref);
+    // (a box in which nothing is seen — all of it is on a hidden layer — is an empty one: it stands in the flow like a step)
+    const showsSome = (id, trail = new Set([id])) => (index.elements.get(id)?.members || []).some((m) => nodeOf.has(m) || (!trail.has(m) && showsSome(m, trail.add(m))));
+    const steps = diagram.nodes.filter((view) => nodeOf.has(view.ref) && !laneKinds.has(elementOf(view)?.kind) && !(isBox(view) && showsSome(view.ref))).map((view) => view.ref);
     const known = new Set(steps);
 
     // rows: how far along the flow a step is (a line that leads back — a loop — does not count)
@@ -410,6 +416,7 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
         const { lines = [], padding = 0 } = nodeOf.get(id)?.content || {};
         return Math.max(0, ...lines.map((line) => Math.ceil(measurer.width(line.text, line.font) + padding * 2)));
     };
+    const spare = new Map();                                  // upright: a box with a name wider than its steps → the room at either side of them
     /** Where the steps of a lane, or of a box `depth` boxes deep in it, begin across it: { size, at: step → where }. */
     const pack = (ids, depth = 0) => {
         const parts = new Map();                              // a row of steps, or a box with all it holds
@@ -426,8 +433,11 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
             if (box === undefined) for (const id of held) { part.at.set(id, part.size + gap.step); part.size += gap.step + along(id); } else {
                 const inner = pack(held, depth + 1);
                 const before = sideways ? top : edge;
-                for (const [id, at] of inner.at) part.at.set(id, before + at);
-                part.size = Math.max(before + inner.size + edge, sideways ? 0 : nameWidth(box) + grid);
+                // (they stand in the middle under the name, in line with the steps before and after them)
+                const room = sideways ? 0 : Math.max(0, nameWidth(box) + grid - before - inner.size - edge) / 2;
+                spare.set(box, room);
+                for (const [id, at] of inner.at) part.at.set(id, before + room + at);
+                part.size = before + inner.size + edge + room * 2;
             }
             // beside whatever is there already and goes through one of its rows, as far in front as there is room
             for (const other of placed.filter((one) => one.from <= part.to && part.from <= one.to).sort((a, b) => a.start - b.start)) {
@@ -494,12 +504,13 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
     const boxes = diagram.nodes.filter((view) => isBox(view) && elementOf(view).members?.length);
     const depthOf = (id) => { let d = 0; const seen = new Set(); for (let c = holderOf.get(id); c !== undefined && !seen.has(c); c = holderOf.get(c)) { seen.add(c); d += 1; } return d; };
     boxes.sort((a, b) => depthOf(b.ref) - depthOf(a.ref));
-    const rectOfView = (view) => ({ x: view.x, y: view.y, w: view.w ?? nodeOf.get(view.ref)?.rect.w ?? 0, h: view.h ?? nodeOf.get(view.ref)?.rect.h ?? 0 });
+    const rectOfView = (view) => ({ x: view.x, y: view.y, w: Math.max(view.w ?? nodeOf.get(view.ref)?.rect.w ?? 0, isBox(view) ? nameWidth(view.ref) : 0), h: view.h ?? nodeOf.get(view.ref)?.rect.h ?? 0 });
     for (const view of boxes) {
-        const inside = elementOf(view).members.map((id) => viewOf.get(id)).filter(Boolean).map(rectOfView);
+        const inside = elementOf(view).members.filter((id) => known.has(id)).map((id) => rectOfView(viewOf.get(id)));      // (what is hidden was not arranged)
         if (!inside.length) continue;
+        known.add(view.ref);
         const u = unionRects(inside);
-        view.x = snapTo(u.x - gap.box - grid / 2, grid);
+        view.x = snapTo(u.x - gap.box - (spare.get(view.ref) || 0) - grid / 2, grid);
         view.y = snapTo(u.y - gap.box - BOX_HEADING - grid / 2, grid);
         view.w = snapUp(Math.max(u.x + u.w + gap.box - view.x, nameWidth(view.ref)), grid);
         view.h = snapUp(u.y + u.h + gap.box - view.y, grid);

@@ -79,7 +79,7 @@ function readThing(text) {
             if (end < 0) return null;
             if (open === '<<') { stereotypes.push(nameOf(rest.slice(2, end))); given = true; }
             rest = rest.slice(end + close.length);
-        } else if (rest.startsWith(':::')) rest = rest.replace(/^:::[\w-]*/, '');
+        } else if (rest.startsWith(':::')) rest = rest.replace(/^:::(?:\w|-(?![-.]))*/, '');
         else return { id, label, stereotypes, given, rest };
     }
 }

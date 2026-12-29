@@ -502,6 +502,49 @@ test('what a hidden item holds keeps its place under it when it is put in anothe
     assert.deepEqual(element(trip.doc, section).members, [trip.ids[1], trip.ids[0]]);
 });
 
+test('an item that is hung on another one is seen there, also when the line to its parent is on a hidden layer', () => {
+    /** What an item hangs on in the picture. */
+    const under = (doc, id, item) => { const { nodes, chart } = lay(doc, id); return chart.place(middle(nodes.find((node) => node.id === item).rect), { kind: 'treeNode', id: item }).parent; };
+    for (const type of ['fishbone', 'treemap']) for (const first of [false, true]) {
+        const { doc, id, ids: [effect, a, b] } = make(type, 'treeNode', [{ name: 'Effect' }, { name: 'A', value: 2 }, { name: 'B', value: 3 }]);
+        const [, line] = [a, b].map((to) => addRelation(doc, id, 'parentOf', effect, to, { rules, defaults }).id);
+        const { id: layer } = addLayer(doc, id, { defaults });
+        setLayer(doc, id, [line], layer);
+        updateLayer(doc, id, layer, { visible: false });
+        assert.equal(under(doc, id, b), null);
+        if (first) placeItem(doc, id, b, { parent: null, before: effect }, { rules, defaults });
+        for (const parent of [effect, a, effect]) {
+            placeItem(doc, id, b, { parent, before: null }, { rules, defaults });
+            assert.deepEqual([parentIn(doc, b), under(doc, id, b)], [parent, parent], `${type}: in the model and in the picture`);
+        }
+        assert.equal(doc.model.relations.length, 2);
+        assertValid(doc, type);
+    }
+    // a new line is on the layer of the item: it is seen as long as the item is
+    for (const isHiddenFirst of [true, false]) {
+        const { doc, id, ids: [x, y], diagram } = make('fishbone', 'treeNode', [{ name: 'X' }, { name: 'Y' }]);
+        const { id: layer } = addLayer(doc, id, { defaults });
+        setLayer(doc, id, [x, y], layer);
+        const hide = () => updateLayer(doc, id, diagram.layers[0].id, { visible: false });
+        if (isHiddenFirst) hide();
+        placeItem(doc, id, y, { parent: x, before: null }, { rules, defaults });
+        if (!isHiddenFirst) hide();
+        assert.deepEqual([parentIn(doc, y), under(doc, id, y), diagram.edges[0].layer], [x, x, layer]);
+    }
+});
+
+test('of two lines to one item the first that is seen counts, as in the picture', () => {
+    const { doc, id, ids: [effect, p, q, a, b], diagram } = make('fishbone', 'treeNode', ['Effect', 'P', 'Q', 'A', 'B'].map((name) => ({ name })));
+    for (const [from, to] of [[effect, p], [effect, q], [q, a]]) addRelation(doc, id, 'parentOf', from, to, { rules, defaults });
+    doc.model.relations.push({ id: 'one', kind: 'parentOf', source: p, target: b }, { id: 'two', kind: 'parentOf', source: q, target: b });
+    diagram.edges.push({ ref: 'one', routing: 'straight' }, { ref: 'two', routing: 'straight' });
+    const { id: layer } = addLayer(doc, id, { defaults });
+    setLayer(doc, id, ['one'], layer);
+    updateLayer(doc, id, layer, { visible: false });
+    placeItem(doc, id, b, lay(doc, id).chart.nudge(b, 0, -1), { rules, defaults });
+    assert.deepEqual(order(diagram), [effect, p, q, b, a]);
+});
+
 test('an item that cannot stand where it is asked for is taken back alone: the rest of the document is not tidied', () => {
     const { doc, id } = make('treemap', 'treeNode', [{ name: 'A' }]);
     const note = addElement(doc, id, 'note', { ...T, x: 0, y: 0, props: { text: 'why' } }).id;
