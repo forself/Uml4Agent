@@ -1,0 +1,1258 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 908,
+      "h": 596,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 267,
+          "y": -8
+        },
+        {
+          "x": 267,
+          "y": 8
+        },
+        {
+          "x": 259,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "c4 System context: cake orders",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 180,
+          "y": 81.75
+        },
+        {
+          "x": 184,
+          "y": 71.25
+        },
+        {
+          "x": 192,
+          "y": 66
+        },
+        {
+          "x": 259.8,
+          "y": 66
+        },
+        {
+          "x": 255,
+          "y": 55
+        },
+        {
+          "x": 259.4,
+          "y": 44.4
+        },
+        {
+          "x": 270,
+          "y": 40
+        },
+        {
+          "x": 280.6,
+          "y": 44.4
+        },
+        {
+          "x": 285,
+          "y": 55
+        },
+        {
+          "x": 280.2,
+          "y": 66
+        },
+        {
+          "x": 348,
+          "y": 66
+        },
+        {
+          "x": 356,
+          "y": 71.25
+        },
+        {
+          "x": 360,
+          "y": 81.75
+        },
+        {
+          "x": 360,
+          "y": 134.25
+        },
+        {
+          "x": 356,
+          "y": 144.75
+        },
+        {
+          "x": 348,
+          "y": 150
+        },
+        {
+          "x": 192,
+          "y": 150
+        },
+        {
+          "x": 184,
+          "y": 144.75
+        },
+        {
+          "x": 180,
+          "y": 134.25
+        }
+      ],
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": null,
+      "id": "p_customer",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M -15 0 A 15 15 0 1 1 15 0 A 15 15 0 1 1 -15 0 Z",
+      "x": 270,
+      "y": 55,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-warning-light",
+      "join": "round"
+    },
+    {
+      "op": "roundRect",
+      "x": 180,
+      "y": 66,
+      "w": 180,
+      "h": 84,
+      "radius": 14,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-warning-light"
+    },
+    {
+      "op": "text",
+      "x": 270,
+      "y": 77,
+      "text": "Customer",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 270,
+      "y": 95,
+      "text": "[Person]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 270,
+      "y": 109,
+      "text": "Orders a cake and",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 270,
+      "y": 124,
+      "text": "collects it in the shop.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 580,
+          "y": 78.38
+        },
+        {
+          "x": 584,
+          "y": 70.13
+        },
+        {
+          "x": 592,
+          "y": 66
+        },
+        {
+          "x": 659.8,
+          "y": 66
+        },
+        {
+          "x": 655,
+          "y": 55
+        },
+        {
+          "x": 659.4,
+          "y": 44.4
+        },
+        {
+          "x": 670,
+          "y": 40
+        },
+        {
+          "x": 680.6,
+          "y": 44.4
+        },
+        {
+          "x": 685,
+          "y": 55
+        },
+        {
+          "x": 680.2,
+          "y": 66
+        },
+        {
+          "x": 748,
+          "y": 66
+        },
+        {
+          "x": 756,
+          "y": 70.13
+        },
+        {
+          "x": 760,
+          "y": 78.38
+        },
+        {
+          "x": 760,
+          "y": 119.63
+        },
+        {
+          "x": 756,
+          "y": 127.88
+        },
+        {
+          "x": 748,
+          "y": 132
+        },
+        {
+          "x": 592,
+          "y": 132
+        },
+        {
+          "x": 584,
+          "y": 127.88
+        },
+        {
+          "x": 580,
+          "y": 119.63
+        }
+      ],
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": null,
+      "id": "p_baker",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M -15 0 A 15 15 0 1 1 15 0 A 15 15 0 1 1 -15 0 Z",
+      "x": 670,
+      "y": 55,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-warning-light",
+      "join": "round"
+    },
+    {
+      "op": "roundRect",
+      "x": 580,
+      "y": 66,
+      "w": 180,
+      "h": 66,
+      "radius": 14,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-warning-light"
+    },
+    {
+      "op": "text",
+      "x": 670,
+      "y": 75.5,
+      "text": "Baker",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 670,
+      "y": 93.5,
+      "text": "[Person]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 670,
+      "y": 107.5,
+      "text": "Bakes what was ordered.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 380,
+      "y": 260,
+      "w": 180,
+      "h": 102,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-primary-light",
+      "id": "s_orders",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 272.5,
+      "text": "Cake orders",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 290.5,
+      "text": "[Software System]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 304.5,
+      "text": "Takes orders and",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 319.5,
+      "text": "payments, and plans the",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 334.5,
+      "text": "baking of the day.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 40,
+      "y": 480,
+      "w": 180,
+      "h": 84,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "s_pay",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 130,
+      "y": 491,
+      "text": "Card payments",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 130,
+      "y": 509,
+      "text": "[Software System]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 130,
+      "y": 523,
+      "text": "Takes the money from the",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 130,
+      "y": 538,
+      "text": "card.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 380,
+      "y": 480,
+      "w": 180,
+      "h": 84,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "s_sms",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 491,
+      "text": "Text messages",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 509,
+      "text": "[Software System]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 523,
+      "text": "Sends messages to mobile",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 470,
+      "y": 538,
+      "text": "phones.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 720,
+      "y": 480,
+      "w": 180,
+      "h": 84,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "s_books",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 810,
+      "y": 491,
+      "text": "Bookkeeping",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 810,
+      "y": 509,
+      "text": "[Software System]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 810,
+      "y": 523,
+      "text": "Keeps the accounts of",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 810,
+      "y": 538,
+      "text": "the bakery.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 320.9259259259259,
+          "y": 150
+        },
+        {
+          "x": 415.3042894312964,
+          "y": 251.92863258580013
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_order"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 422.77777777777777,
+      "y": 260,
+      "rotate": 0.8238407534186363,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 392.6666666666667,
+      "y": 189,
+      "text": "Orders a cake and",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_order"
+    },
+    {
+      "op": "text",
+      "x": 392.6666666666667,
+      "y": 205,
+      "text": "pays",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_order"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 629.1111111111111,
+          "y": 132
+        },
+        {
+          "x": 522.6413355604625,
+          "y": 251.77849749447975
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_plan"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 515.3333333333334,
+      "y": 260,
+      "rotate": 2.297438667476622,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 585.3333333333333,
+      "y": 188,
+      "text": "Sees what to bake",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_plan"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 387.81990521327015,
+          "y": 362
+        },
+        {
+          "x": 207.0241916537442,
+          "y": 474.199692826647
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_pay"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 197.6777251184834,
+      "y": 480,
+      "rotate": 2.5861721354862217,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 324.5308056872038,
+      "y": 405,
+      "text": "Asks for a payment",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_pay"
+    },
+    {
+      "op": "text",
+      "x": 324.5308056872038,
+      "y": 422,
+      "text": "[HTTPS]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_pay"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 470,
+          "y": 362
+        },
+        {
+          "x": 470,
+          "y": 469
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_sms"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 470,
+      "y": 480,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 476,
+      "y": 397,
+      "text": "Sends messages",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_sms"
+    },
+    {
+      "op": "text",
+      "x": 476,
+      "y": 413,
+      "text": "with",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_sms"
+    },
+    {
+      "op": "text",
+      "x": 476,
+      "y": 430,
+      "text": "[HTTPS]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_sms"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 552.1800947867298,
+          "y": 362
+        },
+        {
+          "x": 732.9758083462558,
+          "y": 474.199692826647
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_books"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 742.3222748815166,
+      "y": 480,
+      "rotate": 0.5554205181035715,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 691.9241706161138,
+      "y": 397,
+      "text": "Hands over the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_books"
+    },
+    {
+      "op": "text",
+      "x": 691.9241706161138,
+      "y": 413,
+      "text": "takings of the day",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_books"
+    },
+    {
+      "op": "text",
+      "x": 691.9241706161138,
+      "y": 430,
+      "text": "[CSV file]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_books"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "p_customer",
+      "elementKind": "c4Person",
+      "name": "Customer",
+      "shape": "rect",
+      "x": 180,
+      "y": 40,
+      "w": 180,
+      "h": 110
+    },
+    {
+      "kind": "node",
+      "id": "p_baker",
+      "elementKind": "c4Person",
+      "name": "Baker",
+      "shape": "rect",
+      "x": 580,
+      "y": 40,
+      "w": 180,
+      "h": 92
+    },
+    {
+      "kind": "node",
+      "id": "s_orders",
+      "elementKind": "c4System",
+      "name": "Cake orders",
+      "shape": "rect",
+      "x": 380,
+      "y": 260,
+      "w": 180,
+      "h": 102
+    },
+    {
+      "kind": "node",
+      "id": "s_pay",
+      "elementKind": "c4System",
+      "name": "Card payments",
+      "shape": "rect",
+      "x": 40,
+      "y": 480,
+      "w": 180,
+      "h": 84
+    },
+    {
+      "kind": "node",
+      "id": "s_sms",
+      "elementKind": "c4System",
+      "name": "Text messages",
+      "shape": "rect",
+      "x": 380,
+      "y": 480,
+      "w": 180,
+      "h": 84
+    },
+    {
+      "kind": "node",
+      "id": "s_books",
+      "elementKind": "c4System",
+      "name": "Bookkeeping",
+      "shape": "rect",
+      "x": 720,
+      "y": 480,
+      "w": 180,
+      "h": 84
+    },
+    {
+      "kind": "edge",
+      "id": "k_order",
+      "relationKind": "c4Rel",
+      "name": "Orders a cake and pays",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 320.9259259259259,
+          "y": 150
+        },
+        {
+          "x": 422.77777777777777,
+          "y": 260
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_plan",
+      "relationKind": "c4Rel",
+      "name": "Sees what to bake",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 629.1111111111111,
+          "y": 132
+        },
+        {
+          "x": 515.3333333333334,
+          "y": 260
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_pay",
+      "relationKind": "c4Rel",
+      "name": "Asks for a payment",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 387.81990521327015,
+          "y": 362
+        },
+        {
+          "x": 197.6777251184834,
+          "y": 480
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_sms",
+      "relationKind": "c4Rel",
+      "name": "Sends messages with",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 470,
+          "y": 362
+        },
+        {
+          "x": 470,
+          "y": 480
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_books",
+      "relationKind": "c4Rel",
+      "name": "Hands over the takings of the day",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 552.1800947867298,
+          "y": 362
+        },
+        {
+          "x": 742.3222748815166,
+          "y": 480
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 924,
+    "h": 612
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 908,
+      "h": 596
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 251,
+      "h": 24,
+      "cut": 8,
+      "text": "c4 System context: cake orders",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

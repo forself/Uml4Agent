@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { layoutDiagram } from '../../src/frontend/uml/layout/layout.js';
 import { buildRenderPlan } from '../../src/frontend/uml/render/render-plan.js';
 import { collectTokens } from '../../src/frontend/uml/render/painter-canvas.js';
-import { notation, rules, measurer, sample, golden } from './helpers.mjs';
+import { notation, rules, measurer, sample, golden, SAMPLE_NAMES } from './helpers.mjs';
 
 const layout = layoutDiagram(sample('class-diagram'), 'd_domain', { notation, rules, measurer });
 const plan = buildRenderPlan(layout, { notation });
@@ -18,6 +18,13 @@ test('plan uses the documented op vocabulary and theme tokens only', () => {
         for (const key of ['stroke', 'fill', 'color']) {
             if (o[key]) assert.match(o[key], /^(--cl-|#)/, `${o.op}.${key}`);
         }
+    }
+});
+
+test('a rounded box says how round it is by the name the painter reads', () => {
+    for (const name of SAMPLE_NAMES) for (const { id } of sample(name).diagrams) {
+        const { ops: all } = buildRenderPlan(layoutDiagram(sample(name), id, { notation, rules, measurer }), { notation });
+        for (const op of all) if (op.op === 'roundRect') assert.ok(!('r' in op) && (op.radius === undefined || op.radius >= 0), `${name}: ${JSON.stringify(op)}`);
     }
 });
 

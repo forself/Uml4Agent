@@ -1,0 +1,31 @@
+---
+title: Tool library
+---
+usecase
+  %% who may do what
+  direction LR
+  accTitle: The tool library of the street
+  actor Neighbour("A neighbour")@{ type: hollow } <<Person>>:::outside
+  Warden -- "looks after" --> Shelf
+  actor Warden
+  systemBoundary library["Tool library"]@{ type: package }
+    Borrow("Borrow a tool")
+    Shelf[Keep the shelves in order]
+    "Pay a fee"
+    CheckCard
+  end
+  json Rates@{ "drill": {
+    "day": 4, "week": 15
+  } }
+  note for Borrow "`Needs a **card**
+  that is still valid`"
+  Neighbour asks@-- "asks (by phone)" ---> Borrow
+  Neighbour --x Shelf
+  Pay_a_fee <-- Neighbour
+  Borrow ..> : include CheckCard
+  Pay_a_fee ..> : extend Borrow
+  Warden --|> Neighbour
+  asks@{ animation: fast }
+  library@{ type: rect }
+  classDef outside stroke:#333
+  class Neighbour outside

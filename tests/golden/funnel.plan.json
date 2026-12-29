@@ -1,0 +1,645 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": 2,
+      "w": 655.5999999999999,
+      "h": 372,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 267,
+          "y": 2
+        },
+        {
+          "x": 267,
+          "y": 18
+        },
+        {
+          "x": 259,
+          "y": 26
+        },
+        {
+          "x": 16,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": 6,
+      "text": "funnel Open day of the library",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 40,
+          "y": 50
+        },
+        {
+          "x": 420,
+          "y": 50
+        },
+        {
+          "x": 300.8115384615385,
+          "y": 108.25
+        },
+        {
+          "x": 159.18846153846152,
+          "y": 108.25
+        }
+      ],
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_seen"
+    },
+    {
+      "op": "line",
+      "x1": 362.61538461538464,
+      "y1": 80,
+      "x2": 439,
+      "y2": 80,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 230,
+      "y": 64,
+      "text": "Saw the poster",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 230,
+      "y": 80,
+      "text": "5,200 · 100%",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 72,
+      "text": "Counted at the two bus stops",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 163.70705128205128,
+          "y": 111.75
+        },
+        {
+          "x": 296.2929487179487,
+          "y": 111.75
+        },
+        {
+          "x": 266.0147435897436,
+          "y": 168.25
+        },
+        {
+          "x": 193.9852564102564,
+          "y": 168.25
+        }
+      ],
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_visited"
+    },
+    {
+      "op": "line",
+      "x1": 285.1538461538462,
+      "y1": 140,
+      "x2": 439,
+      "y2": 140,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 116,
+      "text": "Came to the open day",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 132,
+      "text": "1,840 · 35%",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 148,
+      "text": "Clicker at the door",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 195.29607371794873,
+          "y": 171.75
+        },
+        {
+          "x": 264.70392628205127,
+          "y": 171.75
+        },
+        {
+          "x": 252.66145833333334,
+          "y": 228.25
+        },
+        {
+          "x": 207.33854166666666,
+          "y": 228.25
+        }
+      ],
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_form"
+    },
+    {
+      "op": "line",
+      "x1": 262.6826923076923,
+      "y1": 200,
+      "x2": 439,
+      "y2": 200,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 184,
+      "text": "Took a form",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 200,
+      "text": "960 · 18%",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 207.91935096153847,
+          "y": 231.75
+        },
+        {
+          "x": 252.08064903846153,
+          "y": 231.75
+        },
+        {
+          "x": 245.37127403846154,
+          "y": 288.25
+        },
+        {
+          "x": 214.62872596153846,
+          "y": 288.25
+        }
+      ],
+      "stroke": "--cl-pink-500",
+      "fill": "--cl-pink-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_joined"
+    },
+    {
+      "op": "line",
+      "x1": 252.72596153846155,
+      "y1": 260,
+      "x2": 439,
+      "y2": 260,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 236,
+      "text": "Joined",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 252,
+      "text": "610 · 12%",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 268,
+      "text": "Card printed on the spot",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 214.92499198717948,
+          "y": 291.75
+        },
+        {
+          "x": 245.07500801282052,
+          "y": 291.75
+        },
+        {
+          "x": 242.13076923076923,
+          "y": 350
+        },
+        {
+          "x": 217.86923076923077,
+          "y": 350
+        }
+      ],
+      "stroke": "--cl-purple-400",
+      "fill": "--cl-purple-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_lent"
+    },
+    {
+      "op": "line",
+      "x1": 247.64711538461538,
+      "y1": 320,
+      "x2": 439,
+      "y2": 320,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 296,
+      "text": "Borrowed within a month",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 312,
+      "text": "415 · 8%",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 446,
+      "y": 328,
+      "text": "The number that counts",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "s_seen",
+      "elementKind": "stage",
+      "name": "Saw the poster",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 40,
+          "y": 50
+        },
+        {
+          "x": 420,
+          "y": 50
+        },
+        {
+          "x": 300.8115384615385,
+          "y": 108.25
+        },
+        {
+          "x": 159.18846153846152,
+          "y": 108.25
+        }
+      ],
+      "x": 40,
+      "y": 50,
+      "w": 380,
+      "h": 58.25
+    },
+    {
+      "kind": "node",
+      "id": "s_visited",
+      "elementKind": "stage",
+      "name": "Came to the open day",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 163.70705128205128,
+          "y": 111.75
+        },
+        {
+          "x": 296.2929487179487,
+          "y": 111.75
+        },
+        {
+          "x": 266.0147435897436,
+          "y": 168.25
+        },
+        {
+          "x": 193.9852564102564,
+          "y": 168.25
+        }
+      ],
+      "x": 163.70705128205128,
+      "y": 111.75,
+      "w": 132.58589743589744,
+      "h": 56.5
+    },
+    {
+      "kind": "node",
+      "id": "s_form",
+      "elementKind": "stage",
+      "name": "Took a form",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 195.29607371794873,
+          "y": 171.75
+        },
+        {
+          "x": 264.70392628205127,
+          "y": 171.75
+        },
+        {
+          "x": 252.66145833333334,
+          "y": 228.25
+        },
+        {
+          "x": 207.33854166666666,
+          "y": 228.25
+        }
+      ],
+      "x": 195.29607371794873,
+      "y": 171.75,
+      "w": 69.40785256410254,
+      "h": 56.5
+    },
+    {
+      "kind": "node",
+      "id": "s_joined",
+      "elementKind": "stage",
+      "name": "Joined",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 207.91935096153847,
+          "y": 231.75
+        },
+        {
+          "x": 252.08064903846153,
+          "y": 231.75
+        },
+        {
+          "x": 245.37127403846154,
+          "y": 288.25
+        },
+        {
+          "x": 214.62872596153846,
+          "y": 288.25
+        }
+      ],
+      "x": 207.91935096153847,
+      "y": 231.75,
+      "w": 44.16129807692306,
+      "h": 56.5
+    },
+    {
+      "kind": "node",
+      "id": "s_lent",
+      "elementKind": "stage",
+      "name": "Borrowed within a month",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 214.92499198717948,
+          "y": 291.75
+        },
+        {
+          "x": 245.07500801282052,
+          "y": 291.75
+        },
+        {
+          "x": 242.13076923076923,
+          "y": 350
+        },
+        {
+          "x": 217.86923076923077,
+          "y": 350
+        }
+      ],
+      "x": 214.92499198717948,
+      "y": 291.75,
+      "w": 30.150016025641037,
+      "h": 58.25
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -6,
+    "w": 671.5999999999999,
+    "h": 388
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": 2,
+      "w": 655.5999999999999,
+      "h": 372
+    },
+    "tab": {
+      "x": 16,
+      "y": 2,
+      "w": 251,
+      "h": 24,
+      "cut": 8,
+      "text": "funnel Open day of the library",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

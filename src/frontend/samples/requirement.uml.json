@@ -1,0 +1,62 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "Vaccine fridge of the clinic", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "r_cold", "kind": "requirement", "name": "Cold chain", "requirementId": "R-1", "text": "Vaccines are kept cold from delivery to use." },
+      { "id": "r_range", "kind": "requirement", "requirementType": "functionalRequirement", "name": "Temperature range", "requirementId": "R-1.1", "text": "Every shelf stays between 2 and 8 °C.", "risk": "high", "verifyMethod": "test" },
+      { "id": "r_alarm", "kind": "requirement", "requirementType": "functionalRequirement", "name": "Alarm", "requirementId": "R-1.2", "text": "An alarm sounds when a shelf has been out of range for ten minutes.", "risk": "medium", "verifyMethod": "demonstration" },
+      { "id": "r_power", "kind": "requirement", "requirementType": "performanceRequirement", "name": "Power cut", "requirementId": "R-1.3", "text": "A full fridge stays below 8 °C for 90 minutes without power.", "risk": "high", "verifyMethod": "test" },
+      { "id": "r_battery", "kind": "requirement", "requirementType": "designConstraint", "name": "Battery for the alarm", "requirementId": "R-2", "text": "The alarm runs from its own battery.", "verifyMethod": "inspection" },
+      { "id": "r_log", "kind": "requirement", "requirementType": "interfaceRequirement", "name": "Temperature log", "requirementId": "R-3", "text": "A reading goes to the ward computer every five minutes.", "risk": "low" },
+      { "id": "e_control", "kind": "requirementElement", "elementType": "block", "name": "Temperature controller" },
+      { "id": "e_horn", "kind": "requirementElement", "elementType": "block", "name": "Alarm unit" },
+      { "id": "e_door", "kind": "requirementElement", "elementType": "test case", "name": "Door left open", "docRef": "test-plan 4.2" },
+      { "id": "e_unplug", "kind": "requirementElement", "elementType": "test case", "name": "Plug pulled", "docRef": "test-plan 4.3" },
+      { "id": "e_guide", "kind": "requirementElement", "elementType": "document", "name": "Vaccine storage guide", "docRef": "clinic handbook, ch. 7" }
+    ],
+    "relations": [
+      { "id": "c_range", "kind": "reqContains", "source": "r_cold", "target": "r_range" },
+      { "id": "c_alarm", "kind": "reqContains", "source": "r_cold", "target": "r_alarm" },
+      { "id": "c_power", "kind": "reqContains", "source": "r_cold", "target": "r_power" },
+      { "id": "d_battery", "kind": "reqDerive", "source": "r_battery", "target": "r_power" },
+      { "id": "d_log", "kind": "reqDerive", "source": "r_log", "target": "r_alarm" },
+      { "id": "s_control", "kind": "reqSatisfy", "source": "e_control", "target": "r_range" },
+      { "id": "s_horn", "kind": "reqSatisfy", "source": "e_horn", "target": "r_battery" },
+      { "id": "v_door", "kind": "reqVerify", "source": "e_door", "target": "r_alarm" },
+      { "id": "v_unplug", "kind": "reqVerify", "source": "e_unplug", "target": "r_power" },
+      { "id": "t_guide", "kind": "reqRefine", "source": "e_guide", "target": "r_range" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_fridge", "type": "requirement", "name": "Vaccine fridge", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "r_cold", "x": 540, "y": 40 },
+        { "ref": "r_range", "x": 120, "y": 220 },
+        { "ref": "r_alarm", "x": 540, "y": 220 },
+        { "ref": "r_power", "x": 950, "y": 220 },
+        { "ref": "r_battery", "x": 870, "y": 460 },
+        { "ref": "r_log", "x": 450, "y": 460 },
+        { "ref": "e_control", "x": 250, "y": 460 },
+        { "ref": "e_horn", "x": 920, "y": 660 },
+        { "ref": "e_door", "x": 710, "y": 460 },
+        { "ref": "e_unplug", "x": 1130, "y": 460 },
+        { "ref": "e_guide", "x": 40, "y": 460 }
+      ],
+      "edges": [
+        { "ref": "c_range", "routing": "orthogonal" },
+        { "ref": "c_alarm", "routing": "orthogonal" },
+        { "ref": "c_power", "routing": "orthogonal" },
+        { "ref": "d_battery", "routing": "straight" },
+        { "ref": "d_log", "routing": "straight" },
+        { "ref": "s_control", "routing": "straight" },
+        { "ref": "s_horn", "routing": "orthogonal" },
+        { "ref": "v_door", "routing": "straight" },
+        { "ref": "v_unplug", "routing": "straight" },
+        { "ref": "t_guide", "routing": "straight" }
+      ] }
+  ]
+}

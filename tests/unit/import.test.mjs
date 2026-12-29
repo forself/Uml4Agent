@@ -53,6 +53,11 @@ test('formats are recognised by file name and by content; a Markdown file gives 
     assert.equal(importFormatOf('', '%% a comment\nsequenceDiagram\n A->>B: hi'), 'mermaid');
     assert.equal(importFormatOf('', '# Title\n```mermaid\ngraph TD\n```'), 'markdown');
     assert.equal(importFormatOf('', 'just text'), null);
+    assert.deepEqual(['usecase\nA --> B', 'usecase-beta\nA --> B', 'usecase %% ours\nA --> B', 'usecase "Log in" as UC1\nactor User\nUser --> UC1', 'usecase UC1'].map((source) => importFormatOf('', source)),
+        ['mermaid', 'mermaid', 'mermaid', null, null], 'the word is the name of a kind only when it stands alone: a use case of PlantUML begins the same way');
+    assert.deepEqual(['block the road at noon', 'packet loss is high', 'journey to the west', 'pie: recipes', 'gantt chart for the hall'].map((source) => importFormatOf('', source)), [null, null, null, null, null], 'words people use');
+    assert.deepEqual(['pie\n"a": 1', 'pie showData\n"a": 1', 'pie title Pets', 'gantt %% ours\ntitle x', 'block\na b', 'block-beta columns 3', 'radar-beta title x', '\n---\ntitle: x\n---\n\npie title Pets'].map((source) => importFormatOf('', source)), new Array(8).fill('mermaid'));
+    assert.deepEqual(['-----------\n-- tables\n--- block list\nCREATE TABLE a (id int);', '---\n--- timeline\nCREATE TABLE a (id int);'].map((source) => importFormatOf('', source)), ['sql', 'sql'], 'a line of dashes above a comment is no front matter');
     assert.deepEqual(parseDiagramText('just text'), []);
 
     const blocks = plantUmlBlocks(text('mixed.puml'));
@@ -63,13 +68,13 @@ test('formats are recognised by file name and by content; a Markdown file gives 
     const md = parseDiagramText(text('notes.md'), { path: 'notes.md' });
     assert.deepEqual(md.map((entry) => [entry.source, entry.ir?.type ?? null]), [['mermaid', 'sequence'], ['plantuml', 'class'], ['mermaid', null]]);
     assert.deepEqual(md.map((entry) => entry.line), [6, 14, 26], 'where each block starts in the Markdown file');
-    assert.deepEqual(md[2].issues.map((i) => [i.code, i.detail]), [['unsupported', 'pie']]);
+    assert.deepEqual(md[2].issues.map((i) => [i.code, i.detail]), [['unsupported', 'moonchart']]);
 });
 
 test('PlantUML does not name its diagram kind: it is recognised from what the text contains', () => {
     const cases = {
         sequence: ['participant A\nA -> B : hi', 'Alice -> Bob: hello\nBob --> Alice: ok', 'actor U\nU -> S : go\nactivate S', 'A -> B: x\nalt ok\nB --> A: y\nend'],
-        class: ['class A\nclass B\nA --> B', 'A <|-- B', 'interface Shape\nShape <|.. Circle', 'enum Colour {\nRED\n}', 'abstract class X'],
+        class: ['class A\nclass B\nA --> B', 'A <|-- B', 'interface Shape\nShape <|.. Circle', 'enum Colour {\nRED\n}', 'abstract class X', 'class Person {\nPerson(name : String)\n}\nclass Student\nPerson <|-- Student'],
         usecase: ['actor U\nU --> (Log in)', 'usecase UC1\nactor A\nA --> UC1', ':Admin: --> (Manage users)'],
         statemachine: ['[*] --> A\nA --> [*]', 'state A\nstate B\nA --> B : go'],
         activity: ['start\n:Do it;\nstop', ':step one;\nif (ok?) then (yes)\n:two;\nendif', '(*) --> "First"\n"First" --> (*)'],
@@ -80,9 +85,9 @@ test('PlantUML does not name its diagram kind: it is recognised from what the te
     for (const [expected, sources] of Object.entries(cases)) for (const source of sources) assert.equal(typeOf(source), expected, source.replace(/\n/g, ' / '));
     assert.equal(typeOf("' only a comment\nskinparam monochrome true"), null);
     // what real files showed: arrows without text are messages too (as PlantUML reads them); an actor written
-    // :Name: with a stereotype is not an activity; C4 macros are a component diagram
+    // :Name: with a stereotype is not an activity; C4 macros are a C4 diagram
     assert.deepEqual(['Bob -> Alice\nBob ->x Alice\nBob ->]', ':Main Database: as DB << Application >>\nUser -> (Start)', 'Person(u, "User")\nSystem(s, "Shop")\nRel(u, s, "uses")'].map(typeOf),
-        ['sequence', 'usecase', 'component']);
+        ['sequence', 'usecase', 'c4']);
     // kinds that are written inside @startuml but are not UML diagrams here are named, not half-read
     const foreign = ['robust "Web" as W\n@0\nW is Idle', 'salt\n{\n[ok]\n}', 'nwdiag {\n network dmz {\n }\n}'].map((source) => parsePlantUml(`@startuml\n${source}\n@enduml`)[0]);
     assert.deepEqual(foreign.map((entry) => [entry.ir, entry.issues[0].code, entry.issues[0].detail]),
@@ -93,11 +98,14 @@ test('every fixture imports into a valid document of the right kind, with nothin
     const expected = {
         'seq-auth.puml': [['sequence', 6, 18]], 'class-shop.puml': [['class', 13, 10]], 'usecase.puml': [['usecase', 10, 9]], 'state.puml': [['statemachine', 15, 14]],
         'activity.puml': [['activity', 22, 24]], 'component.puml': [['component', 11, 8]], 'deployment.puml': [['deployment', 9, 4]], 'object.puml': [['object', 3, 2]],
-        'mixed.puml': [['sequence', 2, 2], ['mindmap', 2, 1], ['activity', 5, 4], ['class', 2, 1]], 'c4.puml': [['component', 6, 4]], 'seq.mmd': [['sequence', 4, 11]], 'class.mmd': [['class', 6, 5]],
+        'mixed.puml': [['sequence', 2, 2], ['mindmap', 2, 1], ['activity', 5, 4], ['class', 2, 1]], 'c4.puml': [['c4', 6, 4]], 'seq.mmd': [['sequence', 4, 11]], 'class.mmd': [['class', 6, 5]],
         'state.mmd': [['statemachine', 10, 10]], 'er.mmd': [['er', 5, 4]], 'er.puml': [['er', 4, 4]], 'flow.mmd': [['flowchart', 14, 15]], 'mindmap.mmd': [['mindmap', 12, 11]], 'timeline.mmd': [['timeline', 10, 0]], 'kanban.mmd': [['kanban', 7, 0]], 'notes.md': [['sequence', 2, 2], ['class', 2, 1]],
+        'gantt.mmd': [['gantt', 2, 0]], 'gantt-plan.mmd': [['gantt', 14, 9]], 'gantt.puml': [['gantt', 10, 6], ['gantt', 2, 1]], 'block.mmd': [['block', 11, 4]], 'zenuml.mmd': [['sequence', 5, 19]],
+        'usecase.mmd': [['usecase', 7, 7]], 'swimlane.mmd': [['flowchart', 7, 4]], 'treeview.mmd': [['hierarchy', 6, 4]],
+        'agentflow.mmd': [['flowchart', 10, 7]], 'json.mmd': [['data', 1, 0]], 'yaml.mmd': [['data', 1, 0]], 'data.puml': [['data', 1, 0], ['data', 1, 0]],
     };
     const files = readdirSync(dir).sort();
-    assert.deepEqual(files.filter((f) => f !== 'gantt.mmd'), Object.keys(expected).sort(), 'every fixture is listed here');
+    assert.deepEqual(files, Object.keys(expected).sort(), 'every fixture is listed here');
     for (const [name, diagrams] of Object.entries(expected)) {
         const result = run(name);
         assert.equal(result.status, 'ok', `${name}: ${result.error || ''}`);
@@ -106,8 +114,8 @@ test('every fixture imports into a valid document of the right kind, with nothin
         assert.ok(validateDocument(result.document, { schema, rules }).valid, name);
         assert.equal(result.document.diagrams.length, diagrams.length, `${name}: the empty first diagram of a new document is gone`);
     }
-    const none = run('gantt.mmd');
-    assert.deepEqual([none.status, none.skipped], ['nothing', [{ source: 'mermaid', name: 'gantt', reason: 'unsupported', detail: 'gantt' }]]);
+    const none = importFile('none.mmd', 'hologram-beta\n    a new kind of diagram');
+    assert.deepEqual([none.status, none.skipped], ['nothing', [{ source: 'mermaid', name: 'none', reason: 'unsupported', detail: 'hologram-beta' }]]);
     // what could not be read is said, with the line
     assert.deepEqual(run('mixed.puml').skipped.map((s) => [s.reason, s.detail]), [['empty', '']]);
     assert.deepEqual(run('mixed.puml').diagrams[3].issues.map((i) => [i.code, i.line, i.detail]), [['unparsed', 29, 'some line nobody understands ???']]);
@@ -185,6 +193,9 @@ test('sequence diagrams: lifelines, message kinds, fragments with their operands
     assert.deepEqual([typed.issues, typed.ir.lifelines.map((l) => [l.props.name, l.props.stereotypes ?? null, l.props.isActor ?? false])], [[], [['A', ['boundary'], false], ['B', null, true], ['Carol', null, true]]]);
     const withIds = parseMermaid('flowchart LR\n A e1@--> B\n B e2@-- yes --> C')[0];
     assert.deepEqual([withIds.issues, withIds.ir.links.map((l) => [l.from, l.to, l.label])], [[], [['A', 'B', ''], ['B', 'C', 'yes']]], 'edges with ids');
+    const ended = parseMermaid('sequenceDiagram;\nparticipant A as Ann;\nparticipant B;\nA->>B: How are you?;\nactivate B;\nB-->>A: Well &amp; fine #infin;\ndeactivate B;\nNote over A: later;')[0];
+    assert.deepEqual([ended.issues, ended.ir.lifelines.map((l) => l.props.name), ended.ir.timeline.map((entry) => entry.label ?? entry.t), ended.ir.notes.map((n) => n.text)],
+        [[], ['Ann', 'B'], ['How are you?', 'activate', 'Well & fine #infin;', 'deactivate'], ['later']], 'a semicolon ends a line and belongs to no name; that of a character does');
     assert.deepEqual(kinds(mermaid, 'fragment').map((f) => [f.operator, f.operands.map((o) => o.guard)]),
         [['alt', ['approved', 'declined']], ['loop', ['every minute']], ['par', ['notify warehouse', 'notify customer']]], 'rect … end is a colour, not a fragment');
 });
@@ -260,19 +271,191 @@ test('state, activity, use case, component, deployment and object diagrams keep 
         ['component', 'interface', ['service'], 'database', 'cloud', 'queue']);
     assert.deepEqual([rel(component, 'Order Service', 'REST').kind, rel(component, 'Order Service', 'PostgreSQL').kind, rel(component, 'Billing', 'Payment Provider').name], ['realization', 'dependency', 'HTTPS']);
 
-    // C4 (PlantUML standard library): the macros are read as what they draw
+    // C4 (PlantUML standard library): the macros say what a C4 diagram is made of
     const c4 = run('c4.puml');
     assert.deepEqual(c4.diagrams[0].issues, [], 'layout and styling macros are skipped without complaint');
-    assert.deepEqual([c4.document.diagrams[0].name, el(c4.document, 'Lending Service').kind, el(c4.document, 'Lending Service').members.length], ['Library lending: containers', 'package', 3]);
-    assert.deepEqual([el(c4.document, 'Reader').shape, el(c4.document, 'Catalogue').shape, el(c4.document, 'Lending API').stereotypes, el(c4.document, 'Notification Gateway').stereotypes],
-        ['person', 'database', ['container'], ['system', 'external']]);
-    assert.deepEqual([rel(c4.document, 'Reader Portal', 'Lending API').name, rel(c4.document, 'Catalogue', 'Lending API').name, rel(c4.document, 'Lending API', 'Notification Gateway').kind],
-        ['Calls', 'Reads from and writes to', 'dependency']);
+    assert.deepEqual([c4.document.diagrams[0].name, el(c4.document, 'Lending Service').kind, el(c4.document, 'Lending Service').boundaryType, el(c4.document, 'Lending Service').members.length],
+        ['Library lending: containers', 'c4Boundary', 'Software System', 3]);
+    assert.deepEqual([el(c4.document, 'Reader').kind, el(c4.document, 'Catalogue').c4Shape, el(c4.document, 'Lending API').kind, el(c4.document, 'Lending API').technology, el(c4.document, 'Notification Gateway').isExternal],
+        ['c4Person', 'database', 'c4Container', 'C#, ASP.NET Core', true]);
+    assert.deepEqual([rel(c4.document, 'Reader Portal', 'Lending API').name, rel(c4.document, 'Lending API', 'Catalogue').name, rel(c4.document, 'Lending API', 'Catalogue').technology, rel(c4.document, 'Lending API', 'Notification Gateway').kind],
+        ['Calls', 'Reads from and writes to', 'SQL', 'c4Rel']);
 
     const deployment = run('deployment.puml').document;
     assert.deepEqual([el(deployment, 'Web Server').kind, el(deployment, 'JVM').members.length, el(deployment, 'shop.war').kind, rel(deployment, 'Web Server', 'App Server').kind], ['node', 1, 'artifact', 'communicationPath']);
     const object = run('object.puml').document;
     assert.deepEqual([el(object, 'order 1042').slots, el(object, 'Prices').slots.length, rel(object, 'order 1042', 'customer').kind], [[{ name: 'number', value: '1042' }, { name: 'status', value: '"PAID"' }], 2, 'link']);
+});
+
+test('Mermaid use cases: actors, use cases and the boundary they are in, what joins them, notes', () => {
+    const { document: doc, diagrams: [{ name, issues }] } = run('usecase.mmd');
+    assert.equal(name, 'Tool library');
+    assert.deepEqual(kinds(doc, 'actor').map((e) => [e.name, e.stereotypes ?? []]), [['A neighbour', ['Person']], ['Warden', []]], 'an actor may be named before it is declared');
+    const [boundary] = kinds(doc, 'subject');
+    assert.deepEqual([boundary.name, boundary.members.map((id) => doc.model.elements.find((e) => e.id === id).name).sort()], ['Tool library', ['Borrow a tool', 'CheckCard', 'Keep the shelves in order', 'Pay a fee']]);
+    const asks = rel(doc, 'A neighbour', 'Borrow a tool');
+    assert.deepEqual([asks.kind, asks.name, asks.targetEnd.navigable, asks.sourceEnd?.navigable], ['association', 'asks (by phone)', true, undefined]);
+    assert.equal(rel(doc, 'A neighbour', 'Keep the shelves in order').targetEnd.navigable, false, 'a cross at the end: not to be reached from there');
+    assert.equal(rel(doc, 'A neighbour', 'Pay a fee').targetEnd.navigable, true, 'written from right to left');
+    assert.deepEqual([rel(doc, 'Borrow a tool', 'CheckCard').kind, rel(doc, 'Pay a fee', 'Borrow a tool').kind, rel(doc, 'Warden', 'A neighbour').kind], ['include', 'extend', 'generalization']);
+    assert.deepEqual(kinds(doc, 'note').map((e) => e.text), ['Needs a card\nthat is still valid']);
+    assert.deepEqual(issues.map((i) => [i.code, i.line, i.detail]), [['node-skipped', 17, 'Rates (object)']], 'a table of data has no place in a use case diagram');
+
+    const read = (...lines) => parseMermaid(`usecase\n${lines.join('\n')}`)[0];
+    const shortly = ({ ir }) => [ir.nodes.map((n) => `${n.kinds[0]} ${n.props.name}`), ir.links.map((l) => `${l.from} ${l.kinds[0]} ${l.to}${l.label ? `: ${l.label}` : ''}`)];
+    assert.deepEqual(shortly(read('A -- "Log in"', 'A -- "to log in" -- B', 'A --o "Log in"', 'A o-- B', 'B --> A : back')),
+        [['usecase A', 'usecase Log in', 'usecase B'], ['A association Log_in', 'A association B: to log in', 'A association Log_in', 'A association B', 'B association A: back']],
+        'a text in quotes is the label when the line goes on behind it');
+    assert.deepEqual(shortly(read('A ..> B : include', 'A ..> B : <<extend>>', 'A ..> B')), [['usecase A', 'usecase B'], ['A include B', 'A extend B', 'A connector B']], 'the keyword may stand at the end, as in PlantUML');
+    assert.deepEqual(shortly(read('later@{ business: true }', 'way@{ animate: true }', 'A way@--> B')), [['usecase A', 'usecase B', 'usecase later'], ['A association B']], 'the id of a line is no use case');
+    assert.deepEqual(shortly(read('Pay("Pay #quot;now#quot; (or later)")', '重設密碼', '"忘記密碼"')), [['usecase Pay "now" (or later)', 'usecase 重設密碼', 'usecase 忘記密碼'], []]);
+    // what is never closed costs its own line, not the rest of the diagram
+    const broken = read('A("Never closed', 'actor B@{ type: hollow', 'C --> D', 'note for C "`and this', 'end');
+    assert.deepEqual([shortly(broken), broken.issues.map((i) => i.line)], [[['usecase C', 'usecase D'], ['C association D']], [2, 3, 5]]);
+});
+
+test('Mermaid: what is only said for screen readers is skipped, and never more than that', () => {
+    const read = (...lines) => { const { ir, issues } = parseMermaid(['flowchart TD', ...lines, 'A --> B', 'B --> C'].join('\n'))[0]; return [ir.nodes.length, ir.links.length, issues.map((i) => `${i.code} ${i.line}`)]; };
+    for (const lines of [['accTitle: Stock', 'accDescr: how it goes'], ['accDescr: how a { b goes'], ['accTitle: a {'], ['accDescr {', 'line one', 'X --> Y', '}'], ['accDescr { on one line }'], ['accDescr{', 'it ends here }']]) {
+        assert.deepEqual(read(...lines), [3, 2, []], lines.join(' / '));
+    }
+    assert.deepEqual(read('accDescr {', 'X --> Y'), [5, 3, ['unparsed 2']], 'a block that is never closed costs its first line, not the diagram');
+});
+
+test('Mermaid swimlanes are a flowchart with lanes; a tree view is a hierarchy chart, indented or drawn with branches', () => {
+    const { document: doc, diagrams: [{ issues }] } = run('swimlane.mmd');
+    const named = (ids) => ids.map((id) => doc.model.elements.find((e) => e.id === id).name);
+    assert.deepEqual(kinds(doc, 'flowLane').map((e) => [e.name, e.orientation, named(e.members)]),
+        [['Front desk', 'horizontal', ['Take the tool back', 'Does it work?', 'Back on the shelf']], ['Workshop', 'horizontal', ['At the bench']]], 'a step named in two lanes stays in the first');
+    assert.deepEqual([named(el(doc, 'At the bench').members), rel(doc, 'Does it work?', 'Mend it').name, issues], [['Mend it'], 'no', []]);
+    const lanes = (header) => parseMermaid(`${header}\nsubgraph a [A]\nx --> y\nend`)[0].ir.nodes.filter((n) => n.kinds[0] === 'flowLane').map((n) => n.props.orientation ?? 'upright');
+    assert.deepEqual([lanes('swimlane'), lanes('swimlane-beta TB'), lanes('swimlane-beta RL'), lanes('flowchart LR')], [['upright'], ['upright'], ['horizontal'], []]);
+
+    const { document: tree, diagrams: [view] } = run('treeview.mmd');
+    const below = (name) => tree.model.relations.filter((r) => r.source === el(tree, name).id).map((r) => tree.model.elements.find((e) => e.id === r.target).name);
+    assert.deepEqual([below('tool-library/'), below('src/'), below('notes/'), view.issues], [['src/', 'style.css'], ['__init__.py', 'price list.csv'], [], []], 'the names stay as they are');
+    assert.equal(el(tree, '__init__.py').documentation, 'where it starts');
+    const [indented] = parseMermaid('treeView\n  docs/\n    a.md ## the first\n\tb.md\n  "old things"/\n      icon(none)');
+    assert.deepEqual([indented.ir.nodes.map((n) => n.props.name), indented.ir.links.map((l) => `${l.from}>${l.to}`), indented.issues.map((i) => i.line)],
+        [['docs/', 'a.md', 'b.md', 'old things/'], ['item:2>item:3', 'item:2>item:4'], [6]]);
+    assert.deepEqual(['usecase', 'treeView-beta', 'swimlane TB'].map((first) => importFormatOf('', `${first}\n  a`)), ['mermaid', 'mermaid', 'mermaid']);
+});
+
+test('Mermaid agentflow is a flowchart: its flows are boundaries, what is said about a step is its description', () => {
+    const { document: doc, diagrams: [{ issues }] } = run('agentflow.mmd');
+    const named = (ids) => ids.map((id) => doc.model.elements.find((e) => e.id === id).name);
+    assert.deepEqual([doc.diagrams[0].name, issues], ['Answering a borrower', []]);
+    assert.deepEqual(kinds(doc, 'flowStep').map((e) => [e.name, e.stepType]), [
+        ['What the borrower asks', 'data'], ['Find out what is meant', 'process'], ['Search the shelves', 'subprocess'], ['Found?', 'decision'],
+        ['House rules', 'document'], ['Write the answer', 'preparation'], ['Say when to ask again', 'process'], ['Shelf list', 'process'],
+    ]);
+    assert.deepEqual(kinds(doc, 'boundary').map((e) => [e.name, named(e.members)]), [
+        ['Answer', ['Find out what is meant', 'Look it up', 'Write the answer']], ['Look it up', ['Search the shelves', 'Found?']],
+    ], 'a step in `global` belongs to no flow, though one uses it');
+    assert.equal(el(doc, 'Find out what is meant').documentation, 'model: small\ninstruction: Ask back when {tool} is not clear');
+    assert.equal(el(doc, 'Search the shelves').documentation, 'description: what is on the shelf now\nparams: words: string, at_most: 5\nreturns: a list of tools\nconnectorRef: shelves.search');
+    assert.equal(el(doc, 'Shelf list').documentation, 'protocol: mcp\nendpoint: https://example.org/shelves');
+    const [no, broken, rule] = [rel(doc, 'Found?', 'Find out what is meant'), rel(doc, 'Search the shelves', 'Say when to ask again'), rel(doc, 'Find out what is meant', 'House rules')];
+    assert.deepEqual([no.name, broken.name, broken.targetHead, rule.lineStyle, rule.targetHead], ['no', 'shelves cannot be reached', 'cross', 'dashed', undefined]);
+    // a flow that comes back to where it began is laid out from where the text begins, also when a boundary is on its way
+    const left = (name) => doc.diagrams[0].nodes.find((view) => view.ref === el(doc, name).id).x;
+    const inOrder = ['What the borrower asks', 'Answer', 'Find out what is meant', 'Look it up', 'Search the shelves', 'Found?', 'Write the answer'].map(left);
+    assert.deepEqual(inOrder, [...inOrder].sort((a, b) => a - b));
+
+    const flow = (...lines) => { const [{ ir, issues: found }] = parseMermaid(lines.join('\n')); return { nodes: ir.nodes.map((n) => [n.key, n.props.name, n.props.stepType ?? '', n.parent ?? '']), links: ir.links.map((l) => `${l.from}>${l.to}`), issues: found.map((i) => i.line) }; };
+    assert.deepEqual(flow('agentflow-beta', 'flow a', 'x --> flow', 'end', 'connector --> x', 'global --> x'),
+        { nodes: [['subgraph:a', 'a', '', ''], ['x', 'x', 'process', 'subgraph:a'], ['flow', 'flow', 'process', 'subgraph:a'], ['connector', 'connector', 'process', ''], ['global', 'global', 'process', '']], links: ['x>flow', 'connector>x', 'global>x'], issues: [] }, 'the words are names as well');
+    assert.deepEqual(flow('flowchart LR', 'flow a', 'global', 'a --> b').issues, [2], 'and no more than names in a flowchart');
+});
+
+test('Mermaid flowcharts: what @{ … } says about a step, a line or a subgraph, on one line or on several', () => {
+    const nodes = (...lines) => { const [{ ir, issues }] = parseMermaid(['flowchart LR', ...lines].join('\n')); return [ir.nodes.map((n) => [n.key, n.props.name, n.props.stepType ?? '', n.props.documentation ?? '']), issues.map((i) => [i.line, i.detail])]; };
+    assert.deepEqual(nodes('A e1@--> B', 'e1@{ animate: true }', 'e1@{ curve: linear }'), [[['A', 'A', 'process', ''], ['B', 'B', 'process', '']], []], 'about a line: no step');
+    assert.deepEqual(nodes('subgraph s [Group]', 'A', 'end', 's@{ view: collapsed }', 's@{ label: "The group", note: x }'), [[['subgraph:s', 'The group', '', 'note: x'], ['A', 'A', 'process', '']], []], 'about a subgraph');
+    assert.deepEqual(nodes('A{Ready?}', 'A@{ label: "Really?" }'), [[['A', 'Really?', 'decision', '']], []], 'a step keeps the shape it has');
+    assert.deepEqual(nodes('A@{ shape: doc,', '  label: "Paper, {signed}"', '} --> B@{', '  shape: hex', "  label: 'it''s } here'", '}'), [[['A', 'Paper, {signed}', 'document', ''], ['B', "it's } here", 'preparation', '']], []]);
+    assert.deepEqual(nodes("A@{ label: Ada's book } --> B@{ shape: tri, label: \"a \\\" } b\" }")[0].map((n) => n[1]), ["Ada's book", 'a " } b'], 'an apostrophe is no quote');
+    assert.deepEqual(nodes('A@{ shape: "doc" label: "no comma" }'), [[['A', 'no comma', 'document', '']], []], 'not quite YAML');
+    assert.deepEqual(nodes('A["to: x@{y"] --> B', 'B --> C'), [[['A', 'to: x@{y', 'process', ''], ['B', 'B', 'process', ''], ['C', 'C', 'process', '']], []], 'the sign within a text');
+    assert.deepEqual(nodes('A@{ shape: doc', 'B --> C')[1], [[2, 'A@{ shape: doc']], 'what is never closed costs its own line only');
+    const chained = parseMermaid('flowchart LR\nA --o B --o C\nC --x D --x E --> F\nF ==o G & H\nH -- o --> I')[0];
+    assert.deepEqual([chained.issues, chained.ir.links.map((l) => `${l.from}>${l.to} ${l.heads.target} ${l.label}`.trim())], [[], ['A>B filledCircle', 'B>C filledCircle', 'C>D cross', 'D>E cross', 'E>F filledTriangle', 'F>G filledCircle', 'F>H filledCircle', 'H>I filledTriangle o']], 'a sign at the end of a line does not begin a text');
+    const heads = parseMermaid('flowchart LR\nA -- fails --x B\nB -. held .-o C\nC == big ==> D\nD -- so --- x')[0].ir.links.map((l) => [l.label, l.heads.target, l.dashed]);
+    assert.deepEqual(heads, [['fails', 'cross', false], ['held', 'filledCircle', true], ['big', 'filledTriangle', false], ['so', false, false]]);
+});
+
+test('Mermaid: @{ … } is read as the YAML it is; what is none is kept as it stands, and nothing of the diagram is lost', () => {
+    const read = (...lines) => { const [{ ir, issues }] = parseMermaid(lines.join('\n')); return { nodes: ir.nodes.map((n) => [n.key, n.props.name, n.props.stepType ?? '', n.props.documentation ?? '']), links: ir.links.map((l) => `${l.from}>${l.to}`), issues: issues.map((i) => [i.line, i.detail]) }; };
+    /** What is known of a step that these lines describe; the step after it must be there as well. */
+    const step = (...lines) => { const { nodes, links, issues } = read('agentflow TB', 'a["Ask"]@{', ...lines, '}', 'a --> b'); assert.deepEqual([nodes.length, links, issues], [2, ['a>b'], []], lines.join(' / ')); return nodes[0].slice(1); };
+    assert.deepEqual(step('  shape: task', '  model: large', '  instruction: |', '    Ask where to go,', '    when, and how.', '    Then plan.'),
+        ['Ask', 'process', 'model: large\ninstruction: Ask where to go,\nwhen, and how.\nThen plan.'], 'a line of a text may end in a comma');
+    assert.deepEqual(step('  shape: tool', '  params: [', '    words,', '    most', '  ]'), ['Ask', 'subprocess', 'params: words, most']);
+    assert.deepEqual(step('  shape: tool', '  instruction: |', '    Be brief.', "    'Tis enough."), ['Ask', 'subprocess', "instruction: Be brief.\n'Tis enough."]);
+    assert.deepEqual(step('  shape: tool,', '  label: "Paper"', '  note: one'), ['Paper', 'subprocess', 'note: one'], 'one comma of three forgotten');
+    assert.deepEqual(step('  shape: tool', '  code: |', '    x = 1; print(x);'), ['Ask', 'subprocess', 'code: x = 1; print(x);']);
+    assert.deepEqual(step(' shape: tool, instruction: Note: be brief'), ['Ask', 'subprocess', 'shape: tool, instruction: Note: be brief'], 'no YAML: as it stands');
+    assert.deepEqual(read('agentflow TB', 'a["Ask"]@{ shape: tool, instruction: Be brief; then stop. }', 'flow f["All"]@{ description: one; two }', 'a --> b; b --> c;', 'end').nodes.map((n) => [n[1], n[3]]),
+        [['Ask', 'instruction: Be brief; then stop.'], ['All', 'description: one; two'], ['b', ''], ['c', '']], 'a semicolon in it ends no statement');
+    assert.deepEqual(read('flowchart LR', 'A@{ shape:diam, label:"Ready?" }', 'B@{ shape: rect, label: "a, shape:b" }').nodes, [['A', 'Ready?', 'decision', ''], ['B', 'a, shape:b', 'process', '']], 'without a blank after the colon');
+    // a quote that is never closed costs its own line only
+    const { nodes, links, issues } = read('flowchart TD', 'A@{ shape: rect, label: "Paper }', 'B[Pack] --> C[Send]', 'C --> D[Bill]', 'E@{ shape: doc, label: "Receipt" }', 'D --> E');
+    assert.deepEqual([nodes.map((n) => n[1]), links, issues], [['Pack', 'Send', 'Bill', 'Receipt'], ['B>C', 'C>D', 'D>E'], [[2, 'A@{ shape: rect, label: "Paper }']]]);
+    // said twice, it adds up; what a line cannot keep is said
+    const twice = read('agentflow TB', 'a["Ask"]@{ shape: tool, description: "Looks up" }', 'a@{ model: big }', 'a@{ model: big } --> b', 'a e1@--> b', 'e1@{ condition: "x < 3", label: "again" }', 'e1@{ animate: true }');
+    assert.deepEqual([twice.nodes[0][3], twice.issues], ['description: Looks up\nmodel: big', [[6, 'e1@{ condition: "x < 3", label: "again" }']]]);
+});
+
+test('PlantUML activities: signals, the way back of a loop, guards in brackets, arrows with a line style only', () => {
+    const doc = importFile('a.puml', `@startuml
+|Clerk|
+start
+repeat
+  :Fill in the form; <<input>>
+  :Send it; <<sendSignal>>
+  -[dotted]->
+  |Office|
+  :Form received; <<acceptEvent>>
+  :Check; <<manual>>
+  :Wait a day; <<time-event>>
+backward:Ask for a correction;
+repeat while () is ([incomplete]) not ([complete])
+while (more?) is (yes)
+  :Next page;
+  backward :Turn the page>
+endwhile ([no])
+:Archived(id)<
+stop
+@enduml`).document;
+    const flows = doc.model.relations.filter((r) => r.kind === 'controlFlow').map((r) => [r.source, r.target, r.guard].map((id) => doc.model.elements.find((e) => e.id === id)?.name || doc.model.elements.find((e) => e.id === id)?.kind || id));
+    assert.deepEqual(['sendSignal', 'acceptEvent', 'timeEvent', 'action'].map((kind) => kinds(doc, kind).map((e) => e.name)),
+        [['Send it', 'Turn the page'], ['Fill in the form', 'Form received', 'Archived(id)'], ['Wait a day'], ['Check', 'Ask for a correction', 'Next page']]);
+    assert.deepEqual(el(doc, 'Check').stereotypes, ['manual'], 'a word that names no symbol stays a stereotype');
+    assert.ok(flows.some(([a, b, guard]) => a === 'decision' && b === 'Ask for a correction' && guard === 'incomplete'), 'the loop goes back by its own activity');
+    assert.ok(flows.some(([a, b]) => a === 'Ask for a correction' && b === 'merge'));
+    assert.ok(flows.some(([a, b]) => a === 'Next page' && b === 'Turn the page') && flows.some(([a, b]) => a === 'Turn the page' && b === 'more?'));
+    assert.deepEqual(flows.map(([, , guard]) => guard).filter(Boolean).sort(), ['complete', 'incomplete', 'more? no', 'more? yes'], 'brackets around the whole of a guard are those the diagram writes itself');
+    assert.equal(el(doc, 'Ask for a correction').id, doc.model.elements.find((e) => e.name === 'Office').members.find((id) => id === el(doc, 'Ask for a correction').id), 'it is in the lane it was written in');
+    const dashes = importFile('a.puml', '@startuml\nstart\n:a;\n-[dashed]->\n:b;\n-[#gray,dotted]-> late;\n:c;\nstop\n@enduml').document.diagrams[0].edges.map((v) => v.style?.dash?.join(' ') || '');
+    assert.deepEqual(dashes, ['', '6 4', '2 3', ''], 'a line that is written dashed is drawn dashed');
+    assert.equal(plain('&#60;&#60;create&#62;&#62; #9829;'), '<<create>> \u2665');
+});
+
+test('PlantUML activities: the text of a way back over several lines, a loop that begins with an activity', () => {
+    const read = (...lines) => {
+        const [{ ir, issues }] = parsePlantUml(['@startuml', ...lines, '@enduml'].join('\n'));
+        const nameOf = new Map(ir.nodes.map((n) => [n.key, n.props.name ?? n.kinds[0]]));
+        return [ir.links.map((l) => `${nameOf.get(l.from)} > ${nameOf.get(l.to)}${l.label ? ` [${l.label}]` : ''}`), issues.map((i) => [i.line, i.detail])];
+    };
+    const loop = (...back) => read('start', 'repeat', ':read;', ...back, 'repeat while (more?) is (yes)', 'stop');
+    const around = (text) => [['initial > merge', 'merge > read', 'read > more?', `more? > ${text} [yes]`, `${text} > merge`, 'more? > activityFinal'], []];
+    assert.deepEqual(loop('backward:go back;'), around('go back'));
+    assert.deepEqual(loop('backward:go back', 'and try again;'), around('go back and try again'));
+    assert.deepEqual(loop('backward:go back'), around('go back'), 'it ends with the loop at the latest');
+    const begins = [['initial > read data', 'read data > write', 'write > more? [then]', 'more? > read data [yes]', 'more? > activityFinal [no]'], []];
+    assert.deepEqual(read('start', 'repeat :read data;', ':write;', '-> then;', 'repeat while (more?) is (yes) not (no)', 'stop'), begins, 'the loop goes back to that activity');
+    assert.deepEqual(read('start', 'repeat :read', 'data;', ':write;', '-> then;', 'repeat while (more?) is (yes) not (no)', 'stop'), begins);
+    assert.deepEqual(read(':a;', ':b', 'c')[1], [[3, 'b']], 'a text that never ends is reported');
 });
 
 test('importing adds diagrams to a document and leaves what is there alone; without the shape library nothing breaks', () => {
@@ -289,6 +472,46 @@ test('importing adds diagrams to a document and leaves what is there alone; with
     assert.deepEqual(doc.shapes.map((s) => s.id).sort(), ['cloud', 'database', 'queue']);
     assert.ok(validateDocument(doc, { schema, rules }).valid);
     assert.deepEqual(importDiagramText(doc, 'nothing to see', options), { format: null, diagrams: [], skipped: [] });
+});
+
+test('a diagram that cannot stay is taken back alone: the others of the file are imported', () => {
+    const doc = createEmptyDocument({ name: 'Mine' });
+    const seen = [];
+    const source = ['```mermaid', 'flowchart TD', 'A --> B', '```', '```mermaid', 'pie', '"x" : 1', '```', '```plantuml', '@startuml', 'class C', 'class D', 'C --> D', '@enduml', '```'].join('\n');
+    const check = (added) => {
+        seen.push([added.diagrams.map((diagram) => diagram.type), added.model.elements.length, added.model.relations.length, validateDocument(added, { schema, rules }).valid]);
+        if (added.diagrams[0].type === 'pie') throw new Error('not this one');
+    };
+    const { diagrams, skipped } = importDiagramText(doc, source, { rules, defaults, notation, measurer, path: 'notes.md', check });
+    assert.deepEqual(seen, [[['flowchart'], 2, 1, true], [['pie'], 1, 0, true], [['class'], 2, 1, true]], 'each is looked at as a document of its own');
+    assert.deepEqual([diagrams.map((diagram) => diagram.type), skipped], [['flowchart', 'class'], [{ source: 'mermaid', name: 'notes', reason: 'failed', detail: 'Error: not this one', line: 6 }]]);
+    assert.deepEqual([doc.diagrams.length, doc.model.elements.length, validateDocument(doc, { schema, rules }).valid], [3, 4, true]);
+    const tables = importDiagramText(doc, 'CREATE TABLE t (id int);', { rules, defaults, notation, measurer, path: 't.sql', check: () => { throw new Error('nor this'); } });
+    assert.deepEqual([tables.diagrams, tables.skipped[0].reason, doc.diagrams.length], [[], 'failed', 3]);
+});
+
+test('a reference that names a lifeline twice covers it once', () => {
+    const [made] = [importFile('a.puml', 'A -> B : go\nref over A, B, A : elsewhere')];
+    const use = made.document.model.elements.find((e) => e.kind === 'interactionUse');
+    assert.deepEqual([made.status, use.covered.length, use.name], ['ok', 2, 'elsewhere']);
+    assert.ok(validateDocument(made.document, { schema, rules }).valid);
+});
+
+test('no text is too long for the document: names and texts are cut to what it may hold', () => {
+    const [name, words] = ['x'.repeat(600), 'word '.repeat(1000).trim()];
+    for (const file of readdirSync(dir)) {
+        const source = text(file);
+        const found = [...source.matchAll(/[\p{L}\p{N}_#]+/gu)];
+        const step = Math.max(1, Math.floor(found.length / 24));
+        for (let i = 0; i < found.length; i += step) {
+            for (const by of [name, words]) {
+                const result = importFile(file, source.slice(0, found[i].index) + by + source.slice(found[i].index + found[i][0].length));
+                assert.ok(result.status === 'ok' || result.status === 'nothing', `${file}, "${found[i][0]}" as ${by.slice(0, 9)}…: ${result.error || result.status}`);
+            }
+        }
+    }
+    const [{ ir }] = parseMermaid(`usecase\n${name} --> B`);
+    assert.deepEqual([ir.links[0].from.length, ir.nodes[0].props.name.length], [600, 512], 'the lines still find a thing with a long id');
 });
 
 test('nothing a file contains makes the importer throw or produce an invalid document', () => {
@@ -367,8 +590,9 @@ test('the Studio side is declared in JSON: the toolbar button, the report dialog
     const lookup = (lang, key) => key.split('.').reduce((node, part) => (node && typeof node === 'object' ? node[part] : undefined), Locale._strings[lang]);
     const keys = new Set([...JSON.stringify([page, report]).matchAll(/"i18n:(umlStudio\.(?:import|toolbar\.importDiagrams)[A-Za-z0-9_.-]*)"/g)].map((m) => m[1]));
     // every code a reader or the builder reports has its words
-    const sources = ['common', 'plantuml', 'mermaid', 'build'].map((name) => readFileSync(path.join(root, 'src/frontend/uml/import', `${name}.js`), 'utf8')).join('\n');
-    const codes = new Set([...sources.matchAll(/(?:issues\.add|issue)\('([a-z-]+)'/g)].map((m) => m[1]));
+    const folder = path.join(root, 'src/frontend/uml/import');
+    const sources = readdirSync(folder).map((name) => readFileSync(path.join(folder, name), 'utf8')).join('\n');
+    const codes = new Set([...sources.matchAll(/(?:issues\.(?:add|count)|issue)\('([a-z-]+)'/g)].map((m) => m[1]));
     for (const code of ['refused', 'contain-refused']) codes.add(code);
     for (const code of codes) keys.add(`umlStudio.import.${['unsupported', 'empty', 'unrecognised'].includes(code) ? 'skipped' : 'issue'}.${code}`);
     for (const key of ['import.summary', 'import.row', 'import.done', 'import.nothing', 'import.clean', 'import.more', 'import.title']) keys.add(`umlStudio.${key}`);

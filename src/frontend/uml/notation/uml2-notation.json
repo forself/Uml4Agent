@@ -129,12 +129,12 @@
     "exitPoint":      { "shape": "circleCross", "size": 16, "onBorder": true, "label": { "position": "beside" } },
     "terminate":      { "shape": "cross", "size": 20 },
 
-    "component":      { "shape": "compartmentBox", "keyword": "component", "icon": "componentIcon", "compartments": ["name"], "name": { "bold": true, "align": "center" }, "interfaces": { "provided": "ball", "required": "socket" }, "container": true },
+    "component":      { "shape": "compartmentBox", "keyword": "component", "icon": "componentIcon", "compartments": ["name"], "name": { "bold": true, "align": "center" }, "interfaces": { "provided": "ball", "required": "socket" }, "container": true, "alternate": { "keyword": null } },
     "port":           { "shape": "rect", "size": { "w": 14, "h": 14 }, "onBorder": true, "label": { "position": "beside" } },
     "node":           { "shape": "node3d", "depth": 10, "name": { "bold": true, "align": "center" }, "container": true },
     "device":         { "shape": "node3d", "keyword": "device", "depth": 10, "name": { "bold": true, "align": "center" }, "container": true },
     "executionEnvironment": { "shape": "node3d", "keyword": "executionEnvironment", "depth": 10, "name": { "bold": true, "align": "center" }, "container": true },
-    "artifact":       { "shape": "rect", "keyword": "artifact", "icon": "artifactIcon", "name": { "align": "center" } },
+    "artifact":       { "shape": "rect", "keyword": "artifact", "icon": "artifactIcon", "name": { "align": "center" }, "alternate": { "keyword": null, "icon": null } },
     "instance":       { "shape": "compartmentBox", "compartments": ["name", "slots"], "name": { "underline": true, "format": "instance", "align": "center" } },
 
     "collaboration":  { "shape": "ellipse", "line": "dashed", "name": { "position": "top" }, "container": true },

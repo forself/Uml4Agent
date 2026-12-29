@@ -1,0 +1,855 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16.199999999999974,
+      "y": 2,
+      "w": 598.8000000000001,
+      "h": 536,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16.199999999999974,
+          "y": 2
+        },
+        {
+          "x": 313.2,
+          "y": 2
+        },
+        {
+          "x": 313.2,
+          "y": 18
+        },
+        {
+          "x": 305.2,
+          "y": 26
+        },
+        {
+          "x": 16.199999999999974,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24.199999999999974,
+      "y": 6,
+      "text": "quadrant What the library does first",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 372,
+      "y": 50,
+      "w": 219,
+      "h": 219,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0
+    },
+    {
+      "op": "text",
+      "x": 481.5,
+      "y": 58,
+      "text": "Plan",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 151,
+      "y": 50,
+      "w": 219,
+      "h": 219,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0
+    },
+    {
+      "op": "text",
+      "x": 260.5,
+      "y": 58,
+      "text": "Do first",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 151,
+      "y": 271,
+      "w": 219,
+      "h": 219,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0
+    },
+    {
+      "op": "text",
+      "x": 260.5,
+      "y": 279,
+      "text": "When there is time",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 372,
+      "y": 271,
+      "w": 219,
+      "h": 219,
+      "stroke": null,
+      "fill": "--cl-bg-secondary",
+      "lineWidth": 0
+    },
+    {
+      "op": "text",
+      "x": 481.5,
+      "y": 279,
+      "text": "Leave",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 151,
+      "y": 50,
+      "w": 440,
+      "h": 440,
+      "stroke": "--cl-border",
+      "fill": null,
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 141,
+      "y": 50,
+      "text": "Much benefit",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 141,
+      "y": 474,
+      "text": "Little benefit",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 151,
+      "y": 498,
+      "text": "Little effort",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 591,
+      "y": 498,
+      "text": "Much effort",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 300.6,
+      "cy": 111.60000000000001,
+      "rx": 5,
+      "ry": 5,
+      "fill": "--cl-blue-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "p_reserve"
+    },
+    {
+      "op": "text",
+      "x": 292.6,
+      "y": 95.6,
+      "text": "Reservations on",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 292.6,
+      "y": 111.6,
+      "text": "the web",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 511.79999999999995,
+      "cy": 146.79999999999998,
+      "rx": 5,
+      "ry": 5,
+      "fill": "--cl-orange-800",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "p_sunday"
+    },
+    {
+      "op": "text",
+      "x": 503.8,
+      "y": 138.8,
+      "text": "Open on Sundays",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 203.8,
+      "cy": 217.2,
+      "rx": 5,
+      "ry": 5,
+      "fill": "--cl-teal-400",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "p_signs"
+    },
+    {
+      "op": "text",
+      "x": 212.8,
+      "y": 201.2,
+      "text": "New signs in the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 212.8,
+      "y": 217.2,
+      "text": "building",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 441.40000000000003,
+      "cy": 226,
+      "rx": 5,
+      "ry": 5,
+      "fill": "--cl-pink-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "p_quiet"
+    },
+    {
+      "op": "text",
+      "x": 450.4,
+      "y": 210,
+      "text": "A quiet reading",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 450.4,
+      "y": 226,
+      "text": "room",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 247.8,
+      "cy": 331.6,
+      "rx": 5,
+      "ry": 5,
+      "fill": "--cl-purple-400",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "p_news"
+    },
+    {
+      "op": "text",
+      "x": 248.3,
+      "y": 306.6,
+      "text": "Monthly newsletter",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 547,
+      "cy": 353.59999999999997,
+      "rx": 5,
+      "ry": 5,
+      "fill": "--cl-cyan-600",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "p_app"
+    },
+    {
+      "op": "text",
+      "x": 539,
+      "y": 345.6,
+      "text": "An app of our own",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 287.4,
+      "cy": 437.2,
+      "rx": 5,
+      "ry": 5,
+      "fill": "--cl-indigo-400",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "p_mugs"
+    },
+    {
+      "op": "text",
+      "x": 287.9,
+      "y": 412.2,
+      "text": "Mugs with the logo",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 485.4,
+      "cy": 402,
+      "rx": 5,
+      "ry": 5,
+      "fill": "--cl-green-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "p_archive"
+    },
+    {
+      "op": "text",
+      "x": 485.9,
+      "y": 411,
+      "text": "Scan the newspaper",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 485.9,
+      "y": 427,
+      "text": "archive",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "p_reserve",
+      "elementKind": "quadrantPoint",
+      "name": "Reservations on the web",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 182.60000000000002,
+          "y": 95.60000000000001
+        },
+        {
+          "x": 291.6,
+          "y": 95.60000000000001
+        },
+        {
+          "x": 307.6,
+          "y": 104.60000000000001
+        },
+        {
+          "x": 307.6,
+          "y": 118.60000000000001
+        },
+        {
+          "x": 291.6,
+          "y": 127.60000000000001
+        },
+        {
+          "x": 182.60000000000002,
+          "y": 127.60000000000001
+        }
+      ],
+      "x": 295.6,
+      "y": 106.60000000000001,
+      "w": 10,
+      "h": 10
+    },
+    {
+      "kind": "node",
+      "id": "p_sunday",
+      "elementKind": "quadrantPoint",
+      "name": "Open on Sundays",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 393.79999999999995,
+          "y": 138.79999999999998
+        },
+        {
+          "x": 502.79999999999995,
+          "y": 138.79999999999998
+        },
+        {
+          "x": 518.8,
+          "y": 139.79999999999998
+        },
+        {
+          "x": 518.8,
+          "y": 153.79999999999998
+        },
+        {
+          "x": 502.79999999999995,
+          "y": 154.79999999999998
+        },
+        {
+          "x": 393.79999999999995,
+          "y": 154.79999999999998
+        }
+      ],
+      "x": 506.79999999999995,
+      "y": 141.79999999999998,
+      "w": 10,
+      "h": 10
+    },
+    {
+      "kind": "node",
+      "id": "p_signs",
+      "elementKind": "quadrantPoint",
+      "name": "New signs in the building",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 196.8,
+          "y": 210.2
+        },
+        {
+          "x": 212.8,
+          "y": 201.2
+        },
+        {
+          "x": 328.8,
+          "y": 201.2
+        },
+        {
+          "x": 328.8,
+          "y": 233.2
+        },
+        {
+          "x": 212.8,
+          "y": 233.2
+        },
+        {
+          "x": 196.8,
+          "y": 224.2
+        }
+      ],
+      "x": 198.8,
+      "y": 212.2,
+      "w": 10,
+      "h": 10
+    },
+    {
+      "kind": "node",
+      "id": "p_quiet",
+      "elementKind": "quadrantPoint",
+      "name": "A quiet reading room",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 434.40000000000003,
+          "y": 219
+        },
+        {
+          "x": 450.40000000000003,
+          "y": 210
+        },
+        {
+          "x": 559.4000000000001,
+          "y": 210
+        },
+        {
+          "x": 559.4000000000001,
+          "y": 242
+        },
+        {
+          "x": 450.40000000000003,
+          "y": 242
+        },
+        {
+          "x": 434.40000000000003,
+          "y": 233
+        }
+      ],
+      "x": 436.40000000000003,
+      "y": 221,
+      "w": 10,
+      "h": 10
+    },
+    {
+      "kind": "node",
+      "id": "p_news",
+      "elementKind": "quadrantPoint",
+      "name": "Monthly newsletter",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 182.8,
+          "y": 306.6
+        },
+        {
+          "x": 312.8,
+          "y": 306.6
+        },
+        {
+          "x": 312.8,
+          "y": 322.6
+        },
+        {
+          "x": 254.8,
+          "y": 338.6
+        },
+        {
+          "x": 240.8,
+          "y": 338.6
+        },
+        {
+          "x": 182.8,
+          "y": 322.6
+        }
+      ],
+      "x": 242.8,
+      "y": 326.6,
+      "w": 10,
+      "h": 10
+    },
+    {
+      "kind": "node",
+      "id": "p_app",
+      "elementKind": "quadrantPoint",
+      "name": "An app of our own",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 415,
+          "y": 345.59999999999997
+        },
+        {
+          "x": 538,
+          "y": 345.59999999999997
+        },
+        {
+          "x": 554,
+          "y": 346.59999999999997
+        },
+        {
+          "x": 554,
+          "y": 360.59999999999997
+        },
+        {
+          "x": 538,
+          "y": 361.59999999999997
+        },
+        {
+          "x": 415,
+          "y": 361.59999999999997
+        }
+      ],
+      "x": 542,
+      "y": 348.59999999999997,
+      "w": 10,
+      "h": 10
+    },
+    {
+      "kind": "node",
+      "id": "p_mugs",
+      "elementKind": "quadrantPoint",
+      "name": "Mugs with the logo",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 222.39999999999998,
+          "y": 412.2
+        },
+        {
+          "x": 352.4,
+          "y": 412.2
+        },
+        {
+          "x": 352.4,
+          "y": 428.2
+        },
+        {
+          "x": 294.4,
+          "y": 444.2
+        },
+        {
+          "x": 280.4,
+          "y": 444.2
+        },
+        {
+          "x": 222.39999999999998,
+          "y": 428.2
+        }
+      ],
+      "x": 282.4,
+      "y": 432.2,
+      "w": 10,
+      "h": 10
+    },
+    {
+      "kind": "node",
+      "id": "p_archive",
+      "elementKind": "quadrantPoint",
+      "name": "Scan the newspaper archive",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 420.4,
+          "y": 411
+        },
+        {
+          "x": 478.4,
+          "y": 395
+        },
+        {
+          "x": 492.4,
+          "y": 395
+        },
+        {
+          "x": 550.4,
+          "y": 411
+        },
+        {
+          "x": 550.4,
+          "y": 443
+        },
+        {
+          "x": 420.4,
+          "y": 443
+        }
+      ],
+      "x": 480.4,
+      "y": 397,
+      "w": 10,
+      "h": 10
+    }
+  ],
+  "bounds": {
+    "x": 8.199999999999974,
+    "y": -6,
+    "w": 614.8000000000001,
+    "h": 552
+  },
+  "frame": {
+    "rect": {
+      "x": 16.199999999999974,
+      "y": 2,
+      "w": 598.8000000000001,
+      "h": 536
+    },
+    "tab": {
+      "x": 16.199999999999974,
+      "y": 2,
+      "w": 297,
+      "h": 24,
+      "cut": 8,
+      "text": "quadrant What the library does first",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

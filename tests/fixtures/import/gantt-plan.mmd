@@ -1,0 +1,21 @@
+gantt
+    title Library moves house
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    todayMarker stroke-width:3px,stroke:#0f0
+    excludes weekends, 2026-04-06
+    section Prepare
+        Count the books        :done, count, 2026-03-02, 10d
+        Pack the rare books    :active, crit, rare, after count, 6d
+        Boxes ordered          :milestone, boxes, after count, 0d
+    section Move
+        Carry the shelves      :shelves, after rare, 1w
+        Carry the books        :books, after rare, 9d
+        Lift in service        :vert, lift, 2026-04-01, 0d
+    section Open again
+        Put the books in order :order, after books shelves, 12d
+        Test the loan desk     :desk, 2026-04-20, 2026-04-30
+        Open house             :crit, milestone, open, after order desk, 0d
+        Clear out the old rooms :clear, 2026-03-16, until lift
+        Paint                  :paint, after nobody, 3d
+    click open href "#open"

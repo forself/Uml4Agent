@@ -8,11 +8,13 @@
  *     and stacked with spacing; a view may pin a message with diagram.messages[{ ref, y }];
  *   - create messages lower the target's head to the message; delete messages end the lifeline with ×;
  *   - execution specifications are derived: a sync message opens one on the receiver, the matching reply closes it;
+ *     a lifeline with a list of its own (`executions`: from message, to message) has those instead;
  *   - a combined fragment's rectangle encloses the messages of its operands (view x/w, or y+h, may override);
  *     a fragment flagged isCoregion is drawn as a pair of brackets on its lifeline instead of a frame;
  *   - a message with a null end and sourceGate / targetGate ends on the frame (alignGates moves it there once the
- *     frame is known); timeConstraint is written at the receiving end; a continuation is a timeline item like a
- *     state invariant but spans the lifelines it covers; a duration constraint measures between two messages.
+ *     frame is known; the frame keeps far enough away for the text); timeConstraint is written at the receiving end;
+ *     a continuation is a timeline item like a state invariant but spans the lifelines it covers; a duration
+ *     constraint measures between two messages.
  * All spacing numbers come from notation.layout.sequence.
  */
 import { font } from './text.js';
@@ -23,7 +25,7 @@ const DEFAULTS = {
     top: 40, messageSpacing: 40, firstGap: 34, fragmentHeadroom: 24, fragmentBottom: 14, fragmentMarginX: 64, fragmentNestInset: 10,
     operandGap: 22, lostFoundLength: 90, invariantHeight: 26, interactionUseHeight: 44, selfLoopWidth: 36, selfLoopHeight: 24,
     tailExtra: 36, destroySize: 16, minExecution: 18, executionOverrun: 8, tabPadding: 6, tabCut: 8, itemGap: 14, lifelineGap: 80,
-    continuationHeight: 26, coregionWidth: 22, gateInset: 24, durationOffset: 30, durationTick: 8,
+    continuationHeight: 26, coregionWidth: 22, gateInset: 24, gateText: 8, durationOffset: 30, durationTick: 8,
 };
 
 /**
@@ -199,12 +201,13 @@ export function layoutSequence(doc, diagram, { notation, style, measurer, index 
     // ── execution specifications (derived) ──
     const open = new Map(lifelines.map((l) => [l.id, []]));
     const spans = [];
+    const given = new Set(lifelines.filter((l) => l.element.executions?.length).map((l) => l.id));
     const close = (lifelineId, entry, end) => spans.push({ lifelineId, start: entry.start, end: Math.max(end, entry.start + P.minExecution), depth: entry.depth });
     for (const it of items) {
         if (it.type !== 'message') continue;
         const { source: s, target: t, messageKind: mk } = it.el;
         if (mk === 'reply') {
-            const stack = s != null ? open.get(s) : null;
+            const stack = s != null && !given.has(s) ? open.get(s) : null;
             if (!stack) continue;
             let k = -1;
             for (let i = stack.length - 1; i >= 0; i -= 1) if (stack[i].caller === t) { k = i; break; }
@@ -212,7 +215,7 @@ export function layoutSequence(doc, diagram, { notation, style, measurer, index 
             continue;
         }
         if (mk === 'create' || mk === 'lost') continue;
-        const stack = t != null ? open.get(t) : null;
+        const stack = t != null && !given.has(t) ? open.get(t) : null;
         if (!stack) continue;
         if (mk === 'delete') { while (stack.length) close(t, stack.pop(), it.y); continue; }
         if (it.self) {
@@ -226,6 +229,18 @@ export function layoutSequence(doc, diagram, { notation, style, measurer, index 
     for (const l of lifelines) {
         const stack = open.get(l.id);
         while (stack.length) close(l.id, stack.pop(), l.destroyedAt ?? timelineBottom + P.executionOverrun);
+    }
+    // the executions a lifeline lists itself; one that lies inside another is drawn a little to its right
+    for (const l of lifelines) {
+        if (!given.has(l.id)) continue;
+        const list = l.element.executions.map((x, i) => {
+            const from = itemById.get(x.from), to = x.to === undefined ? null : itemById.get(x.to);
+            if (!from || (x.to !== undefined && !to)) return null;
+            const loop = (it) => (it.self && it.el.source === l.id ? P.selfLoopHeight : 0);
+            const start = Math.max(l.tailTop, from.y + loop(from));
+            return { i, start, end: Math.max(to ? to.y + loop(to) : l.destroyedAt ?? timelineBottom + P.executionOverrun, start + P.minExecution) };
+        }).filter(Boolean).sort((a, b) => a.start - b.start || b.end - a.end || a.i - b.i);
+        list.forEach((e, i) => spans.push({ lifelineId: l.id, start: e.start, end: e.end, depth: list.slice(0, i).filter((o) => o.end > e.start).length }));
     }
     const executions = spans.map((e) => {
         const l = byId.get(e.lifelineId);
@@ -440,6 +455,10 @@ export function layoutSequence(doc, diagram, { notation, style, measurer, index 
         const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
         rects.push({ x: Math.min(...xs), y: Math.min(...ys) - 6, w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) + 12 });
         if (m.label && !m.gate) rects.push(m.label.bounds);
+        if (m.label && m.gate) {                          // … only as far as its text needs, gateText on either side
+            const room = Math.max(0, m.label.w + 2 * P.gateText - P.gateInset);
+            rects.push({ x: m.gate.side === 'left' ? xs[0] - room : xs[0], y: ys[0], w: room, h: 0 });
+        }
         if (m.constraint && !m.gate) rects.push({ x: m.constraint.align === 'right' ? m.constraint.x - m.constraint.w : m.constraint.x, y: m.constraint.y, w: m.constraint.w, h: m.constraint.h });
     }
     const result = {

@@ -1,0 +1,1842 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 1048,
+      "h": 454,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 222,
+          "y": -8
+        },
+        {
+          "x": 222,
+          "y": 8
+        },
+        {
+          "x": 214,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "arch Online reservations",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 600,
+      "y": 40,
+      "w": 440,
+      "h": 370,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "g_private",
+      "container": true
+    },
+    {
+      "op": "text",
+      "x": 820,
+      "y": 46,
+      "text": "Private network",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 280,
+      "y": 150,
+      "w": 260,
+      "h": 150,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "g_public",
+      "container": true
+    },
+    {
+      "op": "text",
+      "x": 410,
+      "y": 156,
+      "text": "Public network",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 66,
+      "cy": 226,
+      "rx": 26,
+      "ry": 26,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_reader",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "ellipse",
+      "cx": 66,
+      "cy": 219,
+      "rx": 9,
+      "ry": 9,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null
+    },
+    {
+      "op": "path",
+      "d": "M 8.5 45.2 C 11 28 41 28 43.5 45.2",
+      "x": 40,
+      "y": 200,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 256,
+      "text": "Reader",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "ellipse",
+      "cx": 186,
+      "cy": 226,
+      "rx": 26,
+      "ry": 26,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_internet",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "ellipse",
+      "cx": 186,
+      "cy": 226,
+      "rx": 11,
+      "ry": 26,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null
+    },
+    {
+      "op": "line",
+      "x1": 160,
+      "y1": 226,
+      "x2": 212,
+      "y2": 226,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "path",
+      "d": "M 4.5 11.5 C 16 18 36 18 47.5 11.5",
+      "x": 160,
+      "y": 200,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "path",
+      "d": "M 4.5 40.5 C 16 34 36 34 47.5 40.5",
+      "x": 160,
+      "y": 200,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 186,
+      "y": 256,
+      "text": "Internet",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "path",
+      "d": "M 0 52 L 0 22 C 0 -7.3 52 -7.3 52 22 L 52 52 Z",
+      "x": 320,
+      "y": 200,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "s_gateway",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 13 52 L 13 25 C 13 9 39 9 39 25 L 39 52",
+      "x": 320,
+      "y": 200,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "line",
+      "x1": 346,
+      "y1": 213,
+      "x2": 346,
+      "y2": 252,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 333,
+      "y1": 232,
+      "x2": 359,
+      "y2": 232,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 346,
+      "y": 256,
+      "text": "Gateway",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 454,
+      "y1": 226,
+      "x2": 480,
+      "y2": 207,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "s_balancer",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 454,
+      "y1": 226,
+      "x2": 478,
+      "y2": 226,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 454,
+      "y1": 226,
+      "x2": 480,
+      "y2": 245,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "ellipse",
+      "cx": 449,
+      "cy": 226,
+      "rx": 9,
+      "ry": 9,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 485,
+      "cy": 207,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 485,
+      "cy": 226,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 485,
+      "cy": 245,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "text",
+      "x": 466,
+      "y": 256,
+      "text": "Load balancer",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 640,
+      "y": 100,
+      "w": 52,
+      "h": 52,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_web1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 640,
+      "y1": 108,
+      "x2": 692,
+      "y2": 108,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 640,
+      "y1": 144,
+      "x2": 692,
+      "y2": 144,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 649,
+      "y1": 114,
+      "x2": 649,
+      "y2": 138,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 657.5,
+      "y1": 114,
+      "x2": 657.5,
+      "y2": 138,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 666,
+      "y1": 114,
+      "x2": 666,
+      "y2": 138,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 674.5,
+      "y1": 114,
+      "x2": 674.5,
+      "y2": 138,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 683,
+      "y1": 114,
+      "x2": 683,
+      "y2": 138,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 666,
+      "y": 156,
+      "text": "Catalogue",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 640,
+      "y": 300,
+      "w": 52,
+      "h": 52,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_web2",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 640,
+      "y1": 308,
+      "x2": 692,
+      "y2": 308,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 640,
+      "y1": 344,
+      "x2": 692,
+      "y2": 344,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 649,
+      "y1": 314,
+      "x2": 649,
+      "y2": 338,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 657.5,
+      "y1": 314,
+      "x2": 657.5,
+      "y2": 338,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 666,
+      "y1": 314,
+      "x2": 666,
+      "y2": 338,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 674.5,
+      "y1": 314,
+      "x2": 674.5,
+      "y2": 338,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 683,
+      "y1": 314,
+      "x2": 683,
+      "y2": 338,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 666,
+      "y": 356,
+      "text": "Reservations",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "ellipse",
+      "cx": 666,
+      "cy": 226,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "j_data",
+      "glyph": "filledCircle"
+    },
+    {
+      "op": "path",
+      "d": "M 0 8 C 0 -2.67 52 -2.67 52 8 L 52 44 C 52 54.67 0 54.67 0 44 Z",
+      "x": 800,
+      "y": 200,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "s_db",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 0 8 C 0 18.67 52 18.67 52 8",
+      "x": 800,
+      "y": 200,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "path",
+      "d": "M 0 20 C 0 30.67 52 30.67 52 20",
+      "x": 800,
+      "y": 200,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "path",
+      "d": "M 0 32 C 0 42.67 52 42.67 52 32",
+      "x": 800,
+      "y": 200,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 826,
+      "y": 256,
+      "text": "Books and loans",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 814,
+      "y1": 100,
+      "x2": 814,
+      "y2": 107,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "s_cache",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 814,
+      "y1": 145,
+      "x2": 814,
+      "y2": 152,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 800,
+      "y1": 114,
+      "x2": 807,
+      "y2": 114,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 845,
+      "y1": 114,
+      "x2": 852,
+      "y2": 114,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 826,
+      "y1": 100,
+      "x2": 826,
+      "y2": 107,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 826,
+      "y1": 145,
+      "x2": 826,
+      "y2": 152,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 800,
+      "y1": 126,
+      "x2": 807,
+      "y2": 126,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 845,
+      "y1": 126,
+      "x2": 852,
+      "y2": 126,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 838,
+      "y1": 100,
+      "x2": 838,
+      "y2": 107,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 838,
+      "y1": 145,
+      "x2": 838,
+      "y2": 152,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 800,
+      "y1": 138,
+      "x2": 807,
+      "y2": 138,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 845,
+      "y1": 138,
+      "x2": 852,
+      "y2": 138,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "roundRect",
+      "x": 807,
+      "y": 107,
+      "w": 38,
+      "h": 38,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 829,
+          "y": 112
+        },
+        {
+          "x": 817,
+          "y": 128
+        },
+        {
+          "x": 825,
+          "y": 128
+        },
+        {
+          "x": 823,
+          "y": 140
+        },
+        {
+          "x": 835,
+          "y": 124
+        },
+        {
+          "x": 827,
+          "y": 124
+        }
+      ],
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "text",
+      "x": 826,
+      "y": 156,
+      "text": "Search cache",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "path",
+      "d": "M 7 4 L 65 4 C 74.33 4 74.33 48 65 48 L 7 48 C -2.33 48 -2.33 4 7 4 Z",
+      "x": 790,
+      "y": 300,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "s_queue",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 65 4 C 55.67 4 55.67 48 65 48",
+      "x": 790,
+      "y": 300,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "rect",
+      "x": 800,
+      "y": 320,
+      "w": 10,
+      "h": 12,
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "rect",
+      "x": 815,
+      "y": 320,
+      "w": 10,
+      "h": 12,
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "rect",
+      "x": 830,
+      "y": 320,
+      "w": 10,
+      "h": 12,
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "text",
+      "x": 826,
+      "y": 356,
+      "text": "Reservations made",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "roundRect",
+      "x": 940,
+      "y": 300,
+      "w": 52,
+      "h": 52,
+      "radius": 8,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_mailer",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 35 13 C 29 9 25.5 12 24.8 17 L 21.2 36 C 20.4 41 17 43 13 40",
+      "x": 940,
+      "y": 300,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "line",
+      "x1": 957,
+      "y1": 324,
+      "x2": 972,
+      "y2": 324,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 966,
+      "y": 356,
+      "text": "Mail sender",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 160,
+      "y": 50,
+      "w": 52,
+      "h": 52,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_covers",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 160,
+      "y1": 65,
+      "x2": 212,
+      "y2": 65,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "roundRect",
+      "x": 177,
+      "y": 74,
+      "w": 18,
+      "h": 7,
+      "radius": 3.5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null
+    },
+    {
+      "op": "text",
+      "x": 186,
+      "y": 106,
+      "text": "Cover pictures",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "roundRect",
+      "x": 320,
+      "y": 354,
+      "w": 52,
+      "h": 44,
+      "radius": 5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "s_login",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "ellipse",
+      "cx": 335,
+      "cy": 370,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null
+    },
+    {
+      "op": "path",
+      "d": "M 5.5 38 C 5.5 27 24.5 27 24.5 38 Z",
+      "x": 320,
+      "y": 350,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "line",
+      "x1": 352,
+      "y1": 367,
+      "x2": 365,
+      "y2": 367,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 352,
+      "y1": 376,
+      "x2": 365,
+      "y2": 376,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 352,
+      "y1": 385,
+      "x2": 360,
+      "y2": 385,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 346,
+      "y": 406,
+      "text": "Library card login",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 92,
+          "y": 226
+        },
+        {
+          "x": 160,
+          "y": 226
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_reader"
+    },
+    {
+      "op": "text",
+      "x": 126,
+      "y": 204,
+      "text": "HTTPS",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "k_reader"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 212,
+          "y": 226
+        },
+        {
+          "x": 320,
+          "y": 226
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_gateway"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 372,
+          "y": 226
+        },
+        {
+          "x": 440,
+          "y": 226
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_balancer"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 346,
+          "y": 272
+        },
+        {
+          "x": 346,
+          "y": 350
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "k_login"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 492,
+          "y": 226
+        },
+        {
+          "x": 566,
+          "y": 226
+        },
+        {
+          "x": 566,
+          "y": 126
+        },
+        {
+          "x": 640,
+          "y": 126
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_web1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 492,
+          "y": 226
+        },
+        {
+          "x": 566,
+          "y": 226
+        },
+        {
+          "x": 566,
+          "y": 326
+        },
+        {
+          "x": 640,
+          "y": 326
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_web2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 186,
+          "y": 200
+        },
+        {
+          "x": 186,
+          "y": 122
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_covers"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 666,
+          "y": 172
+        },
+        {
+          "x": 666,
+          "y": 220
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_data1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 666,
+          "y": 300
+        },
+        {
+          "x": 666,
+          "y": 232
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_data2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 672,
+          "y": 226
+        },
+        {
+          "x": 800,
+          "y": 226
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_db"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 692,
+          "y": 126
+        },
+        {
+          "x": 800,
+          "y": 126
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_cache"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 692,
+          "y": 326
+        },
+        {
+          "x": 779,
+          "y": 326
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_queue"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 790,
+      "y": 326,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 862,
+          "y": 326
+        },
+        {
+          "x": 929,
+          "y": 326
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_mailer"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 940,
+      "y": 326,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "g_private",
+      "elementKind": "boundary",
+      "name": "Private network",
+      "shape": "rect",
+      "x": 600,
+      "y": 40,
+      "w": 440,
+      "h": 370
+    },
+    {
+      "kind": "node",
+      "id": "g_public",
+      "elementKind": "boundary",
+      "name": "Public network",
+      "shape": "rect",
+      "x": 280,
+      "y": 150,
+      "w": 260,
+      "h": 150
+    },
+    {
+      "kind": "node",
+      "id": "s_reader",
+      "elementKind": "cloudService",
+      "name": "Reader",
+      "shape": "rect",
+      "x": 40,
+      "y": 200,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_internet",
+      "elementKind": "cloudService",
+      "name": "Internet",
+      "shape": "rect",
+      "x": 160,
+      "y": 200,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_gateway",
+      "elementKind": "cloudService",
+      "name": "Gateway",
+      "shape": "rect",
+      "x": 320,
+      "y": 200,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_balancer",
+      "elementKind": "cloudService",
+      "name": "Load balancer",
+      "shape": "rect",
+      "x": 440,
+      "y": 200,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_web1",
+      "elementKind": "cloudService",
+      "name": "Catalogue",
+      "shape": "rect",
+      "x": 640,
+      "y": 100,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_web2",
+      "elementKind": "cloudService",
+      "name": "Reservations",
+      "shape": "rect",
+      "x": 640,
+      "y": 300,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "j_data",
+      "elementKind": "cloudJunction",
+      "name": "",
+      "shape": "rect",
+      "x": 660,
+      "y": 220,
+      "w": 12,
+      "h": 12
+    },
+    {
+      "kind": "node",
+      "id": "s_db",
+      "elementKind": "cloudService",
+      "name": "Books and loans",
+      "shape": "rect",
+      "x": 800,
+      "y": 200,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_cache",
+      "elementKind": "cloudService",
+      "name": "Search cache",
+      "shape": "rect",
+      "x": 800,
+      "y": 100,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_queue",
+      "elementKind": "cloudService",
+      "name": "Reservations made",
+      "shape": "rect",
+      "x": 790,
+      "y": 300,
+      "w": 72,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_mailer",
+      "elementKind": "cloudService",
+      "name": "Mail sender",
+      "shape": "rect",
+      "x": 940,
+      "y": 300,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_covers",
+      "elementKind": "cloudService",
+      "name": "Cover pictures",
+      "shape": "rect",
+      "x": 160,
+      "y": 50,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "node",
+      "id": "s_login",
+      "elementKind": "cloudService",
+      "name": "Library card login",
+      "shape": "rect",
+      "x": 320,
+      "y": 350,
+      "w": 52,
+      "h": 52
+    },
+    {
+      "kind": "edge",
+      "id": "k_reader",
+      "relationKind": "netLink",
+      "name": "HTTPS",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 92,
+          "y": 226
+        },
+        {
+          "x": 160,
+          "y": 226
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_gateway",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 212,
+          "y": 226
+        },
+        {
+          "x": 320,
+          "y": 226
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_balancer",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 372,
+          "y": 226
+        },
+        {
+          "x": 440,
+          "y": 226
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_login",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 346,
+          "y": 272
+        },
+        {
+          "x": 346,
+          "y": 350
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_web1",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 492,
+          "y": 226
+        },
+        {
+          "x": 566,
+          "y": 226
+        },
+        {
+          "x": 566,
+          "y": 126
+        },
+        {
+          "x": 640,
+          "y": 126
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_web2",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 492,
+          "y": 226
+        },
+        {
+          "x": 566,
+          "y": 226
+        },
+        {
+          "x": 566,
+          "y": 326
+        },
+        {
+          "x": 640,
+          "y": 326
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_covers",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 186,
+          "y": 200
+        },
+        {
+          "x": 186,
+          "y": 122
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_data1",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 666,
+          "y": 172
+        },
+        {
+          "x": 666,
+          "y": 220
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_data2",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 666,
+          "y": 300
+        },
+        {
+          "x": 666,
+          "y": 232
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_db",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 672,
+          "y": 226
+        },
+        {
+          "x": 800,
+          "y": 226
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_cache",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 692,
+          "y": 126
+        },
+        {
+          "x": 800,
+          "y": 126
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_queue",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 692,
+          "y": 326
+        },
+        {
+          "x": 790,
+          "y": 326
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_mailer",
+      "relationKind": "netLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 862,
+          "y": 326
+        },
+        {
+          "x": 940,
+          "y": 326
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 1064,
+    "h": 470
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 1048,
+      "h": 454
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 206,
+      "h": 24,
+      "cut": 8,
+      "text": "arch Online reservations",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

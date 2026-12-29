@@ -1,0 +1,19 @@
+swimlane LR
+  accTitle: Repairing a borrowed tool
+  subgraph desk [Front desk]
+    take[Take the tool back]
+    ok{Does it work?}
+    shelf([Back on the shelf])
+  end
+  subgraph shop [Workshop]
+    subgraph bench [At the bench]
+      mend(Mend it)
+    end
+    ok
+  end
+  take --> ok
+  ok -->|yes| shelf
+  ok -.->|no| mend
+  mend ==> shelf
+  classDef slow fill:#fff2cc;
+  class mend slow;

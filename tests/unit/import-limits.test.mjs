@@ -187,6 +187,15 @@ function badLines() {
         ['blanks in a timeline', ...mermaid('timeline', 'Monday : on', `Tuesday${blanks}x`), 3],
         ['openings of what a card says', ...mermaid('kanban', 'todo', `  card${times('@{', LONG)}`), 3],
         ['colons of a timeline', ...mermaid('timeline', 'Monday : on', `Tuesday${times(' :', LONG)}`), 3],
+        ['commas of a C4 macro', ...mermaid('C4Context', 'System(lamp, "Lamp")', `System(shade${','.repeat(LONG)})`), 3],
+        ['brackets of a C4 macro, none closed', ...mermaid('C4Context', 'System(lamp, "Lamp")', `System(shade, ${'('.repeat(LONG)}`), 3],
+        ['dashes between two requirements', ...mermaid('requirementDiagram', 'lamp - traces -> desk', `lamp ${times('- <', LONG)} desk`), 3],
+        ['blanks between two services', ...mermaid('architecture', 'service lamp(server)[Lamp]', `lamp:R${blanks}--${blanks}L:desk${blanks}!`), 3],
+        ['a use case that is never closed', ...mermaid('usecase', 'actor lamp', `desk(${'('.repeat(LONG)}`), 3],
+        ['braces between use cases, none closed', ...mermaid('usecase', 'actor lamp', `lamp ${times('--"{', LONG)}`), 3],
+        ['what is said of a use case, over and over', ...mermaid('usecase', 'actor lamp', `lamp ${times('@{}<<a>>:::b ', LONG)}`), 3],
+        ['the branches of a tree view', ...mermaid('treeView', 'lamps/', `${times('│ ', LONG)}!`), 3],
+        ['an item of a tree view with blanks', ...mermaid('treeView', 'lamps/', `  desk${blanks}:: icon ${blanks}x`), 3],
         ['openings of bold text, none closed', ...mermaid('flowchart LR', 'on --> off', `on["${times('<b>', LONG)}"]`), 3],
     ];
 }
@@ -221,6 +230,8 @@ function deepTexts() {
         ['packages', 'a.puml', nested((i) => `package P${i} {`, 'class Lamp', '}')],
         ['states', 'a.puml', nested((i) => `state S${i} {`, 'state Lamp', '}')],
         ['fragments', 'a.puml', nested((i) => `alt case ${i}`, 'Lamp -> Desk : on', 'end')],
+        ['C4 boundaries', 'a.mmd', `C4Context\n${range(levels, (i) => `Boundary(b${i}, "B${i}") {`)}\nSystem(lamp, "Lamp")\n${range(levels, () => '}')}`],
+        ['folders', 'a.mmd', `treeView\n${range(levels, (i) => `${' '.repeat(i)}level${i}/`)}`],
         ['subgraphs', 'a.mmd', `flowchart TD\n${range(levels, (i) => `subgraph g${i}`)}\non --> off\n${range(levels, () => 'end')}`],
     ];
 }

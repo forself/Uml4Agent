@@ -1,0 +1,1602 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 55.86666666666662,
+      "y": 2,
+      "w": 923.3333333333333,
+      "h": 382,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 55.86666666666662,
+          "y": 2
+        },
+        {
+          "x": 284.8666666666666,
+          "y": 2
+        },
+        {
+          "x": 284.8666666666666,
+          "y": 18
+        },
+        {
+          "x": 276.8666666666666,
+          "y": 26
+        },
+        {
+          "x": 55.86666666666662,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 63.86666666666662,
+      "y": 6,
+      "text": "cause Why the bread is late",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "line",
+      "x1": 82.19999999999993,
+      "y1": 220,
+      "x2": 772.1999999999998,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 3
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 782.1999999999998,
+          "y": 220
+        },
+        {
+          "x": 769.1999999999998,
+          "y": 213
+        },
+        {
+          "x": 769.1999999999998,
+          "y": 227
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "roundRect",
+      "x": 783.1999999999998,
+      "y": 192,
+      "w": 172,
+      "h": 56,
+      "radius": 8,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "c_effect"
+    },
+    {
+      "op": "text",
+      "x": 869.2,
+      "y": 202,
+      "text": "The bread is ready",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 869.2,
+      "y": 220,
+      "text": "too late",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 202.9999999999999,
+      "y": 50,
+      "w": 70,
+      "h": 30,
+      "radius": 6,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "c_2"
+    },
+    {
+      "op": "text",
+      "x": 238,
+      "y": 57,
+      "text": "Oven",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 138.5,
+      "y": 92.7,
+      "text": "Heats unevenly",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_3"
+    },
+    {
+      "op": "text",
+      "x": 81.9,
+      "y": 123.3,
+      "text": "Takes an hour to warm up",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_4"
+    },
+    {
+      "op": "text",
+      "x": 189.7,
+      "y": 153.3,
+      "text": "Old burner",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_5"
+    },
+    {
+      "op": "text",
+      "x": 105.7,
+      "y": 183.3,
+      "text": "Door does not close tight",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_6"
+    },
+    {
+      "op": "roundRect",
+      "x": 217.9999999999999,
+      "y": 330,
+      "w": 70,
+      "h": 30,
+      "radius": 6,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "c_7"
+    },
+    {
+      "op": "text",
+      "x": 253,
+      "y": 337,
+      "text": "Dough",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 125.9,
+      "y": 237.3,
+      "text": "Rises slowly in winter",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_8"
+    },
+    {
+      "op": "text",
+      "x": 85.9,
+      "y": 272.7,
+      "text": "Recipe changed without a",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_9"
+    },
+    {
+      "op": "text",
+      "x": 85.9,
+      "y": 288.7,
+      "text": "trial",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 414.39999999999986,
+      "y": 50,
+      "w": 70,
+      "h": 30,
+      "radius": 6,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "c_10"
+    },
+    {
+      "op": "text",
+      "x": 449.4,
+      "y": 57,
+      "text": "People",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 292,
+      "y": 92,
+      "text": "New hands on the early",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_11"
+    },
+    {
+      "op": "text",
+      "x": 292,
+      "y": 108,
+      "text": "shift",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 322.2,
+      "y": 138,
+      "text": "Nobody covers for the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_12"
+    },
+    {
+      "op": "text",
+      "x": 322.2,
+      "y": 154,
+      "text": "baker",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 337.2,
+      "y": 184,
+      "text": "Two on holiday at once",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_13"
+    },
+    {
+      "op": "roundRect",
+      "x": 429.39999999999986,
+      "y": 330,
+      "w": 70,
+      "h": 30,
+      "radius": 6,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "c_14"
+    },
+    {
+      "op": "text",
+      "x": 464.4,
+      "y": 337,
+      "text": "Orders",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 346.4,
+      "y": 232,
+      "text": "Large orders come in",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_15"
+    },
+    {
+      "op": "text",
+      "x": 346.4,
+      "y": 248,
+      "text": "late",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 330.6,
+      "y": 278,
+      "text": "Written on slips of",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_16"
+    },
+    {
+      "op": "text",
+      "x": 330.6,
+      "y": 294,
+      "text": "paper",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 632.1999999999998,
+      "y": 50,
+      "w": 70,
+      "h": 30,
+      "radius": 6,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "c_17"
+    },
+    {
+      "op": "text",
+      "x": 667.2,
+      "y": 57,
+      "text": "Room",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 520.1,
+      "y": 112.7,
+      "text": "One table for two jobs",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_18"
+    },
+    {
+      "op": "text",
+      "x": 545.5,
+      "y": 163.3,
+      "text": "Trays stand in the way",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_19"
+    },
+    {
+      "op": "roundRect",
+      "x": 643.6999999999998,
+      "y": 330,
+      "w": 77,
+      "h": 30,
+      "radius": 6,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "c_20"
+    },
+    {
+      "op": "text",
+      "x": 682.2,
+      "y": 337,
+      "text": "Supplies",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 527.9,
+      "y": 263,
+      "text": "Flour delivered at seven",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "id": "c_21"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 307.9999999999999,
+          "y": 220
+        },
+        {
+          "x": 237.9999999999999,
+          "y": 80
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 2.0999999999999996,
+      "id": "r_2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 254.33333333333323,
+          "y": 112.66666666666667
+        },
+        {
+          "x": 136.5333333333332,
+          "y": 112.66666666666667
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_3"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 269.6666666666666,
+          "y": 143.33333333333334
+        },
+        {
+          "x": 79.86666666666662,
+          "y": 143.33333333333334
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_4"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 255.66666666666657,
+          "y": 143.33333333333334
+        },
+        {
+          "x": 270.6666666666666,
+          "y": 173.33333333333334
+        },
+        {
+          "x": 187.66666666666657,
+          "y": 173.33333333333334
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 0.8999999999999999,
+      "id": "r_5"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 270.6666666666666,
+          "y": 173.33333333333334
+        },
+        {
+          "x": 285.6666666666666,
+          "y": 203.33333333333334
+        },
+        {
+          "x": 103.66666666666666,
+          "y": 203.33333333333334
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 0.8999999999999999,
+      "id": "r_6"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 307.9999999999999,
+          "y": 220
+        },
+        {
+          "x": 252.9999999999999,
+          "y": 330
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 2.0999999999999996,
+      "id": "r_7"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 289.3333333333332,
+          "y": 257.33333333333337
+        },
+        {
+          "x": 123.93333333333322,
+          "y": 257.33333333333337
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_8"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 263.6666666666665,
+          "y": 308.6666666666667
+        },
+        {
+          "x": 83.86666666666656,
+          "y": 308.6666666666667
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_9"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 519.3999999999999,
+          "y": 220
+        },
+        {
+          "x": 449.39999999999986,
+          "y": 80
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 2.0999999999999996,
+      "id": "r_10"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 473.39999999999986,
+          "y": 128
+        },
+        {
+          "x": 289.9999999999999,
+          "y": 128
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_11"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 496.39999999999986,
+          "y": 174
+        },
+        {
+          "x": 320.1999999999999,
+          "y": 174
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_12"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 482.39999999999986,
+          "y": 174
+        },
+        {
+          "x": 497.39999999999986,
+          "y": 204
+        },
+        {
+          "x": 335.19999999999993,
+          "y": 204
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 0.8999999999999999,
+      "id": "r_13"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 519.3999999999999,
+          "y": 220
+        },
+        {
+          "x": 464.39999999999986,
+          "y": 330
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 2.0999999999999996,
+      "id": "r_14"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 495.39999999999986,
+          "y": 268
+        },
+        {
+          "x": 344.39999999999986,
+          "y": 268
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_15"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 472.39999999999986,
+          "y": 314
+        },
+        {
+          "x": 328.59999999999985,
+          "y": 314
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_16"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 737.1999999999998,
+          "y": 220
+        },
+        {
+          "x": 667.1999999999998,
+          "y": 80
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 2.0999999999999996,
+      "id": "r_17"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 693.5333333333332,
+          "y": 132.66666666666669
+        },
+        {
+          "x": 518.1333333333332,
+          "y": 132.66666666666669
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_18"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 718.8666666666664,
+          "y": 183.33333333333334
+        },
+        {
+          "x": 543.4666666666665,
+          "y": 183.33333333333334
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_19"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 737.1999999999998,
+          "y": 220
+        },
+        {
+          "x": 682.1999999999998,
+          "y": 330
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 2.0999999999999996,
+      "id": "r_20"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 705.6999999999998,
+          "y": 283
+        },
+        {
+          "x": 525.8999999999999,
+          "y": 283
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.2000000000000002,
+      "id": "r_21"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "c_effect",
+      "elementKind": "treeNode",
+      "name": "The bread is ready too late",
+      "shape": "rect",
+      "x": 783.1999999999998,
+      "y": 192,
+      "w": 172,
+      "h": 56
+    },
+    {
+      "kind": "node",
+      "id": "c_2",
+      "elementKind": "treeNode",
+      "name": "Oven",
+      "shape": "rect",
+      "x": 202.9999999999999,
+      "y": 50,
+      "w": 70,
+      "h": 30
+    },
+    {
+      "kind": "node",
+      "id": "c_3",
+      "elementKind": "treeNode",
+      "name": "Heats unevenly",
+      "shape": "rect",
+      "x": 136.5333333333332,
+      "y": 91.66666666666667,
+      "w": 104.80000000000003,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "c_4",
+      "elementKind": "treeNode",
+      "name": "Takes an hour to warm up",
+      "shape": "rect",
+      "x": 79.86666666666662,
+      "y": 122.33333333333334,
+      "w": 176.79999999999995,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "c_5",
+      "elementKind": "treeNode",
+      "name": "Old burner",
+      "shape": "rect",
+      "x": 187.66666666666657,
+      "y": 152.33333333333334,
+      "w": 70,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "c_6",
+      "elementKind": "treeNode",
+      "name": "Door does not close tight",
+      "shape": "rect",
+      "x": 103.66666666666666,
+      "y": 182.33333333333334,
+      "w": 168.99999999999991,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "c_7",
+      "elementKind": "treeNode",
+      "name": "Dough",
+      "shape": "rect",
+      "x": 217.9999999999999,
+      "y": 330,
+      "w": 70,
+      "h": 30
+    },
+    {
+      "kind": "node",
+      "id": "c_8",
+      "elementKind": "treeNode",
+      "name": "Rises slowly in winter",
+      "shape": "rect",
+      "x": 123.93333333333322,
+      "y": 236.33333333333334,
+      "w": 162.39999999999998,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "c_9",
+      "elementKind": "treeNode",
+      "name": "Recipe changed without a trial",
+      "shape": "rect",
+      "x": 83.86666666666656,
+      "y": 271.6666666666667,
+      "w": 176.79999999999995,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "c_10",
+      "elementKind": "treeNode",
+      "name": "People",
+      "shape": "rect",
+      "x": 414.39999999999986,
+      "y": 50,
+      "w": 70,
+      "h": 30
+    },
+    {
+      "kind": "node",
+      "id": "c_11",
+      "elementKind": "treeNode",
+      "name": "New hands on the early shift",
+      "shape": "rect",
+      "x": 289.9999999999999,
+      "y": 91,
+      "w": 162.39999999999998,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "c_12",
+      "elementKind": "treeNode",
+      "name": "Nobody covers for the baker",
+      "shape": "rect",
+      "x": 320.1999999999999,
+      "y": 137,
+      "w": 155.2,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "c_13",
+      "elementKind": "treeNode",
+      "name": "Two on holiday at once",
+      "shape": "rect",
+      "x": 335.19999999999993,
+      "y": 183,
+      "w": 149.19999999999993,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "c_14",
+      "elementKind": "treeNode",
+      "name": "Orders",
+      "shape": "rect",
+      "x": 429.39999999999986,
+      "y": 330,
+      "w": 70,
+      "h": 30
+    },
+    {
+      "kind": "node",
+      "id": "c_15",
+      "elementKind": "treeNode",
+      "name": "Large orders come in late",
+      "shape": "rect",
+      "x": 344.39999999999986,
+      "y": 231,
+      "w": 148,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "c_16",
+      "elementKind": "treeNode",
+      "name": "Written on slips of paper",
+      "shape": "rect",
+      "x": 328.59999999999985,
+      "y": 277,
+      "w": 140.8,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "c_17",
+      "elementKind": "treeNode",
+      "name": "Room",
+      "shape": "rect",
+      "x": 632.1999999999998,
+      "y": 50,
+      "w": 70,
+      "h": 30
+    },
+    {
+      "kind": "node",
+      "id": "c_18",
+      "elementKind": "treeNode",
+      "name": "One table for two jobs",
+      "shape": "rect",
+      "x": 518.1333333333332,
+      "y": 111.66666666666667,
+      "w": 162.39999999999998,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "c_19",
+      "elementKind": "treeNode",
+      "name": "Trays stand in the way",
+      "shape": "rect",
+      "x": 543.4666666666665,
+      "y": 162.33333333333334,
+      "w": 162.39999999999998,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "c_20",
+      "elementKind": "treeNode",
+      "name": "Supplies",
+      "shape": "rect",
+      "x": 643.6999999999998,
+      "y": 330,
+      "w": 77,
+      "h": 30
+    },
+    {
+      "kind": "node",
+      "id": "c_21",
+      "elementKind": "treeNode",
+      "name": "Flour delivered at seven",
+      "shape": "rect",
+      "x": 525.8999999999999,
+      "y": 262,
+      "w": 176.79999999999995,
+      "h": 20
+    },
+    {
+      "kind": "edge",
+      "id": "r_2",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 307.9999999999999,
+          "y": 220
+        },
+        {
+          "x": 237.9999999999999,
+          "y": 80
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_3",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 254.33333333333323,
+          "y": 112.66666666666667
+        },
+        {
+          "x": 136.5333333333332,
+          "y": 112.66666666666667
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_4",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 269.6666666666666,
+          "y": 143.33333333333334
+        },
+        {
+          "x": 79.86666666666662,
+          "y": 143.33333333333334
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_5",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 255.66666666666657,
+          "y": 143.33333333333334
+        },
+        {
+          "x": 270.6666666666666,
+          "y": 173.33333333333334
+        },
+        {
+          "x": 187.66666666666657,
+          "y": 173.33333333333334
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_6",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 270.6666666666666,
+          "y": 173.33333333333334
+        },
+        {
+          "x": 285.6666666666666,
+          "y": 203.33333333333334
+        },
+        {
+          "x": 103.66666666666666,
+          "y": 203.33333333333334
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_7",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 307.9999999999999,
+          "y": 220
+        },
+        {
+          "x": 252.9999999999999,
+          "y": 330
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_8",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 289.3333333333332,
+          "y": 257.33333333333337
+        },
+        {
+          "x": 123.93333333333322,
+          "y": 257.33333333333337
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_9",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 263.6666666666665,
+          "y": 308.6666666666667
+        },
+        {
+          "x": 83.86666666666656,
+          "y": 308.6666666666667
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_10",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 519.3999999999999,
+          "y": 220
+        },
+        {
+          "x": 449.39999999999986,
+          "y": 80
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_11",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 473.39999999999986,
+          "y": 128
+        },
+        {
+          "x": 289.9999999999999,
+          "y": 128
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_12",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 496.39999999999986,
+          "y": 174
+        },
+        {
+          "x": 320.1999999999999,
+          "y": 174
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_13",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 482.39999999999986,
+          "y": 174
+        },
+        {
+          "x": 497.39999999999986,
+          "y": 204
+        },
+        {
+          "x": 335.19999999999993,
+          "y": 204
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_14",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 519.3999999999999,
+          "y": 220
+        },
+        {
+          "x": 464.39999999999986,
+          "y": 330
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_15",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 495.39999999999986,
+          "y": 268
+        },
+        {
+          "x": 344.39999999999986,
+          "y": 268
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_16",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 472.39999999999986,
+          "y": 314
+        },
+        {
+          "x": 328.59999999999985,
+          "y": 314
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_17",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 737.1999999999998,
+          "y": 220
+        },
+        {
+          "x": 667.1999999999998,
+          "y": 80
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_18",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 693.5333333333332,
+          "y": 132.66666666666669
+        },
+        {
+          "x": 518.1333333333332,
+          "y": 132.66666666666669
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_19",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 718.8666666666664,
+          "y": 183.33333333333334
+        },
+        {
+          "x": 543.4666666666665,
+          "y": 183.33333333333334
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_20",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 737.1999999999998,
+          "y": 220
+        },
+        {
+          "x": 682.1999999999998,
+          "y": 330
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "r_21",
+      "relationKind": "parentOf",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 705.6999999999998,
+          "y": 283
+        },
+        {
+          "x": 525.8999999999999,
+          "y": 283
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 47.86666666666662,
+    "y": -6,
+    "w": 939.3333333333333,
+    "h": 398
+  },
+  "frame": {
+    "rect": {
+      "x": 55.86666666666662,
+      "y": 2,
+      "w": 923.3333333333333,
+      "h": 382
+    },
+    "tab": {
+      "x": 55.86666666666662,
+      "y": 2,
+      "w": 229,
+      "h": 24,
+      "cut": 8,
+      "text": "cause Why the bread is late",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

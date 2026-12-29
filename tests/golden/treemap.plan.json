@@ -1,0 +1,1185 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 17,
+      "y": 3,
+      "w": 790,
+      "h": 600,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 17,
+          "y": 3
+        },
+        {
+          "x": 268,
+          "y": 3
+        },
+        {
+          "x": 268,
+          "y": 19
+        },
+        {
+          "x": 260,
+          "y": 27
+        },
+        {
+          "x": 17,
+          "y": 27
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 25,
+      "y": 7,
+      "text": "treemap What is on the shelves",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 41,
+      "y": 51,
+      "w": 742,
+      "h": 528,
+      "stroke": "--cl-text-secondary",
+      "fill": null,
+      "lineWidth": 1,
+      "id": "t_all"
+    },
+    {
+      "op": "text",
+      "x": 47,
+      "y": 54,
+      "text": "Riverside branch",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 777,
+      "y": 54,
+      "text": "20,540",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 46,
+      "y": 76,
+      "w": 396.4469328140214,
+      "h": 22,
+      "stroke": null,
+      "fill": "--cl-blue-500",
+      "fillAlpha": 0.28,
+      "lineWidth": 0,
+      "id": "t_adults"
+    },
+    {
+      "op": "rect",
+      "x": 46,
+      "y": 76,
+      "w": 396.4469328140214,
+      "h": 498,
+      "stroke": "--cl-blue-500",
+      "fill": null,
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 52,
+      "y": 79,
+      "text": "Adults",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 436.4,
+      "y": 79,
+      "text": "11,150",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 444.4469328140214,
+      "y": 76,
+      "w": 333.5530671859786,
+      "h": 22,
+      "stroke": null,
+      "fill": "--cl-orange-800",
+      "fillAlpha": 0.28,
+      "lineWidth": 0,
+      "id": "t_children"
+    },
+    {
+      "op": "rect",
+      "x": 444.4469328140214,
+      "y": 76,
+      "w": 333.5530671859786,
+      "h": 280.21512247071354,
+      "stroke": "--cl-orange-800",
+      "fill": null,
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 450.4,
+      "y": 79,
+      "text": "Children",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 772,
+      "y": 79,
+      "text": "5,300",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 51,
+      "y": 320.1928251121076,
+      "w": 249.34801535024917,
+      "h": 22,
+      "stroke": null,
+      "fill": "--cl-blue-500",
+      "fillAlpha": 0.28,
+      "lineWidth": 0,
+      "id": "t_facts"
+    },
+    {
+      "op": "rect",
+      "x": 51,
+      "y": 320.1928251121076,
+      "w": 249.34801535024917,
+      "h": 248.8071748878924,
+      "stroke": "--cl-blue-500",
+      "fill": null,
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 57,
+      "y": 323.2,
+      "text": "Non-fiction",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 294.3,
+      "y": 323.2,
+      "text": "3,850",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 444.4469328140214,
+      "y": 358.21512247071354,
+      "w": 247.40863673481053,
+      "h": 22,
+      "stroke": null,
+      "fill": "--cl-teal-400",
+      "fillAlpha": 0.28,
+      "lineWidth": 0,
+      "id": "t_media"
+    },
+    {
+      "op": "rect",
+      "x": 444.4469328140214,
+      "y": 358.21512247071354,
+      "w": 247.40863673481053,
+      "h": 215.78487752928646,
+      "stroke": "--cl-teal-400",
+      "fill": null,
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 450.4,
+      "y": 361.2,
+      "text": "Media",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 685.9,
+      "y": 361.2,
+      "text": "3,040",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 693.8555695488319,
+      "y": 358.21512247071354,
+      "w": 84.14443045116806,
+      "h": 215.78487752928646,
+      "stroke": "--cl-pink-500",
+      "fill": "--cl-pink-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_press"
+    },
+    {
+      "op": "text",
+      "x": 699.9,
+      "y": 362.2,
+      "text": "Magazines",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 699.9,
+      "y": 378.2,
+      "text": "1,050",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 51,
+      "y": 101,
+      "w": 386.4469328140214,
+      "h": 217.1928251121076,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_novels"
+    },
+    {
+      "op": "text",
+      "x": 57,
+      "y": 105,
+      "text": "Novels",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 57,
+      "y": 121,
+      "text": "5,200",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 302.34801535024917,
+      "y": 320.1928251121076,
+      "w": 135.09891746377224,
+      "h": 248.8071748878924,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_crime"
+    },
+    {
+      "op": "text",
+      "x": 308.3,
+      "y": 324.2,
+      "text": "Crime",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 308.3,
+      "y": 340.2,
+      "text": "2,100",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 56,
+      "y": 345.1928251121076,
+      "w": 148.45071086768777,
+      "h": 117.60388639760839,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_history"
+    },
+    {
+      "op": "text",
+      "x": 62,
+      "y": 349.2,
+      "text": "History",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 62,
+      "y": 365.2,
+      "text": "1,300",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 56,
+      "y": 464.796711509716,
+      "w": 148.45071086768777,
+      "h": 99.20328849028401,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_nature"
+    },
+    {
+      "op": "text",
+      "x": 62,
+      "y": 468.8,
+      "text": "Nature",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 62,
+      "y": 484.8,
+      "text": "1,100",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 206.45071086768777,
+      "y": 345.1928251121076,
+      "w": 88.8973044825614,
+      "h": 119.82464821400957,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_cooking"
+    },
+    {
+      "op": "text",
+      "x": 212.5,
+      "y": 349.2,
+      "text": "Cooking",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 212.5,
+      "y": 365.2,
+      "text": "800",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 206.45071086768777,
+      "y": 467.01747332611717,
+      "w": 88.8973044825614,
+      "h": 96.98252667388282,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_travel"
+    },
+    {
+      "op": "text",
+      "x": 212.5,
+      "y": 471,
+      "text": "Travel",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 212.5,
+      "y": 487,
+      "text": "650",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 449.4469328140214,
+      "y": 101,
+      "w": 157.7052782421782,
+      "h": 250.21512247071354,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_picture"
+    },
+    {
+      "op": "text",
+      "x": 455.4,
+      "y": 105,
+      "text": "Picture books",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 455.4,
+      "y": 121,
+      "text": "2,600",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 609.1522110561996,
+      "y": 101,
+      "w": 163.8477889438004,
+      "h": 138.11951248372972,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_first"
+    },
+    {
+      "op": "text",
+      "x": 615.2,
+      "y": 105,
+      "text": "First readers",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 615.2,
+      "y": 121,
+      "text": "1,500",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 609.1522110561996,
+      "y": 241.11951248372972,
+      "w": 163.8477889438004,
+      "h": 110.09560998698382,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_comics"
+    },
+    {
+      "op": "text",
+      "x": 615.2,
+      "y": 245.1,
+      "text": "Comics",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 615.2,
+      "y": 261.1,
+      "text": "1,200",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 559.7009102576842,
+      "y": 383.21512247071354,
+      "w": 127.15465929114777,
+      "h": 101.05267669290113,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_audio"
+    },
+    {
+      "op": "text",
+      "x": 565.7,
+      "y": 387.2,
+      "text": "Audio books",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 565.7,
+      "y": 403.2,
+      "text": "900",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 449.4469328140214,
+      "y": 383.21512247071354,
+      "w": 108.25397744366275,
+      "h": 185.78487752928646,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_films"
+    },
+    {
+      "op": "text",
+      "x": 455.4,
+      "y": 387.2,
+      "text": "Films",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 455.4,
+      "y": 403.2,
+      "text": "1,400",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 559.7009102576842,
+      "y": 486.26779916361465,
+      "w": 81.77599521587963,
+      "h": 82.73220083638533,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_games"
+    },
+    {
+      "op": "text",
+      "x": 565.7,
+      "y": 490.3,
+      "text": "Games",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 565.7,
+      "y": 506.3,
+      "text": "480",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 643.4769054735639,
+      "y": 486.26779916361465,
+      "w": 43.378664075268134,
+      "h": 82.73220083638533,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_maps"
+    },
+    {
+      "op": "text",
+      "x": 649.5,
+      "y": 490.3,
+      "text": "Maps",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 649.5,
+      "y": 506.3,
+      "text": "260",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "t_all",
+      "elementKind": "treeNode",
+      "name": "Riverside branch",
+      "shape": "rect",
+      "x": 41,
+      "y": 51,
+      "w": 742,
+      "h": 528
+    },
+    {
+      "kind": "node",
+      "id": "t_adults",
+      "elementKind": "treeNode",
+      "name": "Adults",
+      "shape": "rect",
+      "x": 46,
+      "y": 76,
+      "w": 396.4469328140214,
+      "h": 498
+    },
+    {
+      "kind": "node",
+      "id": "t_children",
+      "elementKind": "treeNode",
+      "name": "Children",
+      "shape": "rect",
+      "x": 444.4469328140214,
+      "y": 76,
+      "w": 333.5530671859786,
+      "h": 280.21512247071354
+    },
+    {
+      "kind": "node",
+      "id": "t_facts",
+      "elementKind": "treeNode",
+      "name": "Non-fiction",
+      "shape": "rect",
+      "x": 51,
+      "y": 320.1928251121076,
+      "w": 249.34801535024917,
+      "h": 248.8071748878924
+    },
+    {
+      "kind": "node",
+      "id": "t_media",
+      "elementKind": "treeNode",
+      "name": "Media",
+      "shape": "rect",
+      "x": 444.4469328140214,
+      "y": 358.21512247071354,
+      "w": 247.40863673481053,
+      "h": 215.78487752928646
+    },
+    {
+      "kind": "node",
+      "id": "t_press",
+      "elementKind": "treeNode",
+      "name": "Magazines",
+      "shape": "rect",
+      "x": 693.8555695488319,
+      "y": 358.21512247071354,
+      "w": 84.14443045116806,
+      "h": 215.78487752928646
+    },
+    {
+      "kind": "node",
+      "id": "t_novels",
+      "elementKind": "treeNode",
+      "name": "Novels",
+      "shape": "rect",
+      "x": 51,
+      "y": 101,
+      "w": 386.4469328140214,
+      "h": 217.1928251121076
+    },
+    {
+      "kind": "node",
+      "id": "t_crime",
+      "elementKind": "treeNode",
+      "name": "Crime",
+      "shape": "rect",
+      "x": 302.34801535024917,
+      "y": 320.1928251121076,
+      "w": 135.09891746377224,
+      "h": 248.8071748878924
+    },
+    {
+      "kind": "node",
+      "id": "t_history",
+      "elementKind": "treeNode",
+      "name": "History",
+      "shape": "rect",
+      "x": 56,
+      "y": 345.1928251121076,
+      "w": 148.45071086768777,
+      "h": 117.60388639760839
+    },
+    {
+      "kind": "node",
+      "id": "t_nature",
+      "elementKind": "treeNode",
+      "name": "Nature",
+      "shape": "rect",
+      "x": 56,
+      "y": 464.796711509716,
+      "w": 148.45071086768777,
+      "h": 99.20328849028401
+    },
+    {
+      "kind": "node",
+      "id": "t_cooking",
+      "elementKind": "treeNode",
+      "name": "Cooking",
+      "shape": "rect",
+      "x": 206.45071086768777,
+      "y": 345.1928251121076,
+      "w": 88.8973044825614,
+      "h": 119.82464821400957
+    },
+    {
+      "kind": "node",
+      "id": "t_travel",
+      "elementKind": "treeNode",
+      "name": "Travel",
+      "shape": "rect",
+      "x": 206.45071086768777,
+      "y": 467.01747332611717,
+      "w": 88.8973044825614,
+      "h": 96.98252667388282
+    },
+    {
+      "kind": "node",
+      "id": "t_picture",
+      "elementKind": "treeNode",
+      "name": "Picture books",
+      "shape": "rect",
+      "x": 449.4469328140214,
+      "y": 101,
+      "w": 157.7052782421782,
+      "h": 250.21512247071354
+    },
+    {
+      "kind": "node",
+      "id": "t_first",
+      "elementKind": "treeNode",
+      "name": "First readers",
+      "shape": "rect",
+      "x": 609.1522110561996,
+      "y": 101,
+      "w": 163.8477889438004,
+      "h": 138.11951248372972
+    },
+    {
+      "kind": "node",
+      "id": "t_comics",
+      "elementKind": "treeNode",
+      "name": "Comics",
+      "shape": "rect",
+      "x": 609.1522110561996,
+      "y": 241.11951248372972,
+      "w": 163.8477889438004,
+      "h": 110.09560998698382
+    },
+    {
+      "kind": "node",
+      "id": "t_audio",
+      "elementKind": "treeNode",
+      "name": "Audio books",
+      "shape": "rect",
+      "x": 559.7009102576842,
+      "y": 383.21512247071354,
+      "w": 127.15465929114777,
+      "h": 101.05267669290113
+    },
+    {
+      "kind": "node",
+      "id": "t_films",
+      "elementKind": "treeNode",
+      "name": "Films",
+      "shape": "rect",
+      "x": 449.4469328140214,
+      "y": 383.21512247071354,
+      "w": 108.25397744366275,
+      "h": 185.78487752928646
+    },
+    {
+      "kind": "node",
+      "id": "t_games",
+      "elementKind": "treeNode",
+      "name": "Games",
+      "shape": "rect",
+      "x": 559.7009102576842,
+      "y": 486.26779916361465,
+      "w": 81.77599521587963,
+      "h": 82.73220083638533
+    },
+    {
+      "kind": "node",
+      "id": "t_maps",
+      "elementKind": "treeNode",
+      "name": "Maps",
+      "shape": "rect",
+      "x": 643.4769054735639,
+      "y": 486.26779916361465,
+      "w": 43.378664075268134,
+      "h": 82.73220083638533
+    }
+  ],
+  "bounds": {
+    "x": 9,
+    "y": -5,
+    "w": 806,
+    "h": 616
+  },
+  "frame": {
+    "rect": {
+      "x": 17,
+      "y": 3,
+      "w": 790,
+      "h": 600
+    },
+    "tab": {
+      "x": 17,
+      "y": 3,
+      "w": 251,
+      "h": 24,
+      "cut": 8,
+      "text": "treemap What is on the shelves",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

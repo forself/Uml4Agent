@@ -13,6 +13,7 @@
  */
 import { parsePlantUml } from './plantuml.js';
 import { parseMermaid } from './mermaid.js';
+import { MERMAID_WORDS } from './mermaid-kinds.js';
 import { oneLineEnd, describeError, limitsOf, createIssues } from './common.js';
 import { limitTables } from './limits.js';
 import { buildDiagram, routingsOf, untangle } from './build.js';
@@ -28,7 +29,14 @@ export const IMPORT_EXTENSIONS = {
     sql: ['.sql', '.ddl'],
 };
 
-const MERMAID_KIND = /^(sequenceDiagram|classDiagram|stateDiagram|erDiagram|flowchart|graph|mindmap|timeline|kanban)\b/;
+const MERMAID_KIND = new RegExp(`^(sequenceDiagram|classDiagram|stateDiagram|erDiagram|flowchart|graph|swimlane|agentflow|mindmap|treeView|timeline|kanban|${MERMAID_WORDS.join('|')})\\b`);
+
+/**
+ * Whether a line names a kind of Mermaid diagram. Some words mean it only alone on their line (`usecase "Log in" as UC1` is
+ * PlantUML), and some that anybody may begin a text with only alone or with a title (`block the road at noon`).
+ */
+const namesKind = (line) => MERMAID_KIND.test(line) && !/^(?:usecase|json|yaml)(?:-beta)?(?:\s+[^\s%]|[^\s\w-])/.test(line)
+    && !/^(?:block|packet|journey|pie|gantt|radar|venn|railroad|architecture|treemap)(?:\s+(?!title\b|showData\b|%)\S|[^\s\w-])/.test(line);
 
 /** Whether a text begins like a Mermaid diagram: front matter (`--- … ---`), blank lines and %% comments, then the name of a kind. */
 function beginsLikeMermaid(source) {
@@ -36,17 +44,13 @@ function beginsLikeMermaid(source) {
     const passed = (text) => !text || text.startsWith('%%');
     // begins[i]: line i, or the first line after it that is neither blank nor a comment, names a kind
     const begins = new Array(lines.length + 1).fill(false);
-    for (let i = lines.length - 1; i >= 0; i -= 1) { const text = lines[i].trimStart(); begins[i] = passed(text) ? begins[i + 1] : MERMAID_KIND.test(text); }
+    for (let i = lines.length - 1; i >= 0; i -= 1) { const text = lines[i].trimStart(); begins[i] = passed(text) ? begins[i + 1] : namesKind(text); }
     if (begins[0]) return true;
+    // (each --- alone on its line: a row of dashes is a comment of SQL)
+    const isMark = (line) => line.trim() === '---';
     const first = lines.findIndex((line) => line.trim());
-    if (first < 0 || !lines[first].trimStart().startsWith('---')) return false;
-    for (let i = first; i < lines.length; i += 1) {
-        for (let at = lines[i].indexOf('---', i === first ? lines[i].indexOf('---') + 3 : 0); at >= 0; at = lines[i].indexOf('---', at + 1)) {
-            const rest = lines[i].slice(at + 3).trimStart();
-            if (passed(rest) ? begins[i + 1] : MERMAID_KIND.test(rest)) return true;
-        }
-    }
-    return false;
+    const last = first >= 0 && isMark(lines[first]) ? lines.findIndex((line, i) => i > first && isMark(line)) : -1;
+    return last > 0 && begins[last + 1];
 }
 
 /** 'plantuml' | 'mermaid' | 'markdown' | 'sql' | null for a file name and / or its text. */
@@ -165,13 +169,20 @@ export function parseDiagramText(text, { path = '', format = null, limits = null
     return out;
 }
 
-/** Remember how much a document holds → a function that takes back what was added since (the import only adds, at the end). */
+/**
+ * Remember how much a document holds (the import only adds, at the end) → { undo, added }: undo() takes back what was
+ * added since, added() is a document with nothing but that (and all shape definitions).
+ */
 function savepoint(doc) {
     const lists = [doc.diagrams, doc.model.elements, doc.model.relations, doc.shapes].map((list) => list?.length);
-    return () => {
+    const undo = () => {
         [doc.diagrams, doc.model.elements, doc.model.relations, doc.shapes].forEach((list, i) => { if (list && lists[i] !== undefined) list.length = lists[i]; });
         if (lists[3] === undefined) delete doc.shapes;
     };
+    const added = () => ({
+        ...doc, diagrams: doc.diagrams.slice(lists[0]), model: { ...doc.model, elements: doc.model.elements.slice(lists[1]), relations: doc.model.relations.slice(lists[2]) },
+    });
+    return { undo, added };
 }
 
 const baseName = (path) => String(path || '').replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '');
@@ -182,7 +193,9 @@ const WITH_LINE = new Set(['failed', 'file-too-long', 'line-too-long']);
 /**
  * Add every diagram of a text to the document (new diagrams; nothing existing is changed). Does not throw: a diagram
  * that cannot be built is taken back and listed in `skipped` with the reason 'failed'.
- * @param {object} options { path, format, rules, defaults, notation, measurer, shapes, grid, limits }
+ * @param {object} options { path, format, rules, defaults, notation, measurer, shapes, grid, limits, check }
+ *          check(added) is asked after each diagram, with a document that holds nothing but it: when it throws, the
+ *          diagram is taken back like one that cannot be built, and the others stay
  * @returns {{ format, diagrams: { diagramId, type, name, source, nodes, links, messages, notes, issues }[],
  *             skipped: { source, name, reason, detail, line? }[] }}
  */
@@ -193,8 +206,12 @@ export function importDiagramText(doc, text, options = {}) {
     const skipped = [];
     const failed = (source, name, line, error) => skipped.push({ source, name: name || base, reason: 'failed', detail: describeError(error), line });
     if (format === 'sql') {
-        const undo = savepoint(doc);
-        try { return importSqlText(doc, text, options); } catch (error) { undo(); failed('sql', base, 1, error); return { format, diagrams, skipped }; }
+        const { undo, added } = savepoint(doc);
+        try {
+            const result = importSqlText(doc, text, options);
+            if (result.diagrams.length) options.check?.(added());
+            return result;
+        } catch (error) { undo(); failed('sql', base, 1, error); return { format, diagrams, skipped }; }
     }
     const limits = limitsOf(options.limits);
     const entries = parseDiagramText(text, { path: options.path, format, limits });
@@ -214,9 +231,10 @@ export function importDiagramText(doc, text, options = {}) {
             return;
         }
         const name = entry.ir.name || (base ? (entries.length > 1 ? `${base} ${i + 1}` : base) : '');
-        const undo = savepoint(doc);
+        const { undo, added } = savepoint(doc);
         try {
             const built = buildDiagram(doc, entry.ir, { ...options, name, limits: { ...limits, routeWork } });
+            options.check?.(added());
             routeWork -= built.routeWork || 0;
             total.nodes += built.nodes + built.notes;
             total.links += built.links + built.messages;

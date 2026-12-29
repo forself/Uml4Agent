@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "legend": "story",
+  "spec": "User journeys, Git graphs, packet diagrams and event models: things that are told in order. No formal standard is followed and none is claimed; they are drawn the way they are commonly drawn. A Git graph is drawn, not read from a repository; an event model has the lanes and the five kinds of steps event modeling is taught with.",
+  "description": "Legend of the diagrams that tell something in order. Every item is drawn by the layout of its type (shape \"part\", uml/layout/charts); charts.<type> holds the sizes, for a font size of 12: they grow with it. journey: column = width of a task, gap = between tasks, group = between sections, step = from one score to the next, face = radius of a mark, side = the most the names at the side take. gitGraph: dot = radius of a commit, column = from commit to commit (left to right), names = width of the names beside the commits (top to bottom), gap = free room between lanes, label = where the name of a branch wraps, line = width of the lines. packet: width = of a row (more when a bit gets narrower than bit), bit = the least width of a bit (more where the numbers above need it, up to half as much again for the name of a short field), height = of a row, lines = of a name, rows = how many rows of a long field are drawn, its last one among them (the others are folded). eventModel: box = width of a step, gap = between steps, pad = around the steps of a lane, lane = the free room between two lanes, where the arrows run (track = from one arrow to the next), side = width of the lane names, colors / words = of the five kinds of steps, lanes = the names of the lanes and which kinds are in them.",
+
+  "frames": { "journey": "journey", "gitGraph": "git", "packet": "packet", "eventModel": "events" },
+
+  "elements": {
+    "journeySection": { "shape": "part" },
+    "journeyTask": { "shape": "part" },
+    "gitBranch": { "shape": "part" },
+    "gitCommit": { "shape": "part" },
+    "packetField": { "shape": "part" },
+    "eventStep": { "shape": "part" }
+  },
+
+  "relations": {
+    "gitLink": { "line": "solid" },
+    "eventLink": { "line": "solid", "targetHead": "filledTriangle" }
+  },
+
+  "charts": { "journey": { "column": 104, "gap": 8, "group": 20, "step": 28, "face": 11, "side": 120 }, "gitGraph": { "dot": 9, "column": 96, "names": 170, "gap": 14, "label": 110, "line": 3 }, "packet": { "width": 640, "bit": 24, "height": 34, "lines": 6, "rows": 3 }, "eventModel": { "box": 124, "gap": 24, "pad": 10, "lane": 40, "track": 8, "side": 104, "colors": { "ui": "--cl-blue-grey-400", "processor": "--cl-purple-400", "command": "--cl-blue-500", "readModel": "--cl-green-500", "event": "--cl-orange-800" }, "words": { "ui": "UI", "processor": "Processor", "command": "Command", "readModel": "Read model", "event": "Event" }, "lanes": [{ "name": "UI / Automation", "kinds": ["ui", "processor"] }, { "name": "Commands / Read models", "kinds": ["command", "readModel"] }, { "name": "Events", "kinds": ["event"], "streams": true }] } },
+
+  "shapePrimitives": ["part"]
+}

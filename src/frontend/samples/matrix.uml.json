@@ -1,0 +1,60 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "Two matrices", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "s1", "kind": "matrixCell", "name": "Strengths", "members": ["s1_1", "s1_2", "s1_3"] },
+      { "id": "s1_1", "kind": "matrixItem", "name": "Central building next to the station" },
+      { "id": "s1_2", "kind": "matrixItem", "name": "Loyal readers of all ages" },
+      { "id": "s1_3", "kind": "matrixItem", "name": "Staff who know the collection well" },
+      { "id": "s2", "kind": "matrixCell", "name": "Weaknesses", "members": ["s2_1", "s2_2", "s2_3"] },
+      { "id": "s2_1", "kind": "matrixItem", "name": "Closed on Sundays and after six" },
+      { "id": "s2_2", "kind": "matrixItem", "name": "Catalogue software from another age: no reservations by telephone or on the web" },
+      { "id": "s2_3", "kind": "matrixItem", "name": "Few places to work in quiet" },
+      { "id": "s3", "kind": "matrixCell", "name": "Opportunities", "members": ["s3_1", "s3_2"] },
+      { "id": "s3_1", "kind": "matrixItem", "name": "The school next door gives up its own library" },
+      { "id": "s3_2", "kind": "matrixItem", "name": "People ask for tools and games to borrow" },
+      { "id": "s4", "kind": "matrixCell", "name": "Threats", "members": ["s4_1", "s4_2", "s4_3"] },
+      { "id": "s4_1", "kind": "matrixItem", "name": "The town cuts the budget every second year" },
+      { "id": "s4_2", "kind": "matrixItem", "name": "Films are streamed, not borrowed" },
+      { "id": "s4_3", "kind": "matrixItem", "name": "Rising energy costs of the old building" },
+      { "id": "a1", "kind": "matrixCell", "name": "Market penetration", "members": ["a1_1", "a1_2"] },
+      { "id": "a1_1", "kind": "matrixItem", "name": "Loyalty card for regular customers" },
+      { "id": "a1_2", "kind": "matrixItem", "name": "Open earlier on weekdays" },
+      { "id": "a2", "kind": "matrixCell", "name": "Product development", "members": ["a2_1", "a2_2"] },
+      { "id": "a2_1", "kind": "matrixItem", "name": "Bread without gluten" },
+      { "id": "a2_2", "kind": "matrixItem", "name": "Sandwiches for lunch" },
+      { "id": "a3", "kind": "matrixCell", "name": "Market development", "members": ["a3_1", "a3_2"] },
+      { "id": "a3_1", "kind": "matrixItem", "name": "Deliver to offices and schools" },
+      { "id": "a3_2", "kind": "matrixItem", "name": "A stall at the weekly market" },
+      { "id": "a4", "kind": "matrixCell", "name": "Diversification", "members": ["a4_1", "a4_2"] },
+      { "id": "a4_1", "kind": "matrixItem", "name": "Baking courses in the evening" },
+      { "id": "a4_2", "kind": "matrixItem", "name": "Coffee roasted in the shop" }
+    ],
+    "relations": []
+  },
+  "diagrams": [
+    {
+      "id": "d_swot", "type": "matrix", "name": "SWOT of a town library", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "s1", "x": 0, "y": 0 }, { "ref": "s1_1", "x": 0, "y": 0 }, { "ref": "s1_2", "x": 0, "y": 0 }, { "ref": "s1_3", "x": 0, "y": 0 },
+        { "ref": "s2", "x": 0, "y": 0 }, { "ref": "s2_1", "x": 0, "y": 0 }, { "ref": "s2_2", "x": 0, "y": 0 }, { "ref": "s2_3", "x": 0, "y": 0 },
+        { "ref": "s3", "x": 0, "y": 0 }, { "ref": "s3_1", "x": 0, "y": 0 }, { "ref": "s3_2", "x": 0, "y": 0 }, { "ref": "s4", "x": 0, "y": 0 },
+        { "ref": "s4_1", "x": 0, "y": 0 }, { "ref": "s4_2", "x": 0, "y": 0 }, { "ref": "s4_3", "x": 0, "y": 0 }
+      ],
+      "edges": []
+    },
+    {
+      "id": "d_ansoff", "type": "matrix", "name": "Where a bakery can grow (Ansoff)", "chart": { "columnTitles": ["Existing products", "New products"], "rowTitles": ["Existing markets", "New markets"] }, "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "a1", "x": 0, "y": 0 }, { "ref": "a1_1", "x": 0, "y": 0 }, { "ref": "a1_2", "x": 0, "y": 0 }, { "ref": "a2", "x": 0, "y": 0 },
+        { "ref": "a2_1", "x": 0, "y": 0 }, { "ref": "a2_2", "x": 0, "y": 0 }, { "ref": "a3", "x": 0, "y": 0 }, { "ref": "a3_1", "x": 0, "y": 0 },
+        { "ref": "a3_2", "x": 0, "y": 0 }, { "ref": "a4", "x": 0, "y": 0 }, { "ref": "a4_1", "x": 0, "y": 0 }, { "ref": "a4_2", "x": 0, "y": 0 }
+      ],
+      "edges": []
+    }
+  ]
+}

@@ -5,8 +5,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createEmptyDocument, cloneJson } from '../../src/frontend/uml/model/document.js';
-import { addDiagram, addElement, addRelation, canConnect, paletteFor, setAnchor, updateItem, familyOfDiagram, familyOfKind, EditError } from '../../src/frontend/uml/model/edit.js';
+import { addDiagram, addElement, addRelation, canConnect, paletteFor, reconnectRelation, setAnchor, updateItem, familyOfDiagram, familyOfKind, EditError } from '../../src/frontend/uml/model/edit.js';
 import { pinsOf, isNegated, freeInput, wireIssues, pinAt } from '../../src/frontend/uml/model/logic.js';
+import { replaceText } from '../../src/frontend/uml/model/find.js';
 import { validateDocument, validateTables } from '../../src/frontend/uml/model/validate.js';
 import { layoutDiagram, partingPoint } from '../../src/frontend/uml/layout/layout.js';
 import { autoLayout } from '../../src/frontend/uml/layout/auto-layout.js';
@@ -30,7 +31,7 @@ function circuit() {
 
 test('the parts of a circuit and their pins come from the rules; the palette has a tool for every type of gate', () => {
     assert.deepEqual(validateTables({ schema, rules, notation, defaults }), []);
-    assert.deepEqual([familyOfDiagram(rules, 'logic'), rules.categories.circuit, familyOfKind(rules, 'gate', 'logic'), familyOfKind(rules, 'wire', 'logic')], [null, ['logic'], null, null]);
+    assert.deepEqual([familyOfDiagram(rules, 'logic'), rules.categories.circuit.includes('logic'), familyOfKind(rules, 'gate', 'logic'), familyOfKind(rules, 'wire', 'logic')], [null, true, null, null]);
     assert.deepEqual(pinsOf({ kind: 'gate', gateType: 'and' }, rules), { inputs: ['in1', 'in2'], outputs: ['out'] });
     assert.deepEqual(pinsOf({ kind: 'gate', gateType: 'nor', inputs: 4 }, rules).inputs, ['in1', 'in2', 'in3', 'in4']);
     assert.deepEqual([pinsOf({ kind: 'gate', gateType: 'not', inputs: 5 }, rules).inputs, pinsOf({ kind: 'gate', gateType: 'or', inputs: 99 }, rules).inputs.length, pinsOf({ kind: 'gate', gateType: 'or', inputs: 1 }, rules).inputs.length], [['in1'], 8, 2]);
@@ -101,6 +102,16 @@ test('a wire runs from an output pin to an input pin; an input takes one wire', 
     assert.ok(errorsOf(other).some((m) => m.includes('only a wire can')));
 });
 
+test('a wire can be led to another output although every input of its target is taken: it has one of them itself', () => {
+    const { doc, id, part, wire, rel } = circuit();
+    const [a, b, c] = ['A', 'B', 'C'].map((name) => part('logicInput', { name }));
+    const and = part('gate', { gateType: 'and' });
+    const [first] = [wire(a, and), wire(b, and)];
+    assert.equal(canConnect(doc, id, 'wire', c, and, { rules }).reason, 'pins', 'there is no room for one more');
+    assert.equal(reconnectRelation(doc, id, first, 'source', c, { rules }), true);
+    assert.deepEqual([rel(first).source, rel(first).targetPin, errorsOf(doc)], [c, 'in1', []], 'it keeps the input it has');
+});
+
 test('gates are drawn by their type; terminals, flip-flops and blocks show their pins', () => {
     const { doc, id, part } = circuit();
     const ids = Object.fromEntries(schema.$defs.element.properties.gateType.enum.map((gateType, i) => [gateType, part('gate', { gateType, name: gateType.toUpperCase() }, 100, 60 + i * 80)]));
@@ -143,6 +154,23 @@ test('gates are drawn by their type; terminals, flip-flops and blocks show their
     assert.deepEqual([plan.ops.filter((op) => op.gate).length, plan.ops.filter((op) => op.negation).length, plan.ops.filter((op) => op.gateBack).length, plan.ops.filter((op) => op.clock).length, plan.ops.filter((op) => op.negated).length],
         [9, 4, 2, 2, 2]);
     assert.deepEqual(plan.ops.filter((op) => op.terminal).map((op) => [op.terminal, op.points.length]), [['input', 5], ['output', 5]]);
+});
+
+test('the wires of a block go by the new names of its pins; a pin that is taken away or moved keeps nothing', () => {
+    const { doc, part, wire, rel } = circuit();
+    const [a, b, block, out] = [part('logicInput', { name: 'a' }), part('logicInput', { name: 'b' }), part('logicBlock', { name: 'MUX', pinsIn: ['D0', 'D1', 'S'], pinsOut: ['Y', '/Y'] }), part('logicOutput', { name: 'y' })];
+    const wires = [wire(a, block, { targetPin: 'D0' }), wire(b, block, { targetPin: 'D1' }), wire(block, out, { sourcePin: '/Y' })];
+    const pins = () => wires.map((id) => { const { sourcePin, targetPin } = rel(id); return `${sourcePin}>${targetPin}`; });
+    updateItem(doc, block, { pinsIn: ['A', 'D1', 'S'] });
+    assert.deepEqual(pins(), ['out>A', 'out>D1', '/Y>in']);
+    updateItem(doc, block, { pinsIn: ['NEW', 'A', 'D1', 'S'], pinsOut: ['/Y', 'Y'] });
+    assert.deepEqual(pins(), ['out>A', 'out>D1', '/Y>in'], 'a pin more, or another order: every name is still there');
+    assert.equal(replaceText(doc, 'D1', 'B').replaced, 1);
+    replaceText(doc, '/Y', '/OUT');
+    assert.deepEqual([pins(), errorsOf(doc)], [['out>A', 'out>B', '/OUT>in'], []]);
+    updateItem(doc, block, { pinsIn: ['NEW', 'A'] });
+    assert.deepEqual(pins(), ['out>A', 'out>B', '/OUT>in']);
+    assert.equal(errorsOf(doc).length, 1, 'the wire of a pin that is gone is named');
 });
 
 test('wires start and end at the pins, keep to right angles, go round the other parts; a dot where one output parts', () => {

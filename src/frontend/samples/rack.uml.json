@@ -1,0 +1,63 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "Comms room", "description": "The two racks of a library branch: units counted from the bottom, devices of one to four units.", "created": "2026-12-29", "modified": "2026-12-29" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "rackA", "kind": "rack", "name": "Rack A: network", "rackUnits": 20, "members": ["patch1", "patch2", "guide", "access1", "access2", "core", "router", "firewall", "shelf", "pduA", "upsA"] },
+      { "id": "patch1", "kind": "rackDevice", "name": "Patch panel, ground floor", "rackDeviceType": "patchPanel", "rackPosition": 20 },
+      { "id": "patch2", "kind": "rackDevice", "name": "Patch panel, first floor", "rackDeviceType": "patchPanel", "rackPosition": 19 },
+      { "id": "guide", "kind": "rackDevice", "name": "Cable guide", "rackDeviceType": "blank", "rackPosition": 18 },
+      { "id": "access1", "kind": "rackDevice", "name": "Access switch 1", "rackDeviceType": "switch", "rackPosition": 17 },
+      { "id": "access2", "kind": "rackDevice", "name": "Access switch 2", "rackDeviceType": "switch", "rackPosition": 16 },
+      { "id": "core", "kind": "rackDevice", "name": "Core switch", "rackDeviceType": "switch", "heightUnits": 2, "rackPosition": 13 },
+      { "id": "router", "kind": "rackDevice", "name": "Internet router", "rackDeviceType": "router", "rackPosition": 11 },
+      { "id": "firewall", "kind": "rackDevice", "name": "Firewall", "rackDeviceType": "firewall", "rackPosition": 10 },
+      { "id": "shelf", "kind": "rackDevice", "name": "Shelf with modems", "rackDeviceType": "shelf", "heightUnits": 2, "rackPosition": 6 },
+      { "id": "pduA", "kind": "rackDevice", "name": "Power strip A", "rackDeviceType": "pdu", "rackPosition": 4 },
+      { "id": "upsA", "kind": "rackDevice", "name": "UPS A", "rackDeviceType": "ups", "heightUnits": 2, "rackPosition": 1 },
+      { "id": "rackB", "kind": "rack", "name": "Rack B: servers", "rackUnits": 20, "members": ["console", "catalogue", "loans", "files", "disks", "backup", "pduB", "upsB"] },
+      { "id": "console", "kind": "rackDevice", "name": "Console", "rackDeviceType": "kvm", "rackPosition": 20 },
+      { "id": "catalogue", "kind": "rackDevice", "name": "Catalogue server", "rackDeviceType": "server", "heightUnits": 2, "rackPosition": 17 },
+      { "id": "loans", "kind": "rackDevice", "name": "Loans server", "rackDeviceType": "server", "heightUnits": 2, "rackPosition": 15 },
+      { "id": "files", "kind": "rackDevice", "name": "File server", "rackDeviceType": "server", "rackPosition": 14 },
+      { "id": "disks", "kind": "rackDevice", "name": "Disk array", "rackDeviceType": "storage", "heightUnits": 4, "rackPosition": 9 },
+      { "id": "backup", "kind": "rackDevice", "name": "Backup disks", "rackDeviceType": "storage", "heightUnits": 2, "rackPosition": 6 },
+      { "id": "pduB", "kind": "rackDevice", "name": "Power strip B", "rackDeviceType": "pdu", "rackPosition": 4 },
+      { "id": "upsB", "kind": "rackDevice", "name": "UPS B", "rackDeviceType": "ups", "heightUnits": 3, "rackPosition": 1 }
+    ],
+    "relations": []
+  },
+  "diagrams": [
+    {
+      "id": "dg-rack", "type": "rack", "name": "Comms room", "editable": true,
+      "frame": { "show": true },
+      "nodes": [
+        { "ref": "rackA", "x": 0, "y": 0 },
+        { "ref": "patch1", "x": 0, "y": 0 },
+        { "ref": "patch2", "x": 0, "y": 0 },
+        { "ref": "guide", "x": 0, "y": 0 },
+        { "ref": "access1", "x": 0, "y": 0 },
+        { "ref": "access2", "x": 0, "y": 0 },
+        { "ref": "core", "x": 0, "y": 0 },
+        { "ref": "router", "x": 0, "y": 0 },
+        { "ref": "firewall", "x": 0, "y": 0 },
+        { "ref": "shelf", "x": 0, "y": 0 },
+        { "ref": "pduA", "x": 0, "y": 0 },
+        { "ref": "upsA", "x": 0, "y": 0 },
+        { "ref": "rackB", "x": 0, "y": 0 },
+        { "ref": "console", "x": 0, "y": 0 },
+        { "ref": "catalogue", "x": 0, "y": 0 },
+        { "ref": "loans", "x": 0, "y": 0 },
+        { "ref": "files", "x": 0, "y": 0 },
+        { "ref": "disks", "x": 0, "y": 0 },
+        { "ref": "backup", "x": 0, "y": 0 },
+        { "ref": "pduB", "x": 0, "y": 0 },
+        { "ref": "upsB", "x": 0, "y": 0 }
+      ],
+      "edges": []
+    }
+  ]
+}

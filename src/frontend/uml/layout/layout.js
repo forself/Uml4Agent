@@ -3,17 +3,21 @@
  * Pure: needs an injected text measurer; never touches the DOM.
  */
 import { createIndex, getDiagram, resolveStyle } from '../model/document.js';
-import { layoutNodeContent } from './measure.js';
+import { layoutNodeContent, textRows } from './measure.js';
 import { layoutSequence, alignGates } from './sequence-layout.js';
 import { layoutTiming } from './timing-layout.js';
 import { routePath, nodeBorderPoint } from './edge-router.js';
 import { applyLineJumps } from './line-jumps.js';
+import { placeLabels } from './label-place.js';
 import { routeAround } from './auto-route.js';
 import { layoutGantt, ganttLinkPath } from './gantt-layout.js';
+import { layoutChart, hasChart } from './charts/index.js';
+import { sidesFor, runsSideways } from './sides.js';
+import { placeNames } from './name-places.js';
 import { font } from './text.js';
 import {
     unionRects, boundsOfPoints, expandRect, polylineMidpoint, pointAtLength, polylineLength, normalOffset, shortenPolyline, segmentAngle,
-    rectCenter, slicePolyline, dedupePoints,
+    rectCenter, slicePolyline, dedupePoints, pointOnRectSide, sideOfRect,
 } from './geometry.js';
 import { formatStereotypes, formatKeyword, formatTransitionLabel, formatGuard, formatSequencedMessage } from '../render/text-format.js';
 
@@ -41,6 +45,9 @@ export function resolveHeads(relation, spec, notation) {
         sourceHead = notation.arrowheads?.[table[relation.sourceCardinality]] ? table[relation.sourceCardinality] : 'none';
         targetHead = notation.arrowheads?.[table[relation.targetCardinality]] ? table[relation.targetCardinality] : 'none';
     }
+    // an end that follows a property of the relation: { property, <value>: arrowhead }, written like lineBy
+    if (spec.sourceHeadBy) sourceHead = spec.sourceHeadBy[String(relation[spec.sourceHeadBy.property])] || sourceHead;
+    if (spec.targetHeadBy) targetHead = spec.targetHeadBy[String(relation[spec.targetHeadBy.property])] || targetHead;
     if (relation.kind === 'association') {
         const s = relation.sourceEnd || {};
         const t = relation.targetEnd || {};
@@ -54,42 +61,110 @@ export function resolveHeads(relation, spec, notation) {
     }
     if (sourceHead === 'byAggregation' || sourceHead === 'byNavigability') sourceHead = 'none';
     if (targetHead === 'byAggregation' || targetHead === 'byNavigability') targetHead = 'none';
+    // spec.bothWaysBy names a yes / no property: when it is set, the arrowhead is at both ends
+    if (spec.bothWaysBy && relation[spec.bothWaysBy]) sourceHead = targetHead;
     return { sourceHead, targetHead };
 }
 
+const OUTWARD = { right: { x: 1, y: 0 }, left: { x: -1, y: 0 }, bottom: { x: 0, y: 1 }, top: { x: 0, y: -1 } };
+
 /**
- * The path of a wire: from the output pin of its source to the input pin of its target, at right angles and round
- * the other parts (the router of auto-route.js, leaving at the pin and entering at the pin). Where that finds no
- * way: across, up or down, across — or, when the target lies behind the source, out, round below both parts and in
- * from the front. Waypoints set by hand are simply passed through.
- * @param {Function} [obstacles] () → the rectangles of the parts near the two ends
+ * Where a wire meets a part: the pin (without one: the middle of `side`), the side of the part it is on — null for a
+ * pin inside it (a dot where wires join), which a wire leaves to any side — and the box to go round: the body with its
+ * pin line, so that a path begins at the tip.
  */
-export function wirePath(view, relation, sourceNode, targetNode, spec = {}, obstacles = null, track = 0) {
-    const sr = sourceNode.rect;
-    const tr = targetNode.rect;
-    const start = sourceNode.pins?.[relation.sourcePin] || { x: sr.x + sr.w, y: sr.y + sr.h / 2 };
-    const end = targetNode.pins?.[relation.targetPin] || { x: tr.x, y: tr.y + tr.h / 2 };
+function wireEnd(node, name, side) {
+    const at = node.pins?.[name];
+    if (!at) return { at: pointOnRectSide(node.rect, side), side, box: node.rect };
+    const on = sideOfRect(node.rect, at);
+    const tip = { x: at.x, y: at.y, w: 0, h: 0 };
+    return { at, side: on, box: on ? unionRects([node.rect, tip]) : tip };
+}
+
+/** The way out of a box at a pin, as the router wants it: { side, t }; null = any side. */
+function exitAt({ at, side, box }) {
+    if (!side) return null;
+    const t = side === 'left' || side === 'right' ? (at.y - box.y) / (box.h || 1) : (at.x - box.x) / (box.w || 1);
+    return { side, t: Math.min(1, Math.max(0, t)) };
+}
+
+/** Whether a straight line joins two ends the way their pins point: out of the one and into the other. */
+function inLine(from, to) {
+    const dx = to.at.x - from.at.x, dy = to.at.y - from.at.y;
+    if (Math.min(Math.abs(dx), Math.abs(dy)) >= 0.5) return false;
+    const along = (side, sign) => !side || (OUTWARD[side].x * dx + OUTWARD[side].y * dy) * sign >= Math.max(Math.abs(dx), Math.abs(dy));
+    return along(from.side, 1) && along(to.side, -1);
+}
+
+/** How far two right-angled paths run on top of each other (or so close that they look like one line). */
+function runTogether(a, b) {
+    let length = 0;
+    for (let i = 1; i < a.length; i += 1) {
+        for (let j = 1; j < b.length; j += 1) {
+            for (const [across, along] of [['x', 'y'], ['y', 'x']]) {
+                const [p, q, r, s] = [a[i - 1], a[i], b[j - 1], b[j]];
+                if (Math.max(Math.abs(p[across] - q[across]), Math.abs(r[across] - s[across])) > 0.5 || Math.abs(p[across] - r[across]) >= 3) continue;
+                length += Math.max(0, Math.min(Math.max(p[along], q[along]), Math.max(r[along], s[along])) - Math.max(Math.min(p[along], q[along]), Math.min(r[along], s[along])));
+            }
+        }
+    }
+    return length;
+}
+
+/**
+ * The path of a wire: from the pin of its source to the pin of its target, at right angles and round the other parts
+ * (the router of auto-route.js, leaving and entering the way the pins point: in a logic circuit out of the right of a
+ * part and into the left of the next). Where that finds no way: across, up or down, across — or, when the target lies
+ * behind the source, out, round below both parts and in from the front. Waypoints set by hand are simply passed through.
+ * @param {Function} [obstacles] () → the rectangles of the parts near the two ends
+ * @param {number} [track] the number of the pin the wire starts at, among those of the diagram
+ * @param {Function} [strangers] (box) → the paths laid before, in that box, of wires this one is not joined to
+ */
+export function wirePath(view, relation, sourceNode, targetNode, spec = {}, obstacles = null, track = 0, strangers = null) {
+    const from = wireEnd(sourceNode, relation.sourcePin, 'right');
+    const to = wireEnd(targetNode, relation.targetPin, 'left');
+    const [start, end] = [from.at, to.at];
     const waypoints = Array.isArray(view.waypoints) ? view.waypoints.map((p) => ({ x: p.x, y: p.y })) : [];
     if (waypoints.length) return dedupePoints([start, ...waypoints, end]);
     const lead = spec.lead ?? 12;
-    if (Math.abs(end.y - start.y) < 0.5 && end.x >= start.x) return [start, end];
-    // the router works from the outline of a rectangle: the body with its pin lines, so a path begins at the tip.
-    // It keeps a margin from everything; the wires of different outputs keep different margins (tracks), so two of
+    const gap = spec.trackGap ?? 5, tracks = spec.tracks ?? 5;
+    const around = obstacles ? obstacles() : [];
+    // between terminals (`undirected`) a straight line that runs through another part would look joined to it
+    const blocked = spec.undirected && around.some((r) => rectsOverlap(r, boundsOfPoints([start, end])));
+    if (inLine(from, to) && !blocked) return [start, end];
+    // the names of the two parts stand beside their leads: they are gone round too, but closely, whatever the margin is
+    const names = spec.undirected ? [sourceNode, targetNode].map((node) => node.labelBounds).filter(Boolean) : [];
+    const find = (margin) => {
+        const found = routeAround({
+            source: from.box, target: to.box, obstacles: [...around, ...names.map((r) => expandRect(r, 4 - margin))], margin, sourceExit: exitAt(from), targetExit: exitAt(to),
+        });
+        return found && found.length >= 2 ? dedupePoints([start, ...found.slice(1, -1), end]) : null;
+    };
+    if (spec.undirected) {
+        // Parts are placed closely, pin by pin: half the margin may save bends. Wider ones are tried while the way runs on a
+        // wire this one is not joined to, for the two would look joined
+        let best = null;
+        for (const margin of [lead, lead / 2, ...Array.from({ length: tracks - 1 }, (_, i) => lead + gap * (i + 1))]) {
+            const path = find(margin);
+            const along = path && strangers ? strangers(boundsOfPoints(path)).reduce((sum, other) => sum + runTogether(path, other), 0) : 0;
+            if (path && (!best || along < best.along || (along === best.along && path.length < best.path.length))) best = { path, along };
+            if (best && !best.along && (best.path.length <= 4 || margin !== lead)) break;
+        }
+        const path = best?.path || find(2);
+        if (path) return path;
+        const out = ({ at, side }) => ({ x: at.x + (OUTWARD[side]?.x ?? 0) * lead, y: at.y + (OUTWARD[side]?.y ?? 0) * lead });
+        const [a, b] = [out(from), out(to)];
+        return dedupePoints([start, a, OUTWARD[from.side]?.y ? { x: a.x, y: b.y } : { x: b.x, y: a.y }, b, end]);
+    }
+    // the path keeps a margin from everything; the wires of different pins keep different margins (tracks), so two of
     // them seldom run on top of each other and look joined where they are not
-    const margin = lead + (spec.trackGap ?? 5) * (track % (spec.tracks ?? 5));
-    const frac = (y, rect) => Math.min(1, Math.max(0, (y - rect.y) / (rect.h || 1)));
-    const from = { x: sr.x, y: sr.y, w: Math.max(1, start.x - sr.x), h: sr.h };
-    const to = { x: end.x, y: tr.y, w: Math.max(1, tr.x + tr.w - end.x), h: tr.h };
-    const found = routeAround({
-        source: from, target: to, obstacles: obstacles ? obstacles() : [], margin,
-        sourceExit: { side: 'right', t: frac(start.y, sr) }, targetExit: { side: 'left', t: frac(end.y, tr) },
-    });
-    if (found && found.length >= 2) return dedupePoints([start, ...found.slice(1, -1), end]);
+    const path = find(lead + gap * (track % tracks));
+    if (path) return path;
     if (end.x >= start.x + lead * 2) {
         const mx = (start.x + end.x) / 2;
         return [start, { x: mx, y: start.y }, { x: mx, y: end.y }, end];
     }
-    const below = Math.max(sr.y + sr.h, tr.y + tr.h) + (spec.detour ?? 24);
+    const below = Math.max(sourceNode.rect.y + sourceNode.rect.h, targetNode.rect.y + targetNode.rect.h) + (spec.detour ?? 24);
     return [start, { x: start.x + lead, y: start.y }, { x: start.x + lead, y: below }, { x: end.x - lead, y: below }, { x: end.x - lead, y: end.y }, end];
 }
 
@@ -107,13 +182,17 @@ export function partingPoint(a, b) {
     return la <= lb ? a[i + 1] : b[i + 1];
 }
 
-/** Where the wires of one output part: a dot at every point where two of them stop running together. */
+/**
+ * Where the wires of one pin part: a dot at every point where two of them stop running together. In a logic circuit
+ * they start at an output; wires between terminals (`undirected` in the legend) meet at either end.
+ */
 function markJunctions(edges) {
     const byPin = new Map();
+    const add = (edge, id, pin, points) => { const key = `${id}|${pin}`; byPin.set(key, [...(byPin.get(key) || []), { edge, points }]); };
     for (const edge of edges) {
         if (!edge.spec?.pins || edge.points.length < 2) continue;
-        const key = `${edge.relation.source}|${edge.relation.sourcePin}`;
-        byPin.set(key, [...(byPin.get(key) || []), edge]);
+        add(edge, edge.relation.source, edge.relation.sourcePin, edge.points);
+        if (edge.spec.undirected) add(edge, edge.relation.target, edge.relation.targetPin, [...edge.points].reverse());
     }
     for (const group of byPin.values()) {
         if (group.length < 2) continue;
@@ -122,7 +201,8 @@ function markJunctions(edges) {
             const at = partingPoint(a.points, b.points);
             if (at) dots.set(`${Math.round(at.x)}|${Math.round(at.y)}`, { x: at.x, y: at.y });
         }));
-        if (dots.size) group[0].junctions = { points: [...dots.values()], radius: group[0].spec.junction ?? 3 };
+        const { edge } = group[0];
+        if (dots.size) edge.junctions = { points: [...(edge.junctions?.points || []), ...dots.values()], radius: edge.spec.junction ?? 3 };
     }
 }
 
@@ -152,6 +232,28 @@ export function specFor(element, view, notation, diagramType = null) {
     return spec;
 }
 
+/**
+ * The colours the legend gives a kind (spec.style), and over them those for a yes / no property that is set
+ * (spec.styleBy: { property: style }). They stand between the style of the document and the element's own.
+ */
+function legendStyle(element, spec) {
+    return Object.assign({}, spec.style, ...Object.entries(spec.styleBy || {}).filter(([property]) => element[property]).map(([, own]) => own));
+}
+
+/**
+ * How lines meet a drawing that has its name below, when its legend says lineEnds: "drawing". They aim at the middle of
+ * the drawing (so the box reaches as far above it as the name does below, for the auto layout too) and end at the
+ * drawing or, from below, at the name; without it they end at the box around both, short of a drawing whose name is wider.
+ */
+function aroundDrawing({ x, y, w, h }, name) {
+    const foot = name.y + name.h;
+    const below = foot - (y + h);
+    const half = Math.max(w, name.w) / 2;
+    const sides = [[x, y], [x + w, y], [x + w, name.y], [name.x + name.w, name.y], [name.x + name.w, foot], [name.x, foot], [name.x, name.y], [x, name.y]];
+    const box = { x: x + w / 2 - half, y: y - below, w: half * 2, h: h + below * 2 };
+    return { anchorRect: box, reserveBounds: box, outline: sides.map(([px, py]) => ({ x: px, y: py })) };
+}
+
 function label(text, f, measurer, center, align = 'center') {
     const w = measurer.width(text, f);
     const h = measurer.lineHeight(f);
@@ -166,18 +268,46 @@ function offsetOf(view, key) {
 
 function shifted(point, off) { return { x: point.x + off.dx, y: point.y + off.dy }; }
 
+/** The notation table with the text form the document asks for: «entity» and -name, or <<entity>> and - name. */
+function inTextForm(notation, form) {
+    return form === 'typed' ? { ...notation, guillemets: { open: '<<', close: '>>' }, visibilityGap: ' ' } : notation;
+}
+
+/**
+ * The triangle beside the name of an association that says which way the name is read. It points along the line —
+ * right, left, up or down, whichever is nearest — and stands in front of the name when it points left, else behind it.
+ */
+function pointAlong(entry, angle, f) {
+    const size = Math.round(f.size * 0.62);
+    const room = size + 4;
+    const cos = Math.cos(angle), sin = Math.sin(angle);
+    const flat = Math.abs(cos) >= Math.abs(sin);
+    const ahead = flat && cos < 0;
+    const left = entry.bounds.x - (entry.align === 'center' ? room / 2 : 0);
+    const cx = ahead ? left + size / 2 : left + entry.w + room - size / 2;
+    const cy = entry.bounds.y + entry.h / 2;
+    const u = flat ? { x: Math.sign(cos), y: 0 } : { x: 0, y: Math.sign(sin) };
+    const at = (along, across) => ({ x: cx + u.x * along - u.y * across, y: cy + u.y * along + u.x * across });
+    return {
+        ...entry,
+        x: entry.x + (ahead ? room : 0) - (entry.align === 'center' ? room / 2 : 0),
+        bounds: { ...entry.bounds, x: left, w: entry.w + room },
+        pointer: [at(size / 2, 0), at(-size / 2, size / 2), at(-size / 2, -size / 2)],
+    };
+}
+
 /** Lines flatter than this (|cos| of their angle) carry their labels above; steeper ones carry them beside. */
 const HORIZONTAL_COS = 0.9;
 
 /**
  * For a line through `mid.point` at `mid.angle`: returns f(y, rowHeight) → the rightmost x the line reaches
- * within that row. Text that starts right of it cannot touch the line.
+ * within that row (left = the leftmost). Text that starts right of it cannot touch the line.
  */
-function besideLine(mid) {
+function besideLine(mid, left = false) {
     const cos = Math.cos(mid.angle);
     const tan = Math.tan(mid.angle);
     const xAt = (y) => (Math.abs(cos) < 1e-6 ? mid.point.x : mid.point.x + (y - mid.point.y) / tan);
-    return (cy, rowHeight) => Math.max(xAt(cy - rowHeight / 2), xAt(cy + rowHeight / 2));
+    return (cy, rowHeight) => Math[left ? 'min' : 'max'](xAt(cy - rowHeight / 2), xAt(cy + rowHeight / 2));
 }
 
 /**
@@ -197,8 +327,11 @@ function rectsOverlap(a, b) {
     return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 }
 
-/** Build the text labels of an edge (centre stack + association end labels). */
-export function edgeLabels(edge, { notation, style, measurer, view }) {
+/**
+ * Build the text labels of an edge (centre stack + association end labels). The centre stack stands at `along` (0 … 1)
+ * of the line, right of a steep one and above a flat one; other = on the other side of it.
+ */
+export function edgeLabels(edge, { notation, style, measurer, view, along: part = 0.5, other = false }) {
     const { relation, spec, points } = edge;
     const base = font(style.fontSize);
     const lh = measurer.lineHeight(base);
@@ -212,6 +345,9 @@ export function edgeLabels(edge, { notation, style, measurer, view }) {
     if (relation.kind === 'transition') {
         const text = formatTransitionLabel(relation);
         if (text) centre.push({ key: 'name', text });
+    } else if (spec.lines) {
+        // a label that says more than the name (textRows), wrapped to spec.labelWidth: one block, which is moved as one
+        for (const row of textRows(relation, spec.lines, { notation, measurer, base: style.fontSize, width: spec.labelWidth ?? 160 })) centre.unshift({ key: 'name', text: row.text, font: row.font });
     } else {
         if (relation.name && !boxed) centre.push({ key: 'name', text: relation.name });
         if (spec.labels?.includes('interfaceName') && relation.interfaceName) centre.push({ key: 'name', text: relation.interfaceName });
@@ -275,30 +411,38 @@ export function edgeLabels(edge, { notation, style, measurer, view }) {
     }
 
     const endLabels = [...labels];
-    const mid = polylineMidpoint(points);
+    const mid = pointAtLength(points, polylineLength(points) * part);
+    const reading = relation.kind === 'association' && relation.nameDirection ? mid.angle + (relation.nameDirection === 'backward' ? Math.PI : 0) : null;
+    const withPointer = (entry) => (reading !== null && entry.key === 'name' ? pointAlong(entry, reading, base) : entry);
     const clear = edge.connector ? edge.connector.socketRadius : (edge.clearance || 0);   // keep labels off the ball-and-socket symbol / lightning bolt
     if (Math.abs(Math.cos(mid.angle)) < HORIZONTAL_COS) {
         // slanted or vertical line: the stack sits to the right of the line, rows in screen space with the keyword
         // on top; each row starts where the line is at that height, so long text never crosses the line
-        const rows = [...centre.filter((c) => c.key === 'stereotype'), ...centre.filter((c) => c.key !== 'stereotype')];
+        const texts = centre.filter((c) => c.key !== 'stereotype');
+        const rows = [...centre.filter((c) => c.key === 'stereotype'), ...(spec.lines ? texts.reverse() : texts)];
         const n = rows.length;
-        const rightOfLine = besideLine(mid);
+        const beside = besideLine(mid, other);
+        const level = (row) => mid.point.y + (row - (n - 1) / 2) * lh;
+        // (the rows of one block begin under each other; left of the line they end under each other)
+        const edgeOfBlock = spec.lines ? Math[other ? 'min' : 'max'](beside(level(0), lh), beside(level(n - 1), lh)) : null;
         rows.forEach((item, row) => {
-            const cy = mid.point.y + (row - (n - 1) / 2) * lh;
-            const p = { x: rightOfLine(cy, lh) + LABEL_GAP + clear, y: cy };
-            labels.push({ key: item.key, ...label(item.text, base, measurer, shifted(p, offsetOf(view, item.key)), 'left') });
+            const cy = level(row);
+            const x = edgeOfBlock ?? beside(cy, lh);
+            const p = { x: other ? x - LABEL_GAP - clear : x + LABEL_GAP + clear, y: cy };
+            labels.push(withPointer({ key: item.key, ...label(item.text, item.font || base, measurer, shifted(p, offsetOf(view, item.key)), other ? 'right' : 'left') }));
         });
         return labels;
     }
     // near-horizontal line: the stack sits straight above the midpoint. A gentle slope still lifts the line under the
     // ends of a wide label, so the stack is raised by that much; on short edges it also clears the end labels.
-    const rise = (Math.max(0, ...centre.map((c) => measurer.width(c.text, base))) / 2) * Math.abs(Math.tan(mid.angle));
+    const rise = (Math.max(0, ...centre.map((c) => measurer.width(c.text, c.font || base))) / 2) * Math.abs(Math.tan(mid.angle));
     let extra = 0;
-    centre.forEach((item, i) => {
+    (other ? centre.reverse() : centre).forEach((item, i) => {
         let entry;
         for (let tries = 0; tries < 4; tries += 1) {
-            const p = { x: mid.point.x, y: mid.point.y - (LABEL_GAP + clear + rise + lh / 2 + (i + extra) * lh) };
-            entry = { key: item.key, ...label(item.text, base, measurer, shifted(p, offsetOf(view, item.key))) };
+            const away = LABEL_GAP + clear + rise + lh / 2 + (i + extra) * lh;
+            const p = { x: mid.point.x, y: other ? mid.point.y + away : mid.point.y - away };
+            entry = withPointer({ key: item.key, ...label(item.text, item.font || base, measurer, shifted(p, offsetOf(view, item.key))) });
             if (!endLabels.some((e) => rectsOverlap(e.bounds, entry.bounds))) break;
             extra += 1;
         }
@@ -446,6 +590,8 @@ function layoutLinkMessages(doc, edges, { notation, style, measurer }) {
             const text = texts[i];
             const rowW = widths[i];
             const angle = m.source === a ? mid.angle : mid.angle + Math.PI;
+            const length = list.length > 1 ? Math.min(P.arrowLength, (rowH - 5) / Math.max(Math.abs(Math.sin(angle)), 0.01)) : P.arrowLength;      // rows of a steep link stay apart
+            const kind = notation.elements?.message?.byMessageKind?.[m.messageKind || 'sync'] || {};
             let left, cy;
             if (slanted) {
                 cy = mid.point.y + (i - (list.length - 1) / 2) * rowH;
@@ -457,26 +603,46 @@ function layoutLinkMessages(doc, edges, { notation, style, measurer }) {
             }
             return {
                 id: m.id, element: m, text, font: f, x: left + P.arrowLength + 4, y: cy - lh / 2, align: 'left',
-                arrow: { cx: left + P.arrowLength / 2, cy, angle, length: P.arrowLength },
+                arrow: { cx: left + P.arrowLength / 2, cy, angle, length, head: kind.targetHead || 'open', dash: notation.lineStyles?.[kind.line || 'solid'] || [] },
                 bounds: { x: left, y: cy - lh / 2, w: rowW, h: lh },
             };
         });
     }
 }
 
+/** The arranged items of a diagram laid out by its content (charts/index.js): their boxes and drawings, or null. */
+function chartFor(doc, diagram, { notation, rules, style, measurer, index, hidden }) {
+    if (!hasChart(diagram.type)) return null;
+    const items = [];
+    for (const view of diagram.nodes || []) {
+        const element = index.elements.get(view.ref);
+        if (!element || hidden(view) || specFor(element, view, notation, diagram.type).shape !== 'part') continue;
+        items.push({ id: element.id, kind: element.kind, element, view, style: resolveStyle(style, element.style, view.style), index: items.length });
+    }
+    const drawn = new Set(items.map((item) => item.id));
+    const relations = [];
+    for (const view of diagram.edges || []) {
+        const relation = index.relations.get(view.ref);
+        if (!relation || hidden(view) || !drawn.has(relation.source) || !drawn.has(relation.target)) continue;
+        relations.push({ id: relation.id, kind: relation.kind, relation, source: relation.source, target: relation.target, view, style: resolveStyle(style, relation.style, view.style) });
+    }
+    return layoutChart({ doc, diagram, notation, rules, style, measurer, items, relations });
+}
+
 /**
- * @returns {{ diagram, style, nodes, edges, sequence, timing, frame, bounds }}
+ * @returns {{ diagram, style, nodes, edges, sequence, timing, gantt, chart, frame, bounds }}
  */
-export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer, style: styleOverride = null, showFrame = null } = {}) {
-    if (!notation) throw new TypeError('layoutDiagram needs the notation table');
+export function layoutDiagram(doc, diagramId, { notation: table, rules = null, measurer, style: styleOverride = null, showFrame = null } = {}) {
+    if (!table) throw new TypeError('layoutDiagram needs the notation table');
     if (!measurer) throw new TypeError('layoutDiagram needs a text measurer');
     const diagram = getDiagram(doc, diagramId);
     if (!diagram) throw new Error(`diagram "${diagramId}" not found`);
     const index = createIndex(doc);
     const style = resolveStyle(
-        { fontSize: notation.defaults?.fontSize, lineWidth: notation.defaults?.lineWidth },
+        { fontSize: table.defaults?.fontSize, lineWidth: table.defaults?.lineWidth },
         doc.style, diagram.style, styleOverride,
     );
+    const notation = inTextForm(table, style.textForm);
     const baseFont = font(style.fontSize);
     const lh = measurer.lineHeight(baseFont);
     const dashed = notation.lineStyles?.dashed || [6, 4];
@@ -509,6 +675,17 @@ export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer
 
     // a Gantt chart is laid out from its dates: the rows of the chart get their rectangles from there
     const gantt = diagram.type === 'gantt' ? layoutGantt(doc, diagram, { notation, style, measurer }) : null;
+    // … and so do the items of a chart, whose places follow from what they say
+    const chart = chartFor(doc, diagram, { notation, rules, style, measurer, index, hidden });
+
+    // a lane lies the way the pool that holds it does (header.asHolder)
+    const holderOf = new Map();
+    for (const view of diagram.nodes || []) for (const id of index.elements.get(view.ref)?.members || []) if (!holderOf.has(id)) holderOf.set(id, index.elements.get(view.ref));
+    const lying = (element, spec) => {
+        let at = element;
+        for (let n = 0; n < 50 && spec.header?.asHolder && holderOf.get(at.id)?.orientation; n += 1) at = holderOf.get(at.id);
+        return at === element ? element : { ...element, orientation: at.orientation };
+    };
 
     // ── nodes ──
     const nodes = [];
@@ -517,45 +694,57 @@ export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer
         const element = index.elements.get(view.ref);
         if (!element || hidden(view)) continue;
         const spec = specFor(element, view, notation, diagram.type);
-        const nodeStyle = resolveStyle(style, element.style, view.style);
+        const nodeStyle = resolveStyle(style, legendStyle(element, spec), element.style, view.style);
         const bar = gantt?.bars.get(element.id) || null;
-        const content = layoutNodeContent(element, spec, {
+        const part = chart?.parts.get(element.id) || null;
+        const content = part ? { kind: 'part', w: part.rect.w, h: part.rect.h, ops: part.ops, lines: [] } : layoutNodeContent(lying(element, spec), spec, {
             notation, style: nodeStyle, measurer, view, forcedW: bar ? bar.w : view.w ?? 0, forcedH: bar ? bar.h : view.h ?? 0, diagramType: diagram.type, shapes,
             avoid: leaving.get(element.id) || [], rules, ganttRow: bar ? gantt.rowOf.get(element.id) : null, ganttPaint: gantt?.paint,
         });
-        const rect = bar ? { x: bar.x, y: bar.y, w: bar.w, h: bar.h } : { x: view.x, y: view.y, w: content.w, h: content.h };
+        const box = part?.rect || bar;
+        const rect = box ? { x: box.x, y: box.y, w: box.w, h: box.h } : { x: view.x, y: view.y, w: content.w, h: content.h };
         const behind = ['compositeState', 'structured', 'container', 'node3d', 'collaboration', 'regionBox'].includes(content.kind)
-            || (content.kind === 'package' && content.nameInTab);
+            || (content.kind === 'package' && content.nameInTab) || !!part?.behind;
         const node = {
             id: element.id,
             element,
             kind: element.kind,
             spec,
-            shape: content.kind === 'symbol' ? content.symbol : content.kind === 'custom' ? content.outline : (spec.shape || 'rect'),
+            shape: part ? (part.polygon ? 'polygon' : part.round ? 'ellipse' : 'rect')
+                : content.kind === 'symbol' ? content.symbol : content.kind === 'custom' ? content.outline : (spec.shape || 'rect'),
             rect,
             content,
             style: nodeStyle,
             view,
             isContainer: behind,
-            labelBounds: content.label ? { x: rect.x + content.label.bounds.x, y: rect.y + content.label.bounds.y, w: content.label.bounds.w, h: content.label.bounds.h } : null,
+            labelBounds: part?.label ? { ...part.label }
+                : content.label ? { x: rect.x + content.label.bounds.x, y: rect.y + content.label.bounds.y, w: content.label.bounds.w, h: content.label.bounds.h } : null,
             anchorRect: null,
+            // an item of a chart: placed by what it says (the editor gives it another place in the order, not another point)
+            part: !!part,
+            polygon: part?.polygon || null,
             // a row of a Gantt chart: placed by its dates (the editor moves it in time, not in space)
             gantt: bar ? gantt.rowOf.get(element.id) : null,
             extraBounds: [],
             // room an arrangement should leave around the node although nothing may be drawn in all of it (the
             // attribute ellipses of an entity in Chen notation move round it as its relationships change direction)
             reserveBounds: content.reserve ? { x: rect.x + content.reserve.x, y: rect.y + content.reserve.y, w: content.reserve.w, h: content.reserve.h } : null,
-            z: (behind ? -1000 : 0) + (view.z ?? 0),
+            // (an item of a chart lies under what was put on the chart by hand: a note, a shape; the legend may give a
+            // kind a level of its own: a room of a floor plan lies under its walls, these under the doors in them; an
+            // event on the border of a task lies on it, a frame on the lanes it runs across)
+            z: (behind ? -1000 : part ? -500 : 0) + (spec.level ?? 0) + (view.z ?? 0),
             layer: layerAt(view),
             locked: locked(view),
         };
-        // a symbol with its name below (actor, time event) is attached to as one block, so edges never cross the name
-        if (node.labelBounds && (spec.label?.position === 'below' || content.labelPosition === 'below')) node.anchorRect = unionRects([rect, node.labelBounds]);
+        // a symbol with its name below (actor, time event) or beside it is attached to as one block, so edges never cross the name
+        if (!part && node.labelBounds && (spec.label?.position === 'below' || ['below', 'beside'].includes(content.labelPosition))) node.anchorRect = unionRects([rect, node.labelBounds]);
+        if (node.anchorRect && spec.lineEnds === 'drawing') Object.assign(node, aroundDrawing(rect, node.labelBounds));
         if (content.template) node.extraBounds.push({ x: rect.x + content.template.x, y: rect.y + content.template.y, w: content.template.w, h: content.template.h });
         for (const s of content.satellites || []) node.extraBounds.push({ x: rect.x + s.cx - s.rx, y: rect.y + s.cy - s.ry, w: s.rx * 2, h: s.ry * 2 });
-        // the part of a logic circuit: its pin lines reach beyond the body, and its wires meet it at the pins
+        // the part of a circuit: its wires meet it at the pins (in a logic circuit their lines reach beyond the body)
         if (content.reach) node.extraBounds.push({ x: rect.x + content.reach.x, y: rect.y + content.reach.y, w: content.reach.w, h: content.reach.h });
-        if (content.pins) node.pins = Object.fromEntries(Object.entries(content.pins).map(([name, at]) => [name, { x: rect.x + at.x, y: rect.y + at.y }]));
+        const pins = content.pins || content.terminals;
+        if (pins) node.pins = Object.fromEntries(Object.entries(pins).map(([name, at]) => [name, { x: rect.x + at.x, y: rect.y + at.y }]));
         nodes.push(node);
         nodeById.set(node.id, node);
     }
@@ -614,21 +803,34 @@ export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer
         const around = new Set([...lineage(sourceNode.id), ...lineage(targetNode.id)]);
         const span = unionRects([sourceNode.anchorRect || sourceNode.rect, targetNode.anchorRect || targetNode.rect]);
         const region = expandRect(span, Math.max(160, (span.w + span.h) / 4));
-        return nodes.filter((n) => !around.has(n.id) && rectsOverlap(n.anchorRect || n.rect, region) && !lineage(n.id).some((id) => ends.has(id)))
+        // (spec.crossable: a pool, a lane — a line on its way to another one runs across it)
+        return nodes.filter((n) => !n.spec.crossable && !around.has(n.id) && rectsOverlap(n.anchorRect || n.rect, region) && !lineage(n.id).some((id) => ends.has(id)))
             .map((n) => n.anchorRect || n.rect);
     };
-    // logic circuit: every output pin that has wires gets a number, in the order its first wire is listed
+    // circuits: every pin that wires start at gets a number, in the order its first wire is listed
     const tracks = new Map();
     const trackOf = (relation) => {
         const key = `${relation.source}|${relation.sourcePin}`;
         if (!tracks.has(key)) tracks.set(key, tracks.size);
         return tracks.get(key);
     };
+    // … and where the wires laid so far run, for those between terminals: { ends: the two terminals, path, box }
+    const laidWires = [];
+    const terminalsOf = (relation) => [`${relation.source}|${relation.sourcePin}`, `${relation.target}|${relation.targetPin}`];
+    const strangersOf = (relation) => {
+        const mine = terminalsOf(relation);
+        return (box) => laidWires.filter((wire) => rectsOverlap(wire.box, box) && !wire.ends.some((end) => mine.includes(end))).map((wire) => wire.path);
+    };
+    // relation kinds whose legend entry says which sides of their nodes they keep to (spec.sides)
+    const sides = sidesFor(diagram.edges || [], {
+        relationOf: (view) => (hidden(view) ? null : index.relations.get(view.ref)), specOf: (kind) => relationSpecFor(kind, notation, diagram.type),
+        nodes, nodeById, ownerOf, sideways: runsSideways(diagram, nodeById, rules),
+    });
     const buildEdge = (view, relation, sourceNode, targetNode, targetPoint) => {
         const spec = relationSpecFor(relation.kind, notation, diagram.type);
         // a relation of a tree joins the levels: it leaves its parent on the side the next level is on and enters the
         // child on the side that faces back — so the children of one parent share a bar. An end the user fixed stays.
-        let routed = view;
+        let routed = sides.has(relation.id) ? { ...view, ...sides.get(relation.id) } : view;
         if (spec.levelSides && targetNode?.rect && !view.sourceAnchor && !view.targetAnchor) {
             const sideways = (rules?.autoLayout?.direction?.[diagram.type] ?? rules?.autoLayout?.direction?.default) === 'LR';
             const s = sourceNode.rect;
@@ -642,13 +844,18 @@ export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer
                 const at = Math.abs(off) <= 6 ? 0.5 + off / (sideways ? t.h : t.w) : 0.5;
                 const out = sideways ? (forward ? 'right' : 'left') : (forward ? 'bottom' : 'top');
                 const back = sideways ? (forward ? 'left' : 'right') : (forward ? 'top' : 'bottom');
-                routed = { ...view, sourceAnchor: { side: out, t: 0.5 }, targetAnchor: { side: back, t: at } };
+                // (turnAt: so far from the parent, else midway: the bar is one line although the children do not stand on one)
+                routed = { ...view, sourceAnchor: { side: out, t: 0.5 }, targetAnchor: { side: back, t: at }, turnAt: spec.turnAt };
             }
         }
         const linked = spec.ganttLink && sourceNode.gantt && targetNode?.gantt
             ? ganttLinkPath(relation.dependencyType || 'FS', sourceNode.rect, targetNode.rect, { lead: gantt.link, rowHeight: gantt.rowHeight }) : null;
-        const wired = linked || (spec.pins && targetNode?.rect ? wirePath(view, relation, sourceNode, targetNode, spec, obstaclesFor(sourceNode, targetNode), trackOf(relation)) : null);
-        const path = wired ? { points: wired, route: wired, mids: null, curved: false } : routePath({
+        const wired = linked || (spec.pins && targetNode?.rect ? wirePath(view, relation, sourceNode, targetNode, spec, obstaclesFor(sourceNode, targetNode), trackOf(relation), strangersOf(relation)) : null);
+        if (wired && spec.undirected) laidWires.push({ ends: terminalsOf(relation), path: wired, box: expandRect(boundsOfPoints(wired), 3) });
+        // a relation between two items of a chart: the chart says which way it goes, or that it is not drawn as a line
+        const laid = targetNode?.part && chart ? chart.links.get(relation.id) : undefined;
+        if (laid === null) return null;
+        const path = laid ? { points: laid.points.map((p) => ({ x: p.x, y: p.y })), route: laid.points, mids: null, curved: !!laid.curved } : wired ? { points: wired, route: wired, mids: null, curved: false } : routePath({
             view: routed, sourceNode, targetNode, targetPoint, obstacles: targetNode ? obstaclesFor(sourceNode, targetNode) : null,
             curve: notation.layout?.curve,
         });
@@ -708,11 +915,15 @@ export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer
                 ? slicePolyline(points, insetStart, polylineLength(points) - insetEnd)
                 : shortenPolyline(points, insetStart, insetEnd),
             segments: null,
+            // between two items of a chart: its way is not the user's to bend; the chart may draw it as an area instead of a line
+            arranged: !!sourceNode.part && !!targetNode?.part,
+            ops: laid?.ops || null,
+            polygon: laid?.polygon || null,
             connector: null,
             qualifiers,
             classLink: null,
             messages: [],
-            dash: notation.lineStyles?.[line] || [],
+            dash: view.style?.dash || relation.style?.dash || notation.lineStyles?.[line] || [],
             lineWidth: edgeStyle.lineWidth,
             sourceHead,
             targetHead,
@@ -769,7 +980,7 @@ export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer
                 { points: slicePolyline(points, total / 2, total), double: everyOne(relation.sourceCardinality), gap },
             ];
         }
-        edge.labels = edgeLabels(edge, { notation, style: edgeStyle, measurer, view });
+        edge.labels = laid?.label === false ? [] : edgeLabels(edge, { notation, style: edgeStyle, measurer, view });
         return edge;
     };
     const keep = (edge) => { if (edge) { edges.push(edge); edgeById.set(edge.id, edge); } };
@@ -806,7 +1017,9 @@ export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer
     markJunctions(edges);
     // drawing order of the edges: layer by layer, in a layer as they were built. Where two cross, the later one gives way.
     edges.sort((a, b) => a.layer - b.layer);
+    placeLabels(edges, nodes, (edge, place, view) => edgeLabels(edge, { notation, style: edge.style, measurer, view, ...place }), measurer);
     applyLineJumps(edges, { style: diagram.lineJumps || 'none', ...(notation.layout?.lineJump || {}) });
+    placeNames(nodes, edges);
 
     // ── bounds & frame ──
     const rects = [];
@@ -816,6 +1029,7 @@ export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer
         rects.push(...n.extraBounds);
     }
     if (gantt) rects.push(gantt.bounds);
+    if (chart) rects.push(chart.bounds);
     if (sequence?.bounds) rects.push(sequence.bounds);
     if (timing?.bounds) rects.push(timing.bounds);
     for (const e of edges) {
@@ -847,5 +1061,5 @@ export function layoutDiagram(doc, diagramId, { notation, rules = null, measurer
         if (sequence) alignGates(sequence, rect);
     }
     const bounds = expandRect(content, 8);
-    return { diagram, style, nodes, edges, sequence, timing, gantt, frame, bounds, content };
+    return { diagram, style, nodes, edges, sequence, timing, gantt, chart, frame, bounds, content };
 }

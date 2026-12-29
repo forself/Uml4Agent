@@ -45,6 +45,14 @@ export function pointOnRectSide(r, side, t = 0.5) {
     }
 }
 
+/** The side of a rectangle a point is on or lies beyond; null for a point inside it. */
+export function sideOfRect(r, p, reach = 0.5) {
+    if (p.x >= r.x + r.w - reach) return 'right';
+    if (p.x <= r.x + reach) return 'left';
+    if (p.y >= r.y + r.h - reach) return 'bottom';
+    return p.y <= r.y + reach ? 'top' : null;
+}
+
 /** Intersection of the ray from the rect centre towards `toward` with the rect border. */
 export function rectBorderPoint(r, toward) {
     const c = rectCenter(r);
@@ -93,6 +101,28 @@ export function polygonBorderPoint(points, center, toward) {
     return best ? best.point : { ...center };
 }
 
+/** Whether a point lies in a closed polygon (even-odd). */
+export function polygonContains(points, p) {
+    let inside = false;
+    for (let i = 0, j = points.length - 1; i < points.length; j = i, i += 1) {
+        const a = points[i], b = points[j];
+        if ((a.y > p.y) !== (b.y > p.y) && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
+    }
+    return inside;
+}
+
+/** Whether the segment a–b passes through a rectangle (Liang–Barsky). */
+export function passesThrough(a, b, r) {
+    let t0 = 0, t1 = 1;
+    const dx = b.x - a.x, dy = b.y - a.y;
+    for (const [p, q] of [[-dx, a.x - r.x], [dx, r.x + r.w - a.x], [-dy, a.y - r.y], [dy, r.y + r.h - a.y]]) {
+        if (p === 0) { if (q < 0) return false; continue; }
+        const t = q / p;
+        if (p < 0) { if (t > t1) return false; t0 = Math.max(t0, t); } else { if (t < t0) return false; t1 = Math.min(t1, t); }
+    }
+    return t1 - t0 > 1e-6;
+}
+
 export function distance(a, b) { return Math.hypot(b.x - a.x, b.y - a.y); }
 
 export function distancePointToSegment(p, a, b) {
@@ -109,6 +139,13 @@ export function distancePointToPolyline(p, points) {
     let best = Infinity;
     for (let i = 0; i < points.length - 1; i += 1) best = Math.min(best, distancePointToSegment(p, points[i], points[i + 1]));
     return best;
+}
+
+/** Whether a point is on a hit region of a render plan: in a rect or a polygon, or within reach of a line. */
+export function onHit(hit, p, reach) {
+    if (hit.shape === 'rect') return rectContains(hit, p);
+    if (hit.shape === 'polygon') return polygonContains(hit.points, p);
+    return distancePointToPolyline(p, hit.points) <= reach;
 }
 
 export function segmentAngle(a, b) { return Math.atan2(b.y - a.y, b.x - a.x); }

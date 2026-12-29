@@ -92,9 +92,17 @@ export function undrawnRows(doc, undrawn) {
     }));
 }
 
-/** What a property is called in the property forms, without the hint in brackets. */
-function fieldLabel(field) {
-    const key = `field.${field === 'do' ? 'doActivity' : field}`;
+/**
+ * What a property is called in the property forms, without the hint in brackets. In the form of a kind it may have a name
+ * of its own (forms: uml-element-forms.json): the `text` of a requirement is what it asks for, not the text of a note.
+ * A chart has a field for each of its texts (path = where the text is: chart, xTitle), in the form of its type of diagram.
+ */
+function fieldLabel(path, kind = null, forms = null) {
+    const isChart = path[0] === 'chart';
+    const field = isChart ? path.slice(0, 2).join('.') : path[0];
+    const names = (isChart ? [forms?.diagram] : [forms?.elements, forms?.relations]).find((table) => table && Object.hasOwn(table, String(kind)))?.[kind] || [];
+    const own = names.find((name) => (forms.fields[name]?.path || name) === field && (forms.fields[name]?.target || 'item') === (isChart ? 'diagram' : 'item'));
+    const key = `field.${own || (field === 'do' ? 'doActivity' : field)}`;
     const text = t(key);
     return text === `umlStudio.${key}` ? field : text.replace(/\s*[（(].*$/, '');
 }
@@ -115,13 +123,14 @@ export function refusalDetails(reason, issues = [], limit = 20) {
     return lines.join('\n');
 }
 
-export function findRows(doc, matches, query, options = {}) {
+export function findRows(doc, matches, query, options = {}, forms = null) {
     const index = createIndex(doc);
     return matches.map((match, i) => {
+        const item = index.elements.get(match.itemId) || index.relations.get(match.itemId);
         // (an item whose id is not a text is in no index: it is named by what the match says about it)
         const owner = match.itemType === 'diagram'
             ? `${t('find.diagram')} · ${index.diagrams.get(match.itemId)?.name || match.itemId}`
-            : itemLabel(index.elements.get(match.itemId) || index.relations.get(match.itemId) || { kind: match.kind, id: match.itemId });
-        return { id: `match-${i}`, primary: snippet(match.text, query, options), secondary: `${owner} · ${fieldLabel(match.field)}` };
+            : itemLabel(item || { kind: match.kind, id: match.itemId });
+        return { id: `match-${i}`, primary: snippet(match.text, query, options), secondary: `${owner} · ${fieldLabel(match.path, item?.kind ?? match.kind, forms)}` };
     });
 }

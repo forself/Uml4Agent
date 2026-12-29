@@ -15,6 +15,7 @@ import {
     distance,
 } from './geometry.js';
 import { routeAround } from './auto-route.js';
+import { heightsIn } from '../render/custom-shape.js';
 
 const ROUND_SHAPES = new Set(['ellipse', 'filledCircle', 'hollowCircle', 'bullseye', 'circleCross', 'circleText', 'ball']);
 
@@ -23,14 +24,15 @@ function anchorRect(node) {
     return node.anchorRect || node.rect;
 }
 
-/** The outline of a drawn shape that says its outline is its (first) polygon — a parallelogram, a trapezoid, a block arrow — or null. */
+/** The outline of a node that is a polygon: the one the layout gave it (an item of a chart, a drawing with its name below), else the (first) polygon of a drawn shape that says so — a parallelogram, a trapezoid, a block arrow — or null. */
 function outlinePolygon(node) {
+    if (node.polygon || node.outline) return node.polygon || node.outline;
     const definition = node.shape === 'polygon' ? node.content?.definition : null;
     const polygon = definition?.ops?.find((op) => op.op === 'polygon');
     if (!polygon) return null;
     const r = node.rect;
-    const sx = r.w / definition.w, sy = r.h / definition.h;
-    return polygon.points.map((p) => (Array.isArray(p) ? { x: r.x + p[0] * sx, y: r.y + p[1] * sy } : { x: r.x + p.x * sx, y: r.y + p.y * sy }));
+    const sx = r.w / definition.w, { at } = heightsIn(definition, r.h);
+    return polygon.points.map((p) => (Array.isArray(p) ? { x: r.x + p[0] * sx, y: r.y + at(p[1]) } : { x: r.x + p.x * sx, y: r.y + at(p.y) }));
 }
 
 /**
@@ -64,6 +66,7 @@ function ontoOutlines(points, sourceNode, targetNode) {
 /** Point on the node's outline, on the ray from its centre towards `toward`. */
 export function nodeBorderPoint(node, toward) {
     const r = node.rect;
+    if (node.outline) return polygonBorderPoint(node.outline, rectCenter(r), toward);
     if (ROUND_SHAPES.has(node.shape)) return ellipseBorderPoint(r, toward);
     switch (node.shape) {
         case 'diamond': return polygonBorderPoint(diamondPoints(r), rectCenter(r), toward);
@@ -87,7 +90,7 @@ const RECT_OUTLINE = new Set([undefined, null, 'rect', 'compartmentBox', 'packag
 /** The point an anchor names: on the side of the bounding box, brought onto the outline for shapes that are not boxes. */
 export function anchorPoint(node, anchor) {
     const onBox = pointOnRectSide(anchorRect(node), anchor.side, anchor.t ?? 0.5);
-    return RECT_OUTLINE.has(node.shape) || node.anchorRect ? onBox : nodeBorderPoint(node, onBox);
+    return !node.outline && (RECT_OUTLINE.has(node.shape) || node.anchorRect) ? onBox : nodeBorderPoint(node, onBox);
 }
 
 function anchorOrBorder(node, anchor, toward) {
@@ -114,21 +117,23 @@ const NEAR_IN_LINE = 6;
 function orthogonal(sourceNode, targetNode, view) {
     const sr = anchorRect(sourceNode), tr = anchorRect(targetNode);
     const { sSide, tSide } = facingSides(sr, tr, view);
-    const start = pointOnRectSide(sr, sSide, view.sourceAnchor?.t ?? 0.5);
-    const end = pointOnRectSide(tr, tSide, view.targetAnchor?.t ?? 0.5);
+    const at = (node, side, t = 0.5) => (node.outline ? anchorPoint(node, { side, t }) : pointOnRectSide(anchorRect(node), side, t));
+    const start = at(sourceNode, sSide, view.sourceAnchor?.t);
+    const end = at(targetNode, tSide, view.targetAnchor?.t);
     const sH = isHorizontal(sSide), tH = isHorizontal(tSide);
     // two nodes that stand (almost) in line are joined by a straight line, without a jog of a pixel or two — unless
     // an end was fixed by hand (text is measured a little differently from one machine to the next, so what was
     // arranged in line on one may be a few pixels off on another)
     const free = !view.sourceAnchor && !view.targetAnchor;
+    const turn = (a, b) => (view.turnAt && Math.abs(b - a) > view.turnAt * 2 ? a + Math.sign(b - a) * view.turnAt : (a + b) / 2);
     if (sH && tH) {
         if (free && Math.abs(start.y - end.y) <= NEAR_IN_LINE) return [start, { x: end.x, y: start.y }];
-        const mx = (start.x + end.x) / 2;
+        const mx = turn(start.x, end.x);
         return dedupePoints([start, { x: mx, y: start.y }, { x: mx, y: end.y }, end]);
     }
     if (!sH && !tH) {
         if (free && Math.abs(start.x - end.x) <= NEAR_IN_LINE) return [start, { x: start.x, y: end.y }];
-        const my = (start.y + end.y) / 2;
+        const my = turn(start.y, end.y);
         return dedupePoints([start, { x: start.x, y: my }, { x: end.x, y: my }, end]);
     }
     if (sH) return dedupePoints([start, { x: end.x, y: start.y }, end]);

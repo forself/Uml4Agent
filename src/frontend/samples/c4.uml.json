@@ -1,0 +1,83 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "Cake orders of a bakery", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "p_customer", "kind": "c4Person", "name": "Customer", "description": "Orders a cake and collects it in the shop." },
+      { "id": "p_baker", "kind": "c4Person", "name": "Baker", "description": "Bakes what was ordered." },
+      { "id": "s_orders", "kind": "c4System", "name": "Cake orders", "description": "Takes orders and payments, and plans the baking of the day." },
+      { "id": "s_pay", "kind": "c4System", "name": "Card payments", "description": "Takes the money from the card.", "isExternal": true },
+      { "id": "s_sms", "kind": "c4System", "name": "Text messages", "description": "Sends messages to mobile phones.", "isExternal": true },
+      { "id": "s_books", "kind": "c4System", "name": "Bookkeeping", "description": "Keeps the accounts of the bakery.", "isExternal": true },
+      { "id": "b_orders", "kind": "c4Boundary", "name": "Cake orders", "boundaryType": "Software System", "members": ["c_site", "c_screen", "c_service", "c_db", "c_queue", "c_sender"] },
+      { "id": "c_site", "kind": "c4Container", "name": "Order page", "technology": "TypeScript", "description": "Shows the cakes and the free collection times." },
+      { "id": "c_screen", "kind": "c4Container", "name": "Bakery screen", "technology": "Tablet app", "description": "Shows what to bake, and by when." },
+      { "id": "c_service", "kind": "c4Container", "name": "Order service", "technology": "C#, ASP.NET Core", "description": "Keeps the orders and plans the day." },
+      { "id": "c_db", "kind": "c4Container", "name": "Orders", "technology": "SQLite", "c4Shape": "database", "description": "Cakes, orders, customers." },
+      { "id": "c_queue", "kind": "c4Container", "name": "Reminders", "technology": "AMQP", "c4Shape": "queue", "description": "Messages waiting to be sent." },
+      { "id": "c_sender", "kind": "c4Container", "name": "Reminder sender", "technology": "C#, worker", "description": "Tells customers that their cake is ready." }
+    ],
+    "relations": [
+      { "id": "k_order", "kind": "c4Rel", "source": "p_customer", "target": "s_orders", "name": "Orders a cake and pays" },
+      { "id": "k_plan", "kind": "c4Rel", "source": "p_baker", "target": "s_orders", "name": "Sees what to bake" },
+      { "id": "k_pay", "kind": "c4Rel", "source": "s_orders", "target": "s_pay", "name": "Asks for a payment", "technology": "HTTPS" },
+      { "id": "k_sms", "kind": "c4Rel", "source": "s_orders", "target": "s_sms", "name": "Sends messages with", "technology": "HTTPS" },
+      { "id": "k_books", "kind": "c4Rel", "source": "s_orders", "target": "s_books", "name": "Hands over the takings of the day", "technology": "CSV file" },
+      { "id": "l_site", "kind": "c4Rel", "source": "p_customer", "target": "c_site", "name": "Picks a cake and a time" },
+      { "id": "l_screen", "kind": "c4Rel", "source": "p_baker", "target": "c_screen", "name": "Ticks off what is baked" },
+      { "id": "l_api", "kind": "c4Rel", "source": "c_site", "target": "c_service", "name": "Sends orders to", "technology": "JSON over HTTPS" },
+      { "id": "l_day", "kind": "c4Rel", "source": "c_screen", "target": "c_service", "name": "Keeps the plan of the day in step with", "technology": "WebSocket", "isBidirectional": true },
+      { "id": "l_db", "kind": "c4Rel", "source": "c_service", "target": "c_db", "name": "Reads and writes", "technology": "SQL" },
+      { "id": "l_pay", "kind": "c4Rel", "source": "c_service", "target": "s_pay", "name": "Asks for a payment", "technology": "HTTPS" },
+      { "id": "l_queue", "kind": "c4Rel", "source": "c_service", "target": "c_queue", "name": "Adds a reminder to" },
+      { "id": "l_next", "kind": "c4Rel", "source": "c_sender", "target": "c_queue", "name": "Takes the next one from" },
+      { "id": "l_sms", "kind": "c4Rel", "source": "c_sender", "target": "s_sms", "name": "Sends", "technology": "HTTPS" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_context", "type": "c4", "name": "System context: cake orders", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "p_customer", "x": 180, "y": 40 },
+        { "ref": "p_baker", "x": 580, "y": 40 },
+        { "ref": "s_orders", "x": 380, "y": 260 },
+        { "ref": "s_pay", "x": 40, "y": 480 },
+        { "ref": "s_sms", "x": 380, "y": 480 },
+        { "ref": "s_books", "x": 720, "y": 480 }
+      ],
+      "edges": [
+        { "ref": "k_order", "routing": "straight" },
+        { "ref": "k_plan", "routing": "straight" },
+        { "ref": "k_pay", "routing": "straight" },
+        { "ref": "k_sms", "routing": "straight" },
+        { "ref": "k_books", "routing": "straight" }
+      ] },
+    { "id": "d_containers", "type": "c4", "name": "Containers: cake orders", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "b_orders", "x": 40, "y": 250, "w": 890, "h": 600 },
+        { "ref": "p_customer", "x": 70, "y": 40 },
+        { "ref": "p_baker", "x": 370, "y": 40 },
+        { "ref": "c_site", "x": 70, "y": 310 },
+        { "ref": "c_screen", "x": 370, "y": 310 },
+        { "ref": "c_service", "x": 220, "y": 520 },
+        { "ref": "c_db", "x": 70, "y": 730 },
+        { "ref": "c_queue", "x": 360, "y": 737 },
+        { "ref": "c_sender", "x": 710, "y": 730 },
+        { "ref": "s_pay", "x": 1030, "y": 527 },
+        { "ref": "s_sms", "x": 1030, "y": 730 }
+      ],
+      "edges": [
+        { "ref": "l_site", "routing": "straight" },
+        { "ref": "l_screen", "routing": "straight" },
+        { "ref": "l_api", "routing": "straight" },
+        { "ref": "l_day", "routing": "straight" },
+        { "ref": "l_db", "routing": "straight" },
+        { "ref": "l_pay", "routing": "straight" },
+        { "ref": "l_queue", "routing": "straight" },
+        { "ref": "l_next", "routing": "straight" },
+        { "ref": "l_sms", "routing": "straight" }
+      ] }
+  ]
+}

@@ -34,7 +34,7 @@ test('every family has a legend file of its own; they are merged into one table 
     assert.deepEqual(validateTables({ schema, rules, notation, defaults }), []);
     assert.equal(umlNotation.elements.entity, undefined, 'the UML legend says nothing about entities');
     assert.deepEqual([erNotation.family, Object.keys(erNotation.elements), Object.keys(erNotation.relations)], ['er', ['entity'], ['relationship']]);
-    assert.deepEqual(Object.keys(notation.families), ['uml', 'er']);
+    assert.deepEqual([Object.keys(notation.families).slice(0, 2), Object.keys(notation.families).sort()], [['uml', 'er'], [...rules.families.order].sort()]);
     assert.equal(notation.families.uml.spec, umlNotation.spec);
     assert.deepEqual([notation.elements.class, notation.relations.association, notation.arrowheads.open], [umlNotation.elements.class, umlNotation.relations.association, umlNotation.arrowheads.open], 'UML entries are untouched');
     assert.ok(notation.shapePrimitives.includes('entityTable') && notation.shapePrimitives.includes('compartmentBox'));
@@ -51,8 +51,9 @@ test('every family has a legend file of its own; they are merged into one table 
 test('the er diagram type: the ER family, listed under its family and under structure, with its own palette', () => {
     assert.deepEqual([familyOfDiagram(rules, 'er'), rules.categories.structure.includes('er')], ['er', true]);
     const catalog = diagramCatalog(rules);
-    assert.deepEqual(catalog.slice(0, 3).map((group) => [group.kind, group.id, group.types.length]), [['family', 'uml', 13], ['family', 'er', 2], ['category', 'structure', 6]]);
-    assert.deepEqual(catalog[2].types.find((entry) => entry.type === 'er'), { type: 'er', family: 'er' });
+    const structure = catalog.find((group) => group.id === 'structure');
+    assert.deepEqual([...catalog.slice(0, 2), structure].map((group) => [group.kind, group.id, group.types.length]), [['family', 'uml', 13], ['family', 'er', 2], ['category', 'structure', rules.categories.structure.length]]);
+    assert.deepEqual(structure.types.find((entry) => entry.type === 'er'), { type: 'er', family: 'er' });
     const palette = paletteFor('er', { rules });
     assert.deepEqual([palette.elements.map((e) => e.kind), palette.relations.map((r) => r.kind), palette.library], [['entity', 'note'], ['relationship', 'anchor', 'connector'], ['shape']]);
     // a note and its anchor belong to whatever family the diagram is of; a custom shape and a plain connector to none

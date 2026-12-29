@@ -8,12 +8,14 @@
  * Returns issues the Studio can show in an IssueList: { severity, message, path?, id? }.
  */
 import { validateAgainstSchema, schemaProblems } from './mini-schema.js';
+import { hasValue } from './document.js';
 import { ganttIssues } from './gantt.js';
-import { wireIssues } from './logic.js';
+import { wireIssues, namesPins } from './logic.js';
 import { shapeIssues } from './stencil.js';
 
 const LOOP_NAMES = 8;         // how many elements of a loop the message about it names
-const PLACEMENTS = new Set(['node', 'lifeline', 'message', 'timelineItem', 'fragment', 'span', 'task', 'none']);
+const SIDES = new Set(['flow', 'across']);         // see layout/sides.js
+const PLACEMENTS = new Set(['node', 'arranged', 'lifeline', 'message', 'timelineItem', 'fragment', 'span', 'task', 'none']);
 
 export function validateTables({ schema, rules, notation, defaults = null }) {
     // everything below is compared with the schema: when it is no good, that is all there is to say
@@ -46,6 +48,7 @@ export function validateTables({ schema, rules, notation, defaults = null }) {
         const allowed = schema.$defs.element.properties[entry.property]?.enum;
         if (!allowed) { errors.push(`diagram-rules.json: variants.${kind}.property "${entry.property}" is not a property with a list of values`); continue; }
         for (const value of entry.values || []) if (!allowed.includes(value)) errors.push(`diagram-rules.json: variants.${kind} lists unknown value "${value}"`);
+        for (const type of entry.diagrams || []) if (!rules.diagrams[type]) errors.push(`diagram-rules.json: variants.${kind} names unknown diagram type "${type}"`);
     }
     for (const type of Object.keys(rules.logic?.gates || {})) if (!schema.$defs.element.properties.gateType?.enum.includes(type)) errors.push(`diagram-rules.json: logic.gates names unknown gate type "${type}"`);
     for (const type of Object.keys(rules.logic?.flipFlops || {})) if (!schema.$defs.element.properties.ffType?.enum.includes(type)) errors.push(`diagram-rules.json: logic.flipFlops names unknown type "${type}"`);
@@ -64,6 +67,7 @@ export function validateTables({ schema, rules, notation, defaults = null }) {
         for (const [kind, spec] of Object.entries(entry.relations || {})) {
             if (!relationKinds.has(kind)) errors.push(`notation: diagrams.${type} draws unknown relation "${kind}"`);
             if (spec.line && !notation.lineStyles[spec.line]) errors.push(`notation: diagrams.${type}.relations.${kind} line style "${spec.line}" unknown`);
+            if (spec.sides && !SIDES.has(spec.sides)) errors.push(`notation: diagrams.${type}.relations.${kind} sides "${spec.sides}" unknown`);
         }
     }
     for (const [name, head] of Object.entries(notation.cardinalityHeads || {})) {
@@ -72,7 +76,19 @@ export function validateTables({ schema, rules, notation, defaults = null }) {
     }
     for (const [kind, entry] of Object.entries(notation.relations)) {
         for (const [key, style] of Object.entries(entry.lineBy || {})) if (key !== 'property' && !notation.lineStyles[style]) errors.push(`notation: relation "${kind}" lineBy.${key} "${style}" is not a line style`);
+        for (const end of ['sourceHeadBy', 'targetHeadBy']) {
+            for (const [key, head] of Object.entries(entry[end] || {})) if (key !== 'property' && !heads.has(head)) errors.push(`notation: relation "${kind}" ${end}.${key} "${head}" is not an arrowhead`);
+        }
+        if (entry.sides && !SIDES.has(entry.sides)) errors.push(`notation: relation "${kind}" sides "${entry.sides}" unknown`);
     }
+    // { property: [values] } in a rule: a property of elements that has a list of values, and values of it
+    const checkValues = (where, rule) => {
+        for (const [property, values] of Object.entries(rule || {})) {
+            const allowed = schema.$defs.element.properties[property]?.enum;
+            for (const value of values) if (!allowed?.includes(value)) errors.push(`${where} names ${property} "${value}", which is not one of its values`);
+        }
+    };
+    for (const [kind, { onBorder }] of Object.entries(notation.elements)) if (typeof onBorder === 'object') checkValues(`notation: element "${kind}" onBorder`, { [onBorder.property]: onBorder.values });
     for (const [mk, entry] of Object.entries(notation.elements.message.byMessageKind)) {
         if (!schema.$defs.messageKind.enum.includes(mk)) errors.push(`uml2-notation.json: message kind "${mk}" not in schema`);
         for (const key of ['sourceHead', 'targetHead']) if (entry[key] && !heads.has(entry[key])) errors.push(`uml2-notation.json: message "${mk}" ${key} unknown`);
@@ -115,7 +131,25 @@ export function validateTables({ schema, rules, notation, defaults = null }) {
         else if (notation.relations[kind]?.heads !== 'byRelation') errors.push(`diagram-rules.json: styledLines lists "${kind}", which the notation does not draw by the relation's own line and arrowheads (heads: byRelation)`);
     }
     for (const kind of rules.autoLayout?.lanes?.kinds || []) if (!elementKinds.has(kind)) errors.push(`diagram-rules.json: autoLayout.lanes lists unknown element "${kind}"`);
+    for (const list of ['bands', 'lanes', 'frames']) for (const kind of rules.autoLayout?.pools?.[list] || []) if (!elementKinds.has(kind)) errors.push(`diagram-rules.json: autoLayout.pools.${list} lists unknown element "${kind}"`);
+    for (const list of ['level', 'beside']) for (const kind of rules.autoLayout?.pools?.[list] || []) if (!relationKinds.has(kind)) errors.push(`diagram-rules.json: autoLayout.pools.${list} lists unknown relation "${kind}"`);
     for (const type of rules.autoLayout?.tree?.balanced || []) if (rules.autoLayout?.algorithm?.[type] !== 'tree') errors.push(`diagram-rules.json: autoLayout.tree.balanced lists "${type}", which is not arranged as a tree`);
+    // the lines of text of a card, a drawn shape or a container, and those of the label of a line, name properties
+    for (const [table, { properties }] of [['elements', schema.$defs.element], ['relations', schema.$defs.relation]]) {
+        for (const [where, entry] of [...Object.entries(notation[table]), ...Object.entries(notation.diagrams || {}).flatMap(([type, own]) => Object.entries(own[table] || {}).map(([kind, spec]) => [`${kind}@${type}`, spec]))]) {
+            for (const line of table === 'relations' || entry.container || ['card', 'drawn'].includes(entry.shape) ? entry.lines || [] : []) {
+                const names = line.field ? [line.field] : [...String(line.pattern || '').matchAll(/\{(?:[^{}|]*\|)?([A-Za-z]+)(?:\|[^{}|]*)?\}/g)].map((found) => found[1]);
+                for (const name of names) if (!properties[name]) errors.push(`notation: a line of "${where}" shows "${name}", which is not a property`);
+            }
+            // … and so do the settings that ask a yes / no property: styleBy (colours), bothWaysBy (an arrowhead at both ends)
+            for (const name of [...Object.keys(entry.styleBy || {}), ...(entry.bothWaysBy ? [entry.bothWaysBy] : [])]) if (properties[name]?.type !== 'boolean') errors.push(`notation: "${where}" is drawn by "${name}", which is not a yes / no property`);
+        }
+    }
+    for (const [name, table] of Object.entries(notation.valueNames || {})) {
+        const values = (schema.$defs.element.properties[name] || schema.$defs.relation.properties[name])?.enum;
+        if (!values) { errors.push(`notation: valueNames names "${name}", which is not a property with a list of values`); continue; }
+        for (const value of Object.keys(table)) if (!values.includes(value)) errors.push(`notation: valueNames.${name} names "${value}", which is not one of its values`);
+    }
     // a drawn shape needs a drawing for every value it may be asked for
     for (const [kind, entry] of Object.entries(notation.elements)) {
         if (entry.shape !== 'drawn') continue;
@@ -125,16 +159,37 @@ export function validateTables({ schema, rules, notation, defaults = null }) {
             if (drawing.outline && !['rect', 'ellipse', 'diamond', 'polygon'].includes(drawing.outline)) errors.push(`notation: element "${kind}" drawing "${name}" has unknown outline "${drawing.outline}"`);
             if (drawing.outline === 'polygon' && !(drawing.ops || []).some((op) => op.op === 'polygon')) errors.push(`notation: element "${kind}" drawing "${name}" says its outline is a polygon but draws none`);
         }
+        const properties = schema.$defs.element.properties;
+        for (const mark of entry.marks || []) {
+            if (!properties[mark.by]) errors.push(`notation: element "${kind}" has a mark for "${mark.by}", which is not a property`);
+            for (const [value, drawing] of Object.entries(mark.drawings || { [mark.by]: mark.drawing })) {
+                if (!(drawing?.w > 0 && drawing.h > 0) || !Array.isArray(drawing.ops)) errors.push(`notation: element "${kind}" mark "${value}" needs w, h and ops`);
+                if (mark.drawings && !properties[mark.by]?.enum?.includes(value)) errors.push(`notation: element "${kind}" has a mark for ${mark.by} "${value}", which is not one of its values`);
+            }
+        }
+        if (entry.rotateBy && !properties[entry.rotateBy]) errors.push(`notation: element "${kind}" is turned by "${entry.rotateBy}", which is not a property`);
         if (!entry.by) continue;
-        const values = schema.$defs.element.properties[entry.by]?.enum;
+        // (a property that is only yes or no: `drawing` for no, drawings.true for yes)
+        const values = properties[entry.by]?.enum || (properties[entry.by]?.type === 'boolean' && entry.drawing ? ['true'] : null);
         if (!values) { errors.push(`notation: element "${kind}" is drawn by "${entry.by}", which is not a property with a list of values`); continue; }
         for (const value of values) if (!entry.drawings?.[value]) errors.push(`notation: element "${kind}" has no drawing for ${entry.by} "${value}"`);
+    }
+    // the terminals of a part are the pins of its drawing
+    for (const [kind, entry] of Object.entries(rules.terminals || {})) {
+        if (kind === 'description') continue;
+        const spec = notation.elements[kind];
+        if (!spec) { errors.push(`diagram-rules.json: terminals names unknown element "${kind}"`); continue; }
+        for (const [value, drawing] of Object.entries(spec.drawings || { drawing: spec.drawing })) {
+            const names = entry.values?.[value] || entry.pins || [];
+            if ([...names].sort().join() !== Object.keys(drawing?.pins || {}).sort().join()) errors.push(`diagram-rules.json: terminals.${kind} are not the pins of its drawing "${value}"`);
+        }
     }
     for (const [kind, constraint] of Object.entries(rules.relationEnds || {})) {
         if (!relationKinds.has(kind)) errors.push(`diagram-rules.json: relationEnds names unknown relation "${kind}"`);
         for (const key of ['source', 'target', 'notSource', 'notTarget', 'either']) {
             for (const end of constraint[key] || []) if (!elementKinds.has(end)) errors.push(`diagram-rules.json: relationEnds.${kind}.${key} lists unknown element "${end}"`);
         }
+        for (const key of ['notSourceWhere', 'notTargetWhere']) checkValues(`diagram-rules.json: relationEnds.${kind}.${key}`, constraint[key]);
     }
     for (const [type, entry] of Object.entries(rules.messageEnds || {})) {
         if (!rules.diagrams[type]) errors.push(`diagram-rules.json: messageEnds for unknown diagram type "${type}"`);
@@ -149,6 +204,17 @@ export function validateTables({ schema, rules, notation, defaults = null }) {
             if (!PLACEMENTS.has(how)) errors.push(`diagram-rules.json: placement.${type}.${kind} "${how}" unknown`);
         }
     }
+    // an item that is placed by what it says is drawn by the layout of its chart, and the other way round
+    for (const [type, entry] of Object.entries(rules.diagrams)) {
+        for (const kind of entry.elements) {
+            const arranged = (rules.placement?.[type]?.[kind] ?? rules.placement?.default) === 'arranged';
+            const part = (notation.diagrams?.[type]?.elements?.[kind] ?? notation.elements[kind])?.shape === 'part';
+            if (arranged !== part) errors.push(`${type}: "${kind}" is ${arranged ? 'placed "arranged" but its shape is not "part"' : 'of the shape "part" but not placed "arranged"'}`);
+        }
+        const chart = entry.elements.some((kind) => rules.placement?.[type]?.[kind] === 'arranged');
+        if (chart && !(rules.autoLayout?.semantic || []).includes(type)) errors.push(`diagram-rules.json: autoLayout.semantic does not list "${type}", whose items are placed by what they say`);
+    }
+    for (const paint of notation.charts?.palette || []) if (!/^--cl-[a-z0-9-]+$/.test(paint)) errors.push(`notation: charts.palette "${paint}" is not a theme token`);
     for (const table of ['containers', 'borderHosts']) {
         for (const [type, kinds] of Object.entries(rules[table] || {})) {
             if (type === 'description') continue;
@@ -235,6 +301,9 @@ export function semanticIssues(doc, rules) {
         for (const key of ['members', 'covered']) {
             for (const ref of el[key] || []) if (!elements.has(ref)) error(`element "${el.id}".${key} references unknown element "${ref}"`, el.id);
         }
+        for (const { from, to } of el.executions || []) {
+            for (const ref of [from, to]) if (ref !== undefined && kindOf(ref) !== 'message') error(`lifeline "${el.id}": an execution references "${ref}", which is not a message`, el.id);
+        }
         for (const region of el.regions || []) {
             for (const ref of region.members || []) if (!elements.has(ref)) error(`element "${el.id}" region references unknown element "${ref}"`, el.id);
         }
@@ -295,6 +364,9 @@ export function semanticIssues(doc, rules) {
             if (tgtKind && !allowed(constraint.target, tgtKind)) error(`relation "${rel.id}" (${rel.kind}) target kind "${tgtKind}" not allowed`, rel.id);
             if (constraint.notSource?.includes(srcKind)) error(`relation "${rel.id}" (${rel.kind}) cannot start at "${srcKind}"`, rel.id);
             if (tgtKind && constraint.notTarget?.includes(tgtKind)) error(`relation "${rel.id}" (${rel.kind}) cannot end at "${tgtKind}"`, rel.id);
+            // (what an element is may be changed later — an event that ends a process: the document stays usable)
+            if (hasValue(elements.get(rel.source), constraint.notSourceWhere)) warning(`relation "${rel.id}" (${rel.kind}) should not start at "${rel.source}"`, rel.id);
+            if (hasValue(elements.get(rel.target), constraint.notTargetWhere)) warning(`relation "${rel.id}" (${rel.kind}) should not end at "${rel.target}"`, rel.id);
             if (constraint.sameKind && tgtKind && srcKind !== tgtKind) error(`relation "${rel.id}" (${rel.kind}) must connect elements of the same kind`, rel.id);
             if (constraint.either && !constraint.either.includes(srcKind) && !constraint.either.includes(tgtKind)) {
                 const kinds = constraint.either.length > 3 ? `${constraint.either.slice(0, 3).join(', ')} … (a kind of no notation family)` : constraint.either.join(' or ');
@@ -309,7 +381,7 @@ export function semanticIssues(doc, rules) {
         // the kind of a dependency and its lag are what "precedes" says; no other relation has them
         if (rel.kind !== 'precedes' && (rel.dependencyType !== undefined || rel.lag !== undefined)) error(`relation "${rel.id}" (${rel.kind}) cannot have a dependency type or a lag: only "precedes" can`, rel.id);
         // a pin is what a wire says; no other relation has one
-        if (rel.kind !== 'wire' && (rel.sourcePin !== undefined || rel.targetPin !== undefined)) error(`relation "${rel.id}" (${rel.kind}) cannot name pins: only a wire can`, rel.id);
+        if (!namesPins(rel.kind, rules) && (rel.sourcePin !== undefined || rel.targetPin !== undefined)) error(`relation "${rel.id}" (${rel.kind}) cannot name pins: only a wire can`, rel.id);
         // cardinalities and "identifying" are what an ER relationship says; no other relation has them
         if (rel.kind !== 'relationship' && (rel.sourceCardinality !== undefined || rel.targetCardinality !== undefined || rel.isIdentifying !== undefined || rel.foreignKey !== undefined)) {
             error(`relation "${rel.id}" (${rel.kind}) cannot have cardinalities or key columns: only a relationship can`, rel.id);

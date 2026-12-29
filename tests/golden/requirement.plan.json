@@ -1,0 +1,1972 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 1299,
+      "h": 739,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 177,
+          "y": -8
+        },
+        {
+          "x": 177,
+          "y": 8
+        },
+        {
+          "x": 169,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "req Vaccine fridge",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 540,
+      "y": 40,
+      "w": 219,
+      "h": 107,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "r_cold"
+    },
+    {
+      "op": "line",
+      "x1": 540,
+      "y1": 85,
+      "x2": 759,
+      "y2": 85,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 649.5,
+      "y": 48,
+      "text": "«requirement»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 649.5,
+      "y": 63,
+      "text": "Cold chain",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 548,
+      "y": 91,
+      "text": "Id = \"R-1\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 548,
+      "y": 107,
+      "text": "Text = \"Vaccines are kept",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 548,
+      "y": 123,
+      "text": "cold from delivery to use.\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 120,
+      "y": 220,
+      "w": 204,
+      "h": 139,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "r_range"
+    },
+    {
+      "op": "line",
+      "x1": 120,
+      "y1": 265,
+      "x2": 324,
+      "y2": 265,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 228,
+      "text": "«functionalRequirement»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 222,
+      "y": 243,
+      "text": "Temperature range",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 128,
+      "y": 271,
+      "text": "Id = \"R-1.1\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 128,
+      "y": 287,
+      "text": "Text = \"Every shelf stays",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 128,
+      "y": 303,
+      "text": "between 2 and 8 °C.\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 128,
+      "y": 319,
+      "text": "Risk = High",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 128,
+      "y": 335,
+      "text": "Verification = Test",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 540,
+      "y": 220,
+      "w": 226,
+      "h": 155,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "r_alarm"
+    },
+    {
+      "op": "line",
+      "x1": 540,
+      "y1": 265,
+      "x2": 766,
+      "y2": 265,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 653,
+      "y": 228,
+      "text": "«functionalRequirement»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 653,
+      "y": 243,
+      "text": "Alarm",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 548,
+      "y": 271,
+      "text": "Id = \"R-1.2\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 548,
+      "y": 287,
+      "text": "Text = \"An alarm sounds when",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 548,
+      "y": 303,
+      "text": "a shelf has been out of",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 548,
+      "y": 319,
+      "text": "range for ten minutes.\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 548,
+      "y": 335,
+      "text": "Risk = Medium",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 548,
+      "y": 351,
+      "text": "Verification = Demonstration",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 950,
+      "y": 220,
+      "w": 219,
+      "h": 155,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "r_power"
+    },
+    {
+      "op": "line",
+      "x1": 950,
+      "y1": 265,
+      "x2": 1169,
+      "y2": 265,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 1059.5,
+      "y": 228,
+      "text": "«performanceRequirement»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1059.5,
+      "y": 243,
+      "text": "Power cut",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 958,
+      "y": 271,
+      "text": "Id = \"R-1.3\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 958,
+      "y": 287,
+      "text": "Text = \"A full fridge stays",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 958,
+      "y": 303,
+      "text": "below 8 °C for 90 minutes",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 958,
+      "y": 319,
+      "text": "without power.\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 958,
+      "y": 335,
+      "text": "Risk = High",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 958,
+      "y": 351,
+      "text": "Verification = Test",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 870,
+      "y": 460,
+      "w": 219,
+      "h": 123,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "r_battery"
+    },
+    {
+      "op": "line",
+      "x1": 870,
+      "y1": 505,
+      "x2": 1089,
+      "y2": 505,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 979.5,
+      "y": 468,
+      "text": "«designConstraint»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 979.5,
+      "y": 483,
+      "text": "Battery for the alarm",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 878,
+      "y": 511,
+      "text": "Id = \"R-2\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 878,
+      "y": 527,
+      "text": "Text = \"The alarm runs from",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 878,
+      "y": 543,
+      "text": "its own battery.\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 878,
+      "y": 559,
+      "text": "Verification = Inspection",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 450,
+      "y": 460,
+      "w": 226,
+      "h": 139,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "r_log"
+    },
+    {
+      "op": "line",
+      "x1": 450,
+      "y1": 505,
+      "x2": 676,
+      "y2": 505,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 563,
+      "y": 468,
+      "text": "«interfaceRequirement»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 563,
+      "y": 483,
+      "text": "Temperature log",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 458,
+      "y": 511,
+      "text": "Id = \"R-3\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 458,
+      "y": 527,
+      "text": "Text = \"A reading goes to",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 458,
+      "y": 543,
+      "text": "the ward computer every five",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 458,
+      "y": 559,
+      "text": "minutes.\"",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 458,
+      "y": 575,
+      "text": "Risk = Low",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 250,
+      "y": 460,
+      "w": 191,
+      "h": 47,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_control"
+    },
+    {
+      "op": "text",
+      "x": 345.5,
+      "y": 468,
+      "text": "«block»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 345.5,
+      "y": 483,
+      "text": "Temperature controller",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "rect",
+      "x": 920,
+      "y": 660,
+      "w": 130,
+      "h": 47,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_horn"
+    },
+    {
+      "op": "text",
+      "x": 985,
+      "y": 668,
+      "text": "«block»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 985,
+      "y": 683,
+      "text": "Alarm unit",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "rect",
+      "x": 710,
+      "y": 460,
+      "w": 161,
+      "h": 75,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_door"
+    },
+    {
+      "op": "line",
+      "x1": 710,
+      "y1": 505,
+      "x2": 871,
+      "y2": 505,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 790.5,
+      "y": 468,
+      "text": "«test case»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 790.5,
+      "y": 483,
+      "text": "Door left open",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 718,
+      "y": 511,
+      "text": "Doc = test-plan 4.2",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 1130,
+      "y": 460,
+      "w": 161,
+      "h": 75,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_unplug"
+    },
+    {
+      "op": "line",
+      "x1": 1130,
+      "y1": 505,
+      "x2": 1291,
+      "y2": 505,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 1210.5,
+      "y": 468,
+      "text": "«test case»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1210.5,
+      "y": 483,
+      "text": "Plug pulled",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 1138,
+      "y": 511,
+      "text": "Doc = test-plan 4.3",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 460,
+      "w": 183,
+      "h": 91,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "e_guide"
+    },
+    {
+      "op": "line",
+      "x1": 40,
+      "y1": 505,
+      "x2": 223,
+      "y2": 505,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 131.5,
+      "y": 468,
+      "text": "«document»",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 131.5,
+      "y": 483,
+      "text": "Vaccine storage guide",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "field": "name"
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 511,
+      "text": "Doc = clinic handbook,",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 527,
+      "text": "ch. 7",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 649.5,
+          "y": 163
+        },
+        {
+          "x": 649.5,
+          "y": 182
+        },
+        {
+          "x": 222,
+          "y": 182
+        },
+        {
+          "x": 222,
+          "y": 220
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "c_range"
+    },
+    {
+      "op": "path",
+      "d": "M -16 0 A 8 8 0 1 0 0 0 A 8 8 0 1 0 -16 0 Z M -8 -5 L -8 5 M -13 0 L -3 0",
+      "x": 649.5,
+      "y": 147,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "circlePlus"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 649.5,
+          "y": 163
+        },
+        {
+          "x": 649.5,
+          "y": 182
+        },
+        {
+          "x": 649.5,
+          "y": 220
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "c_alarm"
+    },
+    {
+      "op": "path",
+      "d": "M -16 0 A 8 8 0 1 0 0 0 A 8 8 0 1 0 -16 0 Z M -8 -5 L -8 5 M -13 0 L -3 0",
+      "x": 649.5,
+      "y": 147,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "circlePlus"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 649.5,
+          "y": 163
+        },
+        {
+          "x": 649.5,
+          "y": 182
+        },
+        {
+          "x": 1059.5,
+          "y": 182
+        },
+        {
+          "x": 1059.5,
+          "y": 220
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "c_power"
+    },
+    {
+      "op": "path",
+      "d": "M -16 0 A 8 8 0 1 0 0 0 A 8 8 0 1 0 -16 0 Z M -8 -5 L -8 5 M -13 0 L -3 0",
+      "x": 649.5,
+      "y": 147,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "circlePlus"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1001.4642857142857,
+          "y": 460
+        },
+        {
+          "x": 1031.8214285714287,
+          "y": 375
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "d_battery"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 1031.8214285714287,
+      "y": 375,
+      "rotate": -1.2277723863741916,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 1025.5,
+      "y": 409.5,
+      "text": "«deriveReqt»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "d_battery"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 589.9612068965517,
+          "y": 460
+        },
+        {
+          "x": 622.9353448275862,
+          "y": 375
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "d_log"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 622.9353448275862,
+      "y": 375,
+      "rotate": -1.2007373307571798,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 615.551724137931,
+      "y": 409.5,
+      "text": "«deriveReqt»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "d_log"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 330.53994845360825,
+          "y": 460
+        },
+        {
+          "x": 266.2435567010309,
+          "y": 359
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "s_control"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 266.2435567010309,
+      "y": 359,
+      "rotate": -2.137692294358545,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 309.4845360824742,
+      "y": 401.5,
+      "text": "«satisfy»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "s_control"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 985,
+          "y": 660
+        },
+        {
+          "x": 985,
+          "y": 583
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "s_horn"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 985,
+      "y": 583,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 991,
+      "y": 613.5,
+      "text": "«satisfy»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "s_horn"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 764.71875,
+          "y": 460
+        },
+        {
+          "x": 706.28125,
+          "y": 375
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "v_door"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 706.28125,
+      "y": 375,
+      "rotate": -2.173083672929861,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 747,
+      "y": 409.5,
+      "text": "«verify»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "v_door"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1182.1875,
+          "y": 460
+        },
+        {
+          "x": 1118.0125,
+          "y": 375
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "v_unplug"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 1118.0125,
+      "y": 375,
+      "rotate": -2.2174897631317165,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 1162.1399999999999,
+      "y": 409.5,
+      "text": "«verify»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "v_unplug"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 150.56365740740742,
+          "y": 460
+        },
+        {
+          "x": 192.88078703703704,
+          "y": 359
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "t_guide"
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 192.88078703703704,
+      "y": 359,
+      "rotate": -1.174034442689757,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 181.07407407407408,
+      "y": 401.5,
+      "text": "«refine»",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "stereotype",
+      "edgeId": "t_guide"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "r_cold",
+      "elementKind": "requirement",
+      "name": "Cold chain",
+      "shape": "rect",
+      "x": 540,
+      "y": 40,
+      "w": 219,
+      "h": 107
+    },
+    {
+      "kind": "node",
+      "id": "r_range",
+      "elementKind": "requirement",
+      "name": "Temperature range",
+      "shape": "rect",
+      "x": 120,
+      "y": 220,
+      "w": 204,
+      "h": 139
+    },
+    {
+      "kind": "node",
+      "id": "r_alarm",
+      "elementKind": "requirement",
+      "name": "Alarm",
+      "shape": "rect",
+      "x": 540,
+      "y": 220,
+      "w": 226,
+      "h": 155
+    },
+    {
+      "kind": "node",
+      "id": "r_power",
+      "elementKind": "requirement",
+      "name": "Power cut",
+      "shape": "rect",
+      "x": 950,
+      "y": 220,
+      "w": 219,
+      "h": 155
+    },
+    {
+      "kind": "node",
+      "id": "r_battery",
+      "elementKind": "requirement",
+      "name": "Battery for the alarm",
+      "shape": "rect",
+      "x": 870,
+      "y": 460,
+      "w": 219,
+      "h": 123
+    },
+    {
+      "kind": "node",
+      "id": "r_log",
+      "elementKind": "requirement",
+      "name": "Temperature log",
+      "shape": "rect",
+      "x": 450,
+      "y": 460,
+      "w": 226,
+      "h": 139
+    },
+    {
+      "kind": "node",
+      "id": "e_control",
+      "elementKind": "requirementElement",
+      "name": "Temperature controller",
+      "shape": "rect",
+      "x": 250,
+      "y": 460,
+      "w": 191,
+      "h": 47
+    },
+    {
+      "kind": "node",
+      "id": "e_horn",
+      "elementKind": "requirementElement",
+      "name": "Alarm unit",
+      "shape": "rect",
+      "x": 920,
+      "y": 660,
+      "w": 130,
+      "h": 47
+    },
+    {
+      "kind": "node",
+      "id": "e_door",
+      "elementKind": "requirementElement",
+      "name": "Door left open",
+      "shape": "rect",
+      "x": 710,
+      "y": 460,
+      "w": 161,
+      "h": 75
+    },
+    {
+      "kind": "node",
+      "id": "e_unplug",
+      "elementKind": "requirementElement",
+      "name": "Plug pulled",
+      "shape": "rect",
+      "x": 1130,
+      "y": 460,
+      "w": 161,
+      "h": 75
+    },
+    {
+      "kind": "node",
+      "id": "e_guide",
+      "elementKind": "requirementElement",
+      "name": "Vaccine storage guide",
+      "shape": "rect",
+      "x": 40,
+      "y": 460,
+      "w": 183,
+      "h": 91
+    },
+    {
+      "kind": "edge",
+      "id": "c_range",
+      "relationKind": "reqContains",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 649.5,
+          "y": 147
+        },
+        {
+          "x": 649.5,
+          "y": 182
+        },
+        {
+          "x": 222,
+          "y": 182
+        },
+        {
+          "x": 222,
+          "y": 220
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "c_alarm",
+      "relationKind": "reqContains",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 649.5,
+          "y": 147
+        },
+        {
+          "x": 649.5,
+          "y": 182
+        },
+        {
+          "x": 649.5,
+          "y": 220
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "c_power",
+      "relationKind": "reqContains",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 649.5,
+          "y": 147
+        },
+        {
+          "x": 649.5,
+          "y": 182
+        },
+        {
+          "x": 1059.5,
+          "y": 182
+        },
+        {
+          "x": 1059.5,
+          "y": 220
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "d_battery",
+      "relationKind": "reqDerive",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1001.4642857142857,
+          "y": 460
+        },
+        {
+          "x": 1031.8214285714287,
+          "y": 375
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "d_log",
+      "relationKind": "reqDerive",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 589.9612068965517,
+          "y": 460
+        },
+        {
+          "x": 622.9353448275862,
+          "y": 375
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "s_control",
+      "relationKind": "reqSatisfy",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 330.53994845360825,
+          "y": 460
+        },
+        {
+          "x": 266.2435567010309,
+          "y": 359
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "s_horn",
+      "relationKind": "reqSatisfy",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 985,
+          "y": 660
+        },
+        {
+          "x": 985,
+          "y": 583
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "v_door",
+      "relationKind": "reqVerify",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 764.71875,
+          "y": 460
+        },
+        {
+          "x": 706.28125,
+          "y": 375
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "v_unplug",
+      "relationKind": "reqVerify",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1182.1875,
+          "y": 460
+        },
+        {
+          "x": 1118.0125,
+          "y": 375
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "t_guide",
+      "relationKind": "reqRefine",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 150.56365740740742,
+          "y": 460
+        },
+        {
+          "x": 192.88078703703704,
+          "y": 359
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 1315,
+    "h": 755
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 1299,
+      "h": 739
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 161,
+      "h": 24,
+      "cut": 8,
+      "text": "req Vaccine fridge",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

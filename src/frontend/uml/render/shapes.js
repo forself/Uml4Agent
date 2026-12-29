@@ -7,6 +7,10 @@ import { shapeOps } from './custom-shape.js';
 
 function textOp(line, rect, pad, color) {
     const align = line.align || 'left';
+    if (line.turned) {
+        // written upwards: its place is the middle of its upper edge, which faces left once it is turned
+        return { op: 'text', x: rect.x + line.cx, y: rect.y + line.y, rotate: -Math.PI / 2, text: line.text, font: line.font, color, align, baseline: 'top', underline: false };
+    }
     let x;
     if (align === 'center') x = rect.x + (line.cx !== undefined ? line.cx : rect.w / 2);
     else if (align === 'right') x = rect.x + rect.w - pad;
@@ -259,7 +263,8 @@ export function emitSymbol(node) {
 export function emitContainer(node) {
     const { rect: r, content, style } = node;
     const p = paint(node);
-    const ops = [{ op: 'rect', x: r.x, y: r.y, w: r.w, h: r.h, ...p, ...(content.dash ? { dash: content.dash } : {}), id: node.id, container: true }];
+    const outline = content.radius ? { op: 'roundRect', radius: content.radius } : { op: 'rect' };
+    const ops = [{ ...outline, x: r.x, y: r.y, w: r.w, h: r.h, ...p, ...(content.dash ? { dash: content.dash } : {}), id: node.id, container: true }];
     if (content.band) {
         if (content.horizontal) ops.push({ op: 'line', x1: r.x + content.headerW, y1: r.y, x2: r.x + content.headerW, y2: r.y + r.h, stroke: p.stroke, lineWidth: p.lineWidth });
         else ops.push({ op: 'line', x1: r.x, y1: r.y + content.headerH, x2: r.x + r.w, y2: r.y + content.headerH, stroke: p.stroke, lineWidth: p.lineWidth });
@@ -374,7 +379,11 @@ export function emitCustom(node) {
     const ops = content.definition
         ? shapeOps(content.definition, r, style)
         : [{ op: 'rect', x: r.x, y: r.y, w: r.w, h: r.h, stroke: style.stroke, fill: null, lineWidth: 1, dash: [4, 3], missingShape: true }];
+    if (content.dashed) for (const op of ops) if (op.op !== 'text') op.dash = [5, 3];
     if (ops.length) ops[0] = { ...ops[0], id: node.id, glyph: 'custom', shape: node.element.shape ?? null };
+    // marks on a solid shape are filled with the colour of the lines, the lines in them take the colour of the ground
+    const marked = content.solid ? { ...style, mark: style.stroke, markLine: style.fill } : { ...style, mark: style.fill, markLine: style.stroke };
+    for (const mark of content.marks || []) ops.push(...shapeOps(mark.definition, { x: r.x + mark.x, y: r.y + mark.y, w: mark.w, h: mark.h }, marked));
     for (const line of content.lines) ops.push(textOp(line, r, content.padding, style.text));
     if (content.label) {
         for (const l of content.label.lines) {
@@ -522,12 +531,19 @@ export function emitCard(node) {
     const ops = [content.rounded
         ? { op: 'roundRect', x: r.x, y: r.y, w: r.w, h: r.h, radius: content.radius, ...p, ...dash, id: node.id }
         : { op: 'rect', x: r.x, y: r.y, w: r.w, h: r.h, ...p, ...dash, id: node.id }];
-    for (const line of content.lines) ops.push({ ...textOp(line, r, content.padding, style.text), field: line.field });
+    for (const y of content.rules || []) ops.push({ op: 'line', x1: r.x, y1: r.y + y, x2: r.x + r.w, y2: r.y + y, stroke: p.stroke, lineWidth: p.lineWidth });
+    for (const line of content.lines) ops.push({ ...textOp(line, r, content.padding, style.text), ...(line.field ? { field: line.field } : {}) });
     return ops;
+}
+
+/** An item of a chart: its drawing comes with its place (layout/charts). The first step carries its id. */
+function emitPart(node) {
+    return node.content.ops.map((op, i) => (i === 0 ? { ...op, id: node.id } : op));
 }
 
 export function emitNode(node) {
     switch (node.content.kind) {
+        case 'part': return emitPart(node);
         case 'card': return emitCard(node);
         case 'ganttBar': return emitGanttBar(node);
         case 'logicGate': return emitLogicGate(node);

@@ -1,0 +1,25 @@
+---
+title: Library front desk
+---
+block-beta
+    columns 3
+    reader(("Reader")) space:2
+    down<["asks"]>(down) space:2
+    desk["Front desk"]:3
+    block:lend:2
+        columns 2
+        loans["Loans"] fines["Fines and reminders"]
+        cards("Library cards"):2
+    end
+    search{{"Catalogue search"}}
+    space:3
+    db[("Books")] arrow<["feeds"]>(right) stats["Statistics"]
+    desk --> lend
+    desk -- "looks up" --> search
+    lend --> db
+    search -.-> stats
+    db ~~~ stats
+    classDef plain fill:#eee
+    class desk plain
+    style desk fill:#eee
+    )( what is this

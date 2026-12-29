@@ -1,0 +1,37 @@
+zenuml
+    title Lend a book
+    @Actor Reader #FFEBE6
+    @Boundary Desk
+    @Database <<slow>> Store as "Book store"
+    group Office {
+      @Entity Loan
+      Post
+    }
+    @Starter(Reader)
+    // `the reader is known`
+    Desk.lend(book, card) {
+      copy = Store.find(book)
+      if (copy != null) {
+        loan = new Loan(copy, card) {
+          setDue("in 3 weeks")
+        }
+        par {
+          Post.mail(loan)
+          Store.mark(copy)
+        }
+        return loan
+      } else if (reserved) {
+        Desk->Post: reservation
+      } else {
+        @return Desk->Reader: not here
+      }
+    }
+    while (more books) { Desk.lend(next) }
+    try {
+      Desk.close()
+    } catch (error) {
+      Desk->Post: something is wrong
+    } finally {
+      Desk.lock()
+    }
+    == the end ==

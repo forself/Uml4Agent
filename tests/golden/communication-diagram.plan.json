@@ -345,15 +345,15 @@
     },
     {
       "op": "path",
-      "d": "M -12 -6 L 0 0 L -12 6",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
       "x": 173.7993549290905,
       "y": 191.53502503686903,
       "rotate": -0.01082990148850774,
       "stroke": "--cl-text",
-      "fill": null,
+      "fill": "--cl-text",
       "lineWidth": 1,
       "join": "miter",
-      "head": "open",
+      "head": "filledTriangle",
       "scale": 0.6
     },
     {
@@ -408,15 +408,15 @@
     },
     {
       "op": "path",
-      "d": "M -12 -6 L 0 0 L -12 6",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
       "x": 492.79999999999995,
       "y": 173,
       "rotate": 0,
       "stroke": "--cl-text",
-      "fill": null,
+      "fill": "--cl-text",
       "lineWidth": 1,
       "join": "miter",
-      "head": "open",
+      "head": "filledTriangle",
       "scale": 0.6
     },
     {
@@ -517,15 +517,15 @@
     },
     {
       "op": "path",
-      "d": "M -12 -6 L 0 0 L -12 6",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
       "x": 823.055659520601,
       "y": 92.97409211202354,
       "rotate": -0.34396911972336114,
       "stroke": "--cl-text",
-      "fill": null,
+      "fill": "--cl-text",
       "lineWidth": 1,
       "join": "miter",
-      "head": "open",
+      "head": "filledTriangle",
       "scale": 0.6
     },
     {
@@ -580,15 +580,15 @@
     },
     {
       "op": "path",
-      "d": "M -12 -6 L 0 0 L -12 6",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
       "x": 843.5728936694119,
       "y": 227.20219776567473,
       "rotate": 0.3392926144540448,
       "stroke": "--cl-text",
-      "fill": null,
+      "fill": "--cl-text",
       "lineWidth": 1,
       "join": "miter",
-      "head": "open",
+      "head": "filledTriangle",
       "scale": 0.6
     },
     {

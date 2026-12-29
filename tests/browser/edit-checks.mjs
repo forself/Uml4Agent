@@ -1,6 +1,7 @@
 // edit-checks.mjs — Studio editing flows driven with real mouse / keyboard events (called by studio-smoke.mjs).
 // Each block starts from a freshly loaded sample, so a failure in one block does not cascade into the next.
 import { readFileSync } from 'node:fs';
+import { runKindChecks } from './kind-checks.mjs';
 
 const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
@@ -70,7 +71,8 @@ export async function runEditChecks({ page, check, only = null }) {
             await page.waitForFunction(() => !document.querySelector('.notification-item'), null, { timeout: 5000 }).catch(() => {});
             await fn();
         } catch (error) {
-            check(`${title}: ran to completion`, false, error.message.split('\n')[0]);
+            const where = [...String(error.stack).matchAll(/([a-z]+-checks\.mjs:\d+)/g)].map((m) => m[1]).slice(0, 3).join(' < ');
+            check(`${title}: ran to completion`, false, `${error.message.split('\n')[0]} (${where})`);
         }
     };
 
@@ -2075,6 +2077,7 @@ export async function runEditChecks({ page, check, only = null }) {
     await section('import', async () => {
         await load('class-diagram');
         const fixture = (name) => readFileSync(new URL(`../fixtures/import/${name}`, import.meta.url), 'utf8');
+        const unknown = 'moonchart\n    step one\n';                 // a kind of diagram there is no reader for
         const toasts = () => S(() => [...document.querySelectorAll('.notification-item .notification-message')].map((n) => n.textContent));
         const dialog = () => S(() => {
             const d = window.__umlStudio.controller.getImportDialog();
@@ -2095,7 +2098,7 @@ export async function runEditChecks({ page, check, only = null }) {
         await page.setInputFiles('[data-tool-node="import-diagrams"] input[type="file"]', [
             { name: 'seq-auth.puml', mimeType: 'text/plain', buffer: Buffer.from(fixture('seq-auth.puml')) },
             { name: 'flow.mmd', mimeType: 'text/plain', buffer: Buffer.from(fixture('flow.mmd')) },
-            { name: 'gantt.mmd', mimeType: 'text/plain', buffer: Buffer.from(fixture('gantt.mmd')) },
+            { name: 'steps.mmd', mimeType: 'text/plain', buffer: Buffer.from(unknown) },
         ]);
         await page.waitForFunction(() => !!window.__umlStudio.controller.getImportDialog(), null, { timeout: 15000 });
         await settle();
@@ -2106,7 +2109,7 @@ export async function runEditChecks({ page, check, only = null }) {
             `${m.diagrams} diagrams, showing ${m.diagram.type} "${m.diagram.name}", undo ${m.undo}`);
         check('the report lists the imported diagrams and says, file by file, what was not imported',
             report.rows.length === 2 && report.rows[0].startsWith('Login flow · 循序圖|seq-auth.puml') && report.rows[1].startsWith('flow · 流程圖|flow.mmd')
-            && report.notes.includes('gantt.mmd') && report.notes.includes('gantt') && !report.notes.includes('flow.mmd:') && report.summary.includes('3'),
+            && report.notes.includes('steps.mmd') && report.notes.includes('moonchart') && !report.notes.includes('flow.mmd:') && report.summary.includes('3'),
             `${report.rows.join(' / ')} · ${report.notes.split('\n').length} note line(s)`);
         check('the imported documents are valid', (await S(() => window.__umlStudio.controller.state.uml.issues.filter((i) => i.severity === 'error').length)) === 0);
         await page.click('[data-tool-node="report-diagrams"] button[data-item-id="' + (await S(() => window.__umlStudio.controller.getImportDialog().report.diagrams[1].diagramId)) + '"]');
@@ -2134,7 +2137,7 @@ export async function runEditChecks({ page, check, only = null }) {
         const none = await S(async (text) => {
             const r = await window.__umlStudio.controller.importDiagramFiles([{ name: 'plan.mmd', text }, { name: 'notes.txt', text: 'no diagram here' }]);
             return { diagrams: r.diagrams.length, skipped: r.skipped.map((s) => `${s.file}:${s.reason}`) };
-        }, fixture('gantt.mmd'));
+        }, unknown);
         await settle();
         m = await model();
         report = await dialog();
@@ -2159,10 +2162,14 @@ export async function runEditChecks({ page, check, only = null }) {
         // is listed in both places, under its function with the mark of its family
         await page.click('[data-tool-node="add-diagram"] .dropdown__selector');
         const menu = await S(() => [...document.querySelectorAll('[data-tool-node="add-diagram"] .dropdown__option')].map((o) => o.textContent.trim()).filter((text) => text.includes('›')));
+        const { families, categories } = JSON.parse(readFileSync(new URL('../../src/frontend/uml/model/diagram-rules.json', import.meta.url), 'utf8'));
+        const listed = (table, of) => table.order.reduce((sum, name) => sum + of(table[name]).length, 0);
+        const first = listed(families, (family) => family.diagrams);           // where the functions begin
         check('the diagram types are listed by family, then by function, each with the mark of its family',
-            menu.length === 40 && menu[37] === '電路與邏輯 › 邏輯電路圖' && menu[39] === '構想與整理 › 心智圖' && menu[0] === 'UML › 類別圖' && menu[12] === 'UML › 時序圖' && menu[13] === 'ER 模型 › ER 圖（鳥爪記號）' && menu[14] === 'ER 模型 › ER 圖（Chen 記法）'
-            && menu[15] === '結構與資料 › 類別圖 · UML' && menu.includes('結構與資料 › ER 圖（鳥爪記號） · ER') && menu.includes('結構與資料 › ER 圖（Chen 記法） · ER') && menu[31] === '需求 › 使用案例圖 · UML',
-            `${menu.length}: ${menu[0]} | ${menu[13]} | ${menu[14]} | ${menu[15]} | ${menu[31]}`);
+            menu.length === first + listed(categories, (types) => types) && menu[0] === 'UML › 類別圖' && menu[12] === 'UML › 時序圖' && menu[13] === 'ER 模型 › ER 圖（鳥爪記號）' && menu[14] === 'ER 模型 › ER 圖（Chen 記法）'
+            && menu[first] === '結構與資料 › 類別圖 · UML' && ['SysML › 需求圖', 'C4 模型 › C4 架構圖', '結構與資料 › ER 圖（鳥爪記號） · ER', '結構與資料 › ER 圖（Chen 記法） · ER', '需求 › 使用案例圖 · UML', '需求 › 需求圖 · SysML',
+                '電路與邏輯 › 邏輯電路圖', '構想與整理 › 心智圖', '統計圖表 › 圓餅圖', '商業分析 › 文氏圖', '空間與設備 › 平面圖'].every((text) => menu.includes(text)),
+            `${menu.length}: ${menu[0]} | ${menu[13]} | ${menu[14]} | ${menu[first]} | ${menu[menu.length - 1]}`);
         await page.click('[data-tool-node="add-diagram"] .dropdown__option:has-text("結構與資料 › ER 圖（鳥爪記號）")');
         await settle();
         let m = await model();
@@ -2931,6 +2938,9 @@ export async function runEditChecks({ page, check, only = null }) {
         const zh = await S(() => document.querySelector('[data-tool-node="undo"] button')?.textContent.trim());
         check('…and back to Traditional Chinese', zh === '復原', zh);
     });
+
+    // ── the types that are no UML: charts, business diagrams, stories, facilities, architecture, processes ──
+    await runKindChecks({ page, check, section, S, settle, load, at, bounds, centre, drag, click, model, pickTool, node, el, formField, waitForm });
 
     /* ── a broken document or autosave stops nothing and is not thrown away ── */
     await section('safe start', async () => {

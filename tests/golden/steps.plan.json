@@ -1,0 +1,942 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": 2,
+      "w": 669,
+      "h": 294,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 199,
+          "y": 2
+        },
+        {
+          "x": 199,
+          "y": 18
+        },
+        {
+          "x": 191,
+          "y": 26
+        },
+        {
+          "x": 16,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": 6,
+      "text": "steps A cake to order",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 40,
+          "y": 50
+        },
+        {
+          "x": 187,
+          "y": 50
+        },
+        {
+          "x": 205,
+          "y": 74
+        },
+        {
+          "x": 187,
+          "y": 98
+        },
+        {
+          "x": 40,
+          "y": 98
+        }
+      ],
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_ask"
+    },
+    {
+      "op": "text",
+      "x": 115.5,
+      "y": 66,
+      "text": "Ask",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 45,
+      "y": 106,
+      "text": "What for, how many",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 45,
+      "y": 122,
+      "text": "guests, by when",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 192,
+          "y": 50
+        },
+        {
+          "x": 339,
+          "y": 50
+        },
+        {
+          "x": 357,
+          "y": 74
+        },
+        {
+          "x": 339,
+          "y": 98
+        },
+        {
+          "x": 192,
+          "y": 98
+        },
+        {
+          "x": 210,
+          "y": 74
+        }
+      ],
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_sketch"
+    },
+    {
+      "op": "text",
+      "x": 274.5,
+      "y": 66,
+      "text": "Sketch",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 197,
+      "y": 106,
+      "text": "Two drafts with a",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 197,
+      "y": 122,
+      "text": "price each",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 344,
+          "y": 50
+        },
+        {
+          "x": 491,
+          "y": 50
+        },
+        {
+          "x": 509,
+          "y": 74
+        },
+        {
+          "x": 491,
+          "y": 98
+        },
+        {
+          "x": 344,
+          "y": 98
+        },
+        {
+          "x": 362,
+          "y": 74
+        }
+      ],
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_confirm"
+    },
+    {
+      "op": "text",
+      "x": 426.5,
+      "y": 66,
+      "text": "Confirm",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 349,
+      "y": 106,
+      "text": "A deposit of a",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 349,
+      "y": 122,
+      "text": "third",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 496,
+          "y": 50
+        },
+        {
+          "x": 643,
+          "y": 50
+        },
+        {
+          "x": 661,
+          "y": 74
+        },
+        {
+          "x": 643,
+          "y": 98
+        },
+        {
+          "x": 496,
+          "y": 98
+        },
+        {
+          "x": 514,
+          "y": 74
+        }
+      ],
+      "stroke": "--cl-pink-500",
+      "fill": "--cl-pink-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_bake"
+    },
+    {
+      "op": "text",
+      "x": 578.5,
+      "y": 66,
+      "text": "Bake",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 501,
+      "y": 106,
+      "text": "The bases, one day",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 501,
+      "y": 122,
+      "text": "ahead",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 40,
+          "y": 168
+        },
+        {
+          "x": 187,
+          "y": 168
+        },
+        {
+          "x": 205,
+          "y": 192
+        },
+        {
+          "x": 187,
+          "y": 216
+        },
+        {
+          "x": 40,
+          "y": 216
+        },
+        {
+          "x": 58,
+          "y": 192
+        }
+      ],
+      "stroke": "--cl-purple-400",
+      "fill": "--cl-purple-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_decorate"
+    },
+    {
+      "op": "text",
+      "x": 122.5,
+      "y": 184,
+      "text": "Decorate",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 45,
+      "y": 224,
+      "text": "Icing, writing,",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 45,
+      "y": 240,
+      "text": "flowers",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 192,
+          "y": 168
+        },
+        {
+          "x": 339,
+          "y": 168
+        },
+        {
+          "x": 357,
+          "y": 192
+        },
+        {
+          "x": 339,
+          "y": 216
+        },
+        {
+          "x": 192,
+          "y": 216
+        },
+        {
+          "x": 210,
+          "y": 192
+        }
+      ],
+      "stroke": "--cl-cyan-600",
+      "fill": "--cl-cyan-600",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_check"
+    },
+    {
+      "op": "text",
+      "x": 274.5,
+      "y": 184,
+      "text": "Check",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 197,
+      "y": 224,
+      "text": "Name and date",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 197,
+      "y": 240,
+      "text": "spelled right?",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 344,
+          "y": 168
+        },
+        {
+          "x": 491,
+          "y": 168
+        },
+        {
+          "x": 509,
+          "y": 192
+        },
+        {
+          "x": 491,
+          "y": 216
+        },
+        {
+          "x": 344,
+          "y": 216
+        },
+        {
+          "x": 362,
+          "y": 192
+        }
+      ],
+      "stroke": "--cl-indigo-400",
+      "fill": "--cl-indigo-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_hand"
+    },
+    {
+      "op": "text",
+      "x": 426.5,
+      "y": 184,
+      "text": "Hand over",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 349,
+      "y": 224,
+      "text": "In the box, with a",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 349,
+      "y": 240,
+      "text": "note on how to keep",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 349,
+      "y": 256,
+      "text": "it cool",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "s_ask",
+      "elementKind": "stage",
+      "name": "Ask",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 40,
+          "y": 50
+        },
+        {
+          "x": 187,
+          "y": 50
+        },
+        {
+          "x": 205,
+          "y": 74
+        },
+        {
+          "x": 187,
+          "y": 98
+        },
+        {
+          "x": 40,
+          "y": 98
+        }
+      ],
+      "x": 40,
+      "y": 50,
+      "w": 165,
+      "h": 48
+    },
+    {
+      "kind": "node",
+      "id": "s_sketch",
+      "elementKind": "stage",
+      "name": "Sketch",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 192,
+          "y": 50
+        },
+        {
+          "x": 339,
+          "y": 50
+        },
+        {
+          "x": 357,
+          "y": 74
+        },
+        {
+          "x": 339,
+          "y": 98
+        },
+        {
+          "x": 192,
+          "y": 98
+        },
+        {
+          "x": 210,
+          "y": 74
+        }
+      ],
+      "x": 192,
+      "y": 50,
+      "w": 165,
+      "h": 48
+    },
+    {
+      "kind": "node",
+      "id": "s_confirm",
+      "elementKind": "stage",
+      "name": "Confirm",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 344,
+          "y": 50
+        },
+        {
+          "x": 491,
+          "y": 50
+        },
+        {
+          "x": 509,
+          "y": 74
+        },
+        {
+          "x": 491,
+          "y": 98
+        },
+        {
+          "x": 344,
+          "y": 98
+        },
+        {
+          "x": 362,
+          "y": 74
+        }
+      ],
+      "x": 344,
+      "y": 50,
+      "w": 165,
+      "h": 48
+    },
+    {
+      "kind": "node",
+      "id": "s_bake",
+      "elementKind": "stage",
+      "name": "Bake",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 496,
+          "y": 50
+        },
+        {
+          "x": 643,
+          "y": 50
+        },
+        {
+          "x": 661,
+          "y": 74
+        },
+        {
+          "x": 643,
+          "y": 98
+        },
+        {
+          "x": 496,
+          "y": 98
+        },
+        {
+          "x": 514,
+          "y": 74
+        }
+      ],
+      "x": 496,
+      "y": 50,
+      "w": 165,
+      "h": 48
+    },
+    {
+      "kind": "node",
+      "id": "s_decorate",
+      "elementKind": "stage",
+      "name": "Decorate",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 40,
+          "y": 168
+        },
+        {
+          "x": 187,
+          "y": 168
+        },
+        {
+          "x": 205,
+          "y": 192
+        },
+        {
+          "x": 187,
+          "y": 216
+        },
+        {
+          "x": 40,
+          "y": 216
+        },
+        {
+          "x": 58,
+          "y": 192
+        }
+      ],
+      "x": 40,
+      "y": 168,
+      "w": 165,
+      "h": 48
+    },
+    {
+      "kind": "node",
+      "id": "s_check",
+      "elementKind": "stage",
+      "name": "Check",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 192,
+          "y": 168
+        },
+        {
+          "x": 339,
+          "y": 168
+        },
+        {
+          "x": 357,
+          "y": 192
+        },
+        {
+          "x": 339,
+          "y": 216
+        },
+        {
+          "x": 192,
+          "y": 216
+        },
+        {
+          "x": 210,
+          "y": 192
+        }
+      ],
+      "x": 192,
+      "y": 168,
+      "w": 165,
+      "h": 48
+    },
+    {
+      "kind": "node",
+      "id": "s_hand",
+      "elementKind": "stage",
+      "name": "Hand over",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 344,
+          "y": 168
+        },
+        {
+          "x": 491,
+          "y": 168
+        },
+        {
+          "x": 509,
+          "y": 192
+        },
+        {
+          "x": 491,
+          "y": 216
+        },
+        {
+          "x": 344,
+          "y": 216
+        },
+        {
+          "x": 362,
+          "y": 192
+        }
+      ],
+      "x": 344,
+      "y": 168,
+      "w": 165,
+      "h": 48
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -6,
+    "w": 685,
+    "h": 310
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": 2,
+      "w": 669,
+      "h": 294
+    },
+    "tab": {
+      "x": 16,
+      "y": 2,
+      "w": 183,
+      "h": 24,
+      "cut": 8,
+      "text": "steps A cake to order",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

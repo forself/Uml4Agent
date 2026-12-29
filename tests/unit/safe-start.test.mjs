@@ -218,7 +218,7 @@ test('several hundred damaged samples: whatever passes can be listed, laid out, 
         for (const id of languageIds(languages)) emitFiles(specs, createLanguage(languages, id));
         const sql = tablesFromModel(doc);
         for (const id of dialectIds(dialects)) emitSql(sql, createDialect(dialects, id), {});
-        for (const query of ['a', 'e', 'x']) findRows(doc, findText(doc, query), query);
+        for (const query of ['a', 'e', 'x']) findRows(doc, findText(doc, query), query, {}, forms);
     };
 
     let passed = 0;

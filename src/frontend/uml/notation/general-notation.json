@@ -62,5 +62,11 @@
 
   "diagrams": { "mindmap": { "elements": { "treeNode": { "shape": "card", "rounded": true, "radius": 16, "minWidth": 70, "minHeight": 32, "lines": [{ "field": "name" }] } }, "relations": { "parentOf": { "line": "solid", "labels": [], "levelSides": "both" } } } },
 
-  "shapePrimitives": ["drawn"]
+  "charts": {
+    "description": "Sizes and colours of the diagrams that lay themselves out (uml/layout/charts): one entry for each type, in the legend file of that type. An element of the shape \"part\" is drawn by the layout of its diagram. palette = the colours of the first, second … series: eight steps of the theme's colours that keep apart on a light and on a dark ground, also for people who see red and green alike (each next to the one after it, the last next to the first); a ninth item starts from the first colour again, so its name is written beside it. wash = how strong the colour of an area is under its outline; what is written on it keeps the colour of text.",
+    "palette": ["--cl-blue-500", "--cl-orange-800", "--cl-teal-400", "--cl-pink-500", "--cl-purple-400", "--cl-cyan-600", "--cl-indigo-400", "--cl-green-500"],
+    "wash": 0.28
+  },
+
+  "shapePrimitives": ["drawn", "part"]
 }

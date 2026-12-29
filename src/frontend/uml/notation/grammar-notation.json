@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "legend": "grammar",
+  "spec": "Railroad (syntax) diagrams: the rules of a grammar as tracks. The definitions are written in EBNF, close to ISO/IEC 14977 with the ? * + of other notations; neither that standard nor the look of any tool is claimed.",
+  "description": "Legend of the railroad diagrams. A rule is drawn by the layout of its diagram (shape \"part\", uml/layout/charts/railroad.js) from its definition (railroad-parse.js). charts.railroad: room = how wide a track may get before it goes on in a next row, radius = of its bends, textWidth = where the text in a box wraps, mistake = what is written under a definition that cannot be read.",
+
+  "frames": { "railroad": "grammar" },
+
+  "elements": {
+    "grammarRule": { "shape": "part" }
+  },
+
+  "relations": {},
+
+  "shapePrimitives": ["part"],
+
+  "charts": { "railroad": { "room": 860, "radius": 8, "gap": 14, "textWidth": 220, "mistake": "cannot be read from here on (line {line}, character {character})" } }
+}

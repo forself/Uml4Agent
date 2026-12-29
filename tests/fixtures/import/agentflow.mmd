@@ -1,0 +1,37 @@
+---
+title: Answering a borrower
+---
+agentflow LR
+  accTitle: How the help desk of the tool library answers
+  question["What the borrower asks"]@{ shape: input }
+  flow answer["Answer"]
+    direction LR
+    plan["Find out what is meant"]@{ shape: task, model: small, instruction: "Ask back when {tool} is not clear" }
+    flow look["Look it up"]
+      search["Search the shelves"]@{
+        shape: tool
+        description: what is on the shelf now
+        params:
+          words: string
+          at_most: 5
+        returns: a list of tools
+        connectorRef: shelves.search
+      }
+      enough{"Found?"}@{ shape: decision }
+    end
+    plan --> search --> enough
+    enough -- no --> plan
+    plan -.- rules
+    enough -- yes --> reply
+  end
+  reply["Write the answer"]@{ shape: action }
+  search -- shelves cannot be reached --x sorry["Say when to ask again"]
+  global
+    rules["House rules"]@{ shape: refdoc }
+  end
+  connector shelves["Shelf list"]@{ protocol: mcp, endpoint: "https://example.org/shelves" }
+  question ask@--> plan
+  ask@{ animate: true }
+  look@{ view: "collapsed" }
+  classDef slow fill:#fff2cc
+  class search slow

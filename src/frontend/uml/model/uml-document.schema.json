@@ -168,6 +168,13 @@
         "italic": {
           "type": "boolean"
         },
+        "textForm": {
+          "enum": [
+            "standard",
+            "typed"
+          ],
+          "description": "How keywords and members are written: standard (default) = «entity», -name; typed = <<entity>>, - name, as they are written with a keyboard and in many textbooks."
+        },
         "dash": {
           "type": "array",
           "items": {
@@ -363,6 +370,22 @@
         }
       }
     },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "description": "One execution of a lifeline: from one message to another (their ids). Without `to` it lasts to the end of the diagram."
+    },
     "operand": {
       "type": "object",
       "additionalProperties": false,
@@ -451,7 +474,55 @@
         "kanbanColumn",
         "kanbanCard",
         "period",
-        "periodEvent"
+        "periodEvent",
+        "pieSlice",
+        "matrixCell",
+        "matrixItem",
+        "quadrantPoint",
+        "wardleyComponent",
+        "cynefinItem",
+        "grammarRule",
+        "journeySection",
+        "journeyTask",
+        "gitBranch",
+        "gitCommit",
+        "packetField",
+        "eventStep",
+        "room",
+        "wall",
+        "opening",
+        "furniture",
+        "circuitPart",
+        "circuitJunction",
+        "rack",
+        "rackDevice",
+        "stage",
+        "vennSet",
+        "vennOverlap",
+        "series",
+        "sankeyNode",
+        "requirement",
+        "requirementElement",
+        "c4Person",
+        "c4System",
+        "c4Container",
+        "c4Component",
+        "c4Boundary",
+        "c4Node",
+        "cloudService",
+        "cloudJunction",
+        "bpmnPool",
+        "bpmnLane",
+        "bpmnEvent",
+        "bpmnTask",
+        "bpmnSubprocess",
+        "bpmnGateway",
+        "bpmnData",
+        "bpmnAnnotation",
+        "bpmnGroup",
+        "sdlStep",
+        "auditStep",
+        "dataText"
       ]
     },
     "messageKind": {
@@ -566,6 +637,13 @@
         },
         "isActor": {
           "type": "boolean"
+        },
+        "executions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/execution"
+          },
+          "description": "kind \"lifeline\" only: the stretches of time in which it is active. Without this list they follow from the messages (a synchronous message opens one, its reply closes it)."
         },
         "messageKind": {
           "$ref": "#/$defs/messageKind"
@@ -864,6 +942,505 @@
         "priority": {
           "type": "string",
           "maxLength": 512
+        },
+        "value": {
+          "type": "number",
+          "description": "How much an item stands for: a slice of a pie chart, a part of a tree map, a stage of a funnel."
+        },
+        "wardleyType": {
+          "type": "string",
+          "enum": [
+            "component",
+            "anchor"
+          ]
+        },
+        "across": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "kind \"quadrantPoint\": where it stands from the left end of the chart (0) to the right one (1). Absent = in the middle."
+        },
+        "upward": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "kind \"quadrantPoint\": where it stands from the lower end of the chart (0) to the upper one (1). Absent = in the middle."
+        },
+        "evolution": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "kind \"wardleyComponent\": how far it has evolved, from new (0) to an everyday good (1). Absent = in the middle."
+        },
+        "visibility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "kind \"wardleyComponent\": how visible it is to the user, from not at all (0) to entirely (1). Absent = in the middle."
+        },
+        "evolvesTo": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "kind \"wardleyComponent\": the evolution it is moving to, drawn as an arrow. Absent = not shown."
+        },
+        "hasInertia": {
+          "type": "boolean",
+          "description": "kind \"wardleyComponent\": something resists its change; drawn as a bar beside it."
+        },
+        "sourcing": {
+          "type": "string",
+          "enum": [
+            "none",
+            "build",
+            "buy",
+            "outsource"
+          ],
+          "description": "kind \"wardleyComponent\": how one comes by it. Absent = not said."
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "complex",
+            "complicated",
+            "clear",
+            "chaotic",
+            "confusion"
+          ],
+          "description": "kind \"cynefinItem\": the domain of the Cynefin framework it is in. Absent = confusion: nobody knows yet."
+        },
+        "definition": {
+          "$ref": "#/$defs/text",
+          "description": "kind \"grammarRule\": what the rule stands for, in EBNF: \"text\" 'text' name, A B or A, B, A | B, [A] A?, {A} A*, A+, ( ), A - B, ? special ?, (* comment *)."
+        },
+        "eventStepType": {
+          "type": "string",
+          "enum": [
+            "ui",
+            "processor",
+            "command",
+            "readModel",
+            "event"
+          ]
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "journeyTask: how well the step goes for the user, from 1 (badly) to 5 (well)."
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          },
+          "description": "journeyTask: the names of those who take part in the step."
+        },
+        "commitTag": {
+          "$ref": "#/$defs/shortText",
+          "description": "gitCommit: the tag that points to the commit, e.g. v1.2."
+        },
+        "bits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "description": "packetField: how many bits the field takes; where it begins follows from the fields before it."
+        },
+        "eventStream": {
+          "$ref": "#/$defs/shortText",
+          "description": "eventStep of the kind event: the stream the event belongs to. Every stream has a lane of its own; events without one share a lane."
+        },
+        "commitType": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "reverse",
+            "highlight",
+            "cherryPick"
+          ],
+          "description": "gitCommit: how the commit is marked. A merge needs no kind: it is a commit that a gitLink leads into and that has one before it on its own branch."
+        },
+        "openingType": {
+          "type": "string",
+          "enum": [
+            "door",
+            "doubleDoor",
+            "slidingDoor",
+            "window",
+            "passage"
+          ]
+        },
+        "furnitureType": {
+          "type": "string",
+          "enum": [
+            "desk",
+            "chair",
+            "table",
+            "roundTable",
+            "meetingTable",
+            "sofa",
+            "armchair",
+            "bed",
+            "cabinet",
+            "shelf",
+            "counter",
+            "stove",
+            "sink",
+            "toilet",
+            "shower",
+            "bathtub",
+            "plant",
+            "stairs",
+            "elevator",
+            "column",
+            "whiteboard",
+            "screen"
+          ]
+        },
+        "partType": {
+          "type": "string",
+          "enum": [
+            "resistor",
+            "variableResistor",
+            "capacitor",
+            "polarizedCapacitor",
+            "inductor",
+            "transformer",
+            "diode",
+            "led",
+            "zener",
+            "npn",
+            "pnp",
+            "nmos",
+            "battery",
+            "dcSource",
+            "acSource",
+            "currentSource",
+            "ground",
+            "switch",
+            "pushButton",
+            "fuse",
+            "lamp",
+            "motor",
+            "ammeter",
+            "voltmeter",
+            "opAmp",
+            "terminal",
+            "relay"
+          ]
+        },
+        "rotation": {
+          "type": "integer",
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "description": "How far its drawing is turned, clockwise, in degrees (a door, a piece of furniture, a part of a circuit). Its text stays upright."
+        },
+        "areaText": {
+          "$ref": "#/$defs/shortText",
+          "description": "room of a floor plan: what is written under its name, such as how large it is (\"24 m²\")."
+        },
+        "partValue": {
+          "$ref": "#/$defs/shortText",
+          "description": "part of a circuit: its value, written under the name (\"10 kΩ\")."
+        },
+        "rackUnits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60,
+          "description": "rack: how many units high it is (24 when it does not say)."
+        },
+        "heightUnits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60,
+          "description": "device in a rack: how many units it takes (1 when it does not say)."
+        },
+        "rackPosition": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60,
+          "description": "device in a rack: the lowest unit it takes, counted from the bottom of the rack. Without one it stands in the lowest free place."
+        },
+        "namePlace": {
+          "type": "string",
+          "enum": [
+            "middle",
+            "top",
+            "bottom"
+          ],
+          "description": "room of a floor plan: where in it its name is written (in the middle when it does not say; a table may stand there)."
+        },
+        "rackDeviceType": {
+          "type": "string",
+          "enum": [
+            "server",
+            "switch",
+            "router",
+            "firewall",
+            "patchPanel",
+            "storage",
+            "ups",
+            "pdu",
+            "kvm",
+            "shelf",
+            "blank"
+          ],
+          "description": "device in a rack: what it is (a server when it does not say). It gives the front its colour and its sign."
+        },
+        "seriesType": {
+          "type": "string",
+          "enum": [
+            "bar",
+            "line",
+            "area"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": "kind \"series\": its numbers, one for each of the categories (chart.categories) in their order. null, or a list that ends too soon = there is no value."
+        },
+        "requirementId": {
+          "$ref": "#/$defs/shortText",
+          "description": "kind \"requirement\": the id the requirement has in its specification (R-12); shown on it."
+        },
+        "elementType": {
+          "$ref": "#/$defs/shortText",
+          "description": "kind \"requirementElement\": what the element is, as its keyword (block, test case); «element» without it."
+        },
+        "docRef": {
+          "$ref": "#/$defs/shortText",
+          "description": "kind \"requirementElement\": where the element is described."
+        },
+        "requirementType": {
+          "type": "string",
+          "enum": [
+            "requirement",
+            "functionalRequirement",
+            "interfaceRequirement",
+            "performanceRequirement",
+            "physicalRequirement",
+            "designConstraint"
+          ],
+          "description": "kind \"requirement\": its keyword; a requirement without it is a «requirement»."
+        },
+        "risk": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "kind \"requirement\": how likely it is not met; none = nothing is said."
+        },
+        "verifyMethod": {
+          "type": "string",
+          "enum": [
+            "none",
+            "analysis",
+            "inspection",
+            "test",
+            "demonstration"
+          ],
+          "description": "kind \"requirement\": how it is shown to be met; none = nothing is said."
+        },
+        "technology": {
+          "$ref": "#/$defs/shortText",
+          "description": "what it is made with or runs on, shown in square brackets (C#, a tablet app, Linux)."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "a short text shown on the element (documentation is the one that is not shown)."
+        },
+        "isExternal": {
+          "type": "boolean",
+          "description": "kinds of a C4 diagram: outside of what is being described; drawn grey."
+        },
+        "boundaryType": {
+          "$ref": "#/$defs/shortText",
+          "description": "kind \"c4Boundary\": what it is the boundary of (Enterprise, Software System, Container …)."
+        },
+        "c4Shape": {
+          "type": "string",
+          "enum": [
+            "box",
+            "database",
+            "queue"
+          ],
+          "description": "kinds of a C4 diagram: how the box is drawn; box when it is left out."
+        },
+        "serviceType": {
+          "type": "string",
+          "enum": [
+            "server",
+            "database",
+            "disk",
+            "cloud",
+            "internet",
+            "function",
+            "container",
+            "queue",
+            "storage",
+            "cache",
+            "loadBalancer",
+            "gateway",
+            "user",
+            "mobile",
+            "monitoring",
+            "identity"
+          ]
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "start",
+            "intermediateCatch",
+            "intermediateThrow",
+            "end"
+          ]
+        },
+        "gatewayType": {
+          "type": "string",
+          "enum": [
+            "exclusive",
+            "inclusive",
+            "parallel",
+            "complex",
+            "eventBased"
+          ]
+        },
+        "dataType": {
+          "type": "string",
+          "enum": [
+            "object",
+            "input",
+            "output",
+            "store"
+          ]
+        },
+        "isNonInterrupting": {
+          "type": "boolean",
+          "description": "BPMN event: what it interrupts goes on (dashed ring)."
+        },
+        "isCollapsed": {
+          "type": "boolean",
+          "description": "BPMN task: a sub-process whose content is not shown (a plus in a box)."
+        },
+        "isForCompensation": {
+          "type": "boolean",
+          "description": "BPMN task: undoes another one."
+        },
+        "isCallActivity": {
+          "type": "boolean",
+          "description": "BPMN task: calls a process or task defined elsewhere (thick border)."
+        },
+        "isCollection": {
+          "type": "boolean",
+          "description": "BPMN data: several of the same sort (three bars)."
+        },
+        "eventTrigger": {
+          "type": "string",
+          "enum": [
+            "none",
+            "message",
+            "timer",
+            "error",
+            "escalation",
+            "cancel",
+            "compensation",
+            "conditional",
+            "link",
+            "signal",
+            "terminate",
+            "multiple",
+            "parallelMultiple"
+          ],
+          "description": "BPMN event: what it waits for or causes, shown as the mark in its ring."
+        },
+        "taskType": {
+          "type": "string",
+          "enum": [
+            "none",
+            "user",
+            "service",
+            "send",
+            "receive",
+            "manual",
+            "script",
+            "businessRule"
+          ],
+          "description": "BPMN task: how it is done, shown as the mark in its corner."
+        },
+        "activityLoop": {
+          "type": "string",
+          "enum": [
+            "none",
+            "standard",
+            "parallel",
+            "sequential"
+          ],
+          "description": "BPMN activity: done once, in a loop, or once for each of several instances — at the same time (parallel) or one after the other (sequential)."
+        },
+        "sdlType": {
+          "type": "string",
+          "enum": [
+            "start",
+            "state",
+            "input",
+            "output",
+            "task",
+            "decision",
+            "save",
+            "procedureCall",
+            "procedureStart",
+            "procedureReturn",
+            "createRequest",
+            "stop",
+            "connector"
+          ]
+        },
+        "auditType": {
+          "type": "string",
+          "enum": [
+            "taggedProcess",
+            "taggedDocument",
+            "multipleDocuments",
+            "manualFile",
+            "clericalOperation",
+            "transactionFile",
+            "tape",
+            "diskStorage",
+            "mergeFile",
+            "extractFile",
+            "sort",
+            "check",
+            "keying",
+            "display"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 100000,
+          "description": "kind \"dataText\": the data as text, in JSON or YAML."
+        },
+        "folded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shortText"
+          },
+          "maxItems": 500,
+          "description": "kind \"dataText\": what is not opened, as paths: address, branches[0].hours, [\"a key with blanks\"], $ = all of it."
         }
       }
     },
@@ -896,7 +1473,24 @@
         "wire",
         "precedes",
         "flow",
-        "netLink"
+        "netLink",
+        "wardleyLink",
+        "cynefinMove",
+        "gitLink",
+        "eventLink",
+        "circuitWire",
+        "sankeyFlow",
+        "reqContains",
+        "reqDerive",
+        "reqSatisfy",
+        "reqVerify",
+        "reqRefine",
+        "reqTrace",
+        "reqCopy",
+        "c4Rel",
+        "sequenceFlow",
+        "messageFlow",
+        "bpmnAssociation"
       ]
     },
     "associationEnd": {
@@ -982,6 +1576,13 @@
         },
         "associationClass": {
           "$ref": "#/$defs/id"
+        },
+        "nameDirection": {
+          "enum": [
+            "forward",
+            "backward"
+          ],
+          "description": "Association only: which way its name is read, drawn as a small triangle beside the name. forward = from the source to the target."
         },
         "attributes": {
           "type": "array",
@@ -1075,11 +1676,11 @@
         },
         "sourcePin": {
           "$ref": "#/$defs/shortText",
-          "description": "kind \"wire\" only: the output pin of the source the wire starts at."
+          "description": "kinds \"wire\" (the output pin of the source it starts at) and \"circuitWire\" (the terminal of the source it is joined to)."
         },
         "targetPin": {
           "$ref": "#/$defs/shortText",
-          "description": "kind \"wire\" only: the input pin of the target the wire ends in."
+          "description": "kinds \"wire\" (the input pin of the target it ends in) and \"circuitWire\" (the terminal of the target it is joined to)."
         },
         "dependencyType": {
           "type": "string",
@@ -1096,6 +1697,44 @@
           "minimum": -3660,
           "maximum": 3660,
           "description": "kind \"precedes\" only: days the successor waits longer (negative: may overlap)."
+        },
+        "linkKind": {
+          "type": "string",
+          "enum": [
+            "dependency",
+            "flow"
+          ],
+          "description": "kind \"wardleyLink\": dependency = the source needs the target (a plain line, the default); flow = something flows from the source to the target (an arrow)."
+        },
+        "flowValue": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "kind \"sankeyFlow\" only: how much flows from the source to the target (absent = 1)."
+        },
+        "technology": {
+          "$ref": "#/$defs/shortText",
+          "description": "how the two ends talk to each other, shown under the text of the line in square brackets (HTTPS, SQL)."
+        },
+        "isBidirectional": {
+          "type": "boolean",
+          "description": "kind \"c4Rel\": the relationship goes both ways; an arrowhead at both ends."
+        },
+        "flowCondition": {
+          "type": "string",
+          "enum": [
+            "none",
+            "conditional",
+            "default"
+          ],
+          "description": "BPMN sequence flow: taken under a condition (its name says which), or when no other one is (default)."
+        },
+        "associationDirection": {
+          "type": "string",
+          "enum": [
+            "none",
+            "one"
+          ],
+          "description": "BPMN association: one = with an open arrowhead at the target (which way data goes)."
         }
       }
     },
@@ -1126,7 +1765,37 @@
         "mindmap",
         "timeline",
         "kanban",
-        "network"
+        "network",
+        "pie",
+        "matrix",
+        "quadrant",
+        "wardley",
+        "cynefin",
+        "railroad",
+        "journey",
+        "gitGraph",
+        "packet",
+        "eventModel",
+        "floorPlan",
+        "electrical",
+        "rack",
+        "cycle",
+        "steps",
+        "pyramid",
+        "funnel",
+        "venn",
+        "fishbone",
+        "xyChart",
+        "radar",
+        "sankey",
+        "treemap",
+        "requirement",
+        "c4",
+        "architecture",
+        "bpmn",
+        "sdl",
+        "audit",
+        "data"
       ]
     },
     "point": {
@@ -1581,6 +2250,139 @@
               "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
             }
           }
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "What a diagram that lays itself out (uml/layout/charts) says as a whole: which names and numbers are written on it, its categories, the ends of its axes. The form of a diagram type shows the settings it knows; the others mean nothing to it.",
+          "properties": {
+            "legend": {
+              "type": "boolean",
+              "description": "Whether the list of what the colours mean is drawn. Absent = where the type needs one."
+            },
+            "values": {
+              "type": "boolean",
+              "description": "Whether the numbers are written on the items. Absent = no, where what an item says can be seen without them."
+            },
+            "donut": {
+              "type": "boolean",
+              "description": "pie: the middle is left open, with the total in it."
+            },
+            "matrixColumns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "description": "matrix: how many cells stand side by side. Absent = two."
+            },
+            "columnTitles": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "$ref": "#/$defs/shortText"
+              },
+              "description": "matrix: what stands above the columns, left to right (\"-\" = nothing)."
+            },
+            "rowTitles": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "$ref": "#/$defs/shortText"
+              },
+              "description": "matrix: what stands left of the rows, top to bottom (\"-\" = nothing)."
+            },
+            "quadrantNames": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "$ref": "#/$defs/shortText"
+              },
+              "description": "quadrant: the names of the quadrants, anticlockwise from the top right one: top right, top left, bottom left, bottom right (\"-\" = nothing)."
+            },
+            "xLow": {
+              "type": "string",
+              "maxLength": 512,
+              "description": "quadrant: what the left end of the horizontal axis means."
+            },
+            "xHigh": {
+              "type": "string",
+              "maxLength": 512,
+              "description": "quadrant: what the right end of the horizontal axis means."
+            },
+            "yLow": {
+              "type": "string",
+              "maxLength": 512,
+              "description": "quadrant: what the lower end of the vertical axis means."
+            },
+            "yHigh": {
+              "type": "string",
+              "maxLength": 512,
+              "description": "quadrant: what the upper end of the vertical axis means."
+            },
+            "phaseNames": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "$ref": "#/$defs/shortText"
+              },
+              "description": "wardley: the phases of evolution, left to right, equally wide. Absent = the four usual ones."
+            },
+            "bitsPerRow": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256,
+              "description": "packet: how many bits stand in one row (32 when not given)."
+            },
+            "chartDirection": {
+              "type": "string",
+              "enum": [
+                "LR",
+                "TB"
+              ],
+              "description": "Which way a chart that has a direction runs: LR = from left to right, TB = from top to bottom."
+            },
+            "isInverted": {
+              "type": "boolean",
+              "description": "pyramid: it stands on its tip."
+            },
+            "categories": {
+              "type": "array",
+              "maxItems": 1000,
+              "items": {
+                "$ref": "#/$defs/shortText"
+              },
+              "description": "xyChart: what the values of the series stand for, in order; radar: the names of its axes. Absent = they are numbered."
+            },
+            "xTitle": {
+              "type": "string",
+              "maxLength": 512,
+              "description": "xyChart: what stands beside the axis of the categories."
+            },
+            "yTitle": {
+              "type": "string",
+              "maxLength": 512,
+              "description": "xyChart: what stands beside the axis of the values."
+            },
+            "min": {
+              "type": "number",
+              "description": "xyChart, radar: where the axis of the values begins (further down when a value is smaller, or bars need the zero). Absent = a round number."
+            },
+            "max": {
+              "type": "number",
+              "description": "xyChart, radar: where the axis of the values ends (further up when a value is larger). Absent = a round number."
+            },
+            "isHorizontal": {
+              "type": "boolean",
+              "description": "xyChart: the categories stand below each other, bars run from left to right."
+            },
+            "isStacked": {
+              "type": "boolean",
+              "description": "xyChart: the bars of a category stand on each other instead of side by side, and so do areas; lines stay where their values are."
+            },
+            "isPolygonGrid": {
+              "type": "boolean",
+              "description": "radar: the rings are polygons instead of circles."
+            }
+          }
         }
       }
     },
@@ -1615,7 +2417,7 @@
         "op"
       ],
       "additionalProperties": false,
-      "description": "One drawing step of a shape, in the box of the shape (0…w, 0…h). rect / roundRect: x y w h (radius); ellipse: cx cy rx ry; line: x1 y1 x2 y2; polyline / polygon: points; path: d = path data (M L H V C S Q T A Z) in the same coordinates, optionally moved to x y, turned by rotate (radians) and enlarged by scale — fixed: true keeps its size when the shape is resized (only its place follows); text: x y (top of the line) text, with size, bold, italic, align. stroke / fill / color: a paint; stroke defaults to @stroke, color to @text, fill to none.",
+      "description": "One drawing step of a shape, in the box of the shape (0…w, 0…h). rect / roundRect: x y w h (radius); ellipse: cx cy rx ry; line: x1 y1 x2 y2; polyline / polygon: points; path: d = path data (M L H V C S Q T A Z) in the same coordinates, optionally moved to x y, turned by rotate (radians) and enlarged by scale — fixed: true keeps its size when the shape is resized (only its place follows); text: x y (top of the line) text, with size, bold, italic, align. stroke / fill / color: a paint; stroke defaults to @stroke, color to @text, fill to none; fillAlpha = how strong the fill is (1 = opaque).",
       "properties": {
         "op": {
           "type": "string",
@@ -1728,6 +2530,11 @@
         },
         "fill": {
           "$ref": "#/$defs/shapePaint"
+        },
+        "fillAlpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         },
         "color": {
           "$ref": "#/$defs/shapePaint"

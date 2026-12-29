@@ -1,0 +1,657 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16.839999999999975,
+      "y": 2,
+      "w": 669.1600000000001,
+      "h": 304,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16.839999999999975,
+          "y": 2
+        },
+        {
+          "x": 335.84,
+          "y": 2
+        },
+        {
+          "x": 335.84,
+          "y": 18
+        },
+        {
+          "x": 327.84,
+          "y": 26
+        },
+        {
+          "x": 16.839999999999975,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24.839999999999975,
+      "y": 6,
+      "text": "matrix Where a bakery can grow (Ansoff)",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 266,
+      "y": 50,
+      "text": "Existing products",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 532,
+      "y": 50,
+      "text": "New products",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 124,
+      "y": 111,
+      "text": "Existing",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 124,
+      "y": 127,
+      "text": "markets",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 124,
+      "y": 226,
+      "text": "New markets",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 136,
+      "y": 74,
+      "w": 260,
+      "h": 106,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "a1"
+    },
+    {
+      "op": "text",
+      "x": 148,
+      "y": 86,
+      "text": "Market penetration",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 402,
+      "y": 74,
+      "w": 260,
+      "h": 106,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "a2"
+    },
+    {
+      "op": "text",
+      "x": 414,
+      "y": 86,
+      "text": "Product development",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 136,
+      "y": 186,
+      "w": 260,
+      "h": 96,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "a3"
+    },
+    {
+      "op": "text",
+      "x": 148,
+      "y": 198,
+      "text": "Market development",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 402,
+      "y": 186,
+      "w": 260,
+      "h": 96,
+      "stroke": "--cl-pink-500",
+      "fill": "--cl-pink-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "a4"
+    },
+    {
+      "op": "text",
+      "x": 414,
+      "y": 198,
+      "text": "Diversification",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 153,
+      "cy": 119,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-blue-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "a1_1"
+    },
+    {
+      "op": "text",
+      "x": 162,
+      "y": 111,
+      "text": "Loyalty card for regular",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 162,
+      "y": 127,
+      "text": "customers",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 153,
+      "cy": 157,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-blue-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "a1_2"
+    },
+    {
+      "op": "text",
+      "x": 162,
+      "y": 149,
+      "text": "Open earlier on weekdays",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 419,
+      "cy": 119,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-orange-800",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "a2_1"
+    },
+    {
+      "op": "text",
+      "x": 428,
+      "y": 111,
+      "text": "Bread without gluten",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 419,
+      "cy": 141,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-orange-800",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "a2_2"
+    },
+    {
+      "op": "text",
+      "x": 428,
+      "y": 133,
+      "text": "Sandwiches for lunch",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 153,
+      "cy": 231,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-teal-400",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "a3_1"
+    },
+    {
+      "op": "text",
+      "x": 162,
+      "y": 223,
+      "text": "Deliver to offices and schools",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 153,
+      "cy": 253,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-teal-400",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "a3_2"
+    },
+    {
+      "op": "text",
+      "x": 162,
+      "y": 245,
+      "text": "A stall at the weekly market",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 419,
+      "cy": 231,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-pink-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "a4_1"
+    },
+    {
+      "op": "text",
+      "x": 428,
+      "y": 223,
+      "text": "Baking courses in the evening",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 419,
+      "cy": 253,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-pink-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "a4_2"
+    },
+    {
+      "op": "text",
+      "x": 428,
+      "y": 245,
+      "text": "Coffee roasted in the shop",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "a1",
+      "elementKind": "matrixCell",
+      "name": "Market penetration",
+      "shape": "rect",
+      "x": 136,
+      "y": 74,
+      "w": 260,
+      "h": 106
+    },
+    {
+      "kind": "node",
+      "id": "a2",
+      "elementKind": "matrixCell",
+      "name": "Product development",
+      "shape": "rect",
+      "x": 402,
+      "y": 74,
+      "w": 260,
+      "h": 106
+    },
+    {
+      "kind": "node",
+      "id": "a3",
+      "elementKind": "matrixCell",
+      "name": "Market development",
+      "shape": "rect",
+      "x": 136,
+      "y": 186,
+      "w": 260,
+      "h": 96
+    },
+    {
+      "kind": "node",
+      "id": "a4",
+      "elementKind": "matrixCell",
+      "name": "Diversification",
+      "shape": "rect",
+      "x": 402,
+      "y": 186,
+      "w": 260,
+      "h": 96
+    },
+    {
+      "kind": "node",
+      "id": "a1_1",
+      "elementKind": "matrixItem",
+      "name": "Loyalty card for regular customers",
+      "shape": "rect",
+      "x": 148,
+      "y": 111,
+      "w": 236,
+      "h": 32
+    },
+    {
+      "kind": "node",
+      "id": "a1_2",
+      "elementKind": "matrixItem",
+      "name": "Open earlier on weekdays",
+      "shape": "rect",
+      "x": 148,
+      "y": 149,
+      "w": 236,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "a2_1",
+      "elementKind": "matrixItem",
+      "name": "Bread without gluten",
+      "shape": "rect",
+      "x": 414,
+      "y": 111,
+      "w": 236,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "a2_2",
+      "elementKind": "matrixItem",
+      "name": "Sandwiches for lunch",
+      "shape": "rect",
+      "x": 414,
+      "y": 133,
+      "w": 236,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "a3_1",
+      "elementKind": "matrixItem",
+      "name": "Deliver to offices and schools",
+      "shape": "rect",
+      "x": 148,
+      "y": 223,
+      "w": 236,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "a3_2",
+      "elementKind": "matrixItem",
+      "name": "A stall at the weekly market",
+      "shape": "rect",
+      "x": 148,
+      "y": 245,
+      "w": 236,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "a4_1",
+      "elementKind": "matrixItem",
+      "name": "Baking courses in the evening",
+      "shape": "rect",
+      "x": 414,
+      "y": 223,
+      "w": 236,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "a4_2",
+      "elementKind": "matrixItem",
+      "name": "Coffee roasted in the shop",
+      "shape": "rect",
+      "x": 414,
+      "y": 245,
+      "w": 236,
+      "h": 16
+    }
+  ],
+  "bounds": {
+    "x": 8.839999999999975,
+    "y": -6,
+    "w": 685.1600000000001,
+    "h": 320
+  },
+  "frame": {
+    "rect": {
+      "x": 16.839999999999975,
+      "y": 2,
+      "w": 669.1600000000001,
+      "h": 304
+    },
+    "tab": {
+      "x": 16.839999999999975,
+      "y": 2,
+      "w": 319,
+      "h": 24,
+      "cut": 8,
+      "text": "matrix Where a bakery can grow (Ansoff)",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

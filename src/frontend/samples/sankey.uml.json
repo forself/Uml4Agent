@@ -1,0 +1,56 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "The budget of a library", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "n_city", "kind": "sankeyNode", "name": "City" },
+      { "id": "n_fees", "kind": "sankeyNode", "name": "Membership fees" },
+      { "id": "n_gifts", "kind": "sankeyNode", "name": "Gifts" },
+      { "id": "n_budget", "kind": "sankeyNode", "name": "Budget" },
+      { "id": "n_media", "kind": "sankeyNode", "name": "Media" },
+      { "id": "n_staff", "kind": "sankeyNode", "name": "Staff" },
+      { "id": "n_house", "kind": "sankeyNode", "name": "Building" },
+      { "id": "n_books", "kind": "sankeyNode", "name": "Books" },
+      { "id": "n_digital", "kind": "sankeyNode", "name": "Digital media" },
+      { "id": "n_events", "kind": "sankeyNode", "name": "Events for children" },
+      { "id": "n_advice", "kind": "sankeyNode", "name": "Advice and lending" },
+      { "id": "n_energy", "kind": "sankeyNode", "name": "Energy" },
+      { "id": "n_repairs", "kind": "sankeyNode", "name": "Repairs" }
+    ],
+    "relations": [
+      { "id": "f_city", "kind": "sankeyFlow", "source": "n_city", "target": "n_budget", "flowValue": 620 },
+      { "id": "f_fees", "kind": "sankeyFlow", "source": "n_fees", "target": "n_budget", "flowValue": 140 },
+      { "id": "f_gifts", "kind": "sankeyFlow", "source": "n_gifts", "target": "n_budget", "flowValue": 40 },
+      { "id": "f_giftbooks", "kind": "sankeyFlow", "source": "n_gifts", "target": "n_books", "flowValue": 45 },
+      { "id": "f_media", "kind": "sankeyFlow", "source": "n_budget", "target": "n_media", "flowValue": 230 },
+      { "id": "f_staff", "kind": "sankeyFlow", "source": "n_budget", "target": "n_staff", "flowValue": 410 },
+      { "id": "f_house", "kind": "sankeyFlow", "source": "n_budget", "target": "n_house", "flowValue": 160 },
+      { "id": "f_books", "kind": "sankeyFlow", "source": "n_media", "target": "n_books", "flowValue": 150 },
+      { "id": "f_digital", "kind": "sankeyFlow", "source": "n_media", "target": "n_digital", "flowValue": 80 },
+      { "id": "f_events", "kind": "sankeyFlow", "source": "n_staff", "target": "n_events", "flowValue": 90 },
+      { "id": "f_advice", "kind": "sankeyFlow", "source": "n_staff", "target": "n_advice", "flowValue": 320 },
+      { "id": "f_energy", "kind": "sankeyFlow", "source": "n_house", "target": "n_energy", "flowValue": 95 },
+      { "id": "f_repairs", "kind": "sankeyFlow", "source": "n_house", "target": "n_repairs", "flowValue": 65 }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_budget", "type": "sankey", "name": "Where the money comes from and goes to", "editable": true, "frame": { "show": true }, "chart": { "values": true },
+      "nodes": [
+        { "ref": "n_city", "x": 0, "y": 0 }, { "ref": "n_fees", "x": 0, "y": 0 }, { "ref": "n_gifts", "x": 0, "y": 0 }, { "ref": "n_budget", "x": 0, "y": 0 },
+        { "ref": "n_media", "x": 0, "y": 0 }, { "ref": "n_staff", "x": 0, "y": 0 }, { "ref": "n_house", "x": 0, "y": 0 },
+        { "ref": "n_books", "x": 0, "y": 0 }, { "ref": "n_digital", "x": 0, "y": 0 }, { "ref": "n_events", "x": 0, "y": 0 },
+        { "ref": "n_advice", "x": 0, "y": 0 }, { "ref": "n_energy", "x": 0, "y": 0 }, { "ref": "n_repairs", "x": 0, "y": 0 }
+      ],
+      "edges": [
+        { "ref": "f_city", "routing": "straight" }, { "ref": "f_fees", "routing": "straight" }, { "ref": "f_gifts", "routing": "straight" }, { "ref": "f_giftbooks", "routing": "straight" },
+        { "ref": "f_media", "routing": "straight" }, { "ref": "f_staff", "routing": "straight" }, { "ref": "f_house", "routing": "straight" },
+        { "ref": "f_books", "routing": "straight" }, { "ref": "f_digital", "routing": "straight" }, { "ref": "f_events", "routing": "straight" },
+        { "ref": "f_advice", "routing": "straight" }, { "ref": "f_energy", "routing": "straight" }, { "ref": "f_repairs", "routing": "straight" }
+      ]
+    }
+  ]
+}

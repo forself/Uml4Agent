@@ -81,6 +81,10 @@ test('every palette entry of every diagram type can be created on an empty docum
                 addElement(doc, id, entry.kind, type === 'timing' ? { ...T, covered, time: 3 } : { ...T, covered, messages });
             } else if (entry.placement === 'task') {
                 addElement(doc, id, entry.kind, { ...T, today: '2026-03-02' });
+            } else if (entry.placement === 'arranged') {
+                // where the chart puts what is dropped at a point, in its own terms
+                const chart = layoutDiagram(doc, id, { notation, rules, measurer }).chart;
+                addElement(doc, id, entry.kind, { ...T, at: chart.place({ x: 200, y: 160 }, { kind: entry.kind }) });
             } else {
                 assert.fail(`${type}: unhandled placement "${entry.placement}" for ${entry.kind}`);
             }
@@ -121,6 +125,19 @@ test('symbols without a stored size are centred using the notation size and keep
     const d = addElement(doc, 'd_act', 'decision', { ...T, x: 200, y: 200 });
     assert.deepEqual(doc.diagrams[0].nodes.find((n) => n.ref === d.id), { ref: d.id, x: 180, y: 180 });
     assertValid(doc);
+});
+
+test('a shape drawn from its legend entry is centred as well, whatever its kind and however it lies', () => {
+    for (const [type, kind, props] of [
+        ['floorPlan', 'opening', { openingType: 'doubleDoor' }], ['floorPlan', 'opening', { openingType: 'door', rotation: 90 }], ['electrical', 'circuitPart', { partType: 'battery' }],
+        ['network', 'netDevice', { deviceType: 'router' }], ['flowchart', 'flowStep', { stepType: 'decision' }], ['bpmn', 'bpmnEvent', { eventType: 'end' }], ['c4', 'c4System', {}],
+    ]) {
+        const doc = createEmptyDocument({ diagramType: type });
+        const { id } = addElement(doc, doc.diagrams[0].id, kind, { ...T, x: 400, y: 300, props });
+        const { rect } = layoutDiagram(doc, doc.diagrams[0].id, { notation, measurer, rules }).nodes.find((node) => node.id === id);
+        assert.deepEqual([rect.x + rect.w / 2, rect.y + rect.h / 2].map(Math.round), [400, 300], `${kind} ${JSON.stringify(props)}: ${JSON.stringify(rect)}`);
+        assertValid(doc, kind);
+    }
 });
 
 test('canConnect / addRelation enforce diagram rules and relation end constraints', () => {
@@ -379,8 +396,9 @@ test('assignContainer nests through members, or regions for a state, and refuses
     assert.equal(containerOf(doc, 'uc_pay'), null);
     assert.equal(assignContainer(doc, 'uc_pay', null), false);
     assert.equal(assignContainer(doc, 'uc_pay', 's_shop'), true);
+    assert.throws(() => assignContainer(doc, 'nowhere', 's_shop'), (error) => error.code === 'missing');
     assert.equal(el(doc, 's_shop').members.at(-1), 'uc_pay');
-    throwsCode(() => assignContainer(doc, 's_shop', 's_shop'), 'cycle');
+    throwsCode(() => assignContainer(doc, 's_shop', 's_shop'), 'inside-itself');
     assertValid(doc);
 
     const stm = sample('state-machine');
@@ -389,7 +407,7 @@ test('assignContainer nests through members, or regions for a state, and refuses
     assignContainer(stm, 'st_review', 'st_active', { region: 1 });
     assert.equal('regions' in el(stm, 'st_new'), false, 'an emptied state is simple again');
     assert.ok(el(stm, 'st_active').regions[1].members.includes('st_review'));
-    throwsCode(() => assignContainer(stm, 'st_active', 'st_pending'), 'cycle');
+    throwsCode(() => assignContainer(stm, 'st_active', 'st_pending'), 'inside-itself');
     assertValid(stm);
 });
 

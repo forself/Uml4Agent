@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "legend": "data",
+  "spec": "JSON & YAML diagrams: the data of a text as cards. The text is read as YAML 1.2 (of which JSON is a part), without keys that are lists or maps; no standard says how such a picture looks, and the look of no tool is claimed.",
+  "description": "Legend of the JSON & YAML diagrams. The data are drawn by the layout of their diagram (shape \"part\", uml/layout/charts/data-cards.js) from the text they are given (data-parse.js). charts.data: keyWidth, textWidth = where the text in a row wraps, padding = of a row, gap = between two columns of cards, between = two cards of a column, rows = how many are drawn at most, mistake = what is written under a text that cannot be read.",
+
+  "frames": { "data": "data" },
+
+  "elements": {
+    "dataText": { "shape": "part" }
+  },
+
+  "relations": {},
+
+  "shapePrimitives": ["part"],
+
+  "charts": { "data": { "keyWidth": 160, "textWidth": 260, "padding": 8, "gap": 56, "between": 14, "rows": 1200, "mistake": "cannot be read from here on (line {line}, character {character})" } }
+}

@@ -11,11 +11,14 @@
  *   polygon   { points, stroke, fill, lineWidth }
  *   path      { d (path data, local coords), x, y, rotate, scale, stroke, fill, lineWidth }
  *             with sx, sy (a custom shape stretched to its node): the outline is scaled by sx / sy, the pen is not
- *   text      { x, y, text, font:{size,bold,italic,mono}, color, align, baseline:'top', underline }
- * Hits: { kind:'node'|'edge', id, shape:'rect'|'polyline', …, locked? } — locked = on a locked layer
+ *   text      { x, y, text, font:{size,bold,italic,mono}, color, align, baseline:'top', underline, rotate? }
+ *             rotate = turned by so many radians around (x, y): the name of a lane that runs upwards
+ *   whatever is filled may name a fillAlpha (0…1): the fill is that much of a wash, the outline is not
+ * Hits: { kind:'node'|'edge', id, shape:'rect'|'polyline'|'polygon', …, locked? } — locked = on a locked layer
  *
- * Drawing order: frame, sequence / timing parts, then layer by layer (bottom first) the nodes of a layer and the
- * edges of that layer. Within a layer the layout's order holds (containers behind what they hold).
+ * Drawing order: frame, sequence / timing parts, the ground of a chart, then layer by layer (bottom first) the nodes
+ * of a layer and the edges of that layer, and what a chart draws over everything. Within a layer the layout's order
+ * holds (containers behind what they hold).
  */
 import { emitNode, socketPath } from './shapes.js';
 import { emitSequence } from './sequence.js';
@@ -43,6 +46,9 @@ function emitEdge(edge, { notation }) {
         ops.push({ op: 'polygon', points: diamondPoints(d.rect), ...s, fill: style.fill, diamond: edge.id });
         if (d.double) ops.push({ op: 'polygon', points: diamondPoints(d.inner), ...s, fill: null, identifying: edge.id });
         if (d.text) ops.push({ op: 'text', x: d.rect.x + d.rect.w / 2, y: d.textY, text: d.text, font: d.font, color: style.text, align: 'center', baseline: 'top', underline: false, diamondLabel: edge.id });
+    } else if (edge.ops) {
+        // a relation of a chart that is an area, not a line (a flow as wide as its value)
+        edge.ops.forEach((op, i) => ops.push(i === 0 ? { ...op, id: edge.id } : op));
     } else {
         for (const points of edge.segments || [edge.drawPoints]) {
             ops.push({ op: 'polyline', points, ...s, dash: edge.dash, id: edge.id, ...(edge.interrupting ? { interrupting: true, join: 'miter' } : {}) });
@@ -77,14 +83,15 @@ function emitEdge(edge, { notation }) {
     if (edge.classBox) for (const op of emitNode(edge.classBox)) ops.push({ ...op, classBox: edge.id });
     for (const l of edge.labels) {
         ops.push({ op: 'text', x: l.x, y: l.y, text: l.text, font: l.font, color: style.text, align: l.align, baseline: 'top', underline: false, labelKey: l.key, edgeId: edge.id });
+        if (l.pointer) ops.push({ op: 'polygon', points: l.pointer, fill: style.text, stroke: null, lineWidth: 0, reading: edge.id });
     }
     // communication diagram: numbered messages with a small direction arrow each
     for (const m of edge.messages) {
         const a = m.arrow;
         const dx = (Math.cos(a.angle) * a.length) / 2, dy = (Math.sin(a.angle) * a.length) / 2;
         const tip = { x: a.cx + dx, y: a.cy + dy };
-        ops.push({ op: 'polyline', points: [{ x: a.cx - dx, y: a.cy - dy }, tip], stroke: style.stroke, lineWidth: 1, messageArrow: m.id });
-        const head = arrowheadOp('open', tip, a.angle, { notation, style, lineWidth: 1 });
+        ops.push({ op: 'polyline', points: [{ x: a.cx - dx, y: a.cy - dy }, tip], stroke: style.stroke, lineWidth: 1, ...(a.dash.length ? { dash: a.dash } : {}), messageArrow: m.id });
+        const head = arrowheadOp(a.head, tip, a.angle, { notation, style, lineWidth: 1 });
         if (head) ops.push({ ...head, scale: 0.6 });
         ops.push({ op: 'text', x: m.x, y: m.y, text: m.text, font: m.font, color: style.text, align: m.align, baseline: 'top', underline: false, messageLabel: m.id });
         hits.push({ kind: 'node', id: m.id, elementKind: 'message', name: m.text, shape: 'rect', x: m.bounds.x, y: m.bounds.y, w: m.bounds.w, h: m.bounds.h });
@@ -128,24 +135,30 @@ export function buildRenderPlan(layout, { notation }) {
         ops.push(...background.ops);
         hits.push(...background.hits);
     }
+    if (layout.chart) ops.push(...layout.chart.back);
     const layers = [...new Set([...layout.nodes, ...layout.edges].map((item) => item.layer ?? 0))].sort((a, b) => a - b);
-    for (const layer of layers.length ? layers : [0]) {
+    const addNodes = (layer, over) => {
         for (const node of layout.nodes) {
-            if ((node.layer ?? 0) !== layer) continue;
+            if ((node.layer ?? 0) !== layer || !!node.spec?.over !== over) continue;
             const locked = node.locked ? { locked: true } : {};
             ops.push(...emitNode(node));
-            hits.push({ kind: 'node', id: node.id, elementKind: node.kind, name: node.element.name ?? '', shape: 'rect', x: node.rect.x, y: node.rect.y, w: node.rect.w, h: node.rect.h, ...locked });
+            const box = { x: node.rect.x, y: node.rect.y, w: node.rect.w, h: node.rect.h };
+            hits.push({ kind: 'node', id: node.id, elementKind: node.kind, name: node.element.name ?? '', ...(node.polygon ? { shape: 'polygon', points: node.polygon } : { shape: 'rect' }), ...box, ...locked });
             // what is drawn around a node belongs to it: clicking an attribute ellipse picks its entity
             for (const b of node.content.satellites ? node.extraBounds : []) {
                 hits.push({ kind: 'node', id: node.id, elementKind: node.kind, name: node.element.name ?? '', shape: 'rect', x: b.x, y: b.y, w: b.w, h: b.h, part: 'attribute', ...locked });
             }
         }
+    };
+    for (const layer of layers.length ? layers : [0]) {
+        addNodes(layer, false);
         for (const edge of layout.edges) {
             if ((edge.layer ?? 0) !== layer) continue;
             const locked = edge.locked ? { locked: true } : {};
             const e = emitEdge(edge, { notation });
             ops.push(...e.ops);
-            hits.push({ kind: 'edge', id: edge.id, relationKind: edge.kind, name: edge.relation.name ?? '', shape: 'polyline', points: edge.points, tolerance: 6, ...locked });
+            const way = edge.polygon ? { shape: 'polygon', points: edge.polygon } : { shape: 'polyline', points: edge.points, tolerance: 6 };
+            hits.push({ kind: 'edge', id: edge.id, relationKind: edge.kind, name: edge.relation.name ?? '', ...way, ...locked });
             if (edge.diamond) {
                 const r = edge.diamond.rect;
                 hits.push({ kind: 'edge', id: edge.id, relationKind: edge.kind, name: edge.relation.name ?? '', shape: 'rect', x: r.x, y: r.y, w: r.w, h: r.h, part: 'diamond', ...locked });
@@ -156,6 +169,8 @@ export function buildRenderPlan(layout, { notation }) {
             }
             hits.push(...e.hits);
         }
+        addNodes(layer, true);           // the dot that lines end in lies over them: a click on it means the dot
     }
+    if (layout.chart) ops.push(...layout.chart.front);
     return { ops, hits, bounds: layout.bounds, frame: layout.frame, style: layout.style };
 }

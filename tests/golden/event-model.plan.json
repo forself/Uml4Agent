@@ -1,0 +1,3064 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": 2,
+      "w": 1776,
+      "h": 616,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 214,
+          "y": 2
+        },
+        {
+          "x": 214,
+          "y": 18
+        },
+        {
+          "x": 206,
+          "y": 26
+        },
+        {
+          "x": 16,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": 6,
+      "text": "events Reserving a book",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "roundRect",
+      "x": 40,
+      "y": 50,
+      "w": 1728,
+      "h": 126,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg-secondary"
+    },
+    {
+      "op": "text",
+      "x": 47.5,
+      "y": 97,
+      "text": "UI /",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 47.5,
+      "y": 113,
+      "text": "Automation",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 40,
+      "y": 216,
+      "w": 1728,
+      "h": 97,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg-secondary"
+    },
+    {
+      "op": "text",
+      "x": 47.5,
+      "y": 248.5,
+      "text": "Commands /",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 47.5,
+      "y": 264.5,
+      "text": "Read models",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 40,
+      "y": 361,
+      "w": 1728,
+      "h": 97,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg-secondary"
+    },
+    {
+      "op": "text",
+      "x": 47.5,
+      "y": 386.5,
+      "text": "Events",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 47.5,
+      "y": 400.5,
+      "text": "Reservation",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 47.5,
+      "y": 416.5,
+      "text": "s",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 40,
+      "y": 498,
+      "w": 1728,
+      "h": 96,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg-secondary"
+    },
+    {
+      "op": "text",
+      "x": 47.5,
+      "y": 531,
+      "text": "Events",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 47.5,
+      "y": 545,
+      "text": "Loans",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 154,
+      "y": 60,
+      "w": 124,
+      "h": 106,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_page"
+    },
+    {
+      "op": "roundRect",
+      "x": 154,
+      "y": 60,
+      "w": 124,
+      "h": 106,
+      "radius": 4,
+      "stroke": "--cl-blue-grey-400",
+      "fill": "--cl-blue-grey-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 216,
+      "y": 65,
+      "text": "UI",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 216,
+      "y": 79,
+      "text": "Book page",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 101,
+      "text": "The Quiet",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 116,
+      "text": "Harbour",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 131,
+      "text": "on loan until 12",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 146,
+      "text": "May",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 302,
+      "y": 226.5,
+      "w": 124,
+      "h": 76,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_reserve"
+    },
+    {
+      "op": "roundRect",
+      "x": 302,
+      "y": 226.5,
+      "w": 124,
+      "h": 76,
+      "radius": 4,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 364,
+      "y": 231.5,
+      "text": "Command",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 364,
+      "y": 245.5,
+      "text": "Reserve book",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 308,
+      "y": 267.5,
+      "text": "member: M-204",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 308,
+      "y": 282.5,
+      "text": "book: B-17",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 450,
+      "y": 371.5,
+      "w": 124,
+      "h": 76,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_reserved"
+    },
+    {
+      "op": "roundRect",
+      "x": 450,
+      "y": 371.5,
+      "w": 124,
+      "h": 76,
+      "radius": 4,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 512,
+      "y": 376.5,
+      "text": "Event",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 512,
+      "y": 390.5,
+      "text": "Book reserved",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 456,
+      "y": 412.5,
+      "text": "member: M-204",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 456,
+      "y": 427.5,
+      "text": "book: B-17",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 598,
+      "y": 226.5,
+      "w": 124,
+      "h": 76,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_waiting"
+    },
+    {
+      "op": "roundRect",
+      "x": 598,
+      "y": 226.5,
+      "w": 124,
+      "h": 76,
+      "radius": 4,
+      "stroke": "--cl-green-500",
+      "fill": "--cl-green-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 660,
+      "y": 231.5,
+      "text": "Read model",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 660,
+      "y": 245.5,
+      "text": "Waiting list",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 604,
+      "y": 267.5,
+      "text": "B-17: M-204,",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 604,
+      "y": 282.5,
+      "text": "M-311",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 746,
+      "y": 93,
+      "w": 124,
+      "h": 40,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_desk"
+    },
+    {
+      "op": "roundRect",
+      "x": 746,
+      "y": 93,
+      "w": 124,
+      "h": 40,
+      "radius": 4,
+      "stroke": "--cl-blue-grey-400",
+      "fill": "--cl-blue-grey-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 808,
+      "y": 98,
+      "text": "UI",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 808,
+      "y": 112,
+      "text": "Returns desk",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 894,
+      "y": 234,
+      "w": 124,
+      "h": 61,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_return"
+    },
+    {
+      "op": "roundRect",
+      "x": 894,
+      "y": 234,
+      "w": 124,
+      "h": 61,
+      "radius": 4,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 956,
+      "y": 239,
+      "text": "Command",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 956,
+      "y": 253,
+      "text": "Return book",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 900,
+      "y": 275,
+      "text": "book: B-17",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 1042,
+      "y": 508,
+      "w": 124,
+      "h": 76,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_returned"
+    },
+    {
+      "op": "roundRect",
+      "x": 1042,
+      "y": 508,
+      "w": 124,
+      "h": 76,
+      "radius": 4,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 1104,
+      "y": 513,
+      "text": "Event",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1104,
+      "y": 527,
+      "text": "Book returned",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1048,
+      "y": 549,
+      "text": "book: B-17",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1048,
+      "y": 564,
+      "text": "day: 9 May",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 1190,
+      "y": 226,
+      "w": 124,
+      "h": 77,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_ready"
+    },
+    {
+      "op": "roundRect",
+      "x": 1190,
+      "y": 226,
+      "w": 124,
+      "h": 77,
+      "radius": 4,
+      "stroke": "--cl-green-500",
+      "fill": "--cl-green-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 1252,
+      "y": 231,
+      "text": "Read model",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1252,
+      "y": 245,
+      "text": "Books to hand",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1252,
+      "y": 261,
+      "text": "out",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1196,
+      "y": 283,
+      "text": "B-17 for M-204",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 1338,
+      "y": 85,
+      "w": 124,
+      "h": 56,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_watcher"
+    },
+    {
+      "op": "roundRect",
+      "x": 1338,
+      "y": 85,
+      "w": 124,
+      "h": 56,
+      "radius": 4,
+      "stroke": "--cl-purple-400",
+      "fill": "--cl-purple-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 1400,
+      "y": 90,
+      "text": "Processor",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1400,
+      "y": 104,
+      "text": "Reservation",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1400,
+      "y": 120,
+      "text": "watcher",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 1486,
+      "y": 234,
+      "w": 124,
+      "h": 61,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_notify"
+    },
+    {
+      "op": "roundRect",
+      "x": 1486,
+      "y": 234,
+      "w": 124,
+      "h": 61,
+      "radius": 4,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 1548,
+      "y": 239,
+      "text": "Command",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1548,
+      "y": 253,
+      "text": "Notify member",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1492,
+      "y": 275,
+      "text": "member: M-204",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 1634,
+      "y": 371,
+      "w": 124,
+      "h": 77,
+      "radius": 4,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "id": "e_notified"
+    },
+    {
+      "op": "roundRect",
+      "x": 1634,
+      "y": 371,
+      "w": 124,
+      "h": 77,
+      "radius": 4,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "text",
+      "x": 1696,
+      "y": 376,
+      "text": "Event",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1696,
+      "y": 390,
+      "text": "Member",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1696,
+      "y": 406,
+      "text": "notified",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1640,
+      "y": 428,
+      "text": "member: M-204",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 230.88,
+          "y": 166
+        },
+        {
+          "x": 230.88,
+          "y": 188
+        },
+        {
+          "x": 231.16703703703706,
+          "y": 190.1203703703704
+        },
+        {
+          "x": 231.9762962962963,
+          "y": 192.02962962962965
+        },
+        {
+          "x": 233.23000000000002,
+          "y": 193.65
+        },
+        {
+          "x": 234.85037037037037,
+          "y": 194.90370370370368
+        },
+        {
+          "x": 236.75962962962961,
+          "y": 195.712962962963
+        },
+        {
+          "x": 238.88,
+          "y": 196
+        },
+        {
+          "x": 341.12,
+          "y": 196
+        },
+        {
+          "x": 343.2403703703704,
+          "y": 196.2870370370371
+        },
+        {
+          "x": 345.14962962962966,
+          "y": 197.09629629629632
+        },
+        {
+          "x": 346.77,
+          "y": 198.35
+        },
+        {
+          "x": 348.0237037037037,
+          "y": 199.97037037037035
+        },
+        {
+          "x": 348.832962962963,
+          "y": 201.87962962962965
+        },
+        {
+          "x": 349.12,
+          "y": 204
+        },
+        {
+          "x": 349.12,
+          "y": 215.50000000000003
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_1"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 349.12,
+      "y": 226.5,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 378.88,
+          "y": 302.5
+        },
+        {
+          "x": 378.88,
+          "y": 325
+        },
+        {
+          "x": 379.16703703703706,
+          "y": 327.12037037037044
+        },
+        {
+          "x": 379.97629629629637,
+          "y": 329.02962962962965
+        },
+        {
+          "x": 381.23,
+          "y": 330.65
+        },
+        {
+          "x": 382.8503703703704,
+          "y": 331.90370370370374
+        },
+        {
+          "x": 384.75962962962967,
+          "y": 332.71296296296293
+        },
+        {
+          "x": 386.88,
+          "y": 333
+        },
+        {
+          "x": 489.12,
+          "y": 333
+        },
+        {
+          "x": 491.2403703703704,
+          "y": 333.28703703703707
+        },
+        {
+          "x": 493.1496296296297,
+          "y": 334.0962962962963
+        },
+        {
+          "x": 494.77,
+          "y": 335.35
+        },
+        {
+          "x": 496.0237037037037,
+          "y": 336.97037037037035
+        },
+        {
+          "x": 496.83296296296305,
+          "y": 338.8796296296297
+        },
+        {
+          "x": 497.12,
+          "y": 341
+        },
+        {
+          "x": 497.12,
+          "y": 360.50000000000006
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_2"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 497.12,
+      "y": 371.5,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 526.88,
+          "y": 371.5
+        },
+        {
+          "x": 526.88,
+          "y": 341
+        },
+        {
+          "x": 527.167037037037,
+          "y": 338.87962962962973
+        },
+        {
+          "x": 527.9762962962964,
+          "y": 336.9703703703704
+        },
+        {
+          "x": 529.23,
+          "y": 335.35
+        },
+        {
+          "x": 530.8503703703703,
+          "y": 334.09629629629626
+        },
+        {
+          "x": 532.7596296296297,
+          "y": 333.28703703703707
+        },
+        {
+          "x": 534.88,
+          "y": 333
+        },
+        {
+          "x": 637.12,
+          "y": 333
+        },
+        {
+          "x": 639.2403703703704,
+          "y": 332.712962962963
+        },
+        {
+          "x": 641.1496296296297,
+          "y": 331.9037037037037
+        },
+        {
+          "x": 642.77,
+          "y": 330.65
+        },
+        {
+          "x": 644.0237037037036,
+          "y": 329.0296296296296
+        },
+        {
+          "x": 644.8329629629629,
+          "y": 327.1203703703704
+        },
+        {
+          "x": 645.12,
+          "y": 325
+        },
+        {
+          "x": 645.12,
+          "y": 313.50000000000006
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_3"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 645.12,
+      "y": 302.5,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 674.88,
+          "y": 226.5
+        },
+        {
+          "x": 674.88,
+          "y": 204
+        },
+        {
+          "x": 675.1670370370371,
+          "y": 201.87962962962968
+        },
+        {
+          "x": 675.9762962962964,
+          "y": 199.97037037037038
+        },
+        {
+          "x": 677.23,
+          "y": 198.35
+        },
+        {
+          "x": 678.8503703703703,
+          "y": 197.0962962962963
+        },
+        {
+          "x": 680.7596296296297,
+          "y": 196.28703703703704
+        },
+        {
+          "x": 682.88,
+          "y": 196
+        },
+        {
+          "x": 785.12,
+          "y": 196
+        },
+        {
+          "x": 787.2403703703706,
+          "y": 195.71296296296302
+        },
+        {
+          "x": 789.1496296296297,
+          "y": 194.90370370370374
+        },
+        {
+          "x": 790.77,
+          "y": 193.65
+        },
+        {
+          "x": 792.0237037037036,
+          "y": 192.02962962962962
+        },
+        {
+          "x": 792.8329629629629,
+          "y": 190.12037037037038
+        },
+        {
+          "x": 793.12,
+          "y": 188
+        },
+        {
+          "x": 793.12,
+          "y": 143.99999999999997
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_4"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 793.12,
+      "y": 133,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 822.88,
+          "y": 133
+        },
+        {
+          "x": 822.88,
+          "y": 188
+        },
+        {
+          "x": 823.1670370370372,
+          "y": 190.1203703703704
+        },
+        {
+          "x": 823.9762962962964,
+          "y": 192.02962962962965
+        },
+        {
+          "x": 825.23,
+          "y": 193.65
+        },
+        {
+          "x": 826.8503703703703,
+          "y": 194.90370370370368
+        },
+        {
+          "x": 828.7596296296297,
+          "y": 195.712962962963
+        },
+        {
+          "x": 830.88,
+          "y": 196
+        },
+        {
+          "x": 933.12,
+          "y": 196
+        },
+        {
+          "x": 935.2403703703703,
+          "y": 196.2870370370371
+        },
+        {
+          "x": 937.1496296296297,
+          "y": 197.09629629629632
+        },
+        {
+          "x": 938.77,
+          "y": 198.35
+        },
+        {
+          "x": 940.0237037037036,
+          "y": 199.97037037037035
+        },
+        {
+          "x": 940.832962962963,
+          "y": 201.87962962962965
+        },
+        {
+          "x": 941.12,
+          "y": 204
+        },
+        {
+          "x": 941.12,
+          "y": 223.00000000000003
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_5"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 941.12,
+      "y": 234,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 970.88,
+          "y": 295
+        },
+        {
+          "x": 970.88,
+          "y": 470
+        },
+        {
+          "x": 971.1670370370371,
+          "y": 472.1203703703705
+        },
+        {
+          "x": 971.9762962962965,
+          "y": 474.0296296296297
+        },
+        {
+          "x": 973.23,
+          "y": 475.65
+        },
+        {
+          "x": 974.8503703703705,
+          "y": 476.9037037037037
+        },
+        {
+          "x": 976.7596296296297,
+          "y": 477.712962962963
+        },
+        {
+          "x": 978.88,
+          "y": 478
+        },
+        {
+          "x": 1081.12,
+          "y": 478
+        },
+        {
+          "x": 1083.2403703703703,
+          "y": 478.2870370370371
+        },
+        {
+          "x": 1085.1496296296298,
+          "y": 479.0962962962964
+        },
+        {
+          "x": 1086.77,
+          "y": 480.35
+        },
+        {
+          "x": 1088.0237037037036,
+          "y": 481.9703703703704
+        },
+        {
+          "x": 1088.832962962963,
+          "y": 483.8796296296297
+        },
+        {
+          "x": 1089.12,
+          "y": 486
+        },
+        {
+          "x": 1089.12,
+          "y": 496.99999999999994
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_6"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1089.12,
+      "y": 508,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 526.88,
+          "y": 371.5
+        },
+        {
+          "x": 526.88,
+          "y": 341
+        },
+        {
+          "x": 527.167037037037,
+          "y": 338.87962962962973
+        },
+        {
+          "x": 527.9762962962964,
+          "y": 336.9703703703704
+        },
+        {
+          "x": 529.23,
+          "y": 335.35
+        },
+        {
+          "x": 530.8503703703703,
+          "y": 334.09629629629626
+        },
+        {
+          "x": 532.7596296296297,
+          "y": 333.28703703703707
+        },
+        {
+          "x": 534.88,
+          "y": 333
+        },
+        {
+          "x": 1229.12,
+          "y": 333
+        },
+        {
+          "x": 1231.2403703703703,
+          "y": 332.712962962963
+        },
+        {
+          "x": 1233.1496296296298,
+          "y": 331.9037037037037
+        },
+        {
+          "x": 1234.77,
+          "y": 330.65
+        },
+        {
+          "x": 1236.0237037037036,
+          "y": 329.0296296296296
+        },
+        {
+          "x": 1236.832962962963,
+          "y": 327.1203703703704
+        },
+        {
+          "x": 1237.12,
+          "y": 325
+        },
+        {
+          "x": 1237.12,
+          "y": 313.99999999999994
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_7"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1237.12,
+      "y": 303,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1118.88,
+          "y": 508
+        },
+        {
+          "x": 1118.88,
+          "y": 349
+        },
+        {
+          "x": 1119.1670370370373,
+          "y": 346.8796296296297
+        },
+        {
+          "x": 1119.9762962962966,
+          "y": 344.9703703703704
+        },
+        {
+          "x": 1121.23,
+          "y": 343.35
+        },
+        {
+          "x": 1122.8503703703705,
+          "y": 342.09629629629626
+        },
+        {
+          "x": 1124.7596296296297,
+          "y": 341.28703703703707
+        },
+        {
+          "x": 1126.88,
+          "y": 341
+        },
+        {
+          "x": 1229.12,
+          "y": 341
+        },
+        {
+          "x": 1231.2403703703703,
+          "y": 340.712962962963
+        },
+        {
+          "x": 1233.1496296296298,
+          "y": 339.90370370370374
+        },
+        {
+          "x": 1234.77,
+          "y": 338.65
+        },
+        {
+          "x": 1236.0237037037036,
+          "y": 337.02962962962965
+        },
+        {
+          "x": 1236.832962962963,
+          "y": 335.1203703703703
+        },
+        {
+          "x": 1237.12,
+          "y": 333
+        },
+        {
+          "x": 1237.12,
+          "y": 314
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_8"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1237.12,
+      "y": 303,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1266.88,
+          "y": 226
+        },
+        {
+          "x": 1266.88,
+          "y": 204
+        },
+        {
+          "x": 1267.1670370370373,
+          "y": 201.87962962962968
+        },
+        {
+          "x": 1267.9762962962968,
+          "y": 199.97037037037038
+        },
+        {
+          "x": 1269.23,
+          "y": 198.35
+        },
+        {
+          "x": 1270.8503703703705,
+          "y": 197.0962962962963
+        },
+        {
+          "x": 1272.7596296296297,
+          "y": 196.28703703703704
+        },
+        {
+          "x": 1274.88,
+          "y": 196
+        },
+        {
+          "x": 1377.12,
+          "y": 196
+        },
+        {
+          "x": 1379.2403703703703,
+          "y": 195.71296296296302
+        },
+        {
+          "x": 1381.1496296296298,
+          "y": 194.90370370370374
+        },
+        {
+          "x": 1382.77,
+          "y": 193.65
+        },
+        {
+          "x": 1384.0237037037036,
+          "y": 192.02962962962962
+        },
+        {
+          "x": 1384.832962962963,
+          "y": 190.12037037037038
+        },
+        {
+          "x": 1385.12,
+          "y": 188
+        },
+        {
+          "x": 1385.12,
+          "y": 151.99999999999994
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_9"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1385.12,
+      "y": 141,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1414.88,
+          "y": 141
+        },
+        {
+          "x": 1414.88,
+          "y": 188
+        },
+        {
+          "x": 1415.1670370370373,
+          "y": 190.1203703703704
+        },
+        {
+          "x": 1415.9762962962964,
+          "y": 192.02962962962965
+        },
+        {
+          "x": 1417.23,
+          "y": 193.65
+        },
+        {
+          "x": 1418.8503703703705,
+          "y": 194.90370370370368
+        },
+        {
+          "x": 1420.7596296296297,
+          "y": 195.712962962963
+        },
+        {
+          "x": 1422.88,
+          "y": 196
+        },
+        {
+          "x": 1525.12,
+          "y": 196
+        },
+        {
+          "x": 1527.2403703703706,
+          "y": 196.2870370370371
+        },
+        {
+          "x": 1529.1496296296295,
+          "y": 197.09629629629632
+        },
+        {
+          "x": 1530.77,
+          "y": 198.35
+        },
+        {
+          "x": 1532.0237037037036,
+          "y": 199.97037037037035
+        },
+        {
+          "x": 1532.832962962963,
+          "y": 201.87962962962965
+        },
+        {
+          "x": 1533.12,
+          "y": 204
+        },
+        {
+          "x": 1533.12,
+          "y": 223
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_10"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1533.12,
+      "y": 234,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 1562.88,
+          "y": 295
+        },
+        {
+          "x": 1562.88,
+          "y": 325
+        },
+        {
+          "x": 1563.1670370370373,
+          "y": 327.12037037037044
+        },
+        {
+          "x": 1563.9762962962966,
+          "y": 329.02962962962965
+        },
+        {
+          "x": 1565.23,
+          "y": 330.65
+        },
+        {
+          "x": 1566.8503703703702,
+          "y": 331.90370370370374
+        },
+        {
+          "x": 1568.7596296296297,
+          "y": 332.71296296296293
+        },
+        {
+          "x": 1570.88,
+          "y": 333
+        },
+        {
+          "x": 1673.12,
+          "y": 333
+        },
+        {
+          "x": 1675.2403703703706,
+          "y": 333.28703703703707
+        },
+        {
+          "x": 1677.1496296296298,
+          "y": 334.0962962962963
+        },
+        {
+          "x": 1678.77,
+          "y": 335.35
+        },
+        {
+          "x": 1680.0237037037036,
+          "y": 336.97037037037035
+        },
+        {
+          "x": 1680.832962962963,
+          "y": 338.8796296296297
+        },
+        {
+          "x": 1681.12,
+          "y": 341
+        },
+        {
+          "x": 1681.12,
+          "y": 360
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "k_11"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1681.12,
+      "y": 371,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "e_page",
+      "elementKind": "eventStep",
+      "name": "Book page",
+      "shape": "rect",
+      "x": 154,
+      "y": 60,
+      "w": 124,
+      "h": 106
+    },
+    {
+      "kind": "node",
+      "id": "e_reserve",
+      "elementKind": "eventStep",
+      "name": "Reserve book",
+      "shape": "rect",
+      "x": 302,
+      "y": 226.5,
+      "w": 124,
+      "h": 76
+    },
+    {
+      "kind": "node",
+      "id": "e_reserved",
+      "elementKind": "eventStep",
+      "name": "Book reserved",
+      "shape": "rect",
+      "x": 450,
+      "y": 371.5,
+      "w": 124,
+      "h": 76
+    },
+    {
+      "kind": "node",
+      "id": "e_waiting",
+      "elementKind": "eventStep",
+      "name": "Waiting list",
+      "shape": "rect",
+      "x": 598,
+      "y": 226.5,
+      "w": 124,
+      "h": 76
+    },
+    {
+      "kind": "node",
+      "id": "e_desk",
+      "elementKind": "eventStep",
+      "name": "Returns desk",
+      "shape": "rect",
+      "x": 746,
+      "y": 93,
+      "w": 124,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "e_return",
+      "elementKind": "eventStep",
+      "name": "Return book",
+      "shape": "rect",
+      "x": 894,
+      "y": 234,
+      "w": 124,
+      "h": 61
+    },
+    {
+      "kind": "node",
+      "id": "e_returned",
+      "elementKind": "eventStep",
+      "name": "Book returned",
+      "shape": "rect",
+      "x": 1042,
+      "y": 508,
+      "w": 124,
+      "h": 76
+    },
+    {
+      "kind": "node",
+      "id": "e_ready",
+      "elementKind": "eventStep",
+      "name": "Books to hand out",
+      "shape": "rect",
+      "x": 1190,
+      "y": 226,
+      "w": 124,
+      "h": 77
+    },
+    {
+      "kind": "node",
+      "id": "e_watcher",
+      "elementKind": "eventStep",
+      "name": "Reservation watcher",
+      "shape": "rect",
+      "x": 1338,
+      "y": 85,
+      "w": 124,
+      "h": 56
+    },
+    {
+      "kind": "node",
+      "id": "e_notify",
+      "elementKind": "eventStep",
+      "name": "Notify member",
+      "shape": "rect",
+      "x": 1486,
+      "y": 234,
+      "w": 124,
+      "h": 61
+    },
+    {
+      "kind": "node",
+      "id": "e_notified",
+      "elementKind": "eventStep",
+      "name": "Member notified",
+      "shape": "rect",
+      "x": 1634,
+      "y": 371,
+      "w": 124,
+      "h": 77
+    },
+    {
+      "kind": "edge",
+      "id": "k_1",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 230.88,
+          "y": 166
+        },
+        {
+          "x": 230.88,
+          "y": 188
+        },
+        {
+          "x": 231.16703703703706,
+          "y": 190.1203703703704
+        },
+        {
+          "x": 231.9762962962963,
+          "y": 192.02962962962965
+        },
+        {
+          "x": 233.23000000000002,
+          "y": 193.65
+        },
+        {
+          "x": 234.85037037037037,
+          "y": 194.90370370370368
+        },
+        {
+          "x": 236.75962962962961,
+          "y": 195.712962962963
+        },
+        {
+          "x": 238.88,
+          "y": 196
+        },
+        {
+          "x": 341.12,
+          "y": 196
+        },
+        {
+          "x": 343.2403703703704,
+          "y": 196.2870370370371
+        },
+        {
+          "x": 345.14962962962966,
+          "y": 197.09629629629632
+        },
+        {
+          "x": 346.77,
+          "y": 198.35
+        },
+        {
+          "x": 348.0237037037037,
+          "y": 199.97037037037035
+        },
+        {
+          "x": 348.832962962963,
+          "y": 201.87962962962965
+        },
+        {
+          "x": 349.12,
+          "y": 204
+        },
+        {
+          "x": 349.12,
+          "y": 226.5
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_2",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 378.88,
+          "y": 302.5
+        },
+        {
+          "x": 378.88,
+          "y": 325
+        },
+        {
+          "x": 379.16703703703706,
+          "y": 327.12037037037044
+        },
+        {
+          "x": 379.97629629629637,
+          "y": 329.02962962962965
+        },
+        {
+          "x": 381.23,
+          "y": 330.65
+        },
+        {
+          "x": 382.8503703703704,
+          "y": 331.90370370370374
+        },
+        {
+          "x": 384.75962962962967,
+          "y": 332.71296296296293
+        },
+        {
+          "x": 386.88,
+          "y": 333
+        },
+        {
+          "x": 489.12,
+          "y": 333
+        },
+        {
+          "x": 491.2403703703704,
+          "y": 333.28703703703707
+        },
+        {
+          "x": 493.1496296296297,
+          "y": 334.0962962962963
+        },
+        {
+          "x": 494.77,
+          "y": 335.35
+        },
+        {
+          "x": 496.0237037037037,
+          "y": 336.97037037037035
+        },
+        {
+          "x": 496.83296296296305,
+          "y": 338.8796296296297
+        },
+        {
+          "x": 497.12,
+          "y": 341
+        },
+        {
+          "x": 497.12,
+          "y": 371.5
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_3",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 526.88,
+          "y": 371.5
+        },
+        {
+          "x": 526.88,
+          "y": 341
+        },
+        {
+          "x": 527.167037037037,
+          "y": 338.87962962962973
+        },
+        {
+          "x": 527.9762962962964,
+          "y": 336.9703703703704
+        },
+        {
+          "x": 529.23,
+          "y": 335.35
+        },
+        {
+          "x": 530.8503703703703,
+          "y": 334.09629629629626
+        },
+        {
+          "x": 532.7596296296297,
+          "y": 333.28703703703707
+        },
+        {
+          "x": 534.88,
+          "y": 333
+        },
+        {
+          "x": 637.12,
+          "y": 333
+        },
+        {
+          "x": 639.2403703703704,
+          "y": 332.712962962963
+        },
+        {
+          "x": 641.1496296296297,
+          "y": 331.9037037037037
+        },
+        {
+          "x": 642.77,
+          "y": 330.65
+        },
+        {
+          "x": 644.0237037037036,
+          "y": 329.0296296296296
+        },
+        {
+          "x": 644.8329629629629,
+          "y": 327.1203703703704
+        },
+        {
+          "x": 645.12,
+          "y": 325
+        },
+        {
+          "x": 645.12,
+          "y": 302.5
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_4",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 674.88,
+          "y": 226.5
+        },
+        {
+          "x": 674.88,
+          "y": 204
+        },
+        {
+          "x": 675.1670370370371,
+          "y": 201.87962962962968
+        },
+        {
+          "x": 675.9762962962964,
+          "y": 199.97037037037038
+        },
+        {
+          "x": 677.23,
+          "y": 198.35
+        },
+        {
+          "x": 678.8503703703703,
+          "y": 197.0962962962963
+        },
+        {
+          "x": 680.7596296296297,
+          "y": 196.28703703703704
+        },
+        {
+          "x": 682.88,
+          "y": 196
+        },
+        {
+          "x": 785.12,
+          "y": 196
+        },
+        {
+          "x": 787.2403703703706,
+          "y": 195.71296296296302
+        },
+        {
+          "x": 789.1496296296297,
+          "y": 194.90370370370374
+        },
+        {
+          "x": 790.77,
+          "y": 193.65
+        },
+        {
+          "x": 792.0237037037036,
+          "y": 192.02962962962962
+        },
+        {
+          "x": 792.8329629629629,
+          "y": 190.12037037037038
+        },
+        {
+          "x": 793.12,
+          "y": 188
+        },
+        {
+          "x": 793.12,
+          "y": 133
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_5",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 822.88,
+          "y": 133
+        },
+        {
+          "x": 822.88,
+          "y": 188
+        },
+        {
+          "x": 823.1670370370372,
+          "y": 190.1203703703704
+        },
+        {
+          "x": 823.9762962962964,
+          "y": 192.02962962962965
+        },
+        {
+          "x": 825.23,
+          "y": 193.65
+        },
+        {
+          "x": 826.8503703703703,
+          "y": 194.90370370370368
+        },
+        {
+          "x": 828.7596296296297,
+          "y": 195.712962962963
+        },
+        {
+          "x": 830.88,
+          "y": 196
+        },
+        {
+          "x": 933.12,
+          "y": 196
+        },
+        {
+          "x": 935.2403703703703,
+          "y": 196.2870370370371
+        },
+        {
+          "x": 937.1496296296297,
+          "y": 197.09629629629632
+        },
+        {
+          "x": 938.77,
+          "y": 198.35
+        },
+        {
+          "x": 940.0237037037036,
+          "y": 199.97037037037035
+        },
+        {
+          "x": 940.832962962963,
+          "y": 201.87962962962965
+        },
+        {
+          "x": 941.12,
+          "y": 204
+        },
+        {
+          "x": 941.12,
+          "y": 234
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_6",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 970.88,
+          "y": 295
+        },
+        {
+          "x": 970.88,
+          "y": 470
+        },
+        {
+          "x": 971.1670370370371,
+          "y": 472.1203703703705
+        },
+        {
+          "x": 971.9762962962965,
+          "y": 474.0296296296297
+        },
+        {
+          "x": 973.23,
+          "y": 475.65
+        },
+        {
+          "x": 974.8503703703705,
+          "y": 476.9037037037037
+        },
+        {
+          "x": 976.7596296296297,
+          "y": 477.712962962963
+        },
+        {
+          "x": 978.88,
+          "y": 478
+        },
+        {
+          "x": 1081.12,
+          "y": 478
+        },
+        {
+          "x": 1083.2403703703703,
+          "y": 478.2870370370371
+        },
+        {
+          "x": 1085.1496296296298,
+          "y": 479.0962962962964
+        },
+        {
+          "x": 1086.77,
+          "y": 480.35
+        },
+        {
+          "x": 1088.0237037037036,
+          "y": 481.9703703703704
+        },
+        {
+          "x": 1088.832962962963,
+          "y": 483.8796296296297
+        },
+        {
+          "x": 1089.12,
+          "y": 486
+        },
+        {
+          "x": 1089.12,
+          "y": 508
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_7",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 526.88,
+          "y": 371.5
+        },
+        {
+          "x": 526.88,
+          "y": 341
+        },
+        {
+          "x": 527.167037037037,
+          "y": 338.87962962962973
+        },
+        {
+          "x": 527.9762962962964,
+          "y": 336.9703703703704
+        },
+        {
+          "x": 529.23,
+          "y": 335.35
+        },
+        {
+          "x": 530.8503703703703,
+          "y": 334.09629629629626
+        },
+        {
+          "x": 532.7596296296297,
+          "y": 333.28703703703707
+        },
+        {
+          "x": 534.88,
+          "y": 333
+        },
+        {
+          "x": 1229.12,
+          "y": 333
+        },
+        {
+          "x": 1231.2403703703703,
+          "y": 332.712962962963
+        },
+        {
+          "x": 1233.1496296296298,
+          "y": 331.9037037037037
+        },
+        {
+          "x": 1234.77,
+          "y": 330.65
+        },
+        {
+          "x": 1236.0237037037036,
+          "y": 329.0296296296296
+        },
+        {
+          "x": 1236.832962962963,
+          "y": 327.1203703703704
+        },
+        {
+          "x": 1237.12,
+          "y": 325
+        },
+        {
+          "x": 1237.12,
+          "y": 303
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_8",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1118.88,
+          "y": 508
+        },
+        {
+          "x": 1118.88,
+          "y": 349
+        },
+        {
+          "x": 1119.1670370370373,
+          "y": 346.8796296296297
+        },
+        {
+          "x": 1119.9762962962966,
+          "y": 344.9703703703704
+        },
+        {
+          "x": 1121.23,
+          "y": 343.35
+        },
+        {
+          "x": 1122.8503703703705,
+          "y": 342.09629629629626
+        },
+        {
+          "x": 1124.7596296296297,
+          "y": 341.28703703703707
+        },
+        {
+          "x": 1126.88,
+          "y": 341
+        },
+        {
+          "x": 1229.12,
+          "y": 341
+        },
+        {
+          "x": 1231.2403703703703,
+          "y": 340.712962962963
+        },
+        {
+          "x": 1233.1496296296298,
+          "y": 339.90370370370374
+        },
+        {
+          "x": 1234.77,
+          "y": 338.65
+        },
+        {
+          "x": 1236.0237037037036,
+          "y": 337.02962962962965
+        },
+        {
+          "x": 1236.832962962963,
+          "y": 335.1203703703703
+        },
+        {
+          "x": 1237.12,
+          "y": 333
+        },
+        {
+          "x": 1237.12,
+          "y": 303
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_9",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1266.88,
+          "y": 226
+        },
+        {
+          "x": 1266.88,
+          "y": 204
+        },
+        {
+          "x": 1267.1670370370373,
+          "y": 201.87962962962968
+        },
+        {
+          "x": 1267.9762962962968,
+          "y": 199.97037037037038
+        },
+        {
+          "x": 1269.23,
+          "y": 198.35
+        },
+        {
+          "x": 1270.8503703703705,
+          "y": 197.0962962962963
+        },
+        {
+          "x": 1272.7596296296297,
+          "y": 196.28703703703704
+        },
+        {
+          "x": 1274.88,
+          "y": 196
+        },
+        {
+          "x": 1377.12,
+          "y": 196
+        },
+        {
+          "x": 1379.2403703703703,
+          "y": 195.71296296296302
+        },
+        {
+          "x": 1381.1496296296298,
+          "y": 194.90370370370374
+        },
+        {
+          "x": 1382.77,
+          "y": 193.65
+        },
+        {
+          "x": 1384.0237037037036,
+          "y": 192.02962962962962
+        },
+        {
+          "x": 1384.832962962963,
+          "y": 190.12037037037038
+        },
+        {
+          "x": 1385.12,
+          "y": 188
+        },
+        {
+          "x": 1385.12,
+          "y": 141
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_10",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1414.88,
+          "y": 141
+        },
+        {
+          "x": 1414.88,
+          "y": 188
+        },
+        {
+          "x": 1415.1670370370373,
+          "y": 190.1203703703704
+        },
+        {
+          "x": 1415.9762962962964,
+          "y": 192.02962962962965
+        },
+        {
+          "x": 1417.23,
+          "y": 193.65
+        },
+        {
+          "x": 1418.8503703703705,
+          "y": 194.90370370370368
+        },
+        {
+          "x": 1420.7596296296297,
+          "y": 195.712962962963
+        },
+        {
+          "x": 1422.88,
+          "y": 196
+        },
+        {
+          "x": 1525.12,
+          "y": 196
+        },
+        {
+          "x": 1527.2403703703706,
+          "y": 196.2870370370371
+        },
+        {
+          "x": 1529.1496296296295,
+          "y": 197.09629629629632
+        },
+        {
+          "x": 1530.77,
+          "y": 198.35
+        },
+        {
+          "x": 1532.0237037037036,
+          "y": 199.97037037037035
+        },
+        {
+          "x": 1532.832962962963,
+          "y": 201.87962962962965
+        },
+        {
+          "x": 1533.12,
+          "y": 204
+        },
+        {
+          "x": 1533.12,
+          "y": 234
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "k_11",
+      "relationKind": "eventLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 1562.88,
+          "y": 295
+        },
+        {
+          "x": 1562.88,
+          "y": 325
+        },
+        {
+          "x": 1563.1670370370373,
+          "y": 327.12037037037044
+        },
+        {
+          "x": 1563.9762962962966,
+          "y": 329.02962962962965
+        },
+        {
+          "x": 1565.23,
+          "y": 330.65
+        },
+        {
+          "x": 1566.8503703703702,
+          "y": 331.90370370370374
+        },
+        {
+          "x": 1568.7596296296297,
+          "y": 332.71296296296293
+        },
+        {
+          "x": 1570.88,
+          "y": 333
+        },
+        {
+          "x": 1673.12,
+          "y": 333
+        },
+        {
+          "x": 1675.2403703703706,
+          "y": 333.28703703703707
+        },
+        {
+          "x": 1677.1496296296298,
+          "y": 334.0962962962963
+        },
+        {
+          "x": 1678.77,
+          "y": 335.35
+        },
+        {
+          "x": 1680.0237037037036,
+          "y": 336.97037037037035
+        },
+        {
+          "x": 1680.832962962963,
+          "y": 338.8796296296297
+        },
+        {
+          "x": 1681.12,
+          "y": 341
+        },
+        {
+          "x": 1681.12,
+          "y": 371
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -6,
+    "w": 1792,
+    "h": 632
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": 2,
+      "w": 1776,
+      "h": 616
+    },
+    "tab": {
+      "x": 16,
+      "y": 2,
+      "w": 198,
+      "h": 24,
+      "cut": 8,
+      "text": "events Reserving a book",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "What is on the shelves", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "t_all", "kind": "treeNode", "name": "Riverside branch" },
+      { "id": "t_adults", "kind": "treeNode", "name": "Adults" },
+      { "id": "t_children", "kind": "treeNode", "name": "Children" },
+      { "id": "t_media", "kind": "treeNode", "name": "Media" },
+      { "id": "t_press", "kind": "treeNode", "name": "Magazines", "value": 1050 },
+      { "id": "t_novels", "kind": "treeNode", "name": "Novels", "value": 5200 },
+      { "id": "t_crime", "kind": "treeNode", "name": "Crime", "value": 2100 },
+      { "id": "t_facts", "kind": "treeNode", "name": "Non-fiction" },
+      { "id": "t_history", "kind": "treeNode", "name": "History", "value": 1300 },
+      { "id": "t_nature", "kind": "treeNode", "name": "Nature", "value": 1100 },
+      { "id": "t_cooking", "kind": "treeNode", "name": "Cooking", "value": 800 },
+      { "id": "t_travel", "kind": "treeNode", "name": "Travel", "value": 650 },
+      { "id": "t_picture", "kind": "treeNode", "name": "Picture books", "value": 2600 },
+      { "id": "t_first", "kind": "treeNode", "name": "First readers", "value": 1500 },
+      { "id": "t_comics", "kind": "treeNode", "name": "Comics", "value": 1200 },
+      { "id": "t_audio", "kind": "treeNode", "name": "Audio books", "value": 900 },
+      { "id": "t_films", "kind": "treeNode", "name": "Films", "value": 1400 },
+      { "id": "t_games", "kind": "treeNode", "name": "Games", "value": 480 },
+      { "id": "t_maps", "kind": "treeNode", "name": "Maps", "value": 260 }
+    ],
+    "relations": [
+      { "id": "p_adults", "kind": "parentOf", "source": "t_all", "target": "t_adults" },
+      { "id": "p_children", "kind": "parentOf", "source": "t_all", "target": "t_children" },
+      { "id": "p_media", "kind": "parentOf", "source": "t_all", "target": "t_media" },
+      { "id": "p_press", "kind": "parentOf", "source": "t_all", "target": "t_press" },
+      { "id": "p_novels", "kind": "parentOf", "source": "t_adults", "target": "t_novels" },
+      { "id": "p_crime", "kind": "parentOf", "source": "t_adults", "target": "t_crime" },
+      { "id": "p_facts", "kind": "parentOf", "source": "t_adults", "target": "t_facts" },
+      { "id": "p_history", "kind": "parentOf", "source": "t_facts", "target": "t_history" },
+      { "id": "p_nature", "kind": "parentOf", "source": "t_facts", "target": "t_nature" },
+      { "id": "p_cooking", "kind": "parentOf", "source": "t_facts", "target": "t_cooking" },
+      { "id": "p_travel", "kind": "parentOf", "source": "t_facts", "target": "t_travel" },
+      { "id": "p_picture", "kind": "parentOf", "source": "t_children", "target": "t_picture" },
+      { "id": "p_first", "kind": "parentOf", "source": "t_children", "target": "t_first" },
+      { "id": "p_comics", "kind": "parentOf", "source": "t_children", "target": "t_comics" },
+      { "id": "p_audio", "kind": "parentOf", "source": "t_media", "target": "t_audio" },
+      { "id": "p_films", "kind": "parentOf", "source": "t_media", "target": "t_films" },
+      { "id": "p_games", "kind": "parentOf", "source": "t_media", "target": "t_games" },
+      { "id": "p_maps", "kind": "parentOf", "source": "t_media", "target": "t_maps" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_shelves", "type": "treemap", "name": "What is on the shelves", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "t_all", "x": 0, "y": 0 }, { "ref": "t_adults", "x": 0, "y": 0 }, { "ref": "t_children", "x": 0, "y": 0 }, { "ref": "t_media", "x": 0, "y": 0 }, { "ref": "t_press", "x": 0, "y": 0 },
+        { "ref": "t_novels", "x": 0, "y": 0 }, { "ref": "t_crime", "x": 0, "y": 0 }, { "ref": "t_facts", "x": 0, "y": 0 },
+        { "ref": "t_history", "x": 0, "y": 0 }, { "ref": "t_nature", "x": 0, "y": 0 }, { "ref": "t_cooking", "x": 0, "y": 0 }, { "ref": "t_travel", "x": 0, "y": 0 },
+        { "ref": "t_picture", "x": 0, "y": 0 }, { "ref": "t_first", "x": 0, "y": 0 }, { "ref": "t_comics", "x": 0, "y": 0 },
+        { "ref": "t_audio", "x": 0, "y": 0 }, { "ref": "t_films", "x": 0, "y": 0 }, { "ref": "t_games", "x": 0, "y": 0 }, { "ref": "t_maps", "x": 0, "y": 0 }
+      ],
+      "edges": [
+        { "ref": "p_adults", "routing": "orthogonal" }, { "ref": "p_children", "routing": "orthogonal" }, { "ref": "p_media", "routing": "orthogonal" }, { "ref": "p_press", "routing": "orthogonal" },
+        { "ref": "p_novels", "routing": "orthogonal" }, { "ref": "p_crime", "routing": "orthogonal" }, { "ref": "p_facts", "routing": "orthogonal" },
+        { "ref": "p_history", "routing": "orthogonal" }, { "ref": "p_nature", "routing": "orthogonal" }, { "ref": "p_cooking", "routing": "orthogonal" }, { "ref": "p_travel", "routing": "orthogonal" },
+        { "ref": "p_picture", "routing": "orthogonal" }, { "ref": "p_first", "routing": "orthogonal" }, { "ref": "p_comics", "routing": "orthogonal" },
+        { "ref": "p_audio", "routing": "orthogonal" }, { "ref": "p_films", "routing": "orthogonal" }, { "ref": "p_games", "routing": "orthogonal" }, { "ref": "p_maps", "routing": "orthogonal" }
+      ]
+    }
+  ]
+}

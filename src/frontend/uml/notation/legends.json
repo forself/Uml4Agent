@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "The legend files that make up the notation table, in the order they are merged (uml/notation/merge.js). base = the UML 2.0 legend, which also carries what all legends share (defaults, layout sizes, line styles, arrowheads). legends = one file per notation family (er) or per group of diagram types that follow no standard (tree, logic, gantt). A legend adds entries; it may not replace one that is already there.",
+  "description": "The legend files that make up the notation table, in the order they are merged (uml/notation/merge.js). base = the UML 2.0 legend, which also carries what all legends share (defaults, layout sizes, line styles, arrowheads). legends = one file per notation family (er, sysml, c4, bpmn) or per group of diagram types that follow no standard (tree, chart, business …). A legend adds entries; it may not replace one that is already there.",
   "base": "uml2-notation.json",
-  "legends": ["er-notation.json", "tree-notation.json", "logic-notation.json", "gantt-notation.json", "general-notation.json"]
+  "legends": ["er-notation.json", "tree-notation.json", "logic-notation.json", "gantt-notation.json", "general-notation.json", "chart-notation.json", "business-notation.json", "grammar-notation.json", "story-notation.json", "facility-notation.json", "sysml-notation.json", "c4-notation.json", "architecture-notation.json", "bpmn-notation.json", "process-notation.json", "data-notation.json"]
 }

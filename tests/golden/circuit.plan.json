@@ -1,0 +1,1830 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 36,
+      "y": -10,
+      "w": 848,
+      "h": 374,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 36,
+          "y": -10
+        },
+        {
+          "x": 340,
+          "y": -10
+        },
+        {
+          "x": 340,
+          "y": 6
+        },
+        {
+          "x": 332,
+          "y": 14
+        },
+        {
+          "x": 36,
+          "y": 14
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 44,
+      "y": -6,
+      "text": "circuit Lamp switched by a transistor",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "line",
+      "x1": 70,
+      "y1": 180,
+      "x2": 70,
+      "y2": 193,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "bt1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 70,
+      "y1": 208,
+      "x2": 70,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 80,
+      "y1": 193,
+      "x2": 60,
+      "y2": 193,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 75,
+      "y1": 198,
+      "x2": 65,
+      "y2": 198,
+      "stroke": "--cl-text",
+      "lineWidth": 3
+    },
+    {
+      "op": "line",
+      "x1": 80,
+      "y1": 203,
+      "x2": 60,
+      "y2": 203,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 75,
+      "y1": 208,
+      "x2": 65,
+      "y2": 208,
+      "stroke": "--cl-text",
+      "lineWidth": 3
+    },
+    {
+      "op": "line",
+      "x1": 64,
+      "y1": 183,
+      "x2": 64,
+      "y2": 189,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "line",
+      "x1": 67,
+      "y1": 186,
+      "x2": 61,
+      "y2": 186,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 84,
+      "y": 184.5,
+      "text": "BT1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "text",
+      "x": 84,
+      "y": 200.5,
+      "text": "12 V",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 100,
+      "y1": 60,
+      "x2": 118,
+      "y2": 60,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "s1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 118,
+      "y1": 60,
+      "x2": 142,
+      "y2": 51,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 142,
+      "y1": 60,
+      "x2": 160,
+      "y2": 60,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 130,
+      "y": 74,
+      "text": "S1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "rect",
+      "x": 204,
+      "y": 55,
+      "w": 32,
+      "h": 10,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "f1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 190,
+      "y1": 60,
+      "x2": 250,
+      "y2": 60,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 220,
+      "y": 74,
+      "text": "F1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "text",
+      "x": 220,
+      "y": 90,
+      "text": "1 A",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 290,
+      "y1": 100,
+      "x2": 290,
+      "y2": 118,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "s2",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 290,
+      "y1": 118,
+      "x2": 299,
+      "y2": 142,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 290,
+      "y1": 142,
+      "x2": 290,
+      "y2": 160,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 295,
+      "y1": 130,
+      "x2": 306,
+      "y2": 130,
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "dash": [
+        3,
+        2
+      ]
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 302,
+          "y": 124
+        },
+        {
+          "x": 306,
+          "y": 124
+        },
+        {
+          "x": 306,
+          "y": 136
+        },
+        {
+          "x": 302,
+          "y": 136
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 314,
+      "y": 122,
+      "text": "S2",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 320,
+      "y1": 220,
+      "x2": 334,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "r1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 366,
+      "y1": 220,
+      "x2": 380,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 334,
+      "y": 214,
+      "w": 32,
+      "h": 12,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "text",
+      "x": 350,
+      "y": 234,
+      "text": "R1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "text",
+      "x": 350,
+      "y": 250,
+      "text": "1 kΩ",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 410,
+      "y1": 220,
+      "x2": 424,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "q1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 424,
+      "y1": 208,
+      "x2": 424,
+      "y2": 232,
+      "stroke": "--cl-text",
+      "lineWidth": 3
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 424,
+          "y": 215
+        },
+        {
+          "x": 440,
+          "y": 207
+        },
+        {
+          "x": 440,
+          "y": 200
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 424,
+          "y": 225
+        },
+        {
+          "x": 440,
+          "y": 233
+        },
+        {
+          "x": 440,
+          "y": 240
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 437,
+          "y": 231.5
+        },
+        {
+          "x": 429.4,
+          "y": 231.1
+        },
+        {
+          "x": 432.1,
+          "y": 225.7
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "text",
+      "x": 454,
+      "y": 212,
+      "text": "Q1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 440,
+      "y1": 100,
+      "x2": 440,
+      "y2": 115,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "h1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 440,
+      "y1": 145,
+      "x2": 440,
+      "y2": 160,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "ellipse",
+      "cx": 440,
+      "cy": 130,
+      "rx": 15,
+      "ry": 15,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "line",
+      "x1": 450.6,
+      "y1": 119.4,
+      "x2": 429.4,
+      "y2": 140.6,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 429.4,
+      "y1": 119.4,
+      "x2": 450.6,
+      "y2": 140.6,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 464,
+      "y": 114.5,
+      "text": "H1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "text",
+      "x": 464,
+      "y": 130.5,
+      "text": "12 V, 5 W",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 560,
+      "y1": 100,
+      "x2": 560,
+      "y2": 114,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "r2",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 560,
+      "y1": 146,
+      "x2": 560,
+      "y2": 160,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 554,
+      "y": 114,
+      "w": 12,
+      "h": 32,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "text",
+      "x": 574,
+      "y": 114.5,
+      "text": "R2",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "text",
+      "x": 574,
+      "y": 130.5,
+      "text": "680 Ω",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 567,
+          "y": 203
+        },
+        {
+          "x": 553,
+          "y": 203
+        },
+        {
+          "x": 560,
+          "y": 217
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "d1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 560,
+      "y1": 190,
+      "x2": 560,
+      "y2": 230,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 567,
+      "y1": 217,
+      "x2": 553,
+      "y2": 217,
+      "stroke": "--cl-text",
+      "lineWidth": 2
+    },
+    {
+      "op": "line",
+      "x1": 569,
+      "y1": 208,
+      "x2": 578,
+      "y2": 213,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 578,
+          "y": 213
+        },
+        {
+          "x": 573.1,
+          "y": 212.6
+        },
+        {
+          "x": 575,
+          "y": 209.1
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "line",
+      "x1": 569,
+      "y1": 215,
+      "x2": 578,
+      "y2": 220,
+      "stroke": "--cl-text",
+      "lineWidth": 1
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 578,
+          "y": 220
+        },
+        {
+          "x": 573.1,
+          "y": 219.6
+        },
+        {
+          "x": 575,
+          "y": 216.1
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "text",
+      "x": 584,
+      "y": 194.5,
+      "text": "D1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "text",
+      "x": 584,
+      "y": 210.5,
+      "text": "green",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "line",
+      "x1": 440,
+      "y1": 320,
+      "x2": 440,
+      "y2": 328,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "gnd",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "line",
+      "x1": 430,
+      "y1": 328,
+      "x2": 450,
+      "y2": 328,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 434,
+      "y1": 333,
+      "x2": 446,
+      "y2": 333,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 438,
+      "y1": 338,
+      "x2": 442,
+      "y2": 338,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 650,
+          "y": 90
+        },
+        {
+          "x": 848,
+          "y": 90
+        },
+        {
+          "x": 860,
+          "y": 102
+        },
+        {
+          "x": 860,
+          "y": 202
+        },
+        {
+          "x": 650,
+          "y": 202
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "about"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 848,
+          "y": 90
+        },
+        {
+          "x": 848,
+          "y": 102
+        },
+        {
+          "x": 860,
+          "y": 102
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 658,
+      "y": 98,
+      "text": "S1 switches the supply",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 658,
+      "y": 114,
+      "text": "on, and D1 shows it.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 658,
+      "y": 130,
+      "text": "While S2 is pressed, a",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 658,
+      "y": 146,
+      "text": "small current through R1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 658,
+      "y": 162,
+      "text": "opens Q1, and the lamp H1",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 658,
+      "y": 178,
+      "text": "lights up.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 70,
+          "y": 180
+        },
+        {
+          "x": 70,
+          "y": 60
+        },
+        {
+          "x": 100,
+          "y": 60
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-bt1-s1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 60
+        },
+        {
+          "x": 190,
+          "y": 60
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-s1-f1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 250,
+          "y": 60
+        },
+        {
+          "x": 290,
+          "y": 60
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-f1-j1"
+    },
+    {
+      "op": "ellipse",
+      "cx": 290,
+      "cy": 60,
+      "rx": 3.5,
+      "ry": 3.5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "junction": "w-f1-j1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 290,
+          "y": 60
+        },
+        {
+          "x": 440,
+          "y": 60
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-j1-j2"
+    },
+    {
+      "op": "ellipse",
+      "cx": 440,
+      "cy": 60,
+      "rx": 3.5,
+      "ry": 3.5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "junction": "w-j1-j2"
+    },
+    {
+      "op": "text",
+      "x": 365,
+      "y": 38,
+      "text": "+12 V",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "w-j1-j2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 290,
+          "y": 60
+        },
+        {
+          "x": 290,
+          "y": 100
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-j1-s2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 290,
+          "y": 160
+        },
+        {
+          "x": 290,
+          "y": 220
+        },
+        {
+          "x": 320,
+          "y": 220
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-s2-r1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 380,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-r1-q1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 60
+        },
+        {
+          "x": 440,
+          "y": 100
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-j2-h1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 160
+        },
+        {
+          "x": 440,
+          "y": 200
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-h1-q1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 240
+        },
+        {
+          "x": 440,
+          "y": 300
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-q1-j3"
+    },
+    {
+      "op": "ellipse",
+      "cx": 440,
+      "cy": 300,
+      "rx": 3.5,
+      "ry": 3.5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "junction": "w-q1-j3"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 60
+        },
+        {
+          "x": 560,
+          "y": 60
+        },
+        {
+          "x": 560,
+          "y": 100
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-j2-r2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 560,
+          "y": 160
+        },
+        {
+          "x": 560,
+          "y": 190
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-r2-d1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 560,
+          "y": 230
+        },
+        {
+          "x": 560,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 300
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-d1-j3"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 70,
+          "y": 220
+        },
+        {
+          "x": 70,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 300
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-bt1-j3"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 320
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "w-j3-gnd"
+    },
+    {
+      "op": "ellipse",
+      "cx": 290,
+      "cy": 60,
+      "rx": 3.5,
+      "ry": 3.5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "j1",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "ellipse",
+      "cx": 440,
+      "cy": 60,
+      "rx": 3.5,
+      "ry": 3.5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "j2",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "ellipse",
+      "cx": 440,
+      "cy": 300,
+      "rx": 3.5,
+      "ry": 3.5,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text",
+      "id": "j3",
+      "glyph": "custom",
+      "shape": null
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "bt1",
+      "elementKind": "circuitPart",
+      "name": "BT1",
+      "shape": "rect",
+      "x": 60,
+      "y": 180,
+      "w": 20,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "s1",
+      "elementKind": "circuitPart",
+      "name": "S1",
+      "shape": "rect",
+      "x": 100,
+      "y": 50,
+      "w": 60,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "f1",
+      "elementKind": "circuitPart",
+      "name": "F1",
+      "shape": "rect",
+      "x": 190,
+      "y": 50,
+      "w": 60,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "s2",
+      "elementKind": "circuitPart",
+      "name": "S2",
+      "shape": "rect",
+      "x": 280,
+      "y": 100,
+      "w": 30,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "r1",
+      "elementKind": "circuitPart",
+      "name": "R1",
+      "shape": "rect",
+      "x": 320,
+      "y": 210,
+      "w": 60,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "q1",
+      "elementKind": "circuitPart",
+      "name": "Q1",
+      "shape": "rect",
+      "x": 410,
+      "y": 200,
+      "w": 40,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "h1",
+      "elementKind": "circuitPart",
+      "name": "H1",
+      "shape": "rect",
+      "x": 420,
+      "y": 100,
+      "w": 40,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "r2",
+      "elementKind": "circuitPart",
+      "name": "R2",
+      "shape": "rect",
+      "x": 550,
+      "y": 100,
+      "w": 20,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "d1",
+      "elementKind": "circuitPart",
+      "name": "D1",
+      "shape": "rect",
+      "x": 550,
+      "y": 190,
+      "w": 30,
+      "h": 40
+    },
+    {
+      "kind": "node",
+      "id": "gnd",
+      "elementKind": "circuitPart",
+      "name": "",
+      "shape": "rect",
+      "x": 430,
+      "y": 320,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "about",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 650,
+      "y": 90,
+      "w": 210,
+      "h": 112
+    },
+    {
+      "kind": "edge",
+      "id": "w-bt1-s1",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 70,
+          "y": 180
+        },
+        {
+          "x": 70,
+          "y": 60
+        },
+        {
+          "x": 100,
+          "y": 60
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-s1-f1",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 60
+        },
+        {
+          "x": 190,
+          "y": 60
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-f1-j1",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 250,
+          "y": 60
+        },
+        {
+          "x": 290,
+          "y": 60
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-j1-j2",
+      "relationKind": "circuitWire",
+      "name": "+12 V",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 290,
+          "y": 60
+        },
+        {
+          "x": 440,
+          "y": 60
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-j1-s2",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 290,
+          "y": 60
+        },
+        {
+          "x": 290,
+          "y": 100
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-s2-r1",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 290,
+          "y": 160
+        },
+        {
+          "x": 290,
+          "y": 220
+        },
+        {
+          "x": 320,
+          "y": 220
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-r1-q1",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 380,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-j2-h1",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 60
+        },
+        {
+          "x": 440,
+          "y": 100
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-h1-q1",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 160
+        },
+        {
+          "x": 440,
+          "y": 200
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-q1-j3",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 240
+        },
+        {
+          "x": 440,
+          "y": 300
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-j2-r2",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 60
+        },
+        {
+          "x": 560,
+          "y": 60
+        },
+        {
+          "x": 560,
+          "y": 100
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-r2-d1",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 560,
+          "y": 160
+        },
+        {
+          "x": 560,
+          "y": 190
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-d1-j3",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 560,
+          "y": 230
+        },
+        {
+          "x": 560,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 300
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-bt1-j3",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 70,
+          "y": 220
+        },
+        {
+          "x": 70,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 300
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "w-j3-gnd",
+      "relationKind": "circuitWire",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 440,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 320
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "node",
+      "id": "j1",
+      "elementKind": "circuitJunction",
+      "name": "",
+      "shape": "rect",
+      "x": 280,
+      "y": 50,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "j2",
+      "elementKind": "circuitJunction",
+      "name": "",
+      "shape": "rect",
+      "x": 430,
+      "y": 50,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "kind": "node",
+      "id": "j3",
+      "elementKind": "circuitJunction",
+      "name": "",
+      "shape": "rect",
+      "x": 430,
+      "y": 290,
+      "w": 20,
+      "h": 20
+    }
+  ],
+  "bounds": {
+    "x": 28,
+    "y": -18,
+    "w": 864,
+    "h": 390
+  },
+  "frame": {
+    "rect": {
+      "x": 36,
+      "y": -10,
+      "w": 848,
+      "h": 374
+    },
+    "tab": {
+      "x": 36,
+      "y": -10,
+      "w": 304,
+      "h": 24,
+      "cut": 8,
+      "text": "circuit Lamp switched by a transistor",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

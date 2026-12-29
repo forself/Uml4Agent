@@ -54,10 +54,14 @@ function strokeCurrent(ctx, op, color) {
     ctx.setLineDash([]);
 }
 
-function fillCurrent(ctx, op, color) {
+/** Fill the current path — or the given one — in the colour of the op, as a wash of it when it names a fillAlpha. */
+function fillCurrent(ctx, op, color, path = null) {
     if (!op.fill) return;
     ctx.fillStyle = color(op.fill);
-    ctx.fill();
+    const alpha = ctx.globalAlpha;
+    if (Number.isFinite(op.fillAlpha)) ctx.globalAlpha = alpha * Math.min(1, Math.max(0, op.fillAlpha));
+    if (path) ctx.fill(path); else ctx.fill();
+    ctx.globalAlpha = alpha;
 }
 
 /**
@@ -115,7 +119,7 @@ export function paintPlan(ctx, plan, { color, fontFamily }) {
                     const matrix = new DOMMatrix().translateSelf(op.x, op.y).rotateSelf(((op.rotate || 0) * 180) / Math.PI).scaleSelf(op.sx, op.sy);
                     const shaped = new Path2D();
                     shaped.addPath(p, matrix);
-                    if (op.fill) { ctx.fillStyle = color(op.fill); ctx.fill(shaped); }
+                    fillCurrent(ctx, op, color, shaped);
                     if (op.stroke) {
                         ctx.strokeStyle = color(op.stroke);
                         ctx.lineWidth = op.lineWidth ?? 1.5;
@@ -131,7 +135,7 @@ export function paintPlan(ctx, plan, { color, fontFamily }) {
                 ctx.translate(op.x, op.y);
                 ctx.rotate(op.rotate || 0);
                 if (op.scale) ctx.scale(op.scale, op.scale);
-                if (op.fill) { ctx.fillStyle = color(op.fill); ctx.fill(p); }
+                fillCurrent(ctx, op, color, p);
                 if (op.stroke) {
                     ctx.strokeStyle = color(op.stroke);
                     ctx.lineWidth = op.lineWidth ?? 1.5;
@@ -144,6 +148,14 @@ export function paintPlan(ctx, plan, { color, fontFamily }) {
                 break;
             }
             case 'text': {
+                if (op.rotate) {
+                    ctx.save();
+                    ctx.translate(op.x, op.y);
+                    ctx.rotate(op.rotate);
+                    paintPlan(ctx, { ops: [{ ...op, x: 0, y: 0, rotate: 0 }] }, { color, fontFamily });
+                    ctx.restore();
+                    break;
+                }
                 ctx.font = fontString(op.font, fontFamily);
                 ctx.fillStyle = color(op.color);
                 ctx.textAlign = op.align || 'left';

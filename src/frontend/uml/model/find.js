@@ -13,11 +13,26 @@ import { updateItem, updateDiagram, usedIds } from './edit.js';
 const SKIP_KEYS = new Set([
     'id', 'kind', 'source', 'target', 'members', 'covered', 'messages', 'associationClass', 'style', 'extensions', 'shape',
     'messageKind', 'operator', 'visibility', 'aggregation', 'orientation', 'mode', 'display', 'direction', 'lineStyle',
-    'sourceHead', 'targetHead', 'type', 'keys', 'sourceCardinality', 'targetCardinality', 'foreignKey',
+    'sourceHead', 'targetHead', 'type', 'keys', 'sourceCardinality', 'targetCardinality', 'foreignKey', 'executions', 'sourcePin', 'targetPin',
+    'chartDirection',
 ]);
 /** `type` is a choice on a diagram but the type name of an attribute or a parameter. */
 const TYPED_PARENTS = new Set(['attributes', 'params', 'slots', 'templateParams']);
-const DIAGRAM_KEYS = ['name', 'documentation', 'frame'];
+const DIAGRAM_KEYS = ['name', 'documentation', 'frame', 'chart'];
+const NONE = new Set();
+
+/**
+ * The properties of elements and relations that hold a value of a fixed list (the kind of a gate, of a step …), by the
+ * schema: given as options.choices they are not taken for text, so a replacement cannot turn one into a value that is none.
+ */
+export function choiceKeys(schema) {
+    const out = new Set();
+    const listed = (definition) => !!definition && (Array.isArray(definition.enum) || (typeof definition.$ref === 'string' && Array.isArray(schema.$defs[definition.$ref.split('/').pop()]?.enum)));
+    for (const holder of ['element', 'relation']) {
+        for (const [name, definition] of Object.entries(schema?.$defs?.[holder]?.properties || {})) if (listed(definition) || listed(definition.items)) out.add(name);
+    }
+    return out;
+}
 
 function walk(value, path, visit) {
     if (typeof value === 'string') { visit(path, value); return; }
@@ -29,14 +44,14 @@ function walk(value, path, visit) {
     }
 }
 
-/** Every text of an item: [{ path: (string | number)[], text }]. */
-export function textsOf(item, { diagram = false } = {}) {
+/** Every text of an item: [{ path: (string | number)[], text }]; choices = the properties that hold none (choiceKeys). */
+export function textsOf(item, { diagram = false, choices = NONE } = {}) {
     const out = [];
     if (diagram) {
         for (const key of DIAGRAM_KEYS) if (item[key] !== undefined) walk(item[key], [key], (path, text) => out.push({ path, text }));
         return out;
     }
-    walk(item, [], (path, text) => out.push({ path, text }));
+    walk(item, [], (path, text) => { if (!choices.has(path[0])) out.push({ path, text }); });
     return out;
 }
 
@@ -63,7 +78,8 @@ function countMatches(pattern, text) {
 
 /**
  * Where a query occurs.
- * @param {object} options  { caseSensitive, wholeWord, diagramId } — diagramId limits the search to what that diagram shows
+ * @param {object} options  { caseSensitive, wholeWord, diagramId, choices } — diagramId limits the search to what that diagram
+ *                         shows; choices = properties that are no text (choiceKeys)
  * @returns {{ itemId, itemType: 'element'|'relation'|'diagram', kind, path, field, text, count }[]} one entry per text
  */
 export function findText(doc, query, options = {}) {
@@ -73,7 +89,7 @@ export function findText(doc, query, options = {}) {
     const shown = scope ? usedIds(doc, scope) : null;
     const matches = [];
     const collect = (item, itemType, extra = {}) => {
-        for (const { path, text } of textsOf(item, extra)) {
+        for (const { path, text } of textsOf(item, { choices: options.choices, ...extra })) {
             const count = countMatches(pattern, text);
             if (count) matches.push({ itemId: item.id, itemType, kind: itemType === 'diagram' ? item.type : item.kind, path, field: String(path[0]), text, count });
         }

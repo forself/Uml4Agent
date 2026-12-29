@@ -1,0 +1,76 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "Online reservations of a library", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "g_public", "kind": "boundary", "name": "Public network", "members": ["s_balancer", "s_gateway"] },
+      { "id": "g_private", "kind": "boundary", "name": "Private network", "members": ["s_web1", "s_web2", "j_data", "s_db", "s_cache", "s_queue", "s_mailer"] },
+      { "id": "s_reader", "kind": "cloudService", "serviceType": "user", "name": "Reader" },
+      { "id": "s_internet", "kind": "cloudService", "serviceType": "internet", "name": "Internet" },
+      { "id": "s_gateway", "kind": "cloudService", "serviceType": "gateway", "name": "Gateway" },
+      { "id": "s_balancer", "kind": "cloudService", "serviceType": "loadBalancer", "name": "Load balancer" },
+      { "id": "s_web1", "kind": "cloudService", "serviceType": "container", "name": "Catalogue" },
+      { "id": "s_web2", "kind": "cloudService", "serviceType": "container", "name": "Reservations" },
+      { "id": "j_data", "kind": "cloudJunction" },
+      { "id": "s_db", "kind": "cloudService", "serviceType": "database", "name": "Books and loans" },
+      { "id": "s_cache", "kind": "cloudService", "serviceType": "cache", "name": "Search cache" },
+      { "id": "s_queue", "kind": "cloudService", "serviceType": "queue", "name": "Reservations made" },
+      { "id": "s_mailer", "kind": "cloudService", "serviceType": "function", "name": "Mail sender" },
+      { "id": "s_covers", "kind": "cloudService", "serviceType": "storage", "name": "Cover pictures" },
+      { "id": "s_login", "kind": "cloudService", "serviceType": "identity", "name": "Library card login" }
+    ],
+    "relations": [
+      { "id": "k_reader", "kind": "netLink", "source": "s_reader", "target": "s_internet", "name": "HTTPS" },
+      { "id": "k_gateway", "kind": "netLink", "source": "s_internet", "target": "s_gateway" },
+      { "id": "k_balancer", "kind": "netLink", "source": "s_gateway", "target": "s_balancer" },
+      { "id": "k_login", "kind": "netLink", "source": "s_gateway", "target": "s_login", "lineStyle": "dashed" },
+      { "id": "k_web1", "kind": "netLink", "source": "s_balancer", "target": "s_web1" },
+      { "id": "k_web2", "kind": "netLink", "source": "s_balancer", "target": "s_web2" },
+      { "id": "k_covers", "kind": "netLink", "source": "s_internet", "target": "s_covers" },
+      { "id": "k_data1", "kind": "netLink", "source": "s_web1", "target": "j_data" },
+      { "id": "k_data2", "kind": "netLink", "source": "s_web2", "target": "j_data" },
+      { "id": "k_db", "kind": "netLink", "source": "j_data", "target": "s_db" },
+      { "id": "k_cache", "kind": "netLink", "source": "s_web1", "target": "s_cache" },
+      { "id": "k_queue", "kind": "netLink", "source": "s_web2", "target": "s_queue", "targetHead": "filledTriangle" },
+      { "id": "k_mailer", "kind": "netLink", "source": "s_queue", "target": "s_mailer", "targetHead": "filledTriangle" }
+    ]
+  },
+  "diagrams": [
+    { "id": "d_cloud", "type": "architecture", "name": "Online reservations", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "g_public", "x": 280, "y": 150, "w": 260, "h": 150 },
+        { "ref": "g_private", "x": 600, "y": 40, "w": 440, "h": 370 },
+        { "ref": "s_reader", "x": 40, "y": 200 },
+        { "ref": "s_internet", "x": 160, "y": 200 },
+        { "ref": "s_gateway", "x": 320, "y": 200 },
+        { "ref": "s_balancer", "x": 440, "y": 200 },
+        { "ref": "s_web1", "x": 640, "y": 100 },
+        { "ref": "s_web2", "x": 640, "y": 300 },
+        { "ref": "j_data", "x": 660, "y": 220 },
+        { "ref": "s_db", "x": 800, "y": 200 },
+        { "ref": "s_cache", "x": 800, "y": 100 },
+        { "ref": "s_queue", "x": 790, "y": 300 },
+        { "ref": "s_mailer", "x": 940, "y": 300 },
+        { "ref": "s_covers", "x": 160, "y": 50 },
+        { "ref": "s_login", "x": 320, "y": 350 }
+      ],
+      "edges": [
+        { "ref": "k_reader", "routing": "orthogonal" },
+        { "ref": "k_gateway", "routing": "orthogonal" },
+        { "ref": "k_balancer", "routing": "orthogonal" },
+        { "ref": "k_login", "routing": "orthogonal" },
+        { "ref": "k_web1", "routing": "orthogonal" },
+        { "ref": "k_web2", "routing": "orthogonal" },
+        { "ref": "k_covers", "routing": "orthogonal" },
+        { "ref": "k_data1", "routing": "orthogonal" },
+        { "ref": "k_data2", "routing": "orthogonal" },
+        { "ref": "k_db", "routing": "orthogonal" },
+        { "ref": "k_cache", "routing": "orthogonal" },
+        { "ref": "k_queue", "routing": "orthogonal" },
+        { "ref": "k_mailer", "routing": "orthogonal" }
+      ] }
+  ]
+}

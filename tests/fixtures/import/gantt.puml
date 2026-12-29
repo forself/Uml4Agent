@@ -1,0 +1,40 @@
+@startgantt
+title Clinic opens a second room
+<style>
+ganttDiagram { task { BackGroundColor GreenYellow } }
+</style>
+printscale daily
+Project starts the 5th of january 2026
+saturday are closed
+sunday are closed
+2026-01-16 to 2026-01-19 is closed
+2026-01-17 is opened
+
+[Draw the plan] as [Plan] on {Mira} requires 5 days
+[Plan] is colored in Lavender/LightBlue and is 100% completed
+note bottom
+  The old plan is in the safe.
+  Ask at the desk.
+end note
+then [Get the permit] requires 1 week and 1 day
+[Permit granted] happens at [Get the permit]'s end
+-- Building --
+[Build the walls] on {Jon:50%} {Ravi} requires 9 days and starts at [Get the permit]'s end
+[Lay the floor] requires 3 days
+[Build the walls] -[#blue,dashed]-> [Lay the floor]
+[Order the lamps] starts 2 days after [Plan]'s end and requires 4 days
+[Wire the lamps] ends at [Lay the floor]'s end and requires 2 days
+' the last things
+[Clean up] starts D+30 and ends 2026-02-10
+[Opening day] happens on 2026-02-12
+[Opening day] is somewhere near the river
+today is 2026-01-21
+@endgantt
+
+@startgantt
+/' only two rows,
+   and no day anywhere '/
+[Bake] lasts 2 days
+[Sell] lasts 1 day
+[Bake] -> [Sell]
+@endgantt

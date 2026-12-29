@@ -104,10 +104,10 @@ test('forms: a connector chooses its line and arrowheads, a shape has a name and
         else assert.ok(names.includes('lineStyle') && names.includes('targetHead'), `${kind}: chooses its line`);
     }
     // the arrowheads offered are the ones of the notation table, and the ones the schema allows
-    // (the line ends of other families — the crow's foot of an ER relationship — are not arrowheads to choose from)
+    // (the line ends and line patterns of other families — the crow's foot of an ER relationship, the frame of a BPMN group — are not there to choose from)
     assert.deepEqual(forms.fields.targetHead.options.map((o) => o.value), Object.keys(umlNotation.arrowheads));
     assert.deepEqual(forms.fields.sourceHead.options.map((o) => o.value), schema.$defs.arrowhead.enum);
-    assert.deepEqual(forms.fields.lineStyle.options.map((o) => o.value), Object.keys(notation.lineStyles));
+    assert.deepEqual(forms.fields.lineStyle.options.map((o) => o.value), Object.keys(umlNotation.lineStyles));
     assert.deepEqual(forms.fields.lineJumps.options.map((o) => o.value), schema.$defs.diagram.properties.lineJumps.enum);
     assert.deepEqual(forms.fields.routing.options.map((o) => o.value).sort(), [...schema.$defs.edge.properties.routing.enum].sort(), 'every routing of the schema can be chosen');
 

@@ -4,11 +4,19 @@
  * Both readers turn text into the same neutral description of one diagram (the "IR"), which build.js turns into
  * model elements and views through the edit API:
  *
- *   { type, name, direction, nodes, links, lifelines, timeline, notes, issues }
- *     nodes     [{ key, kinds: [kind, …], shape?, props, parent?, region?, line }]   kinds = candidates, best first
- *     links     [{ from, to, kinds: [kind, …], label?, sourceEnd?, targetEnd?, heads?, dashed?, line }]
+ *   { type, name, direction, settings?, nodes, links, lifelines, timeline, spread?, notes, issues }
+ *     settings  { … }                                               what the diagram as a whole says (diagram.chart; of a Gantt chart diagram.gantt)
+ *     nodes     [{ key, kinds: [kind, …], shape?, props, parent?, region?, refs?, at?, line }]   kinds = candidates, best first;
+ *               parent = the key of what holds it; refs = { property: [key, …] }, other nodes it names;
+ *               at = { x, y, w?, h? }, for a source that says where things stand: its column and row, counted from 0, in
+ *               the grid of what holds it, and how many of each it takes (1). When every node has one and no two claim
+ *               one cell, the nodes stand there (cells.js) instead of where the auto layout would put them
+ *     links     [{ from, to, kinds: [kind, …], label?, sourceEnd?, targetEnd?, heads?, dashed?, props?, line }]
  *     lifelines [{ key, props, line }]                              sequence diagrams
- *     timeline  [{ t: 'message' | 'open' | 'else' | 'close' | 'ref', … }]   sequence diagrams, in time order
+ *     timeline  [{ t: 'message' | 'open' | 'else' | 'close' | 'ref' | 'activate' | 'deactivate', … }]   sequence diagrams,
+ *               in time order; a message from or to null is one that is found or lost, or, when it is of another kind,
+ *               one through the frame (a gate)
+ *     spread    true: the lifelines stand so far apart that the texts of the messages fit between them
  *     notes     [{ text, target?, line }]
  *     issues    [{ code, line, detail }]     what was left out or approximated, so nothing disappears silently
  *
@@ -23,8 +31,9 @@
  */
 import { LIMITS, limitDiagram } from './limits.js';
 
-const MAX_NAME = 512;
-const MAX_TEXT = 4000;
+/** Characters a name and a text may have, as in the schema. */
+export const MAX_NAME = 512;
+export const MAX_TEXT = 4000;
 
 /** Collects what a reader left out or approximated. */
 export function createIssues() {
@@ -134,7 +143,7 @@ function withoutPairs(text) {
     return out + text.slice(done);
 }
 
-/** The character of a numeric code (`#9829;`), or null for a code that is none: beyond Unicode, half of a pair, zero. */
+/** The character of a numeric code (Mermaid `#9829;`, HTML and PlantUML `&#9829;`), or null for a code that is none: beyond Unicode, half of a pair, zero. */
 function characterOf(digits) {
     const code = Number(digits);
     return code > 0 && code <= 0x10FFFF && !(code >= 0xD800 && code <= 0xDFFF) ? String.fromCodePoint(code) : null;
@@ -145,7 +154,7 @@ export function plain(text, breakAs = ' ') {
     return withoutPairs(String(text ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/\\n|\\l|\\r/g, '\n'))         // (List<T> is not a tag)
         .replace(/<\/?(color|size|font|back|img|plain|sub|sup|code|strike|del|span|div|em|strong|small|center)\b[^<>]*>|<[&$][\w-]+>/gi, '')
         .replace(/\*\*(.+?)\*\*|__(.+?)__|\/\/(.+?)\/\/|""(.+?)""/g, (m, a, b, c, d) => a ?? b ?? c ?? d)       // creole emphasis
-        .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/#(\d+);/g, (m, n) => characterOf(n) ?? m)
+        .replace(/[&#]nbsp;/g, ' ').replace(/[&#]lt;/g, '<').replace(/[&#]gt;/g, '>').replace(/[&#]amp;/g, '&').replace(/[&#]quot;/g, '"').replace(/&?#(\d+);/g, (m, n) => characterOf(n) ?? m)
         .split('\n').map((line) => line.trim()).join(breakAs).replace(/[ \t]+/g, ' ').trim();
 }
 
@@ -178,8 +187,8 @@ export function endLabel(text) {
     return { role: raw.slice(0, MAX_NAME) };
 }
 
-/** Split at the separators that are not inside brackets or quotes. */
-export function splitTop(text, separator = ',') {
+/** Split at the separators that are not inside brackets or quotes. keepEmpty: nothing between two of them counts as a part. */
+export function splitTop(text, separator = ',', { keepEmpty = false } = {}) {
     const out = [];
     let depth = 0;
     let quote = null;
@@ -192,7 +201,7 @@ export function splitTop(text, separator = ',') {
         if (ch === separator && depth === 0) { out.push(current); current = ''; } else current += ch;
     }
     out.push(current);
-    return out.map((part) => part.trim()).filter(Boolean);
+    return out.map((part) => part.trim()).filter((part) => keepEmpty || part);
 }
 
 const VISIBILITY = new Set(['+', '-', '#', '~']);

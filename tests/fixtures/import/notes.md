@@ -23,8 +23,8 @@ Customer "1" --> "*" Account
 A kind that has no UML counterpart:
 
 ~~~mermaid
-pie title Votes
-    "Yes" : 12
+moonchart
+    step one
 ~~~
 
 And code that is not a diagram:

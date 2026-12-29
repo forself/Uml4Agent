@@ -1,0 +1,13 @@
+@startjson
+title A shelf
+#highlight "tools" / "0"
+{
+  "shelf": 4,
+  "tools": ["drill", { "saw": "band" }]
+}
+@endjson
+
+@startyaml
+shelf: 5
+tools: []
+@endyaml

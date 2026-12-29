@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Which element kinds and relation kinds each UML 2.0 diagram type may show, and endpoint constraints for relations (source / target = the kinds an end may be, notSource / notTarget = the kinds it may not be, sameKind = both ends of one kind, either = at least one end is of one of these kinds, singleParent = a target has one such relation at most, acyclic = following such relations never leads back, pins = the relation runs from an output pin to an input pin of its ends and an input takes one such relation only, ownPath = how the relation runs is decided by the layout of its diagram, so it has no routing or connection side to choose). Used by the validator, the Studio palette and the connect tool. shape and connector are not UML: a shape is a user-defined drawing (document.shapes), a connector a plain line that has a kind of no family at one end at least (a shape, a block, a step of a flowchart …) — the elements of a family are joined to each other by the relations of that family only. styledLines = the relation kinds that choose their own line style and arrowheads.",
+  "description": "Which element kinds and relation kinds each UML 2.0 diagram type may show, and endpoint constraints for relations (source / target = the kinds an end may be, notSource / notTarget = the kinds it may not be, notSourceWhere / notTargetWhere = { property: [values] }, what it may not be although its kind fits — an event that ends a process starts no flow —, sameKind = both ends of one kind, either = at least one end is of one of these kinds, singleParent = a target has one such relation at most, acyclic = following such relations never leads back, pins = the relation runs from an output pin to an input pin of its ends and an input takes one such relation only, ownPath = how the relation runs is decided by the layout of its diagram, so it has no routing or connection side to choose). Used by the validator, the Studio palette and the connect tool. shape and connector are not UML: a shape is a user-defined drawing (document.shapes), a connector a plain line that has a kind of no family at one end at least (a shape, a block, a step of a flowchart …) — the elements of a family are joined to each other by the relations of that family only. styledLines = the relation kinds that choose their own line style and arrowheads.",
 
   "diagrams": {
     "class":               { "elements": ["class", "interface", "enumeration", "datatype", "primitive", "naryAssociation", "note", "shape", "package"],
@@ -46,16 +46,58 @@
     "mindmap": { "elements": ["treeNode", "note", "shape"], "relations": ["parentOf", "anchor", "connector"] },
     "timeline": { "elements": ["period", "periodEvent", "note", "shape"], "relations": ["anchor", "connector"] },
     "kanban": { "elements": ["kanbanColumn", "kanbanCard", "note", "shape"], "relations": ["anchor", "connector"] },
-    "network": { "elements": ["netDevice", "boundary", "note", "shape"], "relations": ["netLink", "anchor", "connector"] }
+    "network": { "elements": ["netDevice", "boundary", "note", "shape"], "relations": ["netLink", "anchor", "connector"] },
+    "pie": { "elements": ["pieSlice", "note", "shape"], "relations": ["anchor", "connector"] },
+    "matrix": { "elements": ["matrixCell", "matrixItem", "note", "shape"], "relations": ["anchor", "connector"] },
+    "quadrant": { "elements": ["quadrantPoint", "note", "shape"], "relations": ["anchor", "connector"] },
+    "wardley": { "elements": ["wardleyComponent", "note", "shape"], "relations": ["wardleyLink", "anchor", "connector"] },
+    "cynefin": { "elements": ["cynefinItem", "note", "shape"], "relations": ["cynefinMove", "anchor", "connector"] },
+    "railroad": { "elements": ["grammarRule", "note", "shape"], "relations": ["anchor", "connector"] },
+    "journey": { "elements": ["journeySection", "journeyTask", "note", "shape"], "relations": ["anchor", "connector"] },
+    "gitGraph": { "elements": ["gitCommit", "gitBranch", "note", "shape"], "relations": ["gitLink", "anchor", "connector"] },
+    "packet": { "elements": ["packetField", "note", "shape"], "relations": ["anchor", "connector"] },
+    "eventModel": { "elements": ["eventStep", "note", "shape"], "relations": ["eventLink", "anchor", "connector"] },
+    "floorPlan": { "elements": ["room", "wall", "opening", "furniture", "note", "shape"], "relations": ["anchor", "connector"] },
+    "electrical": { "elements": ["circuitPart", "circuitJunction", "note", "shape"], "relations": ["circuitWire", "anchor", "connector"] },
+    "rack": { "elements": ["rack", "rackDevice", "note", "shape"], "relations": ["anchor", "connector"] },
+    "cycle": { "elements": ["stage", "note", "shape"], "relations": ["anchor", "connector"] },
+    "steps": { "elements": ["stage", "note", "shape"], "relations": ["anchor", "connector"] },
+    "pyramid": { "elements": ["stage", "note", "shape"], "relations": ["anchor", "connector"] },
+    "funnel": { "elements": ["stage", "note", "shape"], "relations": ["anchor", "connector"] },
+    "venn": { "elements": ["vennSet", "vennOverlap", "note", "shape"], "relations": ["anchor", "connector"] },
+    "fishbone": { "elements": ["treeNode", "note", "shape"], "relations": ["parentOf", "anchor", "connector"] },
+    "xyChart": { "elements": ["series", "note", "shape"], "relations": ["anchor", "connector"] },
+    "radar": { "elements": ["series", "note", "shape"], "relations": ["anchor", "connector"] },
+    "sankey": { "elements": ["sankeyNode", "note", "shape"], "relations": ["sankeyFlow", "anchor", "connector"] },
+    "treemap": { "elements": ["treeNode", "note", "shape"], "relations": ["parentOf", "anchor", "connector"] },
+    "requirement": { "elements": ["requirement", "requirementElement", "note", "shape"], "relations": ["reqContains", "reqDerive", "reqSatisfy", "reqVerify", "reqRefine", "reqTrace", "reqCopy", "anchor", "connector"] },
+    "c4": { "elements": ["c4Person", "c4System", "c4Container", "c4Component", "c4Boundary", "c4Node", "note", "shape"], "relations": ["c4Rel", "anchor", "connector"] },
+    "architecture": { "elements": ["cloudService", "cloudJunction", "boundary", "note", "shape"], "relations": ["netLink", "anchor", "connector"] },
+    "bpmn": { "elements": ["bpmnPool", "bpmnLane", "bpmnEvent", "bpmnTask", "bpmnSubprocess", "bpmnGateway", "bpmnData", "bpmnAnnotation", "bpmnGroup", "note", "shape"], "relations": ["sequenceFlow", "messageFlow", "bpmnAssociation", "anchor", "connector"] },
+    "sdl": { "elements": ["sdlStep", "note", "shape"], "relations": ["flow", "anchor", "connector"] },
+    "audit": { "elements": ["flowStep", "auditStep", "flowLane", "boundary", "note", "shape"], "relations": ["flow", "anchor", "connector"] },
+    "data": { "elements": ["dataText", "note", "shape"], "relations": ["anchor", "connector"] }
   },
 
   "variants": {
-    "description": "Element kinds the palette offers once per value of a property: one tool for every type of gate, of flip-flop.",
+    "description": "Element kinds the palette offers once per value of a property: one tool for every type of gate, of flip-flop. diagrams = the types of diagram where the property means something; on any other one the kind is a single tool.",
     "gate":     { "property": "gateType", "values": ["and", "or", "not", "nand", "nor", "xor", "xnor", "buffer"] },
     "flipFlop": { "property": "ffType", "values": ["d", "jk", "t", "sr"] },
     "flowStep": { "property": "stepType", "values": ["process", "decision", "terminator", "data", "document", "subprocess", "database", "connector", "preparation", "manualInput", "manualOperation"] },
     "block": { "property": "blockType", "values": ["box", "rounded", "ellipse", "diamond", "triangle", "hexagon", "cylinder", "cloud", "arrowRight", "arrowLeft", "arrowUp", "arrowDown"] },
-    "netDevice": { "property": "deviceType", "values": ["router", "switch", "firewall", "server", "workstation", "laptop", "printer", "cloud", "storage", "accessPoint", "phone"] }
+    "netDevice": { "property": "deviceType", "values": ["router", "switch", "firewall", "server", "workstation", "laptop", "printer", "cloud", "storage", "accessPoint", "phone"] },
+    "wardleyComponent": { "property": "wardleyType", "values": ["component", "anchor"] },
+    "eventStep": { "property": "eventStepType", "values": ["ui", "processor", "command", "readModel", "event"] },
+    "opening": { "property": "openingType", "values": ["door", "doubleDoor", "slidingDoor", "window", "passage"] },
+    "furniture": { "property": "furnitureType", "values": ["desk", "chair", "table", "roundTable", "meetingTable", "sofa", "armchair", "bed", "cabinet", "shelf", "counter", "stove", "sink", "toilet", "shower", "bathtub", "plant", "stairs", "elevator", "column", "whiteboard", "screen"] },
+    "circuitPart": { "property": "partType", "values": ["resistor", "variableResistor", "capacitor", "polarizedCapacitor", "inductor", "transformer", "diode", "led", "zener", "npn", "pnp", "nmos", "battery", "dcSource", "acSource", "currentSource", "ground", "switch", "pushButton", "fuse", "lamp", "motor", "ammeter", "voltmeter", "opAmp", "terminal", "relay"] },
+    "series": { "property": "seriesType", "values": ["bar", "line", "area"], "diagrams": ["xyChart"] },
+    "cloudService": { "property": "serviceType", "values": ["server", "database", "disk", "cloud", "internet", "function", "container", "queue", "storage", "cache", "loadBalancer", "gateway", "user", "mobile", "monitoring", "identity"] },
+    "bpmnEvent": { "property": "eventType", "values": ["start", "intermediateCatch", "intermediateThrow", "end"] },
+    "bpmnGateway": { "property": "gatewayType", "values": ["exclusive", "inclusive", "parallel", "complex", "eventBased"] },
+    "bpmnData": { "property": "dataType", "values": ["object", "input", "output", "store"] },
+    "sdlStep": { "property": "sdlType", "values": ["start", "state", "input", "output", "task", "decision", "save", "procedureCall", "procedureStart", "procedureReturn", "createRequest", "stop", "connector"] },
+    "auditStep": { "property": "auditType", "values": ["taggedProcess", "taggedDocument", "multipleDocuments", "manualFile", "clericalOperation", "transactionFile", "tape", "diskStorage", "mergeFile", "extractFile", "sort", "check", "keying", "display"] }
   },
 
   "logic": {
@@ -75,27 +117,33 @@
 
   "families": {
     "description": "Notation families: a standard that a set of diagram types and of element / relation kinds follows. In the Studio a family is a category of its own, and its mark is shown beside every diagram type and palette entry that belongs to it. diagrams = the diagram types of the family; elements / relations = the kinds of the family. A kind that no family lists is UML, unless it is listed under shared (kinds every family has — a note and its anchor line: they count as the family of the diagram they are in) or under generic (kinds that follow no standard: custom shapes, plain connectors, and the kinds of the diagram types that are of no family — hierarchy and organisation charts …).",
-    "order": ["uml", "er"],
+    "order": ["uml", "er", "sysml", "c4", "bpmn"],
     "uml": { "mark": "UML", "diagrams": ["class", "object", "package", "component", "compositeStructure", "deployment", "usecase", "activity", "statemachine", "sequence", "communication", "interactionOverview", "timing"] },
     "er":  { "mark": "ER", "diagrams": ["er", "erChen"], "elements": ["entity"], "relations": ["relationship"] },
     "shared":  { "elements": ["note"], "relations": ["anchor"] },
-    "generic": { "elements": ["shape", "treeNode", "orgPosition", "gate", "logicInput", "logicOutput", "flipFlop", "logicBlock", "task", "milestone", "flowStep", "flowLane", "boundary", "block", "netDevice", "kanbanColumn", "kanbanCard", "period", "periodEvent"],
-                 "relations": ["connector", "parentOf", "reportsDotted", "wire", "precedes", "flow", "netLink"] }
+    "generic": { "elements": ["shape", "treeNode", "orgPosition", "gate", "logicInput", "logicOutput", "flipFlop", "logicBlock", "task", "milestone", "flowStep", "flowLane", "boundary", "block", "netDevice", "kanbanColumn", "kanbanCard", "period", "periodEvent", "pieSlice", "matrixCell", "matrixItem", "quadrantPoint", "wardleyComponent", "cynefinItem", "grammarRule", "journeySection", "journeyTask", "gitBranch", "gitCommit", "packetField", "eventStep", "room", "wall", "opening", "furniture", "circuitPart", "circuitJunction", "rack", "rackDevice", "stage", "vennSet", "vennOverlap", "series", "sankeyNode", "cloudService", "cloudJunction", "sdlStep", "auditStep", "dataText"],
+                 "relations": ["connector", "parentOf", "reportsDotted", "wire", "precedes", "flow", "netLink", "wardleyLink", "cynefinMove", "gitLink", "eventLink", "circuitWire", "sankeyFlow"] },
+    "sysml": { "mark": "SysML", "diagrams": ["requirement"], "elements": ["requirement", "requirementElement"], "relations": ["reqContains", "reqDerive", "reqSatisfy", "reqVerify", "reqRefine", "reqTrace", "reqCopy"] },
+    "c4": { "mark": "C4", "diagrams": ["c4"], "elements": ["c4Person", "c4System", "c4Container", "c4Component", "c4Boundary", "c4Node"], "relations": ["c4Rel"] },
+    "bpmn": { "mark": "BPMN", "diagrams": ["bpmn"], "elements": ["bpmnPool", "bpmnLane", "bpmnEvent", "bpmnTask", "bpmnSubprocess", "bpmnGateway", "bpmnData", "bpmnAnnotation", "bpmnGroup"], "relations": ["sequenceFlow", "messageFlow", "bpmnAssociation"] }
   },
 
   "categories": {
     "description": "What a diagram is for. Every diagram type is in exactly one category. The Studio lists the diagram types family by family first (families.order), then category by category (order), each with the mark of its family.",
-    "order": ["structure", "architecture", "process", "interaction", "requirements", "organization", "planning", "circuit", "general", "ideas"],
+    "order": ["structure", "architecture", "process", "interaction", "requirements", "organization", "planning", "circuit", "general", "ideas", "charts", "business", "space"],
     "planning":     ["gantt", "timeline", "kanban"],
-    "circuit":      ["logic"],
+    "circuit":      ["logic", "electrical"],
     "organization": ["hierarchy", "orgChart"],
-    "structure":    ["class", "object", "package", "compositeStructure", "er", "erChen"],
-    "architecture": ["component", "deployment", "network"],
-    "process":      ["activity", "statemachine", "flowchart"],
+    "structure":    ["class", "object", "package", "compositeStructure", "er", "erChen", "railroad", "packet", "data"],
+    "architecture": ["component", "deployment", "network", "c4", "architecture"],
+    "process":      ["activity", "statemachine", "flowchart", "gitGraph", "eventModel", "bpmn", "sdl", "audit"],
     "interaction":  ["sequence", "communication", "interactionOverview", "timing"],
-    "requirements": ["usecase"],
+    "requirements": ["usecase", "journey", "requirement"],
     "general": ["block"],
-    "ideas": ["mindmap"]
+    "ideas": ["mindmap"],
+    "charts": ["pie", "xyChart", "radar", "sankey", "treemap"],
+    "business": ["matrix", "quadrant", "wardley", "cynefin", "cycle", "steps", "pyramid", "funnel", "venn", "fishbone"],
+    "space": ["floorPlan", "rack"]
   },
 
   "relationEnds": {
@@ -108,7 +156,7 @@
     "controlFlow":    { "notSource": ["activityFinal", "flowFinal", "note", "partition", "expansionRegion", "interruptibleRegion"], "notTarget": ["initial", "note", "partition", "expansionRegion", "interruptibleRegion"] },
     "objectFlow":     { "notSource": ["activityFinal", "flowFinal", "note", "partition", "expansionRegion", "interruptibleRegion"], "notTarget": ["initial", "note", "partition", "expansionRegion", "interruptibleRegion"] },
     "anchor":         { "source": ["note"] },
-    "connector":      { "either": ["shape", "flowStep", "flowLane", "boundary", "block", "netDevice", "treeNode", "orgPosition", "kanbanColumn", "kanbanCard", "period", "periodEvent"] },
+    "connector":      { "either": ["shape", "flowStep", "flowLane", "boundary", "block", "netDevice", "treeNode", "orgPosition", "kanbanColumn", "kanbanCard", "period", "periodEvent", "pieSlice", "matrixCell", "matrixItem", "quadrantPoint", "wardleyComponent", "cynefinItem", "grammarRule", "journeySection", "journeyTask", "gitBranch", "gitCommit", "packetField", "eventStep", "room", "wall", "opening", "furniture", "rack", "rackDevice", "stage", "vennSet", "vennOverlap", "series", "sankeyNode", "cloudService", "cloudJunction", "sdlStep", "auditStep", "dataText"] },
     "relationship":   { "source": ["entity"], "target": ["entity"] },
     "parentOf":       { "source": ["treeNode", "orgPosition"], "target": ["treeNode", "orgPosition"], "sameKind": true, "singleParent": true, "acyclic": true },
     "reportsDotted":  { "source": ["orgPosition"], "target": ["orgPosition"] },
@@ -120,8 +168,25 @@
     "packageImport":  { "target": ["package"] },
     "packageMerge":   { "source": ["package"], "target": ["package"] },
     "containment":    { "source": ["package"] },
-    "flow": { "source": ["flowStep", "boundary"], "target": ["flowStep", "boundary"] },
-    "netLink": { "source": ["netDevice", "boundary"], "target": ["netDevice", "boundary"] }
+    "flow": { "source": ["flowStep", "boundary", "sdlStep", "auditStep"], "target": ["flowStep", "boundary", "sdlStep", "auditStep"] },
+    "netLink": { "source": ["netDevice", "boundary", "cloudService", "cloudJunction"], "target": ["netDevice", "boundary", "cloudService", "cloudJunction"] },
+    "wardleyLink": { "source": ["wardleyComponent"], "target": ["wardleyComponent"], "ownPath": true },
+    "cynefinMove": { "source": ["cynefinItem"], "target": ["cynefinItem"], "ownPath": true },
+    "gitLink": { "source": ["gitCommit"], "target": ["gitCommit"], "acyclic": true, "ownPath": true },
+    "eventLink": { "source": ["eventStep"], "target": ["eventStep"], "ownPath": true },
+    "circuitWire": { "source": ["circuitPart", "circuitJunction"], "target": ["circuitPart", "circuitJunction"], "pins": true, "ownPath": true },
+    "sankeyFlow": { "source": ["sankeyNode"], "target": ["sankeyNode"], "ownPath": true },
+    "reqContains": { "source": ["requirement"], "target": ["requirement"], "singleParent": true, "acyclic": true },
+    "reqDerive": { "source": ["requirement"], "target": ["requirement"] },
+    "reqSatisfy": { "source": ["requirementElement", "requirement"], "target": ["requirement"] },
+    "reqVerify": { "source": ["requirementElement", "requirement"], "target": ["requirement"] },
+    "reqRefine": { "source": ["requirementElement", "requirement"], "target": ["requirement"] },
+    "reqTrace": { "source": ["requirement", "requirementElement"], "target": ["requirement", "requirementElement"] },
+    "reqCopy": { "source": ["requirement"], "target": ["requirement"] },
+    "c4Rel": { "source": ["c4Person", "c4System", "c4Container", "c4Component", "c4Boundary", "c4Node"], "target": ["c4Person", "c4System", "c4Container", "c4Component", "c4Boundary", "c4Node"] },
+    "sequenceFlow": { "source": ["bpmnEvent", "bpmnTask", "bpmnSubprocess", "bpmnGateway"], "target": ["bpmnEvent", "bpmnTask", "bpmnSubprocess", "bpmnGateway"], "notSourceWhere": { "eventType": ["end"] }, "notTargetWhere": { "eventType": ["start"] } },
+    "messageFlow": { "source": ["bpmnPool", "bpmnTask", "bpmnSubprocess", "bpmnEvent"], "target": ["bpmnPool", "bpmnTask", "bpmnSubprocess", "bpmnEvent"], "notSourceWhere": { "eventType": ["start", "intermediateCatch"] }, "notTargetWhere": { "eventType": ["intermediateThrow", "end"] } },
+    "bpmnAssociation": { "source": ["bpmnPool", "bpmnLane", "bpmnEvent", "bpmnTask", "bpmnSubprocess", "bpmnGateway", "bpmnData", "bpmnAnnotation", "bpmnGroup"], "target": ["bpmnPool", "bpmnLane", "bpmnEvent", "bpmnTask", "bpmnSubprocess", "bpmnGateway", "bpmnData", "bpmnAnnotation", "bpmnGroup"], "either": ["bpmnData", "bpmnAnnotation"] }
   },
 
   "libraryKinds": {
@@ -129,7 +194,7 @@
     "kinds": ["shape"]
   },
 
-  "selfRelations": ["association", "transition", "link", "controlFlow", "objectFlow", "dependency", "connector", "relationship", "wire", "flow"],
+  "selfRelations": ["association", "transition", "link", "controlFlow", "objectFlow", "dependency", "connector", "relationship", "wire", "flow", "circuitWire", "c4Rel"],
 
   "messageEnds": {
     "sequence":      { "lifelines": ["lifeline"], "lostAllowsNullTarget": true, "foundAllowsNullSource": true,
@@ -139,12 +204,34 @@
   },
 
   "placement": {
-    "description": "How the Studio places a new element of each kind. node = free x/y in diagram.nodes; lifeline = a column (sequence) or row (timing) in diagram.lifelines; message = dragged between two lifelines; timelineItem = ordered along the time axis on a lifeline; fragment = wraps messages; task = a row of a Gantt chart: its place comes from its dates and its order, not from x / y; span = measures an interval on a lifeline (sequence: between two messages; timing: from a point in time); none = never offered (derived or created together with another kind).",
+    "description": "How the Studio places a new element of each kind. node = free x/y in diagram.nodes; arranged = also in diagram.nodes, but where it is drawn follows from what it says — its value, its order, what holds it, what it hangs on (uml/layout/charts), so its x / y are 0; lifeline = a column (sequence) or row (timing) in diagram.lifelines; message = dragged between two lifelines; timelineItem = ordered along the time axis on a lifeline; fragment = wraps messages; task = a row of a Gantt chart: its place comes from its dates and its order, not from x / y; span = measures an interval on a lifeline (sequence: between two messages; timing: from a point in time); none = never offered (derived or created together with another kind).",
     "default": "node",
     "sequence":      { "lifeline": "lifeline", "message": "message", "fragment": "fragment", "interactionUse": "timelineItem", "stateInvariant": "timelineItem", "continuation": "timelineItem", "durationConstraint": "span" },
     "communication": { "message": "message" },
     "timing":        { "lifeline": "lifeline", "timeline": "none", "stateInvariant": "none", "message": "message", "durationConstraint": "span" },
-    "gantt":         { "task": "task", "milestone": "task" }
+    "gantt":         { "task": "task", "milestone": "task" },
+    "pie": { "pieSlice": "arranged" },
+    "matrix": { "matrixCell": "arranged", "matrixItem": "arranged" },
+    "quadrant": { "quadrantPoint": "arranged" },
+    "wardley": { "wardleyComponent": "arranged" },
+    "cynefin": { "cynefinItem": "arranged" },
+    "railroad": { "grammarRule": "arranged" },
+    "journey": { "journeySection": "arranged", "journeyTask": "arranged" },
+    "gitGraph": { "gitBranch": "arranged", "gitCommit": "arranged" },
+    "packet": { "packetField": "arranged" },
+    "eventModel": { "eventStep": "arranged" },
+    "rack": { "rack": "arranged", "rackDevice": "arranged" },
+    "cycle": { "stage": "arranged" },
+    "steps": { "stage": "arranged" },
+    "pyramid": { "stage": "arranged" },
+    "funnel": { "stage": "arranged" },
+    "venn": { "vennSet": "arranged", "vennOverlap": "arranged" },
+    "fishbone": { "treeNode": "arranged" },
+    "xyChart": { "series": "arranged" },
+    "radar": { "series": "arranged" },
+    "sankey": { "sankeyNode": "arranged" },
+    "treemap": { "treeNode": "arranged" },
+    "data": { "dataText": "arranged" }
   },
 
   "containers": {
@@ -159,25 +246,37 @@
     "block": ["boundary"],
     "timeline": ["period"],
     "kanban": ["kanbanColumn"],
-    "network": ["boundary"]
+    "network": ["boundary"],
+    "matrix": ["matrixCell"],
+    "journey": ["journeySection"],
+    "gitGraph": ["gitBranch"],
+    "rack": ["rack"],
+    "c4": ["c4Boundary", "c4Node"],
+    "architecture": ["boundary"],
+    "bpmn": ["bpmnPool", "bpmnLane", "bpmnSubprocess"],
+    "audit": ["flowLane", "boundary"]
   },
 
   "borderHosts": {
     "description": "Element kinds that own only the nodes that sit on their border (notation onBorder: pins, ports, expansion nodes) — not whatever happens to be dropped on them.",
-    "activity": ["action"]
+    "activity": ["action"],
+    "bpmn": ["bpmnTask", "bpmnSubprocess"]
   },
 
   "autoLayout": {
-    "description": "Settings of the layered auto layout (uml/layout/auto-layout.js). semantic = diagram types whose positions are derived from meaning, so there is nothing to arrange; direction = TB (layers top to bottom) or LR; reverse = relation kinds whose target belongs above its source (a superclass above its subclasses); gap = the room left between layers, between nodes of a layer, inside containers; gapByType = other gaps for one diagram type (Chen notation puts a diamond on every relationship); algorithm = diagram types that are arranged another way than in layers (tree: uml/layout/tree-layout.js, along the relation kinds of tree.relations — tree.balanced = the types whose trees grow to both sides of the root, a mind map; stack: the containers side by side as columns, what each holds stacked in it, with the gaps and the column width of stack.gap — a board, a timeline); lanes = a diagram that shows one of lanes.kinds is arranged by its lanes: a step in the row of how far along the flow it is and in the column of its lane (a cross-functional flowchart).",
-    "semantic":  ["sequence", "timing", "gantt"],
-    "direction": { "default": "TB", "usecase": "LR", "communication": "LR", "logic": "LR", "mindmap": "LR" },
-    "reverse":   ["generalization", "realization", "extend", "anchor"],
+    "description": "Settings of the layered auto layout (uml/layout/auto-layout.js). semantic = diagram types whose positions are derived from meaning, so there is nothing to arrange; direction = TB (layers top to bottom) or LR; reverse = relation kinds whose target belongs above its source (a superclass above its subclasses); gap = the room left between layers, between nodes of a layer, inside containers; gapByType = other gaps for one diagram type (Chen notation puts a diamond on every relationship); algorithm = diagram types that are arranged another way than in layers (tree: uml/layout/tree-layout.js, along the relation kinds of tree.relations — tree.balanced = the types whose trees grow to both sides of the root, a mind map; stack: the containers side by side as columns, what each holds stacked in it, with the gaps and the column width of stack.gap — a board, a timeline); lanes = a diagram that shows one of lanes.kinds is arranged by its lanes: a step in the row of how far along the flow it is and in the column of its lane (a cross-functional flowchart); fromFirstLine = the diagram types where relations that lead round in a circle begin at the source of the first of them (who uses a system stands above it, although it answers); pools = the settings of the arrangement of processes, with or without pools and lanes (uml/layout/pool-layout.js).",
+    "semantic":  ["sequence", "timing", "gantt", "pie", "matrix", "quadrant", "wardley", "cynefin", "railroad", "journey", "gitGraph", "packet", "eventModel", "rack", "cycle", "steps", "pyramid", "funnel", "venn", "fishbone", "xyChart", "radar", "sankey", "treemap", "data"],
+    "direction": { "default": "TB", "usecase": "LR", "communication": "LR", "logic": "LR", "mindmap": "LR", "electrical": "LR", "requirement": "TB", "c4": "TB", "architecture": "LR", "bpmn": "LR", "sdl": "TB", "audit": "TB" },
+    "reverse":   ["generalization", "realization", "extend", "anchor", "reqDerive", "reqSatisfy", "reqVerify", "reqRefine", "reqTrace", "reqCopy"],
     "gap":       { "layer": 70, "node": 40, "padding": 30, "header": 40, "origin": 40 },
-    "gapByType": { "erChen": { "layer": 130, "node": 70, "origin": 70 } },
-    "algorithm": { "hierarchy": "tree", "orgChart": "tree", "mindmap": "tree", "timeline": "stack", "kanban": "stack" },
+    "gapByType": { "erChen": { "layer": 130, "node": 70, "origin": 70 }, "c4": { "layer": 110, "node": 100, "padding": 50, "header": 60 }, "architecture": { "layer": 90, "node": 50 } },
+    "algorithm": { "hierarchy": "tree", "orgChart": "tree", "mindmap": "tree", "timeline": "stack", "kanban": "stack", "floorPlan": "none", "fishbone": "tree", "treemap": "tree", "bpmn": "pools", "sdl": "pools", "audit": "pools" },
     "tree":      { "relations": ["parentOf"], "gap": { "level": 50, "sibling": 24, "tree": 60 }, "balanced": ["mindmap"] },
     "stack":     { "gap": { "column": 20, "item": 10, "padding": 10, "width": 180, "minHeight": 120 } },
-    "lanes":     { "kinds": ["flowLane"], "gap": { "step": 30, "row": 44, "padding": 24, "width": 170, "box": 16 } }
+    "lanes":     { "kinds": ["flowLane"], "gap": { "step": 30, "row": 44, "padding": 24, "width": 170, "box": 16 } },
+    "fromFirstLine": ["c4"],
+    "pools": { "description": "algorithm \"pools\" (uml/layout/pool-layout.js): processes, in pools and lanes or in none. bands = the kinds that are pools and lanes; lanes = those of them that lie against each other in no pool as well; frames = kinds that are only drawn around steps; level = relation kinds whose two ends may stand in the same column (a message); beside = relation kinds that lead to what stands next to a step (data, a remark); gap = the room between columns, rows, pools, and within a band.", "bands": ["bpmnPool", "bpmnLane", "flowLane"], "lanes": ["bpmnLane", "flowLane"], "frames": ["bpmnGroup"], "level": ["messageFlow"], "beside": ["bpmnAssociation", "anchor", "connector"], "gap": { "column": 56, "row": 24, "padding": 24, "pool": 40 } }
   },
-  "styledLines": ["connector", "flow", "netLink"]
+  "styledLines": ["connector", "flow", "netLink"],
+  "terminals": { "description": "Kinds with terminals: the ends of their leads, where wires are joined (relationEnds pins). Any number of wires may meet at one, and a wire may start or end at any of them (uml/model/logic.js). pins = their names, by + values = other names for some values of a property. A wire made without saying where starts at the last and ends in the first. The notation says where they are: the pins of the drawing have the same names.", "circuitPart": { "pins": ["1", "2"], "by": "partType", "values": { "transformer": ["1", "2", "3", "4"], "npn": ["b", "c", "e"], "pnp": ["b", "c", "e"], "nmos": ["g", "d", "s"], "ground": ["1"], "opAmp": ["+", "-", "out"], "terminal": ["1"], "relay": ["A1", "A2", "11", "14"] } }, "circuitJunction": { "pins": ["1"] } }
 }

@@ -23,7 +23,7 @@ export { buildRenderPlan } from './render/render-plan.js';
 export { shapeOps } from './render/custom-shape.js';
 export { captureShape, shapeFromPlan } from './render/capture.js';
 export * from './model/stencil.js';
-export { findText, replaceText, queryPattern, textsOf, snippet } from './model/find.js';
+export { findText, replaceText, choiceKeys, queryPattern, textsOf, snippet } from './model/find.js';
 export { paintPlan, fontString, collectTokens } from './render/painter-canvas.js';
 export * from './render/text-format.js';
 export * from './render/text-parse.js';

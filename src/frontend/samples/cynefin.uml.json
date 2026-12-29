@@ -1,0 +1,43 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "What a library deals with", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "c_young", "kind": "cynefinItem", "name": "Win young readers", "domain": "complex" },
+      { "id": "c_room", "kind": "cynefinItem", "name": "What the new reading room will be used for", "domain": "complex" },
+      { "id": "c_together", "kind": "cynefinItem", "name": "Work with the schools", "domain": "complex" },
+      { "id": "c_search", "kind": "cynefinItem", "name": "Choose new catalogue software", "domain": "complicated" },
+      { "id": "c_heating", "kind": "cynefinItem", "name": "Replace the heating", "domain": "complicated" },
+      { "id": "c_law", "kind": "cynefinItem", "name": "Copyright of scanned papers", "domain": "complicated" },
+      { "id": "c_loan", "kind": "cynefinItem", "name": "Lend and take back", "domain": "clear" },
+      { "id": "c_card", "kind": "cynefinItem", "name": "Issue a library card", "domain": "clear" },
+      { "id": "c_shelve", "kind": "cynefinItem", "name": "Put books back on the shelf", "domain": "clear" },
+      { "id": "c_backup", "kind": "cynefinItem", "name": "Daily back-up", "domain": "clear" },
+      { "id": "c_flood", "kind": "cynefinItem", "name": "Water in the cellar", "domain": "chaotic" },
+      { "id": "c_outage", "kind": "cynefinItem", "name": "Catalogue is down", "domain": "chaotic" },
+      { "id": "c_complaints", "kind": "cynefinItem", "name": "More and more complaints", "domain": "confusion" }
+    ],
+    "relations": [
+      { "id": "m_restore", "kind": "cynefinMove", "source": "c_outage", "target": "c_backup", "name": "after the repair" },
+      { "id": "m_ask", "kind": "cynefinMove", "source": "c_complaints", "target": "c_together", "name": "ask them" },
+      { "id": "m_rules", "kind": "cynefinMove", "source": "c_search", "target": "c_card", "name": "write it down" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_library", "type": "cynefin", "name": "What the library deals with", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "c_young", "x": 0, "y": 0 }, { "ref": "c_room", "x": 0, "y": 0 }, { "ref": "c_together", "x": 0, "y": 0 }, { "ref": "c_search", "x": 0, "y": 0 },
+        { "ref": "c_heating", "x": 0, "y": 0 }, { "ref": "c_law", "x": 0, "y": 0 }, { "ref": "c_loan", "x": 0, "y": 0 }, { "ref": "c_card", "x": 0, "y": 0 },
+        { "ref": "c_shelve", "x": 0, "y": 0 }, { "ref": "c_backup", "x": 0, "y": 0 }, { "ref": "c_flood", "x": 0, "y": 0 }, { "ref": "c_outage", "x": 0, "y": 0 },
+        { "ref": "c_complaints", "x": 0, "y": 0 }
+      ],
+      "edges": [
+        { "ref": "m_restore" }, { "ref": "m_ask" }, { "ref": "m_rules" }
+      ]
+    }
+  ]
+}

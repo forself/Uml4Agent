@@ -66,13 +66,18 @@ test('every free-form sample: valid afterwards, siblings do not overlap, members
         const layout = layoutDiagram(doc, diagram.id, { notation, rules, measurer });
         const borderNode = new Set(layout.nodes.filter((n) => n.spec.onBorder).map((n) => n.id));
         // nodes on a border are centred on that border line and a lane nested in a lane starts right under its
-        // parent's header band; everything else lands on the grid
+        // parent's header band; everything else lands on the grid (the steps of a process that is arranged in rows and
+        // columns — algorithm "pools" — with their middles, so that the lines between them run straight)
         const kindOf = new Map(layout.nodes.map((n) => [n.id, n.kind]));
+        const rect = new Map(layout.nodes.map((n) => [n.id, n.rect]));
+        const near = (v) => Math.abs(v - Math.round(v / 10) * 10) <= 0.5;
+        const byMiddle = rules.autoLayout.algorithm?.[diagram.type] === 'pools';
         for (const view of diagram.nodes) {
             const nestedLane = kindOf.get(view.ref) === 'partition' && kindOf.get(containerOf(doc, view.ref)) === 'partition';
-            if (!borderNode.has(view.ref) && !nestedLane) assert.ok(view.x % 10 === 0 && view.y % 10 === 0, `${name} ${view.ref}: on the grid`);
+            const r = rect.get(view.ref);
+            const onGrid = (view.x % 10 === 0 && view.y % 10 === 0) || (byMiddle && near(r.x + r.w / 2) && near(r.y + r.h / 2));
+            if (!borderNode.has(view.ref) && !nestedLane) assert.ok(onGrid, `${name} ${view.ref}: on the grid`);
         }
-        const rect = new Map(layout.nodes.map((n) => [n.id, n.rect]));
         const parent = new Map(layout.nodes.map((n) => [n.id, containerOf(doc, n.id)]));
         const shown = new Set(rect.keys());
         const top = (id) => (parent.get(id) && shown.has(parent.get(id)) ? parent.get(id) : null);

@@ -245,6 +245,17 @@ export function parseOperands(text) {
 export const operandsToText = (list) => (list || [])
     .map((op) => `${op.guard ? `[${op.guard}] ` : ''}${(op.messages || []).join(', ')}`).join('\n');
 
+/* ── executions of a lifeline: `message_1 -> message_4` per line; without the arrow it lasts to the end ── */
+
+export function parseExecutions(text) {
+    return splitLines(text).map((line) => {
+        const [from, to, more] = line.split(/\s*(?:->|→)\s*|\s+/).filter(Boolean);
+        return more === undefined && [from, to].every((id) => id === undefined || ID.test(id)) ? { from, ...(to ? { to } : {}) } : null;
+    }).filter((x) => x?.from);
+}
+
+export const executionsToText = (list) => (list || []).map((x) => (x.to ? `${x.from} -> ${x.to}` : x.from)).join('\n');
+
 /* ── composite state regions ── */
 
 export function parseRegions(text) {

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "family": "c4",
+  "spec": "The C4 model of software architecture: system context, container, component, deployment and dynamic diagrams. It says what a box tells — a name, what it is with its technology, a short description — and what a line tells, not how they look: the shapes and the colours here are choices of this program. Not here: a key drawn beside the diagram, tags, sprites, and the check that a diagram stays on one level",
+  "description": "Legend of the C4 diagram. A person, a software system, a container and a component are drawn shapes 180 wide with three texts: the name, in square brackets what it is (and its technology), the description. c4Shape = box, database or queue; fixedTop = the lid of the database and the head of the person keep their height while the box grows with its text. style = the colour of the kind, styleBy = the colour when isExternal is set; the fill the user chooses goes over both. c4Boundary (dashed) and c4Node (a deployment node) hold others; their second line says what they are. A relationship is a solid line whose label is its text and, in square brackets, the technology (lines, wrapped to labelWidth, so that it has room beside a line in the middle of a boundary); it stands where on its line it covers least; bothWaysBy = the property that puts an arrowhead at both ends.",
+
+  "frames": { "c4": "c4" },
+
+  "elements": {
+    "c4Person": { "shape": "drawn", "maxTextWidth": 164, "style": { "fill": "--cl-warning-light" }, "styleBy": { "isExternal": { "fill": "--cl-bg-secondary" } }, "lines": [{ "field": "name", "bold": true, "size": 1 }, { "text": "[Person]", "size": -2 }, { "field": "description", "size": -1 }], "drawing": { "w": 180, "h": 90, "fixedTop": 26, "outline": "polygon", "inset": { "x": 0, "y": 0.08 }, "ops": [{ "op": "polygon", "points": [[0, 38], [4, 30], [12, 26], [79.8, 26], [75, 15], [79.4, 4.4], [90, 0], [100.6, 4.4], [105, 15], [100.2, 26], [168, 26], [176, 30], [180, 38], [180, 78], [176, 86], [168, 90], [12, 90], [4, 86], [0, 78]], "stroke": "none" }, { "op": "path", "x": 90, "y": 15, "d": "M -15 0 A 15 15 0 1 1 15 0 A 15 15 0 1 1 -15 0 Z", "fixed": true, "fill": "@fill" }, { "op": "roundRect", "x": 0, "y": 26, "w": 180, "h": 64, "radius": 14, "fill": "@fill" }] } },
+    "c4System": { "shape": "drawn", "by": "c4Shape", "maxTextWidth": 164, "style": { "fill": "--cl-primary-light" }, "styleBy": { "isExternal": { "fill": "--cl-bg-secondary" } }, "lines": [{ "field": "name", "bold": true, "size": 1 }, { "size": -2, "text": "[Software System]" }, { "field": "description", "size": -1 }], "drawings": {
+      "box": { "w": 180, "h": 70, "inset": { "x": 0, "y": 0.08 }, "ops": [{ "op": "roundRect", "x": 0, "y": 0, "w": 180, "h": 70, "radius": 4, "fill": "@fill" }] },
+      "database": { "w": 180, "h": 78, "fixedTop": 8, "inset": { "x": 0, "y": 0.13 }, "ops": [{ "op": "path", "x": 0, "y": 8, "d": "M 0 0 L 0 62 C 0 72.6 180 72.6 180 62 L 180 0", "fill": "@fill" }, { "op": "ellipse", "cx": 90, "cy": 8, "rx": 90, "ry": 8, "fill": "@fill" }] },
+      "queue": { "w": 180, "h": 70, "inset": { "x": 0.08, "y": 0.08 }, "ops": [{ "op": "path", "d": "M 8 0 L 172 0 C 182.6 0 182.6 70 172 70 L 8 70 C -2.6 70 -2.6 0 8 0 Z", "fill": "@fill" }, { "op": "path", "d": "M 172 0 C 161.4 0 161.4 70 172 70" }] }
+    } },
+    "c4Container": { "shape": "drawn", "by": "c4Shape", "maxTextWidth": 164, "style": { "fill": "--cl-success-light" }, "styleBy": { "isExternal": { "fill": "--cl-bg-secondary" } }, "lines": [{ "field": "name", "bold": true, "size": 1 }, { "size": -2, "pattern": "[Container{: |technology}]", "otherwise": "[Container]" }, { "field": "description", "size": -1 }], "drawings": {
+      "box": { "w": 180, "h": 70, "inset": { "x": 0, "y": 0.08 }, "ops": [{ "op": "roundRect", "x": 0, "y": 0, "w": 180, "h": 70, "radius": 4, "fill": "@fill" }] },
+      "database": { "w": 180, "h": 78, "fixedTop": 8, "inset": { "x": 0, "y": 0.13 }, "ops": [{ "op": "path", "x": 0, "y": 8, "d": "M 0 0 L 0 62 C 0 72.6 180 72.6 180 62 L 180 0", "fill": "@fill" }, { "op": "ellipse", "cx": 90, "cy": 8, "rx": 90, "ry": 8, "fill": "@fill" }] },
+      "queue": { "w": 180, "h": 70, "inset": { "x": 0.08, "y": 0.08 }, "ops": [{ "op": "path", "d": "M 8 0 L 172 0 C 182.6 0 182.6 70 172 70 L 8 70 C -2.6 70 -2.6 0 8 0 Z", "fill": "@fill" }, { "op": "path", "d": "M 172 0 C 161.4 0 161.4 70 172 70" }] }
+    } },
+    "c4Component": { "shape": "drawn", "by": "c4Shape", "maxTextWidth": 164, "style": { "fill": "--cl-danger-light" }, "styleBy": { "isExternal": { "fill": "--cl-bg-secondary" } }, "lines": [{ "field": "name", "bold": true, "size": 1 }, { "size": -2, "pattern": "[Component{: |technology}]", "otherwise": "[Component]" }, { "field": "description", "size": -1 }], "drawings": {
+      "box": { "w": 180, "h": 70, "inset": { "x": 0, "y": 0.08 }, "ops": [{ "op": "roundRect", "x": 0, "y": 0, "w": 180, "h": 70, "radius": 4, "fill": "@fill" }] },
+      "database": { "w": 180, "h": 78, "fixedTop": 8, "inset": { "x": 0, "y": 0.13 }, "ops": [{ "op": "path", "x": 0, "y": 8, "d": "M 0 0 L 0 62 C 0 72.6 180 72.6 180 62 L 180 0", "fill": "@fill" }, { "op": "ellipse", "cx": 90, "cy": 8, "rx": 90, "ry": 8, "fill": "@fill" }] },
+      "queue": { "w": 180, "h": 70, "inset": { "x": 0.08, "y": 0.08 }, "ops": [{ "op": "path", "d": "M 8 0 L 172 0 C 182.6 0 182.6 70 172 70 L 8 70 C -2.6 70 -2.6 0 8 0 Z", "fill": "@fill" }, { "op": "path", "d": "M 172 0 C 161.4 0 161.4 70 172 70" }] }
+    } },
+    "c4Boundary": { "shape": "rect", "container": true, "line": "dashed", "lines": [{ "field": "name", "bold": true, "align": "left" }, { "size": -2, "align": "left", "pattern": "[{boundaryType}]" }] },
+    "c4Node": { "shape": "rect", "container": true, "lines": [{ "field": "name", "bold": true, "align": "left" }, { "size": -2, "align": "left", "pattern": "[{technology}]" }] }
+  },
+
+  "relations": {
+    "c4Rel": { "line": "solid", "targetHead": "filledTriangle", "bothWaysBy": "isBidirectional", "labelWidth": 134, "lines": [{ "field": "name" }, { "pattern": "[{technology}]", "size": -2 }] }
+  }
+}

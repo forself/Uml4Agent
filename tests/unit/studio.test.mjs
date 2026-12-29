@@ -5,10 +5,13 @@ import { History } from '../../src/frontend/studio/history.js';
 import { LocalStorageAdapter, ApiStorageAdapter, StorageConflictError, StorageError } from '../../src/frontend/studio/storage.js';
 import { CODECS, fieldNamesFor, buildFormDefinition, readValues, buildPatches, applyDocumentPatch } from '../../src/frontend/studio/form-codec.js';
 import { EXPORT_DEFAULTS, normalizeExportOptions, imageOptions, safeFileName } from '../../src/frontend/studio/export-options.js';
-import { updateItem, updateView, updateDiagram } from '../../src/frontend/uml/model/edit.js';
-import { createIndex } from '../../src/frontend/uml/model/document.js';
+import { addElement, updateItem, updateView, updateDiagram } from '../../src/frontend/uml/model/edit.js';
+import { findText } from '../../src/frontend/uml/model/find.js';
+import { createEmptyDocument, createIndex } from '../../src/frontend/uml/model/document.js';
 import { validateDocument } from '../../src/frontend/uml/model/validate.js';
-import { schema, rules, notation, readJson, sample, SAMPLE_NAMES } from './helpers.mjs';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { root, schema, rules, notation, defaults, readJson, sample, SAMPLE_NAMES } from './helpers.mjs';
 
 const forms = readJson('src/frontend/studio/uml-element-forms.json');
 const page = readJson('src/frontend/uml-studio.page.json');
@@ -189,12 +192,25 @@ test('uml-element-forms.json: every listed field exists, every kind is a real ki
         if (def.codec) assert.ok(CODECS[def.codec], `${name}: codec "${def.codec}" is implemented`);
         if (def.target) assert.ok(['item', 'view', 'diagram', 'document', 'export', 'code'].includes(def.target), `${name}: target`);
         if (def.fieldType === 'select') assert.ok(def.options.length >= 2, `${name}: select has options`);
+        // (the scaffold's number field takes 0 … 100 where no limits are stated, and whole numbers only: other numbers are typed as text)
+        if (def.fieldType === 'number') assert.ok(Number.isInteger(def.validation?.min) && Number.isInteger(def.validation?.max), `${name}: a number field states its limits`);
+        if (def.codec === 'decimal') assert.equal(def.fieldType, 'text', `${name}: a number with decimals or of any size is typed as text`);
     }
     for (const list of ['export', 'code']) {
         for (const name of forms[list]) assert.equal(forms.fields[name]?.target, list, `${list}.${name} edits the ${list} settings`);
     }
     assert.deepEqual(forms.fields.operator.options.map((o) => o.value), schema.$defs.fragmentOperator.enum);
     assert.deepEqual(forms.fields.messageKind.options.map((o) => o.value), schema.$defs.messageKind.enum);
+});
+
+test('a number typed as text keeps to the limits of its field, also when it has only one of them; no choice is no number', () => {
+    const { decimal, numberChoice } = CODECS;
+    const typed = (text, range) => decimal.toModel(text, { range }).value;
+    assert.deepEqual([typed('-5', [0, null]), typed('250.5', [0, null]), typed('7', [null, 5]), typed('-7', [null, 5]), typed('2', [0, 1]), typed('-2', [0, 1]), typed('0.25', [0, 1])], [0, 250.5, 5, -7, 1, 0, 0.25]);
+    assert.equal(typed('-5', undefined), -5);
+    assert.equal(decimal.toModel('many', { range: [0, null] }).bad[0].text, 'many');
+    const none = decimal.toModel('', {}).value;
+    assert.deepEqual([numberChoice.toModel('').value, numberChoice.toModel(null).value, numberChoice.toModel('3').value, numberChoice.toModel('0').value], [none, none, 3, 0]);
 });
 
 test('fieldNamesFor picks kind@diagramType, then kind, then default; the definition carries no Studio-only keys', () => {
@@ -377,6 +393,33 @@ test('export options: the form edits the settings; stored settings are normalise
     assert.equal(safeFileName('   '), 'diagram');
 });
 
+test('the result of a search names a property as the form of that kind does', async () => {
+    const { Locale } = await import('../../src/frontend/studio/locale.js');
+    const { findRows } = await import('../../src/frontend/studio/document-views.js');
+    const doc = createEmptyDocument({ diagramType: 'requirement' });
+    const id = doc.diagrams[0].id;
+    addElement(doc, id, 'requirement', { rules, defaults, notation, props: { name: 'Opening hours', text: 'The desk is open at noon.' } });
+    addElement(doc, id, 'note', { rules, defaults, notation, props: { text: 'Ask at noon.' } });
+    const said = (query) => findRows(doc, findText(doc, query), query, {}, forms).map((row) => row.secondary.split(' · ').pop());
+    const before = Locale.getLang();
+    try {
+        Locale.setLang('zh-TW');
+        assert.deepEqual([...said('noon'), ...said('Opening')], ['需求內容', '便條內容', '名稱']);
+        Locale.setLang('en');
+        assert.deepEqual([...said('noon'), ...said('Opening')], ['Requirement text', 'Note text', 'Name']);
+        // the texts of a chart are fields of the form of its type of diagram: the same place is an axis here, a category there
+        const inChart = (type, chart) => {
+            const made = createEmptyDocument({ diagramType: type });
+            made.diagrams[0].chart = chart;
+            return findRows(made, findText(made, 'noon'), 'noon', {}, forms).map((row) => row.secondary.split(' · ').pop());
+        };
+        assert.deepEqual([...inChart('radar', { categories: ['noon'] }), ...inChart('xyChart', { categories: ['noon'], yTitle: 'at noon' }), ...inChart('matrix', { rowTitles: ['noon'] })],
+            ['Axes', 'Categories', 'Title of the value axis', 'Titles left of the rows']);
+    } finally {
+        Locale.setLang(before);
+    }
+});
+
 test('every i18n key of the page and form definitions, and every kind, has a zh-TW and an English string', async () => {
     const { Locale } = await import('../../src/frontend/studio/locale.js');
     await import('../../src/frontend/uml/components/UmlDiagram/locale.js');
@@ -395,6 +438,26 @@ test('every i18n key of the page and form definitions, and every kind, has a zh-
 });
 
 /* ───────────────────────── page definition ───────────────────────── */
+
+test('no text is written twice under one key: the second would hide the first without a word', () => {
+    /** Keys that stand twice in one pair of braces. */
+    const twice = (source) => {
+        const tokens = source.match(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`|[\w$]+|\S/g).filter((token) => !/^\/[/*]/.test(token));
+        const open = [], found = [];
+        tokens.forEach((token, i) => {
+            if (token === '{') open.push(new Set());
+            else if (token === '}') open.pop();
+            else if (tokens[i + 1] === ':' && (tokens[i - 1] === '{' || tokens[i - 1] === ',') && open.length) {
+                const key = token.replace(/^['"]|['"]$/g, '');
+                if (open.at(-1).has(key)) found.push(key);
+                open.at(-1).add(key);
+            }
+        });
+        return found;
+    };
+    assert.deepEqual(twice("const a = { b: 1, c: { b: 'x, b: 2' }, 'b': 3 };  // b: 4"), ['b'], 'the check itself');
+    for (const file of ['src/frontend/studio/locale.js', 'src/frontend/uml/components/UmlDiagram/locale.js']) assert.deepEqual(twice(readFileSync(path.join(root, file), 'utf8')), [], file);
+});
 
 test('uml-studio.page.json: commands, bindings and i18n keys are well-formed; the canvas and form slot exist', () => {
     const nodes = [];

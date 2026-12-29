@@ -1,0 +1,661 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": 2,
+      "w": 642.1999999999998,
+      "h": 372,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 207,
+          "y": 2
+        },
+        {
+          "x": 207,
+          "y": 18
+        },
+        {
+          "x": 199,
+          "y": 26
+        },
+        {
+          "x": 16,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": 6,
+      "text": "pyramid Levels of care",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 212.5,
+          "y": 50
+        },
+        {
+          "x": 212.5,
+          "y": 50
+        },
+        {
+          "x": 245.99375,
+          "y": 108.25
+        },
+        {
+          "x": 179.00625,
+          "y": 108.25
+        }
+      ],
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_ward"
+    },
+    {
+      "op": "line",
+      "x1": 233.75,
+      "y1": 80,
+      "x2": 404,
+      "y2": 80,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 56,
+      "text": "Hospital",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 72,
+      "text": "A bed for the night: sent on to",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 88,
+      "text": "the town hospital",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 176.99375,
+          "y": 111.75
+        },
+        {
+          "x": 248.00625,
+          "y": 111.75
+        },
+        {
+          "x": 280.49375,
+          "y": 168.25
+        },
+        {
+          "x": 144.50625,
+          "y": 168.25
+        }
+      ],
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_specialist"
+    },
+    {
+      "op": "line",
+      "x1": 268.25,
+      "y1": 140,
+      "x2": 404,
+      "y2": 140,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 212.5,
+      "y": 132,
+      "text": "Specialist",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 124,
+      "text": "Skin, heart and eyes, by",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 140,
+      "text": "appointment",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 142.49374999999998,
+          "y": 171.75
+        },
+        {
+          "x": 282.50625,
+          "y": 171.75
+        },
+        {
+          "x": 314.99375,
+          "y": 228.25
+        },
+        {
+          "x": 110.00625000000001,
+          "y": 228.25
+        }
+      ],
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_doctor"
+    },
+    {
+      "op": "line",
+      "x1": 302.75,
+      "y1": 200,
+      "x2": 404,
+      "y2": 200,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 212.5,
+      "y": 192,
+      "text": "General practice",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 184,
+      "text": "The first visit, repeat",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 200,
+      "text": "prescriptions, small surgery",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 107.99375,
+          "y": 231.75
+        },
+        {
+          "x": 317.00625,
+          "y": 231.75
+        },
+        {
+          "x": 349.49375,
+          "y": 288.25
+        },
+        {
+          "x": 75.50625,
+          "y": 288.25
+        }
+      ],
+      "stroke": "--cl-pink-500",
+      "fill": "--cl-pink-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_nurse"
+    },
+    {
+      "op": "line",
+      "x1": 337.25,
+      "y1": 260,
+      "x2": 404,
+      "y2": 260,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 212.5,
+      "y": 252,
+      "text": "Nurse at the desk",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 244,
+      "text": "Dressings, vaccinations, blood",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 260,
+      "text": "pressure",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 73.49374999999998,
+          "y": 291.75
+        },
+        {
+          "x": 351.50625,
+          "y": 291.75
+        },
+        {
+          "x": 385,
+          "y": 350
+        },
+        {
+          "x": 40,
+          "y": 350
+        }
+      ],
+      "stroke": "--cl-purple-400",
+      "fill": "--cl-purple-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_self"
+    },
+    {
+      "op": "line",
+      "x1": 371.75,
+      "y1": 320,
+      "x2": 404,
+      "y2": 320,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 212.5,
+      "y": 312,
+      "text": "Looking after oneself",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 304,
+      "text": "Leaflets, a phone line and",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 411,
+      "y": 320,
+      "text": "evening talks for everybody",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "s_ward",
+      "elementKind": "stage",
+      "name": "Hospital",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 212.5,
+          "y": 50
+        },
+        {
+          "x": 212.5,
+          "y": 50
+        },
+        {
+          "x": 245.99375,
+          "y": 108.25
+        },
+        {
+          "x": 179.00625,
+          "y": 108.25
+        }
+      ],
+      "x": 179.00625,
+      "y": 50,
+      "w": 66.98750000000001,
+      "h": 58.25
+    },
+    {
+      "kind": "node",
+      "id": "s_specialist",
+      "elementKind": "stage",
+      "name": "Specialist",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 176.99375,
+          "y": 111.75
+        },
+        {
+          "x": 248.00625,
+          "y": 111.75
+        },
+        {
+          "x": 280.49375,
+          "y": 168.25
+        },
+        {
+          "x": 144.50625,
+          "y": 168.25
+        }
+      ],
+      "x": 144.50625,
+      "y": 111.75,
+      "w": 135.98749999999998,
+      "h": 56.5
+    },
+    {
+      "kind": "node",
+      "id": "s_doctor",
+      "elementKind": "stage",
+      "name": "General practice",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 142.49374999999998,
+          "y": 171.75
+        },
+        {
+          "x": 282.50625,
+          "y": 171.75
+        },
+        {
+          "x": 314.99375,
+          "y": 228.25
+        },
+        {
+          "x": 110.00625000000001,
+          "y": 228.25
+        }
+      ],
+      "x": 110.00625000000001,
+      "y": 171.75,
+      "w": 204.98749999999995,
+      "h": 56.5
+    },
+    {
+      "kind": "node",
+      "id": "s_nurse",
+      "elementKind": "stage",
+      "name": "Nurse at the desk",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 107.99375,
+          "y": 231.75
+        },
+        {
+          "x": 317.00625,
+          "y": 231.75
+        },
+        {
+          "x": 349.49375,
+          "y": 288.25
+        },
+        {
+          "x": 75.50625,
+          "y": 288.25
+        }
+      ],
+      "x": 75.50625,
+      "y": 231.75,
+      "w": 273.98749999999995,
+      "h": 56.5
+    },
+    {
+      "kind": "node",
+      "id": "s_self",
+      "elementKind": "stage",
+      "name": "Looking after oneself",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 73.49374999999998,
+          "y": 291.75
+        },
+        {
+          "x": 351.50625,
+          "y": 291.75
+        },
+        {
+          "x": 385,
+          "y": 350
+        },
+        {
+          "x": 40,
+          "y": 350
+        }
+      ],
+      "x": 40,
+      "y": 291.75,
+      "w": 345,
+      "h": 58.25
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -6,
+    "w": 658.1999999999998,
+    "h": 388
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": 2,
+      "w": 642.1999999999998,
+      "h": 372
+    },
+    "tab": {
+      "x": 16,
+      "y": 2,
+      "w": 191,
+      "h": 24,
+      "cut": 8,
+      "text": "pyramid Levels of care",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "Releases of a catalogue site", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "b_main", "kind": "gitBranch", "name": "main", "members": ["c_import", "c_patch", "c_release"] },
+      { "id": "b_hotfix", "kind": "gitBranch", "name": "hotfix/login", "members": ["c_login"] },
+      { "id": "b_develop", "kind": "gitBranch", "name": "develop", "members": ["c_tests", "c_colours", "c_pick", "c_found", "c_undo", "c_ready"] },
+      { "id": "b_search", "kind": "gitBranch", "name": "feature/search", "members": ["c_title", "c_author"] },
+      { "id": "c_import", "kind": "gitCommit", "name": "First pages", "commitTag": "v1.0" },
+      { "id": "c_tests", "kind": "gitCommit", "name": "Set up tests" },
+      { "id": "c_title", "kind": "gitCommit", "name": "Search by title" },
+      { "id": "c_colours", "kind": "gitCommit", "name": "New colours" },
+      { "id": "c_author", "kind": "gitCommit", "name": "Search by author" },
+      { "id": "c_login", "kind": "gitCommit", "name": "Fix the login" },
+      { "id": "c_patch", "kind": "gitCommit", "name": "Merge the fix", "commitTag": "v1.0.1" },
+      { "id": "c_pick", "kind": "gitCommit", "name": "Fix the login", "commitType": "cherryPick" },
+      { "id": "c_found", "kind": "gitCommit", "name": "Merge the search" },
+      { "id": "c_undo", "kind": "gitCommit", "name": "Take the new colours back", "commitType": "reverse" },
+      { "id": "c_ready", "kind": "gitCommit", "name": "Release notes", "commitType": "highlight" },
+      { "id": "c_release", "kind": "gitCommit", "name": "Release with search", "commitTag": "v1.1" }
+    ],
+    "relations": [
+      { "id": "l_1", "kind": "gitLink", "source": "c_import", "target": "c_tests" },
+      { "id": "l_2", "kind": "gitLink", "source": "c_tests", "target": "c_title" },
+      { "id": "l_3", "kind": "gitLink", "source": "c_import", "target": "c_login" },
+      { "id": "l_4", "kind": "gitLink", "source": "c_login", "target": "c_patch" },
+      { "id": "l_5", "kind": "gitLink", "source": "c_login", "target": "c_pick" },
+      { "id": "l_6", "kind": "gitLink", "source": "c_author", "target": "c_found" },
+      { "id": "l_7", "kind": "gitLink", "source": "c_ready", "target": "c_release" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_history", "type": "gitGraph", "name": "Up to version 1.1", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "b_main", "x": 0, "y": 0 },
+        { "ref": "b_hotfix", "x": 0, "y": 0 },
+        { "ref": "b_develop", "x": 0, "y": 0 },
+        { "ref": "b_search", "x": 0, "y": 0 },
+        { "ref": "c_import", "x": 0, "y": 0 },
+        { "ref": "c_tests", "x": 0, "y": 0 },
+        { "ref": "c_title", "x": 0, "y": 0 },
+        { "ref": "c_colours", "x": 0, "y": 0 },
+        { "ref": "c_author", "x": 0, "y": 0 },
+        { "ref": "c_login", "x": 0, "y": 0 },
+        { "ref": "c_patch", "x": 0, "y": 0 },
+        { "ref": "c_pick", "x": 0, "y": 0 },
+        { "ref": "c_found", "x": 0, "y": 0 },
+        { "ref": "c_undo", "x": 0, "y": 0 },
+        { "ref": "c_ready", "x": 0, "y": 0 },
+        { "ref": "c_release", "x": 0, "y": 0 }
+      ],
+      "edges": [
+        { "ref": "l_1", "routing": "straight" },
+        { "ref": "l_2", "routing": "straight" },
+        { "ref": "l_3", "routing": "straight" },
+        { "ref": "l_4", "routing": "straight" },
+        { "ref": "l_5", "routing": "straight" },
+        { "ref": "l_6", "routing": "straight" },
+        { "ref": "l_7", "routing": "straight" }
+      ]
+    },
+    {
+      "id": "d_downwards", "type": "gitGraph", "name": "The same, downwards", "editable": true, "frame": { "show": true }, "chart": { "chartDirection": "TB" },
+      "nodes": [
+        { "ref": "b_main", "x": 0, "y": 0 },
+        { "ref": "b_hotfix", "x": 0, "y": 0 },
+        { "ref": "b_develop", "x": 0, "y": 0 },
+        { "ref": "b_search", "x": 0, "y": 0 },
+        { "ref": "c_import", "x": 0, "y": 0 },
+        { "ref": "c_tests", "x": 0, "y": 0 },
+        { "ref": "c_title", "x": 0, "y": 0 },
+        { "ref": "c_colours", "x": 0, "y": 0 },
+        { "ref": "c_author", "x": 0, "y": 0 },
+        { "ref": "c_login", "x": 0, "y": 0 },
+        { "ref": "c_patch", "x": 0, "y": 0 },
+        { "ref": "c_pick", "x": 0, "y": 0 },
+        { "ref": "c_found", "x": 0, "y": 0 },
+        { "ref": "c_undo", "x": 0, "y": 0 },
+        { "ref": "c_ready", "x": 0, "y": 0 },
+        { "ref": "c_release", "x": 0, "y": 0 }
+      ],
+      "edges": [
+        { "ref": "l_1", "routing": "straight" },
+        { "ref": "l_2", "routing": "straight" },
+        { "ref": "l_3", "routing": "straight" },
+        { "ref": "l_4", "routing": "straight" },
+        { "ref": "l_5", "routing": "straight" },
+        { "ref": "l_6", "routing": "straight" },
+        { "ref": "l_7", "routing": "straight" }
+      ]
+    }
+  ]
+}

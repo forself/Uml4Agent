@@ -1,0 +1,46 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "Two quadrant charts", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "p_reserve", "kind": "quadrantPoint", "name": "Reservations on the web", "across": 0.34, "upward": 0.86 },
+      { "id": "p_sunday", "kind": "quadrantPoint", "name": "Open on Sundays", "across": 0.82, "upward": 0.78 },
+      { "id": "p_signs", "kind": "quadrantPoint", "name": "New signs in the building", "across": 0.12, "upward": 0.62 },
+      { "id": "p_quiet", "kind": "quadrantPoint", "name": "A quiet reading room", "across": 0.66, "upward": 0.6 },
+      { "id": "p_news", "kind": "quadrantPoint", "name": "Monthly newsletter", "across": 0.22, "upward": 0.36 },
+      { "id": "p_app", "kind": "quadrantPoint", "name": "An app of our own", "across": 0.9, "upward": 0.31 },
+      { "id": "p_mugs", "kind": "quadrantPoint", "name": "Mugs with the logo", "across": 0.31, "upward": 0.12 },
+      { "id": "p_archive", "kind": "quadrantPoint", "name": "Scan the newspaper archive", "across": 0.76, "upward": 0.2 },
+      { "id": "b_bread", "kind": "quadrantPoint", "name": "Bread", "across": 0.2, "upward": 0.2, "value": 320 },
+      { "id": "b_rolls", "kind": "quadrantPoint", "name": "Rolls", "across": 0.37, "upward": 0.33, "value": 180 },
+      { "id": "b_lunch", "kind": "quadrantPoint", "name": "Sandwiches", "across": 0.24, "upward": 0.76, "value": 150 },
+      { "id": "b_coffee", "kind": "quadrantPoint", "name": "Coffee", "across": 0.41, "upward": 0.64, "value": 70 },
+      { "id": "b_vegan", "kind": "quadrantPoint", "name": "Vegan cakes", "across": 0.72, "upward": 0.83, "value": 40 },
+      { "id": "b_course", "kind": "quadrantPoint", "name": "Baking courses", "across": 0.86, "upward": 0.62, "value": 18 },
+      { "id": "b_wedding", "kind": "quadrantPoint", "name": "Wedding cakes", "across": 0.68, "upward": 0.3, "value": 36 },
+      { "id": "b_tins", "kind": "quadrantPoint", "name": "Biscuits in tins", "across": 0.85, "upward": 0.14, "value": 14 }
+    ],
+    "relations": []
+  },
+  "diagrams": [
+    {
+      "id": "d_todo", "type": "quadrant", "name": "What the library does first", "chart": { "quadrantNames": ["Plan", "Do first", "When there is time", "Leave"], "xLow": "Little effort", "xHigh": "Much effort", "yLow": "Little benefit", "yHigh": "Much benefit" }, "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "p_reserve", "x": 0, "y": 0 }, { "ref": "p_sunday", "x": 0, "y": 0 }, { "ref": "p_signs", "x": 0, "y": 0 }, { "ref": "p_quiet", "x": 0, "y": 0 },
+        { "ref": "p_news", "x": 0, "y": 0 }, { "ref": "p_app", "x": 0, "y": 0 }, { "ref": "p_mugs", "x": 0, "y": 0 }, { "ref": "p_archive", "x": 0, "y": 0 }
+      ],
+      "edges": []
+    },
+    {
+      "id": "d_range", "type": "quadrant", "name": "What the bakery sells (BCG)", "chart": { "quadrantNames": ["Question marks", "Stars", "Cash cows", "Dogs"], "xLow": "High market share", "xHigh": "Low market share", "yLow": "Low growth", "yHigh": "High growth", "values": true }, "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "b_bread", "x": 0, "y": 0 }, { "ref": "b_rolls", "x": 0, "y": 0 }, { "ref": "b_lunch", "x": 0, "y": 0 }, { "ref": "b_coffee", "x": 0, "y": 0 },
+        { "ref": "b_vegan", "x": 0, "y": 0 }, { "ref": "b_course", "x": 0, "y": 0 }, { "ref": "b_wedding", "x": 0, "y": 0 }, { "ref": "b_tins", "x": 0, "y": 0 }
+      ],
+      "edges": []
+    }
+  ]
+}

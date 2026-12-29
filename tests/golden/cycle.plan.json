@@ -1,0 +1,823 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": 2,
+      "w": 486.84047379396355,
+      "h": 474.98835221074546,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 192,
+          "y": 2
+        },
+        {
+          "x": 192,
+          "y": 18
+        },
+        {
+          "x": 184,
+          "y": 26
+        },
+        {
+          "x": 16,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": 6,
+      "text": "cycle Choosing books",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 338.92038545682016,
+          "y": 102.93437750429766
+        },
+        {
+          "x": 348.3393868997317,
+          "y": 108.37299617655569
+        },
+        {
+          "x": 357.38788155752115,
+          "y": 114.4079697201399
+        },
+        {
+          "x": 366.0281663182519,
+          "y": 121.01415171106993
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 2
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 374.31329302947455,
+          "y": 128.2469731595686
+        },
+        {
+          "x": 369.50807064117816,
+          "y": 116.75501260753279
+        },
+        {
+          "x": 362.5482619953256,
+          "y": 125.27329081460707
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "fill": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 421.72551435842104,
+          "y": 206.2472503579412
+        },
+        {
+          "x": 424.43682619722233,
+          "y": 217.43815406603156
+        },
+        {
+          "x": 426.3774821085393,
+          "y": 228.78810526966433
+        },
+        {
+          "x": 427.53841889461955,
+          "y": 240.24409773953354
+        },
+        {
+          "x": 427.91421478048005,
+          "y": 251.75263001533418
+        },
+        {
+          "x": 427.50311473453166,
+          "y": 263.25995526680754
+        },
+        {
+          "x": 426.3070386648791,
+          "y": 274.7123323007066
+        },
+        {
+          "x": 424.33157245301885,
+          "y": 286.0562765414358
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 2
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 421.72551435842104,
+          "y": 296.7411018528042
+        },
+        {
+          "x": 429.7146210931747,
+          "y": 287.1844553117184
+        },
+        {
+          "x": 418.948523812863,
+          "y": 284.92809777115315
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "fill": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 374.3132930294746,
+          "y": 374.7413790511768
+        },
+        {
+          "x": 366.12238699203067,
+          "y": 381.8971612955977
+        },
+        {
+          "x": 357.4868762704875,
+          "y": 388.50958262381914
+        },
+        {
+          "x": 348.44274316241814,
+          "y": 394.5510905123622
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 2
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 338.9203854568202,
+          "y": 400.0539747064478
+        },
+        {
+          "x": 351.3486227350967,
+          "y": 399.22076543778144
+        },
+        {
+          "x": 345.53686358973965,
+          "y": 389.8814155869429
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "fill": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 179.92008833714348,
+          "y": 400.05397470644783
+        },
+        {
+          "x": 170.50108689423192,
+          "y": 394.61535603418974
+        },
+        {
+          "x": 161.45259223644248,
+          "y": 388.58038249060564
+        },
+        {
+          "x": 152.81230747571178,
+          "y": 381.9742004996756
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 2
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 144.52718076448906,
+          "y": 374.74137905117686
+        },
+        {
+          "x": 149.3324031527855,
+          "y": 386.2333396032127
+        },
+        {
+          "x": 156.29221179863805,
+          "y": 377.7150613961384
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "fill": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 97.11495943554257,
+          "y": 296.7411018528043
+        },
+        {
+          "x": 94.40364759674128,
+          "y": 285.550198144714
+        },
+        {
+          "x": 92.46299168542427,
+          "y": 274.20024694108116
+        },
+        {
+          "x": 91.30205489934411,
+          "y": 262.744254471212
+        },
+        {
+          "x": 90.92625901348359,
+          "y": 251.23572219541137
+        },
+        {
+          "x": 91.33735905943195,
+          "y": 239.72839694393807
+        },
+        {
+          "x": 92.53343512908452,
+          "y": 228.27601991003894
+        },
+        {
+          "x": 94.50890134094473,
+          "y": 216.93207566930977
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 2
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 97.11495943554252,
+          "y": 206.24725035794134
+        },
+        {
+          "x": 89.1258527007889,
+          "y": 215.80389689902714
+        },
+        {
+          "x": 99.89194998110057,
+          "y": 218.06025443959243
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "fill": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 144.52718076448895,
+          "y": 128.2469731595687
+        },
+        {
+          "x": 152.71808680193286,
+          "y": 121.09119091514788
+        },
+        {
+          "x": 161.35359752347605,
+          "y": 114.47876958692632
+        },
+        {
+          "x": 170.39773063154541,
+          "y": 108.43726169838331
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 2
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 179.9200883371433,
+          "y": 102.93437750429771
+        },
+        {
+          "x": 167.49185105886687,
+          "y": 103.76758677296402
+        },
+        {
+          "x": 173.3036102042239,
+          "y": 113.1069366238026
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "fill": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "roundRect",
+      "x": 185.9202368969818,
+      "y": 50,
+      "w": 147,
+      "h": 66,
+      "radius": 10,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_listen"
+    },
+    {
+      "op": "text",
+      "x": 259.4,
+      "y": 59,
+      "text": "Listen",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 259.4,
+      "y": 75,
+      "text": "Wishes and",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 259.4,
+      "y": 91,
+      "text": "reservations",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 331.8404737939635,
+      "y": 134.24708805268637,
+      "w": 147,
+      "h": 66,
+      "radius": 10,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_look"
+    },
+    {
+      "op": "text",
+      "x": 405.3,
+      "y": 143.2,
+      "text": "Look around",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 405.3,
+      "y": 159.2,
+      "text": "Catalogues,",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 405.3,
+      "y": 175.2,
+      "text": "reviews, fairs",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 331.84047379396355,
+      "y": 302.74126415805904,
+      "w": 147,
+      "h": 66,
+      "radius": 10,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_choose"
+    },
+    {
+      "op": "text",
+      "x": 405.3,
+      "y": 311.7,
+      "text": "Choose",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 405.3,
+      "y": 327.7,
+      "text": "A list for each",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 405.3,
+      "y": 343.7,
+      "text": "section",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 185.9202368969818,
+      "y": 386.98835221074546,
+      "w": 147,
+      "h": 66,
+      "radius": 10,
+      "stroke": "--cl-pink-500",
+      "fill": "--cl-pink-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_order"
+    },
+    {
+      "op": "text",
+      "x": 259.4,
+      "y": 396,
+      "text": "Order",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 259.4,
+      "y": 412,
+      "text": "Every second",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 259.4,
+      "y": 428,
+      "text": "Monday",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 40.000000000000114,
+      "y": 302.74126415805915,
+      "w": 147,
+      "h": 66,
+      "radius": 10,
+      "stroke": "--cl-purple-400",
+      "fill": "--cl-purple-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_shelve"
+    },
+    {
+      "op": "text",
+      "x": 113.5,
+      "y": 311.7,
+      "text": "Shelve",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 113.5,
+      "y": 327.7,
+      "text": "Label, enter, put",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 113.5,
+      "y": 343.7,
+      "text": "out",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 40,
+      "y": 134.24708805268648,
+      "w": 147,
+      "h": 66,
+      "radius": 10,
+      "stroke": "--cl-cyan-600",
+      "fill": "--cl-cyan-600",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_weed"
+    },
+    {
+      "op": "text",
+      "x": 113.5,
+      "y": 143.2,
+      "text": "Weed out",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 113.5,
+      "y": 159.2,
+      "text": "Not lent for five",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 113.5,
+      "y": 175.2,
+      "text": "years",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "s_listen",
+      "elementKind": "stage",
+      "name": "Listen",
+      "shape": "rect",
+      "x": 185.9202368969818,
+      "y": 50,
+      "w": 147,
+      "h": 66
+    },
+    {
+      "kind": "node",
+      "id": "s_look",
+      "elementKind": "stage",
+      "name": "Look around",
+      "shape": "rect",
+      "x": 331.8404737939635,
+      "y": 134.24708805268637,
+      "w": 147,
+      "h": 66
+    },
+    {
+      "kind": "node",
+      "id": "s_choose",
+      "elementKind": "stage",
+      "name": "Choose",
+      "shape": "rect",
+      "x": 331.84047379396355,
+      "y": 302.74126415805904,
+      "w": 147,
+      "h": 66
+    },
+    {
+      "kind": "node",
+      "id": "s_order",
+      "elementKind": "stage",
+      "name": "Order",
+      "shape": "rect",
+      "x": 185.9202368969818,
+      "y": 386.98835221074546,
+      "w": 147,
+      "h": 66
+    },
+    {
+      "kind": "node",
+      "id": "s_shelve",
+      "elementKind": "stage",
+      "name": "Shelve",
+      "shape": "rect",
+      "x": 40.000000000000114,
+      "y": 302.74126415805915,
+      "w": 147,
+      "h": 66
+    },
+    {
+      "kind": "node",
+      "id": "s_weed",
+      "elementKind": "stage",
+      "name": "Weed out",
+      "shape": "rect",
+      "x": 40,
+      "y": 134.24708805268648,
+      "w": 147,
+      "h": 66
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -6,
+    "w": 502.84047379396355,
+    "h": 490.98835221074546
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": 2,
+      "w": 486.84047379396355,
+      "h": 474.98835221074546
+    },
+    "tab": {
+      "x": 16,
+      "y": 2,
+      "w": 176,
+      "h": 24,
+      "cut": 8,
+      "text": "cycle Choosing books",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

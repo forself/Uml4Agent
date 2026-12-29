@@ -35,7 +35,7 @@ import {
     familyOfDiagram, familyOfKind, diagramCatalog, foreignItems, convertDiagram,
     addLayer, removeLayer, updateLayer, moveLayer, layerItems, layerOf, isLayerBlocked,
 } from '../uml/model/edit.js';
-import { findText, replaceText } from '../uml/model/find.js';
+import { findText, replaceText, choiceKeys } from '../uml/model/find.js';
 import { validateShape, validateStencil, createStencil, mergeShapes, shapeIdFor, isStencilFormat } from '../uml/model/stencil.js';
 import { captureShape } from '../uml/render/capture.js';
 import { importDiagramText } from '../uml/import/index.js';
@@ -47,7 +47,7 @@ import { LocalStorageAdapter, ApiStorageAdapter, StorageConflictError, StorageCo
 import { readDocument, checkDocument, drawDiagram } from './document-check.js';
 import { beginRestore, endRestore, holdBack, adoptSlots } from './safe-start.js';
 import { familyMark, diagramRows, layerRows, outlineTree, issueRows, undrawnRows, findRows, refusalText, refusalDetails } from './document-views.js';
-import { fieldNamesFor, buildFormDefinition, readValues, buildPatches, applyDocumentPatch } from './form-codec.js';
+import { fieldNamesFor, expandFields, buildFormDefinition, readValues, buildPatches, applyDocumentPatch } from './form-codec.js';
 import {
     normalizeExportOptions, imageOptions, downloadBlob, documentBlob, documentFileName, diagramFileName, copyImage, buildZip, printDiagram,
     canSaveToFile, pickSaveFile, writeDocumentTo, safeFileName,
@@ -68,6 +68,37 @@ const SAMPLES = [
     'object-diagram', 'component-diagram', 'deployment-diagram', 'composite-structure', 'communication-diagram', 'interaction-overview',
     'timing-diagram', 'activity-advanced', 'sequence-advanced', 'timing-advanced', 'class-connectors', 'deployment-shapes', 'er-diagram', 'er-chen', 'hierarchy', 'org-chart', 'logic-circuit', 'gantt',
     'flowchart', 'block-diagram', 'mindmap', 'timeline', 'kanban', 'network',
+    'pie',
+    'matrix',
+    'quadrant',
+    'wardley',
+    'cynefin',
+    'railroad',
+    'journey',
+    'git-graph',
+    'packet',
+    'event-model',
+    'floor-plan',
+    'circuit',
+    'rack',
+    'cycle',
+    'steps',
+    'pyramid',
+    'funnel',
+    'venn',
+    'fishbone',
+    'xy-chart',
+    'radar',
+    'sankey',
+    'treemap',
+    'requirement',
+    'c4',
+    'architecture',
+    'bpmn',
+    'sdl',
+    'audit',
+    'json-yaml',
+    // add-kinds:samples
 ];
 const LANGUAGES = [{ value: 'zh-TW', label: '繁體中文' }, { value: 'en', label: 'English' }];
 const AUTOSAVE_DELAY_MS = 400;
@@ -664,8 +695,9 @@ export function createStudioController({
 
     /* ───────────────────────── find and replace ───────────────────────── */
 
+    const choices = choiceKeys(schema);
     const findOptions = () => ({
-        caseSensitive: !!getState('findCase'), wholeWord: !!getState('findWord'), diagramId: getState('findHere') ? canvas?.getDiagramId() ?? null : null,
+        caseSensitive: !!getState('findCase'), wholeWord: !!getState('findWord'), diagramId: getState('findHere') ? canvas?.getDiagramId() ?? null : null, choices,
     });
     const findQuery = () => String(renderer?.getComponent('find-text')?.getValue?.() ?? '');
 
@@ -677,7 +709,7 @@ export function createStudioController({
         let failure = null;
         try {
             findMatches = doc && query ? findText(doc, query, options) : [];
-            rows = findRows(doc, findMatches.slice(0, FIND_LIMIT), query, options);
+            rows = findRows(doc, findMatches.slice(0, FIND_LIMIT), query, options, forms);
         } catch (error) {
             // (a document may hold values nobody can search: it is open all the same)
             findMatches = [];
@@ -775,8 +807,12 @@ export function createStudioController({
                     .map((key) => (diagram[key] || []).find((v) => v.ref === id)).find(Boolean) || null;
                 let names = fieldNamesFor(forms, { type: isRelation ? 'relation' : 'element', kind: item.kind, diagramType: diagram.type });
                 if (!view) names = names.filter((n) => forms.fields[n].target !== 'view');
+                // (a switch for each set of a Venn diagram: another form when there are others, or one is renamed)
+                const shown = expandFields(forms, names, (diagram.nodes || []).map((v) => index.elements.get(v.ref)).filter(Boolean),
+                    (def, element) => Locale.t(def.label.replace(/^i18n:/, ''), { name: element.name || element.id }));
+                const each = shown.names.filter((n) => shown.forms.fields[n].of).map((n) => `${n} ${shown.forms.fields[n].label}`);
                 return {
-                    key: `item:${diagram.id}:${id}:${item.kind}:${canvas.isEditable()}`, id, names,
+                    key: `item:${diagram.id}:${id}:${item.kind}:${canvas.isEditable()}:${each.join('|')}`, id, ...shown,
                     title: t('props.element', { kind: kindLabel(item.kind), id }),
                     sources: { item, view, diagram, document: doc },
                     readonly: !canvas.isEditable(),
@@ -784,7 +820,7 @@ export function createStudioController({
             }
         }
         return {
-            key: `diagram:${diagram.id}`, id: null,
+            key: `diagram:${diagram.id}:${diagram.type}`, id: null, forms,
             names: fieldNamesFor(forms, { type: 'diagram', diagramType: diagram.type }),
             title: t('props.none', { name: diagram.name || diagram.id }),
             sources: { item: null, view: null, diagram, document: doc },
@@ -830,7 +866,7 @@ export function createStudioController({
         }
         setState('uml.propsTitle', target.title);
         setState('uml.propsHint', target.readonly ? t('palette.readonly') : t('props.hint'));
-        const values = readValues(forms, target.names, target.sources);
+        const values = readValues(target.forms, target.names, target.sources);
         if (form && form.key === target.key) {
             // same selection: the values may have changed (undo, rename on the canvas, another form)
             form.sources = target.sources;
@@ -839,7 +875,7 @@ export function createStudioController({
         }
         destroyForm();
         const token = formToken;
-        const definition = localize(buildFormDefinition(forms, target.names, { readonly: target.readonly }));
+        const definition = localize(buildFormDefinition(target.forms, target.names, { readonly: target.readonly }));
         const page = new DynamicPageRenderer({
             mode: 'form',
             definition,
@@ -851,12 +887,12 @@ export function createStudioController({
         if (token !== formToken) { page.destroy?.(); return; }
         page.mount(host);
         labelFormButtons(host);
-        form = { key: target.key, page, names: target.names, sources: target.sources, id: target.id };
+        form = { key: target.key, page, forms: target.forms, names: target.names, sources: target.sources, id: target.id };
     }
 
     function applyForm(values) {
         if (!form) return;
-        const { patches, errors } = buildPatches(forms, form.names, values, form.sources);
+        const { patches, errors } = buildPatches(form.forms, form.names, values, form.sources);
         if (errors.length) {
             notify.error(t('props.invalid', { line: errors[0].line, text: errors[0].text }));
             return;
@@ -1500,28 +1536,18 @@ export function createStudioController({
     const IMPORT_NOTE_LIMIT = 300;
 
     /**
-     * Add what one file holds, or throw and leave the document as it was: a reader that fails half-way, a result that
-     * would not be valid and a diagram that cannot be drawn are that file's, not the other files'.
+     * Add what one file holds. A diagram that cannot be built, that would not be valid or that cannot be drawn is taken
+     * back alone and listed in the result (`skipped`): the others of its file and the other files are imported.
      */
     function importSource(source) {
         if (source.error) throw source.error;
-        const before = JSON.stringify(doc);
-        const words = (issue) => `${issue.path || ''} ${issue.message}`.trim();
-        const known = errorsOf().map(words);
-        try {
-            const result = importDiagramText(doc, source.text, {
-                path: source.name, rules, defaults, notation, measurer: canvas._measurer, shapes: shapeLibrary, grid: 10,
-            });
-            const errors = errorsOf().map(words);
-            if (errors.length > known.length) throw new Error(errors.find((text) => !known.includes(text)) || errors[0]);
-            for (const diagram of result.diagrams) drawDiagram(doc, diagram.diagramId, { notation, rules, measurer: canvas._measurer });
-            return result;
-        } catch (error) {
-            // (the same object: the canvas and the edit in progress hold on to it)
-            for (const key of Object.keys(doc)) delete doc[key];
-            Object.assign(doc, JSON.parse(before));
-            throw error;
-        }
+        const measurer = canvas._measurer;
+        const check = (added) => {
+            const [error] = errorsOf(added);
+            if (error) throw new Error(`${error.path || ''} ${error.message}`.trim());
+            for (const diagram of added.diagrams) drawDiagram(added, diagram.id, { notation, rules, measurer });
+        };
+        return importDiagramText(doc, source.text, { path: source.name, rules, defaults, notation, measurer, shapes: shapeLibrary, grid: 10, check });
     }
 
     /**
@@ -1866,7 +1892,7 @@ export function createStudioController({
             if (!type || !doc) return;
             ctx?.component?.setValue?.(null);
             let created = null;
-            const ok = edit(() => { created = addDiagram(doc, type, { rules, defaults }); });
+            const ok = edit(() => { created = addDiagram(doc, type, { rules, defaults, start: true }); });
             if (ok) {
                 switchDiagram(created.id);
                 notify.success(t('msg.diagramAdded', { name: getDiagram(doc, created.id).name }));

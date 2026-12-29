@@ -2,7 +2,7 @@
 
 English | [繁體中文](README.md)
 
-A diagramming tool with UML 2.0 at its core (a superset of UML): the UML part follows the notation and the legends of UML 2.0; other notation families (at present the ER model) each have a legend of their own and are clearly marked in the interface.
+A diagramming tool with UML 2.0 at its core (a superset of UML): the UML part follows the notation and the legends of UML 2.0; other notation families (the ER model, BPMN, the SysML requirement diagram, C4) each have a legend of their own and are clearly marked in the interface. There are 55 types of diagram.
 **Every diagram is rendered from a JSON definition (on Canvas) and saved as JSON.**
 Built with the **Bricks4Agent** component library and page generator (no third-party runtime). How the scaffold is referenced — a junction while developing, a snapshot when publishing — is described in [docs/dev-and-publish.md](docs/dev-and-publish.md) (in Chinese).
 
@@ -10,9 +10,9 @@ The tool used to be called UMLMaker. Everything written under that name is still
 
 - User guide: [docs/GUIDE.en.md](docs/GUIDE.en.md) (working with the tool, the UML text syntax of the property forms, saving, exporting); Chinese: [docs/GUIDE.md](docs/GUIDE.md)
 - Analysis and plan: [docs/PLAN.md](docs/PLAN.md) (in Chinese: architecture, JSON format, phases, decisions; section 14 records what was built)
-- UML 2.0 notation checklist: [docs/NOTATION.en.md](docs/NOTATION.en.md) (117 items); Chinese: [docs/NOTATION.md](docs/NOTATION.md)
+- UML 2.0 notation checklist: [docs/NOTATION.en.md](docs/NOTATION.en.md) (121 items); Chinese: [docs/NOTATION.md](docs/NOTATION.md)
 - JSON Schema of a document: [src/frontend/uml/model/uml-document.schema.json](src/frontend/uml/model/uml-document.schema.json)
-- Samples: `src/frontend/samples/*.uml.json` (31 documents: the 13 UML 2.0 diagrams, advanced notation, connectors, layers, groups, curves, line jumps and custom shapes, both notations of the ER diagram, and the hierarchy chart, organisation chart, logic circuit, Gantt chart, flowchart, block diagram, mind map, timeline, kanban board and network diagram)
+- Samples: `src/frontend/samples/*.uml.json` (61 documents: the 13 UML 2.0 diagrams, advanced notation, connectors, layers, groups, curves, line jumps and custom shapes, and one for each of the 42 types that are no UML)
 - Code conversion: class diagram ↔ Java / C# / TypeScript / JavaScript (guide, section 8; design notes in the plan, 14.7); ER diagram ↔ SQL (guide, section 13; plan, 14.12)
 - Every Markdown document has an `.html` twin that opens in a browser (`npm run docs:html` rebuilds them)
 
@@ -22,12 +22,16 @@ The tool used to be called UMLMaker. Everything written under that name is still
 - **Notation families beside UML**: the ER diagram (crow's foot: entities as tables, primary / foreign / unique keys, required columns and defaults, the cardinality at both ends, identifying and non-identifying relationships;
   or Chen notation: attribute ellipses, relationship diamonds, the double box of a weak entity, the double line of total participation — the two notations draw the same model and can be switched at any time),
   with conversion to and from SQL: `CREATE TABLE` in five dialects, and `.sql` files read back and merged into the diagram.
-  Diagram types are listed both by notation family and by functional category; the diagrams and palette entries of a family carry its mark (UML, ER). See the guide, section 13.
+  Diagram types are listed both by notation family and by functional category; the diagrams and palette entries of a family carry its mark (UML, ER, BPMN, SysML, C4). See the guide, section 13.
 - **Diagrams for other purposes** (of no notation family; guide, section 14): hierarchy chart and organisation chart (tree layout, Tab grows the next level),
   logic circuit (gates, flip-flops, wires that attach to pins and route themselves), Gantt chart (placed by dates; summary tasks, milestones, dependencies).
 - **Everyday diagrams** (the ones Visio and Mermaid support; guide, section 15): flowchart (11 kinds of step, lanes, layout by lane), block diagram,
   mind map (grows to both sides, Tab adds a topic), timeline and kanban board (drag a card to another column; the board tidies itself), network diagram (11 device pictures).
   A new diagram type is added through the definition tables: `node scripts/add-kinds.mjs <description file>` writes the schema, rules, legend, defaults, forms and strings in one go.
+- **Charts** (guide, section 16): pie chart, bar and line chart, radar chart, Sankey diagram, treemap. Fill in the numbers; they decide where things stand and how large they are.
+- **Business diagrams** (guide, section 17): matrix (SWOT, Ansoff), quadrant chart (priorities, BCG), Wardley map, Cynefin framework, cycle, process steps, pyramid, funnel, Venn diagram, fishbone diagram. A drag changes an order, a membership or a value, and the diagram arranges itself again.
+- **Processes, requirements and architecture** (guide, section 18): BPMN diagram (pools, lanes, events, gateways, message flows, arranged by lane), SDL diagram, audit diagram, Git graph, event model, user journey, requirement diagram (SysML), C4 diagram, cloud architecture diagram.
+- **Special purposes** (guide, section 19): packet diagram, railroad diagram (a syntax drawn from EBNF text), JSON & YAML diagram (paste the data and see them as cards), electrical circuit (27 parts, wires joined to their terminals), floor plan (rooms, walls, doors and windows, 22 pieces of furniture), rack diagram.
 - **Editing**: add from the palette, drag to move (snaps to the grid), resize, connect by the rules, waypoints, rename in place, rubber-band selection, undo / redo, auto layout;
   copy / paste (also between documents), align and distribute, alignment guides;
   sequence / timing / communication diagrams are edited by meaning (what changes is the order of messages and the time, not coordinates); each diagram can be made read-only.
@@ -45,7 +49,8 @@ The tool used to be called UMLMaker. Everything written under that name is still
   writing the diagram's changes back into existing source files changes only what differs and keeps method bodies, comments and annotations, with the differences shown first; what is not certain is listed instead of changed, and a file that changed after the preview is not overwritten.
   The parsers are hand-written; there are no third-party dependencies.
 - **Import**: PlantUML (`.puml`), Mermaid (`.mmd`), diagram blocks in Markdown and SQL (`.sql`) become the corresponding diagrams
-  (a Mermaid `flowchart`, `mindmap`, `timeline` or `kanban` becomes a flowchart, mind map, timeline or kanban board); what cannot be read or does not fit is listed item by item,
+  (the 34 kinds of diagram Mermaid documents, such as `flowchart`, `gantt`, `pie`, `gitGraph`, `journey`, `quadrantChart`, `requirementDiagram`, `C4Context`, `sankey` and `architecture`;
+  of PlantUML the UML diagrams, `@startgantt`, `@startwbs`, `@startmindmap`, `@startjson`, `@startyaml` and the C4 macros; the full table is in the guide, section 10); what cannot be read or does not fit is listed item by item,
   and of very large content only as much is imported as the limits allow, so the tab does not freeze.
   `npm run import:corpus -- <folder>` runs a whole folder without a browser (import, validate, lay out) and prints statistics.
 - **Interface**: Traditional Chinese / English, light / dark theme.
@@ -57,7 +62,7 @@ What the Studio shows and allows is written in JSON definitions, not in code:
 | `src/frontend/uml-studio.page.json` | Every control of the page and the command it triggers |
 | `src/frontend/uml/notation/uml2-notation.json` | The legend of UML 2.0: the shape, line style and arrowheads of every element / relation |
 | `src/frontend/uml/notation/er-notation.json` | The legend of the ER family (entity, relationship, crow's foot ends); merged with the UML legend when loaded, and it cannot redefine a UML entry |
-| `src/frontend/uml/notation/legends.json` | The list of legend files: UML is the base, the others (`er`, `tree`, `logic`, `gantt`, `general`) are merged into one legend table in this order |
+| `src/frontend/uml/notation/legends.json` | The list of legend files: UML is the base, the others (`er`, `tree`, `logic`, `gantt`, `general`, `chart`, `business`, `grammar`, `story`, `facility`, `sysml`, `c4`, `architecture`, `bpmn`, `process`, `data`) are merged into one legend table in this order |
 | `src/frontend/uml/model/diagram-rules.json` | What each diagram may contain, what may be connected to what, how a new element is placed, what is a container, the direction of auto layout; which notation family and functional category a diagram type belongs to |
 | `src/frontend/uml/model/element-defaults.json` | The default name, size and properties of a new element |
 | `src/frontend/studio/uml-element-forms.json` | The property form of every element / relation, and the two dialogs for export options and code options |
@@ -85,11 +90,12 @@ Uml4Agent\
 │   ├── stencils\        the built-in custom shapes, basic.stencil.json
 │   └── uml\             the diagram engine (pure modules):
 │       ├── model\       schema, diagram-rules, element-defaults, validate, document, edit (the only way a document changes), find (find and replace), stencil (shape definitions)
-│       ├── notation\    legends.json (the list of legend files), uml2 / er / tree / logic / gantt / general-notation.json, merge (into one table)
-│       ├── layout\      measuring, edges (straight / right-angled / routed round shapes / curved), line jumps, the semantic layouts of sequence and timing diagrams, auto-layout
+│       ├── notation\    legends.json (the list of legend files), one *-notation.json per family or group of types, merge (into one table)
+│       ├── layout\      measuring, edges (straight / right-angled / routed round shapes / curved), line jumps, the semantic layouts of sequence and timing diagrams, auto-layout (layers, trees, pools and lanes), names that keep clear
+│       │   └── charts\  the diagrams whose content decides where things stand: one file per type (pie, xy, radar, sankey, treemap, matrix, venn, fishbone, git-graph, rack …), index is the register
 │       ├── render\      RenderPlan, the Canvas painter, formatting and parsing of UML text, drawing and capturing custom shapes
 │       ├── sql\         ER diagram ↔ SQL: parse-sql (reads DDL), sql-model (model → tables, inferring foreign key columns), emit-sql, to-er (merging into the model), sql-dialects.json
-│       ├── import\      PlantUML / Mermaid / SQL import: plantuml, mermaid (text → neutral description), build (description → diagram, everything through edit.js), limits (how much is imported)
+│       ├── import\      PlantUML / Mermaid / SQL import: plantuml, mermaid (text → neutral description; the readers of the other types are in mermaid-*.js, registered in mermaid-kinds), build (description → diagram, everything through edit.js), limits (how much is imported)
 │       ├── code\        code conversion: code-languages.json, tokenizer, parse-clike (Java / C#), parse-script (TS / JS), spec, emit, to-uml, diff,
 │       │                sync (the write-back plan) and its match / type-edit / modifiers / params-edit / placement / source-scan, folder (reading and writing a folder)
 │       └── components\UmlDiagram\   the Canvas component (viewing + editor.js for editing)
@@ -102,9 +108,9 @@ Uml4Agent\
 
 ## Quick start
 
-[Open the studio](https://bricks4agent.japaneast.cloudapp.azure.com/uml4agent/) · [Download the offline ZIP](https://github.com/forself/Uml4Agent/releases/latest/download/Uml4Agent.zip)
+[Open the studio](https://bricks4agent.japaneast.cloudapp.azure.com/uml4agent/) · [Download the offline ZIP](https://github.com/forself/Uml4Agent/releases/latest/download/Uml4Agent.zip) (both are built for a release; what is newer on `main` is in them from the next release on)
 
-Extract the entire archive, then open `index.html` in Chrome or Edge. The browser edition includes Bricks4Agent components and all 31 samples. No Node.js installation is required to use it. The offline edition disables server access. Export JSON to keep backups. On narrow screens, swipe the palette and scroll below the canvas for properties.
+Extract the entire archive, then open `index.html` in Chrome or Edge. The browser edition includes Bricks4Agent components and all 61 samples. No Node.js installation is required to use it. The offline edition disables server access. Export JSON to keep backups. On narrow screens, swipe the palette and scroll below the canvas for properties.
 
 For development, place Bricks4Agent next to this repository. The browser packages were tested with `0420b3d591e5db1d57f0452f74f56726f21326d0`. Run the following commands from the project root.
 

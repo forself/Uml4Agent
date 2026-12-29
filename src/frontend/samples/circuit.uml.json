@@ -1,0 +1,81 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "Lamp switch", "description": "A push button that switches a lamp through a transistor: parts joined pin to pin, some of them turned, dots where wires join.", "created": "2026-12-29", "modified": "2026-12-29" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "bt1", "kind": "circuitPart", "name": "BT1", "partType": "battery", "partValue": "12 V", "rotation": 90 },
+      { "id": "s1", "kind": "circuitPart", "name": "S1", "partType": "switch" },
+      { "id": "f1", "kind": "circuitPart", "name": "F1", "partType": "fuse", "partValue": "1 A" },
+      { "id": "j1", "kind": "circuitJunction" },
+      { "id": "s2", "kind": "circuitPart", "name": "S2", "partType": "pushButton", "rotation": 90 },
+      { "id": "r1", "kind": "circuitPart", "name": "R1", "partType": "resistor", "partValue": "1 kΩ" },
+      { "id": "q1", "kind": "circuitPart", "name": "Q1", "partType": "npn" },
+      { "id": "j2", "kind": "circuitJunction" },
+      { "id": "h1", "kind": "circuitPart", "name": "H1", "partType": "lamp", "partValue": "12 V, 5 W", "rotation": 90 },
+      { "id": "r2", "kind": "circuitPart", "name": "R2", "partType": "resistor", "partValue": "680 Ω", "rotation": 90 },
+      { "id": "d1", "kind": "circuitPart", "name": "D1", "partType": "led", "partValue": "green", "rotation": 90 },
+      { "id": "j3", "kind": "circuitJunction" },
+      { "id": "gnd", "kind": "circuitPart", "partType": "ground" },
+      { "id": "about", "kind": "note", "text": "S1 switches the supply on, and D1 shows it.\nWhile S2 is pressed, a small current through R1 opens Q1, and the lamp H1 lights up." }
+    ],
+    "relations": [
+      { "id": "w-bt1-s1", "kind": "circuitWire", "source": "bt1", "target": "s1", "sourcePin": "1", "targetPin": "1" },
+      { "id": "w-s1-f1", "kind": "circuitWire", "source": "s1", "target": "f1", "sourcePin": "2", "targetPin": "1" },
+      { "id": "w-f1-j1", "kind": "circuitWire", "source": "f1", "target": "j1", "sourcePin": "2", "targetPin": "1" },
+      { "id": "w-j1-j2", "kind": "circuitWire", "source": "j1", "target": "j2", "sourcePin": "1", "targetPin": "1", "name": "+12 V" },
+      { "id": "w-j1-s2", "kind": "circuitWire", "source": "j1", "target": "s2", "sourcePin": "1", "targetPin": "1" },
+      { "id": "w-s2-r1", "kind": "circuitWire", "source": "s2", "target": "r1", "sourcePin": "2", "targetPin": "1" },
+      { "id": "w-r1-q1", "kind": "circuitWire", "source": "r1", "target": "q1", "sourcePin": "2", "targetPin": "b" },
+      { "id": "w-j2-h1", "kind": "circuitWire", "source": "j2", "target": "h1", "sourcePin": "1", "targetPin": "1" },
+      { "id": "w-h1-q1", "kind": "circuitWire", "source": "h1", "target": "q1", "sourcePin": "2", "targetPin": "c" },
+      { "id": "w-q1-j3", "kind": "circuitWire", "source": "q1", "target": "j3", "sourcePin": "e", "targetPin": "1" },
+      { "id": "w-j2-r2", "kind": "circuitWire", "source": "j2", "target": "r2", "sourcePin": "1", "targetPin": "1" },
+      { "id": "w-r2-d1", "kind": "circuitWire", "source": "r2", "target": "d1", "sourcePin": "2", "targetPin": "1" },
+      { "id": "w-d1-j3", "kind": "circuitWire", "source": "d1", "target": "j3", "sourcePin": "2", "targetPin": "1" },
+      { "id": "w-bt1-j3", "kind": "circuitWire", "source": "bt1", "target": "j3", "sourcePin": "2", "targetPin": "1" },
+      { "id": "w-j3-gnd", "kind": "circuitWire", "source": "j3", "target": "gnd", "sourcePin": "1", "targetPin": "1" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "dg-circuit", "type": "electrical", "name": "Lamp switched by a transistor", "editable": true,
+      "frame": { "show": true },
+      "nodes": [
+        { "ref": "bt1", "x": 60, "y": 180 },
+        { "ref": "s1", "x": 100, "y": 50 },
+        { "ref": "f1", "x": 190, "y": 50 },
+        { "ref": "j1", "x": 280, "y": 50 },
+        { "ref": "s2", "x": 280, "y": 100 },
+        { "ref": "r1", "x": 320, "y": 210 },
+        { "ref": "q1", "x": 410, "y": 200 },
+        { "ref": "j2", "x": 430, "y": 50 },
+        { "ref": "h1", "x": 420, "y": 100 },
+        { "ref": "r2", "x": 550, "y": 100 },
+        { "ref": "d1", "x": 550, "y": 190 },
+        { "ref": "j3", "x": 430, "y": 290 },
+        { "ref": "gnd", "x": 430, "y": 320 },
+        { "ref": "about", "x": 650, "y": 90, "w": 210, "h": 100 }
+      ],
+      "edges": [
+        { "ref": "w-bt1-s1" },
+        { "ref": "w-s1-f1" },
+        { "ref": "w-f1-j1" },
+        { "ref": "w-j1-j2" },
+        { "ref": "w-j1-s2" },
+        { "ref": "w-s2-r1" },
+        { "ref": "w-r1-q1" },
+        { "ref": "w-j2-h1" },
+        { "ref": "w-h1-q1" },
+        { "ref": "w-q1-j3" },
+        { "ref": "w-j2-r2" },
+        { "ref": "w-r2-d1" },
+        { "ref": "w-d1-j3" },
+        { "ref": "w-bt1-j3" },
+        { "ref": "w-j3-gnd" }
+      ]
+    }
+  ]
+}

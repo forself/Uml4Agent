@@ -88,6 +88,11 @@ export function createIndex(doc) {
     return { elements, relations, diagrams };
 }
 
+/** Whether an element has one of the values a rule names: { property: [values] }. */
+export function hasValue(element, rule) {
+    return Object.entries(rule || {}).some(([property, values]) => values.includes(element?.[property]));
+}
+
 export function getDiagram(doc, diagramId) {
     return (doc?.diagrams ?? []).find((d) => d && d.id === diagramId) || null;
 }

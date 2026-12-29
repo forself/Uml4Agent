@@ -1,0 +1,66 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "Reserving a book", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "e_page", "kind": "eventStep", "name": "Book page", "eventStepType": "ui", "text": "The Quiet Harbour\non loan until 12 May" },
+      { "id": "e_reserve", "kind": "eventStep", "name": "Reserve book", "eventStepType": "command", "text": "member: M-204\nbook: B-17" },
+      { "id": "e_reserved", "kind": "eventStep", "name": "Book reserved", "eventStepType": "event", "eventStream": "Reservations", "text": "member: M-204\nbook: B-17" },
+      { "id": "e_waiting", "kind": "eventStep", "name": "Waiting list", "eventStepType": "readModel", "text": "B-17: M-204, M-311" },
+      { "id": "e_desk", "kind": "eventStep", "name": "Returns desk", "eventStepType": "ui" },
+      { "id": "e_return", "kind": "eventStep", "name": "Return book", "eventStepType": "command", "text": "book: B-17" },
+      { "id": "e_returned", "kind": "eventStep", "name": "Book returned", "eventStepType": "event", "eventStream": "Loans", "text": "book: B-17\nday: 9 May" },
+      { "id": "e_ready", "kind": "eventStep", "name": "Books to hand out", "eventStepType": "readModel", "text": "B-17 for M-204" },
+      { "id": "e_watcher", "kind": "eventStep", "name": "Reservation watcher", "eventStepType": "processor" },
+      { "id": "e_notify", "kind": "eventStep", "name": "Notify member", "eventStepType": "command", "text": "member: M-204" },
+      { "id": "e_notified", "kind": "eventStep", "name": "Member notified", "eventStepType": "event", "eventStream": "Reservations", "text": "member: M-204" }
+    ],
+    "relations": [
+      { "id": "k_1", "kind": "eventLink", "source": "e_page", "target": "e_reserve" },
+      { "id": "k_2", "kind": "eventLink", "source": "e_reserve", "target": "e_reserved" },
+      { "id": "k_3", "kind": "eventLink", "source": "e_reserved", "target": "e_waiting" },
+      { "id": "k_4", "kind": "eventLink", "source": "e_waiting", "target": "e_desk" },
+      { "id": "k_5", "kind": "eventLink", "source": "e_desk", "target": "e_return" },
+      { "id": "k_6", "kind": "eventLink", "source": "e_return", "target": "e_returned" },
+      { "id": "k_7", "kind": "eventLink", "source": "e_reserved", "target": "e_ready" },
+      { "id": "k_8", "kind": "eventLink", "source": "e_returned", "target": "e_ready" },
+      { "id": "k_9", "kind": "eventLink", "source": "e_ready", "target": "e_watcher" },
+      { "id": "k_10", "kind": "eventLink", "source": "e_watcher", "target": "e_notify" },
+      { "id": "k_11", "kind": "eventLink", "source": "e_notify", "target": "e_notified" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_reserving", "type": "eventModel", "name": "Reserving a book", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "e_page", "x": 0, "y": 0 },
+        { "ref": "e_reserve", "x": 0, "y": 0 },
+        { "ref": "e_reserved", "x": 0, "y": 0 },
+        { "ref": "e_waiting", "x": 0, "y": 0 },
+        { "ref": "e_desk", "x": 0, "y": 0 },
+        { "ref": "e_return", "x": 0, "y": 0 },
+        { "ref": "e_returned", "x": 0, "y": 0 },
+        { "ref": "e_ready", "x": 0, "y": 0 },
+        { "ref": "e_watcher", "x": 0, "y": 0 },
+        { "ref": "e_notify", "x": 0, "y": 0 },
+        { "ref": "e_notified", "x": 0, "y": 0 }
+      ],
+      "edges": [
+        { "ref": "k_1", "routing": "straight" },
+        { "ref": "k_2", "routing": "straight" },
+        { "ref": "k_3", "routing": "straight" },
+        { "ref": "k_4", "routing": "straight" },
+        { "ref": "k_5", "routing": "straight" },
+        { "ref": "k_6", "routing": "straight" },
+        { "ref": "k_7", "routing": "straight" },
+        { "ref": "k_8", "routing": "straight" },
+        { "ref": "k_9", "routing": "straight" },
+        { "ref": "k_10", "routing": "straight" },
+        { "ref": "k_11", "routing": "straight" }
+      ]
+    }
+  ]
+}

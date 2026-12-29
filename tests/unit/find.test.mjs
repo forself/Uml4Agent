@@ -2,10 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { findText, replaceText, queryPattern, textsOf, snippet } from '../../src/frontend/uml/model/find.js';
-import { cloneJson } from '../../src/frontend/uml/model/document.js';
+import { cloneJson, createEmptyDocument } from '../../src/frontend/uml/model/document.js';
+import { importDiagramText } from '../../src/frontend/uml/import/index.js';
 import { validateDocument } from '../../src/frontend/uml/model/validate.js';
 import { addDiagram, showElement } from '../../src/frontend/uml/model/edit.js';
-import { sample, schema, rules, defaults } from './helpers.mjs';
+import { sample, schema, rules, defaults, notation, measurer } from './helpers.mjs';
 
 const valid = (doc) => { const { valid: ok, issues } = validateDocument(doc, { schema, rules }); assert.ok(ok, JSON.stringify(issues.filter((i) => i.severity === 'error').slice(0, 3))); };
 const el = (doc, id) => doc.model.elements.find((e) => e.id === id);
@@ -33,6 +34,37 @@ test('text is what a person wrote; identifiers and choices are not searched', ()
     assert.deepEqual(findText(doc, 'c_order'), []);
     assert.deepEqual(findText(doc, ''), []);
     assert.equal(queryPattern(''), null);
+});
+
+test('nothing that names another item or a pin is text: a replacement leaves the lines and the bars of a diagram where they are', () => {
+    // every property the schema makes of ids alone, and the pins, which are names
+    const isRef = (d) => !!d && (d.$ref ? d.$ref === '#/$defs/id' || isRef(schema.$defs[d.$ref.split('/').pop()])
+        : d.anyOf ? d.anyOf.some(isRef) : d.type === 'array' ? isRef(d.items) : !!d.properties && Object.values(d.properties).every(isRef));
+    const ids = { id: 'x1', from: 'x1', to: 'x1' };
+    for (const holder of ['element', 'relation']) {
+        const names = Object.entries(schema.$defs[holder].properties).filter(([, definition]) => isRef(definition)).map(([name]) => name);
+        assert.ok(names.length >= 4, names.join(' '));
+        for (const name of [...names, 'sourcePin', 'targetPin']) for (const value of ['x1', ['x1'], [ids]]) assert.deepEqual(textsOf({ [name]: value }), [], `${holder}.${name}`);
+    }
+
+    const calls = createEmptyDocument({ diagramType: 'class' });
+    const source = ['sequenceDiagram', ...[1, 2, 3].flatMap((n) => [`A->>+B: step ${n}`, 'B-->>-A: done'])].join('\n');
+    importDiagramText(calls, source, { rules, defaults, notation, measurer, path: 'a.mmd' });
+    const bars = () => calls.model.elements.find((e) => e.name === 'B').executions;
+    const before = cloneJson(bars());
+    assert.equal(before.length, 3);
+    replaceText(calls, '1', '3');
+    replaceText(calls, 'message', 'call');
+    assert.deepEqual([bars(), calls.model.elements.filter((e) => e.kind === 'message' && e.label === 'step 3').length], [before, 2]);
+    valid(calls);
+
+    const circuit = sample('circuit');
+    const wires = () => circuit.model.relations.filter((r) => r.kind === 'circuitWire').map(({ sourcePin, targetPin }) => `${sourcePin} ${targetPin}`);
+    const pins = wires();
+    assert.ok(pins.join(' ').includes('1'));
+    replaceText(circuit, '1', '2');
+    assert.deepEqual(wires(), pins);
+    valid(circuit);
 });
 
 test('find: every text that contains the query, with how often; case, whole words and one diagram as options', () => {
@@ -66,6 +98,21 @@ test('find: every text that contains the query, with how often; case, whole word
     assert.equal(findText(doc, 'order', { wholeWord: true }).find((m) => m.itemId === 'n_1').count, 1, 'order2 is another word');
     assert.equal(snippet(note.text, '第二行'), '訂單 Order 第二行 order2');
     assert.match(snippet(`${'x'.repeat(100)} needle ${'y'.repeat(100)}`, 'needle', {}, 30), /^….*needle.*…$/);
+});
+
+test('the names written on a chart are text as well: columns, rows, quadrants, ends of axes, categories', () => {
+    const at = (name, query) => findText(sample(name), query, { caseSensitive: true }).map((match) => match.path.join('.'));
+    assert.deepEqual([at('xy-chart', 'January'), at('matrix', 'New markets'), at('quadrant', 'High growth'), at('radar', 'Advice')], [['chart.categories.0'], ['chart.rowTitles.1'], ['chart.yHigh'], ['chart.categories.2']]);
+    const git = sample('git-graph');
+    git.diagrams[0].chart = { chartDirection: 'TB' };
+    assert.deepEqual(findText(git, 'TB', { caseSensitive: true }), [], 'which way it runs is a choice');
+    for (const [name, query] of [['xy-chart', 'January'], ['quadrant', 'High growth']]) for (const by of ['Another name', '']) {
+        const doc = sample(name);
+        const [{ itemId, path }] = findText(doc, query);
+        assert.deepEqual(replaceText(doc, query, by), { replaced: 1, items: [itemId] });
+        assert.equal(path.reduce((value, step) => value?.[step], doc.diagrams.find((d) => d.id === itemId)) ?? '', by);
+        valid(doc);
+    }
 });
 
 test('replace goes through the edit API, one property at a time, and keeps the document valid', () => {

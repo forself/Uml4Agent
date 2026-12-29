@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
     copyItems, pasteItems, alignNodes, distributeNodes, setLabelOffset, setAnchor, reconnectRelation, reverseRelation, resetEdge,
-    EditError, CLIPBOARD_FORMAT, EDGE_LABEL_KEYS, assignContainer, addDiagram,
+    EditError, CLIPBOARD_FORMAT, EDGE_LABEL_KEYS, assignContainer, addDiagram, addElement, addRelation, showElement, showRelation,
 } from '../../src/frontend/uml/model/edit.js';
 import { createEmptyDocument, cloneJson, getDiagram } from '../../src/frontend/uml/model/document.js';
 import { validateDocument } from '../../src/frontend/uml/model/validate.js';
@@ -235,6 +235,24 @@ test('reconnect: an end is led to another node when the rules allow that relatio
     assert.equal(code(() => reconnectRelation(communication, communication.diagrams[0].id, link.id, 'target', other, { rules })), 'reconnect', 'a link carries the messages of its two lifelines');
 });
 
+test('reconnect: another diagram that shows the line, but not what it leads to now, no longer shows it', () => {
+    const T = { rules, defaults, notation };
+    const doc = createEmptyDocument({ diagramType: 'class' });
+    const first = doc.diagrams[0].id;
+    const [a, b, c] = ['A', 'B', 'C'].map((name, i) => addElement(doc, first, 'class', { ...T, x: i * 200, y: 0, props: { name } }).id);
+    const line = addRelation(doc, first, 'association', a, b, T).id;
+    const [near, far] = ['near', 'far'].map(() => addDiagram(doc, 'class', T).id);
+    for (const id of [a, b, c]) showElement(doc, near, id, T);
+    for (const id of [a, b]) showElement(doc, far, id, T);
+    for (const id of [near, far]) showRelation(doc, id, line);
+    const note = addElement(doc, far, 'note', { ...T, x: 0, y: 200, props: { text: 'why' } }).id;
+    addRelation(doc, far, 'anchor', note, line, T);
+    valid(doc);
+    reconnectRelation(doc, first, line, 'target', c, { rules });
+    valid(doc);
+    assert.deepEqual(doc.diagrams.map((d) => (d.edges || []).length), [1, 1, 0], 'the one that shows C still has it');
+});
+
 test('reverse: ends, end properties, fixed points and the path swap places', () => {
     const doc = sample('class-diagram');
     const edgeView = view(doc, 'r_customer_order', 'edges');
@@ -252,6 +270,45 @@ test('reverse: ends, end properties, fixed points and the path swap places', () 
     assert.equal(resetEdge(doc, 'd_domain', 'r_customer_order'), true);
     assert.deepEqual(Object.keys(edgeView), ['ref', 'routing']);
     assert.equal(resetEdge(doc, 'd_domain', 'r_customer_order'), false);
+});
+
+test('reverse: a line that another diagram shows keeps the way it has there', () => {
+    const T = { rules, defaults, notation };
+    const doc = createEmptyDocument({ diagramType: 'class' });
+    const first = doc.diagrams[0].id;
+    const ends = ['A', 'B'].map((name, i) => addElement(doc, first, 'class', { ...T, x: i * 400, y: 0, props: { name } }).id);
+    const line = addRelation(doc, first, 'association', ...ends, T).id;
+    const second = addDiagram(doc, 'class', T).id;
+    ends.forEach((id, i) => showElement(doc, second, id, { ...T, x: i * 400, y: i * 200 }));
+    const there = showRelation(doc, second, line);
+    Object.assign(there, { sourceAnchor: { side: 'bottom', t: 0.3 }, targetAnchor: { side: 'left', t: 0.5 }, waypoints: [{ x: 40, y: 300 }, { x: 300, y: 320 }], labels: { sourceRole: { dx: 4, dy: 6 } } });
+    const way = () => [...lay(doc, second).edges[0].points];
+    const before = way();
+    reverseRelation(doc, first, line, { rules });
+    assert.deepEqual(way().reverse(), before);
+    assert.deepEqual([there.sourceAnchor.side, there.targetAnchor.side, there.labels], ['left', 'bottom', { targetRole: { dx: 4, dy: 6 } }]);
+    valid(doc);
+});
+
+test('reverse: a relation that must not close a circle does not stand in its own way, only others do', () => {
+    const kinds = Object.entries(rules.relationEnds).filter(([, ends]) => ends.acyclic).map(([kind]) => kind);
+    assert.ok(['parentOf', 'reqContains', 'gitLink'].every((kind) => kinds.includes(kind)));
+    for (const kind of kinds) {
+        const type = Object.keys(rules.diagrams).find((name) => rules.diagrams[name].relations.includes(kind));
+        const { source, target, singleParent } = rules.relationEnds[kind];
+        const item = rules.diagrams[type].elements.find((one) => (source || [one]).includes(one) && (target || [one]).includes(one));
+        const doc = createEmptyDocument();
+        const { id } = addDiagram(doc, type, { rules, defaults });
+        const [a, b, c] = [1, 2, 3].map(() => addElement(doc, id, item, { rules, defaults }).id);
+        const join = (from, to) => addRelation(doc, id, kind, from, to, { rules, defaults }).id;
+        const turned = (relation) => { try { reverseRelation(doc, id, relation, { rules }); return true; } catch (error) { return error.code; } };
+        const first = join(a, b);
+        assert.deepEqual([turned(first), rel(doc, first).source, turned(first), rel(doc, first).source], [true, b, true, a], kind);
+        const second = join(b, c);
+        if (singleParent) assert.equal(turned(second), 'single-parent', kind);
+        else assert.equal((join(a, c), turned(doc.model.relations.at(-1).id)), 'cycle', `${kind}: the way over the other one leads back`);
+        valid(doc);
+    }
 });
 
 /* ───────────────────────── automatic routing ───────────────────────── */

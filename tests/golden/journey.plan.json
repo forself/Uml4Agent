@@ -1,0 +1,2371 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 18.00000000000003,
+      "y": 2,
+      "w": 1199.6,
+      "h": 377,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 18.00000000000003,
+          "y": 2
+        },
+        {
+          "x": 194.00000000000003,
+          "y": 2
+        },
+        {
+          "x": 194.00000000000003,
+          "y": 18
+        },
+        {
+          "x": 186.00000000000003,
+          "y": 26
+        },
+        {
+          "x": 18.00000000000003,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 26.00000000000003,
+      "y": 6,
+      "text": "journey A first loan",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "line",
+      "x1": 153.59999999999997,
+      "y1": 277,
+      "x2": 1193.6,
+      "y2": 277,
+      "stroke": "--cl-border",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 147.6,
+      "y": 269.5,
+      "text": "1",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 153.59999999999997,
+      "y1": 249,
+      "x2": 1193.6,
+      "y2": 249,
+      "stroke": "--cl-border",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 147.6,
+      "y": 241.5,
+      "text": "2",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 153.59999999999997,
+      "y1": 221,
+      "x2": 1193.6,
+      "y2": 221,
+      "stroke": "--cl-border",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 147.6,
+      "y": 213.5,
+      "text": "3",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 153.59999999999997,
+      "y1": 193,
+      "x2": 1193.6,
+      "y2": 193,
+      "stroke": "--cl-border",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 147.6,
+      "y": 185.5,
+      "text": "4",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 153.59999999999997,
+      "y1": 165,
+      "x2": 1193.6,
+      "y2": 165,
+      "stroke": "--cl-border",
+      "lineWidth": 1
+    },
+    {
+      "op": "text",
+      "x": 147.6,
+      "y": 157.5,
+      "text": "5",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text-secondary",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 209.59999999999997,
+          "y": 193
+        },
+        {
+          "x": 321.59999999999997,
+          "y": 249
+        },
+        {
+          "x": 433.59999999999997,
+          "y": 193
+        },
+        {
+          "x": 557.5999999999999,
+          "y": 221
+        },
+        {
+          "x": 669.5999999999999,
+          "y": 277
+        },
+        {
+          "x": 781.5999999999999,
+          "y": 165
+        },
+        {
+          "x": 905.5999999999999,
+          "y": 193
+        },
+        {
+          "x": 1017.5999999999999,
+          "y": 221
+        },
+        {
+          "x": 1141.6,
+          "y": 165
+        }
+      ],
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 147.6,
+      "y": 302,
+      "text": "Visitor",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 147.6,
+      "y": 321,
+      "text": "Librarian",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 147.6,
+      "y": 340,
+      "text": "Reminder service",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 157.59999999999997,
+      "y": 50,
+      "w": 328,
+      "h": 26,
+      "radius": 3,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_card"
+    },
+    {
+      "op": "text",
+      "x": 321.6,
+      "y": 55,
+      "text": "Getting a card",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 157.59999999999997,
+      "y": 80,
+      "w": 104,
+      "h": 60,
+      "radius": 3,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_hours"
+    },
+    {
+      "op": "text",
+      "x": 209.6,
+      "y": 86,
+      "text": "Look up the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 209.6,
+      "y": 102,
+      "text": "opening",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 209.6,
+      "y": 118,
+      "text": "hours",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 209.59999999999997,
+      "y1": 140,
+      "x2": 209.59999999999997,
+      "y2": 182,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1,
+      "dash": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 209.59999999999997,
+      "cy": 193,
+      "rx": 11,
+      "ry": 11,
+      "stroke": null,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 209.59999999999997,
+      "cy": 193,
+      "rx": 11,
+      "ry": 11,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "ellipse",
+      "cx": 205.63999999999996,
+      "cy": 190.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "ellipse",
+      "cx": 213.55999999999997,
+      "cy": 190.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "polyline",
+      "stroke": "--cl-text",
+      "lineWidth": 1.2,
+      "points": [
+        {
+          "x": 204.75999999999996,
+          "y": 196.3
+        },
+        {
+          "x": 205.82562499999997,
+          "y": 197.20234375000004
+        },
+        {
+          "x": 207.01499999999996,
+          "y": 197.846875
+        },
+        {
+          "x": 208.28687499999995,
+          "y": 198.23359375
+        },
+        {
+          "x": 209.59999999999997,
+          "y": 198.3625
+        },
+        {
+          "x": 210.91312499999998,
+          "y": 198.23359375
+        },
+        {
+          "x": 212.18499999999995,
+          "y": 197.846875
+        },
+        {
+          "x": 213.37437499999996,
+          "y": 197.20234375
+        },
+        {
+          "x": 214.43999999999997,
+          "y": 196.3
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 209.59999999999997,
+      "cy": 309.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-blue-500"
+    },
+    {
+      "op": "roundRect",
+      "x": 269.59999999999997,
+      "y": 80,
+      "w": 104,
+      "h": 60,
+      "radius": 3,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_register"
+    },
+    {
+      "op": "text",
+      "x": 321.6,
+      "y": 94,
+      "text": "Register at",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 321.6,
+      "y": 110,
+      "text": "the desk",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 321.59999999999997,
+      "y1": 140,
+      "x2": 321.59999999999997,
+      "y2": 238,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1,
+      "dash": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 321.59999999999997,
+      "cy": 249,
+      "rx": 11,
+      "ry": 11,
+      "stroke": null,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 321.59999999999997,
+      "cy": 249,
+      "rx": 11,
+      "ry": 11,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "ellipse",
+      "cx": 317.64,
+      "cy": 246.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "ellipse",
+      "cx": 325.55999999999995,
+      "cy": 246.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "polyline",
+      "stroke": "--cl-text",
+      "lineWidth": 1.2,
+      "points": [
+        {
+          "x": 316.76,
+          "y": 253.62
+        },
+        {
+          "x": 317.82562499999995,
+          "y": 252.71765625
+        },
+        {
+          "x": 319.015,
+          "y": 252.073125
+        },
+        {
+          "x": 320.286875,
+          "y": 251.68640625
+        },
+        {
+          "x": 321.59999999999997,
+          "y": 251.5575
+        },
+        {
+          "x": 322.913125,
+          "y": 251.68640625
+        },
+        {
+          "x": 324.18499999999995,
+          "y": 252.07312499999998
+        },
+        {
+          "x": 325.374375,
+          "y": 252.71765625
+        },
+        {
+          "x": 326.43999999999994,
+          "y": 253.62
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 321.59999999999997,
+      "cy": 309.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-blue-500"
+    },
+    {
+      "op": "ellipse",
+      "cx": 321.59999999999997,
+      "cy": 328.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-orange-800"
+    },
+    {
+      "op": "roundRect",
+      "x": 381.59999999999997,
+      "y": 80,
+      "w": 104,
+      "h": 60,
+      "radius": 3,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_card"
+    },
+    {
+      "op": "text",
+      "x": 433.6,
+      "y": 94,
+      "text": "Receive the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 433.6,
+      "y": 110,
+      "text": "library card",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 433.59999999999997,
+      "y1": 140,
+      "x2": 433.59999999999997,
+      "y2": 182,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1,
+      "dash": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 433.59999999999997,
+      "cy": 193,
+      "rx": 11,
+      "ry": 11,
+      "stroke": null,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 433.59999999999997,
+      "cy": 193,
+      "rx": 11,
+      "ry": 11,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "ellipse",
+      "cx": 429.64,
+      "cy": 190.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "ellipse",
+      "cx": 437.55999999999995,
+      "cy": 190.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "polyline",
+      "stroke": "--cl-text",
+      "lineWidth": 1.2,
+      "points": [
+        {
+          "x": 428.76,
+          "y": 196.3
+        },
+        {
+          "x": 429.82562499999995,
+          "y": 197.20234375000004
+        },
+        {
+          "x": 431.015,
+          "y": 197.846875
+        },
+        {
+          "x": 432.286875,
+          "y": 198.23359375
+        },
+        {
+          "x": 433.59999999999997,
+          "y": 198.3625
+        },
+        {
+          "x": 434.913125,
+          "y": 198.23359375
+        },
+        {
+          "x": 436.18499999999995,
+          "y": 197.846875
+        },
+        {
+          "x": 437.374375,
+          "y": 197.20234375
+        },
+        {
+          "x": 438.43999999999994,
+          "y": 196.3
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 433.59999999999997,
+      "cy": 309.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-blue-500"
+    },
+    {
+      "op": "ellipse",
+      "cx": 433.59999999999997,
+      "cy": 328.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-orange-800"
+    },
+    {
+      "op": "roundRect",
+      "x": 505.59999999999997,
+      "y": 50,
+      "w": 327.99999999999994,
+      "h": 26,
+      "radius": 3,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_find"
+    },
+    {
+      "op": "text",
+      "x": 669.6,
+      "y": 55,
+      "text": "Finding a book",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 505.5999999999999,
+      "y": 80,
+      "w": 104,
+      "h": 60,
+      "radius": 3,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_search"
+    },
+    {
+      "op": "text",
+      "x": 557.6,
+      "y": 94,
+      "text": "Search the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 557.6,
+      "y": 110,
+      "text": "catalogue",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 557.5999999999999,
+      "y1": 140,
+      "x2": 557.5999999999999,
+      "y2": 210,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1,
+      "dash": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 557.5999999999999,
+      "cy": 221,
+      "rx": 11,
+      "ry": 11,
+      "stroke": null,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 557.5999999999999,
+      "cy": 221,
+      "rx": 11,
+      "ry": 11,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "ellipse",
+      "cx": 553.6399999999999,
+      "cy": 218.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "ellipse",
+      "cx": 561.56,
+      "cy": 218.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "polyline",
+      "stroke": "--cl-text",
+      "lineWidth": 1.2,
+      "points": [
+        {
+          "x": 552.7599999999999,
+          "y": 224.96
+        },
+        {
+          "x": 553.8256249999998,
+          "y": 224.96
+        },
+        {
+          "x": 555.0149999999999,
+          "y": 224.95999999999998
+        },
+        {
+          "x": 556.2868749999999,
+          "y": 224.96
+        },
+        {
+          "x": 557.5999999999999,
+          "y": 224.96
+        },
+        {
+          "x": 558.9131249999999,
+          "y": 224.96
+        },
+        {
+          "x": 560.185,
+          "y": 224.96
+        },
+        {
+          "x": 561.374375,
+          "y": 224.96
+        },
+        {
+          "x": 562.4399999999999,
+          "y": 224.96
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 557.5999999999999,
+      "cy": 309.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-blue-500"
+    },
+    {
+      "op": "roundRect",
+      "x": 617.5999999999999,
+      "y": 80,
+      "w": 104,
+      "h": 60,
+      "radius": 3,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_shelf"
+    },
+    {
+      "op": "text",
+      "x": 669.6,
+      "y": 94,
+      "text": "Look for the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 669.6,
+      "y": 110,
+      "text": "shelf",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 669.5999999999999,
+      "y1": 140,
+      "x2": 669.5999999999999,
+      "y2": 266,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1,
+      "dash": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 669.5999999999999,
+      "cy": 277,
+      "rx": 11,
+      "ry": 11,
+      "stroke": null,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 669.5999999999999,
+      "cy": 277,
+      "rx": 11,
+      "ry": 11,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "ellipse",
+      "cx": 665.6399999999999,
+      "cy": 274.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "ellipse",
+      "cx": 673.56,
+      "cy": 274.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "polyline",
+      "stroke": "--cl-text",
+      "lineWidth": 1.2,
+      "points": [
+        {
+          "x": 664.7599999999999,
+          "y": 282.28
+        },
+        {
+          "x": 665.8256249999998,
+          "y": 280.4753125
+        },
+        {
+          "x": 667.0149999999999,
+          "y": 279.18625
+        },
+        {
+          "x": 668.2868749999999,
+          "y": 278.4128125
+        },
+        {
+          "x": 669.5999999999999,
+          "y": 278.155
+        },
+        {
+          "x": 670.9131249999999,
+          "y": 278.4128125
+        },
+        {
+          "x": 672.185,
+          "y": 279.18625
+        },
+        {
+          "x": 673.374375,
+          "y": 280.4753125
+        },
+        {
+          "x": 674.4399999999999,
+          "y": 282.28
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 669.5999999999999,
+      "cy": 309.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-blue-500"
+    },
+    {
+      "op": "roundRect",
+      "x": 729.5999999999999,
+      "y": 80,
+      "w": 104,
+      "h": 60,
+      "radius": 3,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_ask"
+    },
+    {
+      "op": "text",
+      "x": 781.6,
+      "y": 94,
+      "text": "Ask for the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 781.6,
+      "y": 110,
+      "text": "way",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 781.5999999999999,
+      "y1": 140,
+      "x2": 781.5999999999999,
+      "y2": 154,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1,
+      "dash": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 781.5999999999999,
+      "cy": 165,
+      "rx": 11,
+      "ry": 11,
+      "stroke": null,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 781.5999999999999,
+      "cy": 165,
+      "rx": 11,
+      "ry": 11,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "ellipse",
+      "cx": 777.6399999999999,
+      "cy": 162.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "ellipse",
+      "cx": 785.56,
+      "cy": 162.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "polyline",
+      "stroke": "--cl-text",
+      "lineWidth": 1.2,
+      "points": [
+        {
+          "x": 776.7599999999999,
+          "y": 167.64
+        },
+        {
+          "x": 777.8256249999998,
+          "y": 169.4446875
+        },
+        {
+          "x": 779.0149999999999,
+          "y": 170.73375
+        },
+        {
+          "x": 780.2868749999999,
+          "y": 171.5071875
+        },
+        {
+          "x": 781.5999999999998,
+          "y": 171.765
+        },
+        {
+          "x": 782.913125,
+          "y": 171.5071875
+        },
+        {
+          "x": 784.185,
+          "y": 170.73375
+        },
+        {
+          "x": 785.3743749999999,
+          "y": 169.4446875
+        },
+        {
+          "x": 786.4399999999999,
+          "y": 167.64
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 781.5999999999999,
+      "cy": 309.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-blue-500"
+    },
+    {
+      "op": "ellipse",
+      "cx": 781.5999999999999,
+      "cy": 328.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-orange-800"
+    },
+    {
+      "op": "roundRect",
+      "x": 853.5999999999999,
+      "y": 50,
+      "w": 216,
+      "h": 26,
+      "radius": 3,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s_borrow"
+    },
+    {
+      "op": "text",
+      "x": 961.6,
+      "y": 55,
+      "text": "Borrowing it",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 853.5999999999999,
+      "y": 80,
+      "w": 104,
+      "h": 60,
+      "radius": 3,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_kiosk"
+    },
+    {
+      "op": "text",
+      "x": 905.6,
+      "y": 94,
+      "text": "Check out at",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 905.6,
+      "y": 110,
+      "text": "the kiosk",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 905.5999999999999,
+      "y1": 140,
+      "x2": 905.5999999999999,
+      "y2": 182,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1,
+      "dash": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 905.5999999999999,
+      "cy": 193,
+      "rx": 11,
+      "ry": 11,
+      "stroke": null,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 905.5999999999999,
+      "cy": 193,
+      "rx": 11,
+      "ry": 11,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "ellipse",
+      "cx": 901.6399999999999,
+      "cy": 190.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "ellipse",
+      "cx": 909.56,
+      "cy": 190.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "polyline",
+      "stroke": "--cl-text",
+      "lineWidth": 1.2,
+      "points": [
+        {
+          "x": 900.7599999999999,
+          "y": 196.3
+        },
+        {
+          "x": 901.8256249999998,
+          "y": 197.20234375000004
+        },
+        {
+          "x": 903.0149999999999,
+          "y": 197.846875
+        },
+        {
+          "x": 904.2868749999999,
+          "y": 198.23359375
+        },
+        {
+          "x": 905.5999999999998,
+          "y": 198.3625
+        },
+        {
+          "x": 906.913125,
+          "y": 198.23359375
+        },
+        {
+          "x": 908.185,
+          "y": 197.846875
+        },
+        {
+          "x": 909.374375,
+          "y": 197.20234375
+        },
+        {
+          "x": 910.4399999999999,
+          "y": 196.3
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 905.5999999999999,
+      "cy": 309.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-blue-500"
+    },
+    {
+      "op": "roundRect",
+      "x": 965.5999999999999,
+      "y": 80,
+      "w": 104,
+      "h": 60,
+      "radius": 3,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_receipt"
+    },
+    {
+      "op": "text",
+      "x": 1017.6,
+      "y": 86,
+      "text": "Read the due",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1017.6,
+      "y": 102,
+      "text": "date on the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1017.6,
+      "y": 118,
+      "text": "receipt",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 1017.5999999999999,
+      "y1": 140,
+      "x2": 1017.5999999999999,
+      "y2": 210,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1,
+      "dash": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 1017.5999999999999,
+      "cy": 221,
+      "rx": 11,
+      "ry": 11,
+      "stroke": null,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 1017.5999999999999,
+      "cy": 221,
+      "rx": 11,
+      "ry": 11,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "ellipse",
+      "cx": 1013.6399999999999,
+      "cy": 218.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "ellipse",
+      "cx": 1021.56,
+      "cy": 218.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "polyline",
+      "stroke": "--cl-text",
+      "lineWidth": 1.2,
+      "points": [
+        {
+          "x": 1012.7599999999999,
+          "y": 224.96
+        },
+        {
+          "x": 1013.8256249999998,
+          "y": 224.96
+        },
+        {
+          "x": 1015.0149999999999,
+          "y": 224.95999999999998
+        },
+        {
+          "x": 1016.2868749999999,
+          "y": 224.96
+        },
+        {
+          "x": 1017.5999999999998,
+          "y": 224.96
+        },
+        {
+          "x": 1018.9131249999999,
+          "y": 224.96
+        },
+        {
+          "x": 1020.185,
+          "y": 224.96
+        },
+        {
+          "x": 1021.374375,
+          "y": 224.96
+        },
+        {
+          "x": 1022.4399999999999,
+          "y": 224.96
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 1017.5999999999999,
+      "cy": 309.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-blue-500"
+    },
+    {
+      "op": "roundRect",
+      "x": 1089.6,
+      "y": 80,
+      "w": 104,
+      "h": 60,
+      "radius": 3,
+      "stroke": "--cl-blue-grey-400",
+      "fill": "--cl-blue-grey-400",
+      "lineWidth": 1,
+      "fillAlpha": 0.28,
+      "id": "t_return"
+    },
+    {
+      "op": "text",
+      "x": 1141.6,
+      "y": 94,
+      "text": "Return the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1141.6,
+      "y": 110,
+      "text": "book on time",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 1141.6,
+      "y1": 140,
+      "x2": 1141.6,
+      "y2": 154,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1,
+      "dash": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 1141.6,
+      "cy": 165,
+      "rx": 11,
+      "ry": 11,
+      "stroke": null,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "ellipse",
+      "cx": 1141.6,
+      "cy": 165,
+      "rx": 11,
+      "ry": 11,
+      "stroke": "--cl-blue-grey-400",
+      "fill": "--cl-blue-grey-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28
+    },
+    {
+      "op": "ellipse",
+      "cx": 1137.6399999999999,
+      "cy": 162.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "ellipse",
+      "cx": 1145.56,
+      "cy": 162.58,
+      "rx": 1.21,
+      "ry": 1.54,
+      "stroke": null,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "polyline",
+      "stroke": "--cl-text",
+      "lineWidth": 1.2,
+      "points": [
+        {
+          "x": 1136.76,
+          "y": 167.64
+        },
+        {
+          "x": 1137.825625,
+          "y": 169.4446875
+        },
+        {
+          "x": 1139.0149999999999,
+          "y": 170.73375
+        },
+        {
+          "x": 1140.286875,
+          "y": 171.5071875
+        },
+        {
+          "x": 1141.6,
+          "y": 171.765
+        },
+        {
+          "x": 1142.9131249999998,
+          "y": 171.5071875
+        },
+        {
+          "x": 1144.185,
+          "y": 170.73375
+        },
+        {
+          "x": 1145.3743749999999,
+          "y": 169.4446875
+        },
+        {
+          "x": 1146.4399999999998,
+          "y": 167.64
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "cx": 1141.6,
+      "cy": 309.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-blue-500"
+    },
+    {
+      "op": "ellipse",
+      "cx": 1141.6,
+      "cy": 347.5,
+      "rx": 5,
+      "ry": 5,
+      "stroke": null,
+      "fill": "--cl-teal-400"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 726,
+          "y": 228
+        },
+        {
+          "x": 904,
+          "y": 228
+        },
+        {
+          "x": 916,
+          "y": 240
+        },
+        {
+          "x": 916,
+          "y": 276
+        },
+        {
+          "x": 726,
+          "y": 276
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "n_shelf"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 904,
+          "y": 228
+        },
+        {
+          "x": 904,
+          "y": 240
+        },
+        {
+          "x": 916,
+          "y": 240
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 734,
+      "y": 236,
+      "text": "The shelf numbers are",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 734,
+      "y": 252,
+      "text": "not on the floor plan.",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 726,
+          "y": 267.68692206076616
+        },
+        {
+          "x": 680.5999999999999,
+          "y": 275.1836195508587
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "a_shelf"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "s_card",
+      "elementKind": "journeySection",
+      "name": "Getting a card",
+      "shape": "rect",
+      "x": 157.59999999999997,
+      "y": 50,
+      "w": 328,
+      "h": 26
+    },
+    {
+      "kind": "node",
+      "id": "t_hours",
+      "elementKind": "journeyTask",
+      "name": "Look up the opening hours",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 157.59999999999997,
+          "y": 80
+        },
+        {
+          "x": 261.59999999999997,
+          "y": 80
+        },
+        {
+          "x": 261.59999999999997,
+          "y": 140
+        },
+        {
+          "x": 220.59999999999997,
+          "y": 140
+        },
+        {
+          "x": 220.59999999999997,
+          "y": 204
+        },
+        {
+          "x": 198.59999999999997,
+          "y": 204
+        },
+        {
+          "x": 198.59999999999997,
+          "y": 140
+        },
+        {
+          "x": 157.59999999999997,
+          "y": 140
+        }
+      ],
+      "x": 198.59999999999997,
+      "y": 182,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "t_register",
+      "elementKind": "journeyTask",
+      "name": "Register at the desk",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 269.59999999999997,
+          "y": 80
+        },
+        {
+          "x": 373.59999999999997,
+          "y": 80
+        },
+        {
+          "x": 373.59999999999997,
+          "y": 140
+        },
+        {
+          "x": 332.59999999999997,
+          "y": 140
+        },
+        {
+          "x": 332.59999999999997,
+          "y": 260
+        },
+        {
+          "x": 310.59999999999997,
+          "y": 260
+        },
+        {
+          "x": 310.59999999999997,
+          "y": 140
+        },
+        {
+          "x": 269.59999999999997,
+          "y": 140
+        }
+      ],
+      "x": 310.59999999999997,
+      "y": 238,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "t_card",
+      "elementKind": "journeyTask",
+      "name": "Receive the library card",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 381.59999999999997,
+          "y": 80
+        },
+        {
+          "x": 485.59999999999997,
+          "y": 80
+        },
+        {
+          "x": 485.59999999999997,
+          "y": 140
+        },
+        {
+          "x": 444.59999999999997,
+          "y": 140
+        },
+        {
+          "x": 444.59999999999997,
+          "y": 204
+        },
+        {
+          "x": 422.59999999999997,
+          "y": 204
+        },
+        {
+          "x": 422.59999999999997,
+          "y": 140
+        },
+        {
+          "x": 381.59999999999997,
+          "y": 140
+        }
+      ],
+      "x": 422.59999999999997,
+      "y": 182,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "s_find",
+      "elementKind": "journeySection",
+      "name": "Finding a book",
+      "shape": "rect",
+      "x": 505.59999999999997,
+      "y": 50,
+      "w": 327.99999999999994,
+      "h": 26
+    },
+    {
+      "kind": "node",
+      "id": "t_search",
+      "elementKind": "journeyTask",
+      "name": "Search the catalogue",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 505.5999999999999,
+          "y": 80
+        },
+        {
+          "x": 609.5999999999999,
+          "y": 80
+        },
+        {
+          "x": 609.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 568.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 568.5999999999999,
+          "y": 232
+        },
+        {
+          "x": 546.5999999999999,
+          "y": 232
+        },
+        {
+          "x": 546.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 505.5999999999999,
+          "y": 140
+        }
+      ],
+      "x": 546.5999999999999,
+      "y": 210,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "t_shelf",
+      "elementKind": "journeyTask",
+      "name": "Look for the shelf",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 617.5999999999999,
+          "y": 80
+        },
+        {
+          "x": 721.5999999999999,
+          "y": 80
+        },
+        {
+          "x": 721.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 680.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 680.5999999999999,
+          "y": 288
+        },
+        {
+          "x": 658.5999999999999,
+          "y": 288
+        },
+        {
+          "x": 658.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 617.5999999999999,
+          "y": 140
+        }
+      ],
+      "x": 658.5999999999999,
+      "y": 266,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "t_ask",
+      "elementKind": "journeyTask",
+      "name": "Ask for the way",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 729.5999999999999,
+          "y": 80
+        },
+        {
+          "x": 833.5999999999999,
+          "y": 80
+        },
+        {
+          "x": 833.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 792.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 792.5999999999999,
+          "y": 176
+        },
+        {
+          "x": 770.5999999999999,
+          "y": 176
+        },
+        {
+          "x": 770.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 729.5999999999999,
+          "y": 140
+        }
+      ],
+      "x": 770.5999999999999,
+      "y": 154,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "s_borrow",
+      "elementKind": "journeySection",
+      "name": "Borrowing it",
+      "shape": "rect",
+      "x": 853.5999999999999,
+      "y": 50,
+      "w": 216,
+      "h": 26
+    },
+    {
+      "kind": "node",
+      "id": "t_kiosk",
+      "elementKind": "journeyTask",
+      "name": "Check out at the kiosk",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 853.5999999999999,
+          "y": 80
+        },
+        {
+          "x": 957.5999999999999,
+          "y": 80
+        },
+        {
+          "x": 957.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 916.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 916.5999999999999,
+          "y": 204
+        },
+        {
+          "x": 894.5999999999999,
+          "y": 204
+        },
+        {
+          "x": 894.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 853.5999999999999,
+          "y": 140
+        }
+      ],
+      "x": 894.5999999999999,
+      "y": 182,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "t_receipt",
+      "elementKind": "journeyTask",
+      "name": "Read the due date on the receipt",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 965.5999999999999,
+          "y": 80
+        },
+        {
+          "x": 1069.6,
+          "y": 80
+        },
+        {
+          "x": 1069.6,
+          "y": 140
+        },
+        {
+          "x": 1028.6,
+          "y": 140
+        },
+        {
+          "x": 1028.6,
+          "y": 232
+        },
+        {
+          "x": 1006.5999999999999,
+          "y": 232
+        },
+        {
+          "x": 1006.5999999999999,
+          "y": 140
+        },
+        {
+          "x": 965.5999999999999,
+          "y": 140
+        }
+      ],
+      "x": 1006.5999999999999,
+      "y": 210,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "t_return",
+      "elementKind": "journeyTask",
+      "name": "Return the book on time",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 1089.6,
+          "y": 80
+        },
+        {
+          "x": 1193.6,
+          "y": 80
+        },
+        {
+          "x": 1193.6,
+          "y": 140
+        },
+        {
+          "x": 1152.6,
+          "y": 140
+        },
+        {
+          "x": 1152.6,
+          "y": 176
+        },
+        {
+          "x": 1130.6,
+          "y": 176
+        },
+        {
+          "x": 1130.6,
+          "y": 140
+        },
+        {
+          "x": 1089.6,
+          "y": 140
+        }
+      ],
+      "x": 1130.6,
+      "y": 154,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "kind": "node",
+      "id": "n_shelf",
+      "elementKind": "note",
+      "name": "",
+      "shape": "rect",
+      "x": 726,
+      "y": 228,
+      "w": 190,
+      "h": 48
+    },
+    {
+      "kind": "edge",
+      "id": "a_shelf",
+      "relationKind": "anchor",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 726,
+          "y": 267.68692206076616
+        },
+        {
+          "x": 680.5999999999999,
+          "y": 275.1836195508587
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 10.000000000000028,
+    "y": -6,
+    "w": 1215.6,
+    "h": 393
+  },
+  "frame": {
+    "rect": {
+      "x": 18.00000000000003,
+      "y": 2,
+      "w": 1199.6,
+      "h": 377
+    },
+    "tab": {
+      "x": 18.00000000000003,
+      "y": 2,
+      "w": 176,
+      "h": 24,
+      "cut": 8,
+      "text": "journey A first loan",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

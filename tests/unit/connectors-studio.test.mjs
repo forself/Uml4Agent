@@ -47,8 +47,10 @@ test('the page declares Copy, Paste and the Arrange menu, wired to their command
 test('a connector has properties of its own in every relation form: routing, connection sides, line colour and width', () => {
     for (const [kind, names] of Object.entries(forms.relations)) {
         assert.ok(names.includes('strokeWidth') && names.includes('stroke'), `${kind}: colour, width`);
-        // (a relation whose path its diagram decides — a wire between pins, a dependency of a Gantt chart — has none of these)
-        if (rules.relationEnds[kind]?.ownPath) { assert.ok(!names.includes('routing') && !names.includes('sourceAnchorSide'), `${kind}: no routing to choose`); continue; }
+        // (a relation whose path its diagram decides — a wire between pins, a dependency of a Gantt chart, a bone of a fishbone:
+        // `kind@type`, a form for a diagram that lays itself out — has none of these)
+        const laidOut = Object.values(rules.placement[kind.split('@')[1]] || {}).includes('arranged');
+        if (rules.relationEnds[kind]?.ownPath || laidOut) { assert.ok(!names.includes('routing') && !names.includes('sourceAnchorSide'), `${kind}: no routing to choose`); continue; }
         assert.ok(names.includes('routing'), `${kind}: routing`);
         assert.ok(names.includes('sourceAnchorSide'), `${kind}: connection side`);
     }

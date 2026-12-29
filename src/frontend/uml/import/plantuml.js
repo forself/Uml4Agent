@@ -3,31 +3,39 @@
  *
  * Reads the diagram kinds that have a counterpart here: sequence, class, object, use case, component,
  * deployment, state and activity (the "new" syntax, and the arrows of the old one), and entity diagrams whose
- * relations are written in Information Engineering style (`A ||--o{ B`), which become ER diagrams. A PlantUML file does not say
- * which kind it is, so the kind is recognised from what the text contains. Styling (skinparam, colours, hide / show,
+ * relations are written in Information Engineering style (`A ||--o{ B`), which become ER diagrams. The macros of its C4 library
+ * (Person, System, Container, Rel …) make a C4 diagram, together with what else such a text holds. A PlantUML file does not
+ * say which kind it is, so the kind is recognised from what the text contains. Styling (skinparam, colours, hide / show,
  * legends, sprites) is skipped. @startmindmap is read as a mind map and @startwbs as a hierarchy chart (an outline:
- * the number of * + - says how deep a line is); other kinds (@startgantt, salt …) are reported as unsupported.
+ * the number of * + - says how deep a line is), @startgantt as a Gantt chart (plantuml-gantt.js), @startjson and
+ * @startyaml as a JSON & YAML diagram (data-text.js); other kinds (salt, nwdiag …) are reported as unsupported.
  * Every line that is not understood becomes an issue: nothing is dropped silently and nothing throws.
  */
 import {
-    createIssues, createNodes, unquote, plain, nameOf, textOf, takeStereotypes, endLabel, addMember, splitTop,
+    createIssues, createNodes, unquote, plain, nameOf, textOf, takeStereotypes, endLabel, addMember,
     oneLineEnd, shortEnough, replaceMarks, GUILLEMETS, HYPERLINKS, searcher, readSafely, limitsOf,
 } from './common.js';
 import { deepestParent } from './limits.js';
+import { readC4Macro } from './mermaid-architecture.js';
+import { parsePlantUmlGantt } from './plantuml-gantt.js';
+import { parsePlantUmlData } from './data-text.js';
 
-/** The diagrams of a PlantUML text: [{ kind: 'uml' | 'mindmap' | …, name, line, lines: [{ n, text }] }]. */
+/** The diagrams of a PlantUML text: [{ kind: 'uml' | 'mindmap' | …, name, line, lines: [{ n, text }], raw: its lines as they are written }]. */
 export function plantUmlBlocks(text) {
     // comments go, but not their line ends; one that is never closed is none (the pattern then takes in the whole rest)
-    const source = oneLineEnd(text).replace(/\/'[\s\S]*?('\/|$)/g, (m, close) => (close ? m.replace(/[^\n]/g, '') : m));
+    const written = oneLineEnd(text);
+    const source = written.replace(/\/'[\s\S]*?('\/|$)/g, (m, close) => (close ? m.replace(/[^\n]/g, '') : m));
+    const typed = written.split('\n');
     const explicit = /^[^\S\n]*@start/m.test(source);
     const blocks = [];
     let current = null;
     source.split('\n').forEach((raw, i) => {
         const line = raw.trim();
         const start = /^@start(\w+)\b\s*(.*)$/.exec(line);
-        if (start) { current = { kind: start[1].toLowerCase(), name: unquote(start[2]), line: i + 1, lines: [] }; blocks.push(current); return; }
+        if (start) { current = { kind: start[1].toLowerCase(), name: unquote(start[2]), line: i + 1, lines: [], raw: [] }; blocks.push(current); return; }
         if (/^@end\w+/.test(line)) { current = null; return; }
-        if (!explicit && !current) { current = { kind: 'uml', name: '', line: i + 1, lines: [] }; blocks.push(current); }
+        if (!explicit && !current) { current = { kind: 'uml', name: '', line: i + 1, lines: [], raw: [] }; blocks.push(current); }
+        current?.raw.push(typed[i]);
         if (current && line && !line.startsWith("'")) current.lines.push({ n: i + 1, text: line });
     });
     return blocks;
@@ -105,7 +113,8 @@ export function plantUmlType(lines) {
     // crow's foot ends make an entity diagram — unless the text declares classes or enumerations: some class
     // diagrams borrow those ends for their associations, and they stay class diagrams
     if (!count.classes && lines.some(({ text }) => { const m = readErLine(text); return !!m && !!(m.sourceEnd || m.targetEnd); })) return 'er';
-    if (count.c4) return 'component';
+    // (a constructor among the members of a class, `Person(name)`, looks like a macro)
+    if (count.c4 && !count.classes) return 'c4';
     if (count.activity && !count.statemachine && !count.classes) return 'activity';
     if (count.statemachine && !count.classes && !count.sequence) return 'statemachine';
     if (count.sequence && !count.classes) return 'sequence';
@@ -315,15 +324,19 @@ function parseSequence(lines, issues) {
             continue;
         }
         if ((m = /^return(?:\s+(.*))?$/i.exec(text))) {
-            const call = calls.pop() || lastCall;
+            const ended = calls.pop();
+            const call = ended || lastCall;
             lastCall = null;
             if (call) timeline.push({ t: 'message', from: call.to, to: call.from, kind: 'reply', label: nameOf(m[1] || ''), line: n }); else issues.add('return-without-call', n, text);
+            if (ended) timeline.push({ t: 'deactivate', key: ended.to, line: n });
             continue;
         }
         if ((m = /^(activate|deactivate)\s+(.+)$/i.exec(text))) {
             const key = unquote(m[2].replace(/\s#\S+/g, '').trim());
-            if (m[1].toLowerCase() === 'activate') { if (lastCall && lastCall.to === key) calls.push(lastCall); }
-            else release(key);
+            if (m[1].toLowerCase() === 'activate') {
+                if (lastCall && lastCall.to === key) calls.push(lastCall);
+                timeline.push({ t: 'activate', key, line: n });
+            } else { release(key); timeline.push({ t: 'deactivate', key, line: n }); }
             continue;
         }
         if (/^destroy\s/i.test(text) || /^==.*==$/.test(text) || /^\.\.\./.test(text) || /^\|\|/.test(text) || /^(box\b|end box$)/i.test(text)) continue;
@@ -347,7 +360,8 @@ function parseSequence(lines, issues) {
                 lastCall = { from: left, to: right };
                 if (m[6] === '++') calls.push(lastCall);
             }
-            if (m[6] === '--') release(left);
+            if (m[6] === '++' && right !== null) timeline.push({ t: 'activate', key: right, line: n });
+            if (m[6] === '--' && left !== null) { release(left); timeline.push({ t: 'deactivate', key: left, line: n }); }
             continue;
         }
         issues.add('unparsed', n, text);
@@ -378,15 +392,35 @@ function readQuestion(name, text) {
     return (answered.test(text) ? full : bare).exec(text);
 }
 
+/** The symbols of an activity that is not a plain action: by its stereotype behind the `;`, or by its last character (SDL). */
+const SYMBOL_OF = {
+    sendsignal: 'sendSignal', output: 'sendSignal', acceptevent: 'acceptEvent', input: 'acceptEvent', timeevent: 'timeEvent', object: 'objectNode', objectnode: 'objectNode',
+    '<': 'acceptEvent', '>': 'sendSignal',
+};
+
+/** What stands between the `:` of an activity and its end, as { kinds, props }: `text;`, `text>`, `text; <<sendSignal>>`. */
+function readAction(text) {
+    const from = text.endsWith('>>') ? text.lastIndexOf('<<') : -1;
+    const before = from > 0 ? text.slice(0, from).trimEnd() : '';
+    const marked = before.endsWith(';');
+    const word = marked ? text.slice(from + 2, -2).trim() : '';
+    const body = marked ? before.slice(0, -1) : text.replace(/[;|<>/\]}]$/, '');
+    const symbol = SYMBOL_OF[marked ? word.toLowerCase().replace(/[\s_-]/g, '') : text.slice(-1)];
+    return { kinds: symbol ? [symbol, 'action'] : ['action'], props: { name: nameOf(body), ...(word && !symbol ? { stereotypes: [nameOf(word)] } : {}) } };
+}
+
+/** -[dashed]->, -[#gray,dotted]-> : how the next line of an activity is drawn. */
+const lineStyleOf = (arrow) => /\b(dashed|dotted)\b/i.exec(arrow.split(']')[0])?.[1].toLowerCase() || null;
+
 function parseActivity(lines, issues) {
     const nodes = [];
     const links = [];
     const notes = [];
     const frames = [];
     let tails = [];                   // loose ends waiting for the next node: [{ key, label }]
-    let nextLabel = '';
+    let nextLabel = '', nextLine = null;
     let partition = null;
-    let pending = null;               // an action whose text runs over several lines
+    let pending = null;               // the text of an activity that runs over several lines: { text, line, then, end }
     let noteBlock = null;
     let last = null;
     const firstOf = new Map();        // the first node of a kind and name: `kind:name` → its key
@@ -398,8 +432,8 @@ function parseActivity(lines, issues) {
         return node.key;
     };
     const connect = (key) => {
-        for (const tail of tails) links.push({ from: tail.key, to: key, kinds: ['controlFlow'], label: tail.label || nextLabel, line: 0 });
-        nextLabel = '';
+        for (const tail of tails) links.push({ from: tail.key, to: key, kinds: ['controlFlow'], label: tail.label || nextLabel, ...(nextLine ? { lineStyle: nextLine } : {}), line: 0 });
+        nextLabel = ''; nextLine = null;
         tails = [{ key, label: '' }];
         last = key;
     };
@@ -411,31 +445,56 @@ function parseActivity(lines, issues) {
         firstOf.set(`partition:${name}`, node.key);
         return node.key;
     };
-    const label = (text) => nameOf(String(text ?? '').replace(/^\(|\)$/g, ''));
+    // the answer on a branch; a guard is written in brackets by the diagram, so brackets around the whole of it go
+    const label = (text) => nameOf(String(text ?? '').replace(/^\(|\)$/g, '')).replace(/^\[([^[\]]*)\]$/, '$1');
+    const addAction = (text, line) => { const { kinds, props } = readAction(text); return add(kinds, props, line); };
+    const isWhole = (text) => /[;|<>/\]}]$/.test(text);
+    /**
+     * The text of an activity goes on up to its ; (or the sign that stands for a symbol), on this line or on one of the
+     * next; then(text) says what becomes of it. `end`: a line it does not reach over, should its ; have been forgotten.
+     */
+    const readText = (text, line, then, end = null) => { if (isWhole(text)) then(text); else pending = { text, line, then, end }; };
     const oldRef = (raw, line) => {                         // the old syntax: (*), "Activity", bare words
         const text = raw.trim();
         if (text === '(*)') return null;
         const name = nameOf(unquote(text.replace(/^(.*\S)\s+as\s+\S+$/, '$1')));
         return firstOf.get(`action:${name}`) ?? add(['action'], { name }, line);
     };
+    /** The activity on the way back of a loop (`backward:text;`), or null. */
+    const wayBack = (frame) => {
+        if (!frame.back) return null;
+        const here = partition;
+        partition = frame.back.parent;
+        const key = addAction(frame.back.text, frame.back.line);
+        partition = here;
+        return key;
+    };
     for (const { n, text } of lines) {
         if (noteBlock) { if (/^end\s?note$/i.test(text)) { notes.push({ text: textOf(noteBlock.lines.join('\n')), target: last, line: noteBlock.n }); noteBlock = null; } else noteBlock.lines.push(text); continue; }
         if (pending) {
-            pending.text += `\n${text}`;
-            if (!/[;|<>/\]}]$/.test(text)) continue;
-            connect(add(['action'], { name: nameOf(pending.text.replace(/^#?\w*:/, '').replace(/[;|<>/\]}]$/, '')) }, pending.n));
+            const over = pending.end?.test(text);
+            if (!over) pending.text += `\n${text}`;
+            if (!over && !isWhole(text)) continue;
+            pending.then(pending.text);
             pending = null;
-            continue;
+            if (!over) continue;
         }
         let m;
         if (/^start$/i.test(text)) { connect(add(['initial'], {}, n)); continue; }
         if (/^(stop|end)$/i.test(text)) { connect(add(['activityFinal'], {}, n)); tails = []; continue; }
         if (/^(detach|kill)$/i.test(text)) { if (tails.length) { connect(add(['flowFinal'], {}, n)); tails = []; } continue; }
-        if ((m = /^#?\w*:(.*)$/.exec(text)) && !/^:[^:]+:\s/.test(text)) {
-            if (!/[;|<>/\]}]$/.test(text)) { pending = { text, n }; continue; }
-            connect(add(['action'], { name: nameOf(m[1].replace(/[;|<>/\]}]$/, '')) }, n));
+        if ((m = /^backward\s*:(.*)$/i.exec(text))) {                             // what is done on the way back to the start of a loop
+            const loop = frames.findLast((frame) => frame.type === 'repeat' || frame.type === 'while');
+            if (!loop) { issues.add('unparsed', n, text); continue; }
+            readText(m[1], n, (whole) => { loop.back = { text: whole, parent: partition, line: n }; }, /^(?:repeat\s*while|end\s?while)\b/i);
             continue;
         }
+        if ((m = /^repeat(?:\s*:(.*))?$/i.exec(text))) {                          // `repeat :text;`: the loop goes back to that activity
+            const begin = (key) => { connect(key); frames.push({ type: 'repeat', head: key }); };
+            if (m[1] === undefined) begin(add(['merge'], {}, n)); else readText(m[1], n, (whole) => begin(addAction(whole, n)));
+            continue;
+        }
+        if ((m = /^#?\w*:(.*)$/.exec(text)) && !/^:[^:]+:\s/.test(text)) { readText(m[1], n, (whole) => connect(addAction(whole, n))); continue; }
         if ((m = readQuestion('if', text))) {
             const key = add(['decision'], { name: label(m[1]) }, n);
             connect(key);
@@ -480,17 +539,20 @@ function parseActivity(lines, issues) {
         if ((m = /^end\s?while\s*(\(.*\))?$/i.exec(text))) {
             const frame = frames.pop();
             if (!frame || frame.type !== 'while') { issues.add('unparsed', n, text); continue; }
-            for (const tail of tails) links.push({ from: tail.key, to: frame.decision, kinds: ['controlFlow'], label: tail.label, line: n });
+            const back = wayBack(frame);
+            for (const tail of tails) links.push({ from: tail.key, to: back ?? frame.decision, kinds: ['controlFlow'], label: tail.label, line: n });
+            if (back) links.push({ from: back, to: frame.decision, kinds: ['controlFlow'], label: '', line: n });
             tails = [{ key: frame.decision, label: label(m[1]) }];
             continue;
         }
-        if (/^repeat$/i.test(text)) { const key = add(['merge'], {}, n); connect(key); frames.push({ type: 'repeat', head: key }); continue; }
         if ((m = readQuestion('repeat', text))) {
             const frame = frames.pop();
             if (!frame || frame.type !== 'repeat') { issues.add('unparsed', n, text); continue; }
             const key = add(['decision'], { name: label(m[1]) }, n);
             connect(key);
-            links.push({ from: key, to: frame.head, kinds: ['controlFlow'], label: label(m[2]), line: n });
+            const back = wayBack(frame);
+            links.push({ from: key, to: back ?? frame.head, kinds: ['controlFlow'], label: label(m[2]), line: n });
+            if (back) links.push({ from: back, to: frame.head, kinds: ['controlFlow'], label: '', line: n });
             tails = [{ key, label: label(m[3]) }];
             continue;
         }
@@ -512,7 +574,8 @@ function parseActivity(lines, issues) {
         if ((m = /^\|(?:#\w+\|)?([^|]+)\|$/.exec(text))) { partition = partitionNamed(nameOf(m[1]), n); continue; }
         if ((m = /^(partition|package|rectangle|group|card)\s(.+)\{$/i.exec(text))) { frames.push({ type: 'partition', outer: partition }); partition = partitionNamed(nameOf(unquote(m[2].trim().replace(/\s#\S+/g, ''))), n, false); continue; }
         if (text === '}') { const frame = frames[frames.length - 1]; if (frame && frame.type === 'partition') { frames.pop(); partition = frame.outer; } continue; }
-        if ((m = /^-+(?:\[[^\]]*\]-*)?>(.*);$/.exec(text))) { nextLabel = nameOf(m[1]); continue; }       // -> label;
+        if ((m = /^-+(?:\[[^\]]*\]-*)?>(.*);$/.exec(text))) { nextLabel = label(m[1]); nextLine = lineStyleOf(text); continue; }         // -> label;
+        if (/^-+(?:\[[^\]]*\]-*)?>$/.test(text)) { nextLine = lineStyleOf(text); continue; }             // -[dashed]->
         if ((m = /^(?:floating\s+)?note\s+(?:(?:left|right|top|bottom)\s*)?(?::\s*(.*))?$/i.exec(text))) { if (m[1] !== undefined) notes.push({ text: textOf(m[1]), target: last, line: n }); else noteBlock = { lines: [], n }; continue; }
         // the old syntax: (*) --> "First", "First" -->[label] "Second", --> (*)
         if ((m = /^(\(\*\)|"[^"]+"|[\w.]+)?\s*-+(?:\[([^\]]*)\]-*)?(?:(?:up|down|left|right)-*)?>\s*(?:\[([^\]]*)\]\s*)?(\(\*\)|"[^"]+"(?:\s+as\s+\S+)?|[\w.]+)$/.exec(text))) {
@@ -526,6 +589,7 @@ function parseActivity(lines, issues) {
         }
         issues.add('unparsed', n, text);
     }
+    if (pending) issues.add('unparsed', pending.line, pending.text.slice(0, 200).split('\n')[0]);      // it never ends
     return { nodes, links, notes };
 }
 
@@ -535,9 +599,6 @@ const SORTS = 'abstract\\s+class|abstract|class|interface|enum|annotation|struct
 const DECLARATION = new RegExp(`^(${SORTS})\\s+(.+)$`, 'i');
 const LINK_ARROW = /^(<\|?|<<|[*o+#x}^](?=[-.=~]))?([-.=~]+(?:\[[^\]]*\])?(?:(?:up|down|left|right|[udlr])(?=[-.=~[]))?(?:\[[^\]]*\])?[-.=~]*)(\|?>|>>|[*o+#x{^](?![\p{L}\p{N}_]))?/u;
 const IDENT = /^[\p{L}\p{N}_.$@]+(?:::[\p{L}\p{N}_.$@]+)*/u;
-const C4_ELEMENT = /^(Person|System|SystemDb|SystemQueue|Container|ContainerDb|ContainerQueue|Component|ComponentDb|ComponentQueue|Boundary|System_Boundary|Container_Boundary|Enterprise_Boundary|Deployment_Node|Node)(_Ext|_L|_R)?\s*\((.*)\)\s*(\{)?$/;
-const C4_RELATION = /^(?:Bi)?Rel(?:_[A-Za-z]+)?\s*\((.*)\)$/;
-const C4_SETTING = /^(LAYOUT_[A-Z_]+|SHOW_[A-Z_]+|HIDE_[A-Z_]+|Lay_[A-Za-z]+|Update\w+|Add\w+Tag|AddProperty|WithoutPropertyHeader|SetPropertyHeader)\s*\(.*\)$/;
 const CONTAINERS = new Set(['package', 'namespace', 'folder', 'frame', 'rectangle', 'cloud', 'node', 'database', 'component', 'card', 'storage', 'device', 'state']);
 const MEMBER_SORTS = new Set(['class', 'abstract', 'interface', 'enum', 'annotation', 'struct', 'entity', 'exception', 'protocol', 'metaclass', 'object', 'map', 'json']);
 
@@ -647,17 +708,48 @@ const NODE_KINDS = {
 /** Sorts that the built-in stencil has a picture for. */
 const SHAPE_OF = { database: 'database', storage: 'database', stack: 'database', queue: 'queue', cloud: 'cloud', folder: 'folder', actor: 'person', person: 'person', file: 'document', hexagon: 'hexagon' };
 
+/** What may stand beside the macros of a C4 text, in the kinds of the C4 model; for the rest there is a picture, or it is a system. */
+const C4_KINDS = {
+    actor: 'c4Person', person: 'c4Person', component: 'c4Component', node: 'c4Node', device: 'c4Node',
+    database: 'c4Container', storage: 'c4Container', stack: 'c4Container', queue: 'c4Container',
+};
+
+/** The elements and lines of a C4 text → { nodes, links } of the IR. What a macro says is complete (it has its kinds and props). */
+function asC4(nodes, links) {
+    const plainOnes = new Set();                          // drawn with a picture, not as an element of the C4 model
+    const outNodes = nodes.map(({ key, sort, kinds, props: { name, stereotypes = [], ...said }, body, parent, line }) => {
+        if (kinds) return { key, kinds, props: { name, ...said }, parent, line };
+        const kind = body && C4_KINDS[sort] !== 'c4Node' ? 'c4Boundary' : C4_KINDS[sort] ?? 'c4System';
+        const shape = kind === 'c4System' ? SHAPE_OF[sort] : null;
+        if (shape) plainOnes.add(key);
+        const word = stereotypes.join(', ');              // «PostgreSQL» goes where the kind shows such a thing
+        const props = kind === 'c4Boundary' ? { boundaryType: word || (['package', 'namespace', 'rectangle', 'frame', 'card'].includes(sort) ? '' : sort) }
+            : kind === 'c4Person' || kind === 'c4System' ? { description: word } : { technology: word };
+        if (kind === 'c4Container') props.c4Shape = sort === 'queue' ? 'queue' : 'database';
+        return { key, kinds: shape ? ['shape', kind] : [kind], shape, props: { name, ...props }, parent, line };
+    });
+    const outLinks = links.map(({ from, to, label, props = {}, arrow = true, both = !!props.isBidirectional, dashed, line }) => {
+        // between elements of the C4 model a relationship, else a plain line, which has nothing but its label
+        if (!plainOnes.has(from) && !plainOnes.has(to)) return { from, to, label, kinds: ['c4Rel'], props: both ? { ...props, isBidirectional: true } : props, line };
+        const technology = props.technology ? `[${props.technology}]` : '';
+        return { from, to, label: nameOf(`${label} ${technology}`), kinds: ['connector', 'c4Rel'], dashed, heads: { source: both, target: both || arrow }, line };
+    });
+    return { nodes: outNodes, links: outLinks };
+}
+
 /**
  * A description diagram: elements, what is nested in what, relations, notes — in the kinds of the given diagram type.
  * (Mermaid's classDiagram and stateDiagram use the same grammar family and are read by this too.)
+ * @param {object} [options] numbered: the relationships of a C4 diagram are steps, numbered in the order they are written
  */
-export function parseDescription(lines, type, issues) {
+export function parseDescription(lines, type, issues, { numbered = false } = {}) {
     const nodes = createNodes();
     const links = [];
     const notes = [];
     const stack = [];                 // open blocks: { type: 'container' | 'members' | 'group' | 'note', key, holder: the container around it }
     const noteKeys = new Map();       // note alias → index in notes
     let last = null;
+    let steps = 0;                    // the relationships of a C4 text that a macro has written so far
     const scope = () => { const top = stack[stack.length - 1]; return top ? (top.type === 'container' ? top : top.holder) : null; };
     const open = (block) => { block.holder = scope(); stack.push(block); };
     const make = (sort, name, hint = null) => () => ({ sort, hint, props: { name }, parent: scope()?.key ?? null, region: scope()?.region ?? 0, body: false, line: 0 });
@@ -665,7 +757,7 @@ export function parseDescription(lines, type, issues) {
         if (ref.hint === 'pseudo') return null;           // resolved by the caller, which knows the side of the arrow
         const sort = ref.hint === 'component' ? 'component' : ref.hint === 'usecase' ? 'usecase' : ref.hint === 'actor' ? 'actor' : ref.hint === 'circle' ? 'circle'
             : ref.hint === 'history' ? 'history' : ref.hint === 'deepHistory' ? 'deepHistory'
-                : type === 'statemachine' ? 'state' : type === 'object' ? 'object' : type === 'usecase' ? 'usecase' : type === 'component' ? 'component' : type === 'deployment' ? 'node' : 'class';
+                : type === 'statemachine' ? 'state' : type === 'object' ? 'object' : type === 'usecase' ? 'usecase' : type === 'component' ? 'component' : type === 'deployment' ? 'node' : type === 'c4' ? 'system' : 'class';
         const key = ref.hint === 'history' || ref.hint === 'deepHistory' ? `${ref.key}@${scope()?.key ?? ''}` : ref.key;
         const node = nodes.ensure(key, make(sort, ref.name, ref.hint));
         if (!node.line) node.line = n;
@@ -719,34 +811,20 @@ export function parseDescription(lines, type, issues) {
         }
         if (/^note\s+on\s+link/i.test(text)) { if (!/:/.test(text)) open({ type: 'note', lines: [], target: null, n }); else notes.push({ text: textOf(text.replace(/^[^:]*:/, '')), target: null, line: n }); continue; }
         if (/^(together|rectangle|package|frame|folder|node|cloud|card)\s*\{$/i.test(text)) { open({ type: 'group' }); continue; }      // a box without a name only arranges
-        // C4 (PlantUML standard library): the macros are read as what they draw — Person / System / Container /
-        // Component(alias, "Label", …) as elements, …_Boundary(alias, "Label") { } as packages, Rel(a, b, "Label") as arrows
-        if ((m = C4_ELEMENT.exec(text))) {
-            const args = splitTop(m[3]).filter((arg) => !/^\$\w+\s*=/.test(arg)).map(unquote);
-            if (!args[0]) { issues.add('unparsed', n, text); continue; }
-            const base = m[1];
-            const holds = /Boundary|Node$/.test(base);
-            const sort = holds ? 'package' : /^Person/.test(base) ? 'person' : /Db$/.test(base) ? 'database' : /Queue$/.test(base) ? 'queue' : 'component';
-            const node = nodes.ensure(args[0], make(sort, nameOf(args[1] || args[0])));
-            node.sort = sort;
-            node.line = node.line || n;
-            node.props.name = nameOf(args[1] || args[0]);
-            const marks = [holds ? null : base.replace(/(Db|Queue)$/, '').toLowerCase(), m[2] ? 'external' : null].filter((mark) => mark && mark !== 'person');
-            if (marks.length && sort === 'component') node.props.stereotypes = marks;
-            if (holds) node.body = true;
-            if (m[4]) open(holds ? { type: 'container', key: args[0], region: 0 } : { type: 'group' });
-            last = args[0];
-            continue;
+        if (type === 'c4') {
+            const said = readC4Macro(text, { nth: steps + 1, numbered });
+            if (said?.from) {
+                steps += 1;
+                const [from, to] = [said.from, said.to].map((key) => touch({ key, name: nameOf(key), hint: null }, n).key);
+                links.push({ from, to, label: said.label, props: said.props, line: n });
+            } else if (said?.key) {
+                Object.assign(nodes.ensure(said.key, make('system', '')), { kinds: [said.kind], props: said.props, parent: scope()?.key ?? null, line: n });
+                last = said.key;
+            }
+            const opens = said ? said.opens : text === '{' && last;                       // the { may stand on a line of its own
+            if (opens) open({ type: 'container', key: last, region: 0 });
+            if (said || opens) continue;
         }
-        if ((m = C4_RELATION.exec(text))) {
-            const args = splitTop(m[1]).filter((arg) => !/^\$\w+\s*=/.test(arg)).map(unquote);
-            if (args.length < 2) { issues.add('unparsed', n, text); continue; }
-            const from = touch({ key: args[0], name: nameOf(args[0]), hint: null }, n);
-            const to = touch({ key: args[1], name: nameOf(args[1]), hint: null }, n);
-            links.push({ from: from.key, to: to.key, dashed: false, arrow: true, label: nameOf(args[2] || ''), line: n });
-            continue;
-        }
-        if (C4_SETTING.test(text)) continue;
         // state pseudo-kinds: state x <<choice>>
         // declarations
         if ((m = DECLARATION.exec(text)) && !parseLink(text)) {
@@ -792,6 +870,7 @@ export function parseDescription(lines, type, issues) {
             const b = link.right.hint === 'pseudo' ? pseudo(/</.test(link.leftHead) && !/>/.test(link.rightHead) ? 'in' : 'out', n) : touch(link.right, n);
             const dashed = /[.]/.test(link.body);
             const label = nameOf(link.label.replace(/^[<>]\s+|\s[<>]$/g, ''));
+            const reads = label && type === 'class' ? (/^([<>])\s|\s([<>])$/.exec(link.label) || []).slice(1).find(Boolean) : null;        // `: uses >`
             const entry = { from: a.key, to: b.key, dashed, label, line: n };
             const pointsLeft = /</.test(link.leftHead);
             const pointsRight = />/.test(link.rightHead);
@@ -805,7 +884,8 @@ export function parseDescription(lines, type, issues) {
                 const end = (head, raw) => ({ ...endLabel(raw), ...(head === '*' ? { aggregation: 'composite' } : head === 'o' ? { aggregation: 'shared' } : {}) });
                 Object.assign(entry, {
                     from: source.key, to: target.key, sourceEnd: end(sourceHead, sourceText), targetEnd: end(targetHead, targetText),
-                    arrow: pointsLeft !== pointsRight, nested: link.leftHead === '+' || link.rightHead === '+',
+                    arrow: pointsLeft !== pointsRight, both: pointsLeft && pointsRight, nested: link.leftHead === '+' || link.rightHead === '+',
+                    ...(reads ? { nameDirection: (reads === '>') === !flip ? 'forward' : 'backward' } : {}),
                 });
             }
             links.push(entry);
@@ -824,6 +904,7 @@ export function parseDescription(lines, type, issues) {
         issues.add('unparsed', n, text);
     }
 
+    if (type === 'c4') return { ...asC4(nodes.list(), links), notes };
     // sorts → the kinds of the diagram type
     const table = NODE_KINDS[type];
     const outNodes = nodes.list().map((node) => {
@@ -885,6 +966,7 @@ export function parseDescription(lines, type, issues) {
             if (Object.keys(targetEnd).length) out.targetEnd = targetEnd;
         }
         if (stereo.stereotypes.length && out.label) { out.stereotypes = stereo.stereotypes; out.label = nameOf(stereo.rest); }
+        if (link.nameDirection) out.nameDirection = link.nameDirection;
         out.kinds.push('connector');
         return out;
     });
@@ -960,12 +1042,25 @@ export function parsePlantUml(text, { limits = null } = {}) {
 
 function readBlock(block, issues, limits) {
     const nothing = (name) => ({ source: 'plantuml', name, ir: null, issues: issues.list });
-    if (!['uml', 'mindmap', 'wbs'].includes(block.kind)) {
+    if (!['uml', 'mindmap', 'wbs', 'gantt', 'json', 'yaml'].includes(block.kind)) {
         issues.add('unsupported', block.lines[0]?.n ?? 0, `@start${block.kind}`);
         return nothing(block.name);
     }
-    block.lines = block.lines.filter(({ n, text }) => shortEnough(text, n, issues, limits));
     const described = (type, name, direction, body) => ({ source: 'plantuml', name, ir: { type, name, direction, nodes: [], links: [], lifelines: [], timeline: [], notes: [], ...body }, issues: issues.list });
+    if (block.kind === 'json' || block.kind === 'yaml') {
+        const { title, ...body } = parsePlantUmlData(block.kind, block.raw, block.line + 1, (text) => SETTING.test(text), issues);
+        if (body.nodes.length) return described('data', block.name || title, null, body);
+        issues.add('empty', block.line, '');
+        return nothing(block.name || title);
+    }
+    block.lines = block.lines.filter(({ n, text }) => shortEnough(text, n, issues, limits));
+    if (block.kind === 'gantt') {
+        const { lines, title } = prepare(block);
+        const body = parsePlantUmlGantt(lines, issues);
+        if (body.nodes.length) return described('gantt', title, null, body);
+        issues.add('empty', lines[0]?.n ?? 0, '');
+        return nothing(title);
+    }
     if (block.kind !== 'uml') {
         // an outline: a mind map, or (work breakdown structure) a hierarchy chart
         const body = parseOutline(block.lines, issues, limits);
@@ -983,5 +1078,7 @@ function readBlock(block, issues, limits) {
         issues.add('unsupported', lines[0]?.n ?? 0, type.slice(8));
         return nothing(title);
     }
+    // the relationships of a dynamic C4 diagram are its steps; that it is one is only said by the library it takes the macros from
+    if (type === 'c4') return described(type, title, direction, parseDescription(lines, type, issues, { numbered: block.lines.some(({ text }) => /^!include.*C4_Dynamic/i.test(text)) }));
     return described(type, title, direction, type === 'sequence' ? parseSequence(lines, issues) : type === 'activity' ? parseActivity(lines, issues) : type === 'er' ? parseErd(lines, issues) : parseDescription(lines, type, issues));
 }

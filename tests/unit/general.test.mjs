@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createEmptyDocument, cloneJson } from '../../src/frontend/uml/model/document.js';
 import {
-    addDiagram, addElement, addRelation, addBranch, assignContainer, canConnect, paletteFor, familyOfDiagram, familyOfKind, diagramCatalog, updateItem,
+    addDiagram, addElement, addRelation, addBranch, assignContainer, canConnect, descendantsOf, paletteFor, familyOfDiagram, familyOfKind, diagramCatalog, updateItem,
 } from '../../src/frontend/uml/model/edit.js';
 import { validateDocument, validateTables } from '../../src/frontend/uml/model/validate.js';
 import { layoutDiagram } from '../../src/frontend/uml/layout/layout.js';
@@ -159,6 +159,35 @@ test('a flowchart with lanes: a step stands in the row of how far along the flow
     plain.join('flow', p, q);
     autoLayout(plain.doc, plain.id, T);
     assert.ok(plain.rect(p).y < plain.rect(q).y);
+});
+
+test('a box around some steps of a lane has its rows to itself: what shares one with it stands beside it, not in it', () => {
+    for (const orientation of ['vertical', 'horizontal']) {
+        const { doc, id, add, join, diagram, lay } = start('flowchart');
+        const lanes = ['Desk', 'Shop'].map((name, i) => add('flowLane', { name, orientation }, { x: i * 300, y: i * 300 }));
+        const inside = (holder, kind, props) => { const made = add(kind, props); assignContainer(doc, made, holder); return made; };
+        const step = (name, holder) => inside(holder, 'flowStep', { name, stepType: 'process' });
+        const packing = inside(lanes[0], 'boundary', { name: 'Packing' });
+        const sealing = inside(packing, 'boundary', { name: 'Sealing' });
+        const telling = inside(lanes[0], 'boundary', { name: 'Telling' });
+        const [order, ask, wrap, tape, stamp, sorry, wait, done, pay] = [['Order', lanes[1]], ['In stock?', lanes[0]], ['Wrap', packing], ['Tape', sealing], ['Stamp', sealing], ['Say sorry', telling], ['Wait', lanes[0]], ['Done', lanes[0]], ['Pay', lanes[1]]].map(([name, holder]) => step(name, holder));
+        for (const [from, to] of [[order, ask], [ask, wrap], [ask, sorry], [ask, wait], [wrap, tape], [wrap, stamp], [tape, done], [stamp, done], [sorry, done], [wait, done], [done, pay]]) join('flow', from, to);
+        autoLayout(doc, id, T);
+        const rects = new Map(lay().nodes.map((node) => [node.id, node.rect]));
+        assert.equal(rects.size, 14);
+        for (const a of rects.keys()) for (const b of rects.keys()) {
+            if (a === b) continue;
+            const [p, q] = [rects.get(a), rects.get(b)];
+            const names = `${orientation}: ${[a, b].map((ref) => doc.model.elements.find((e) => e.id === ref).name).join(', ')}`;
+            if (descendantsOf(doc, [a]).has(b)) assert.ok(q.x > p.x - 1 && q.y > p.y - 1 && q.x + q.w < p.x + p.w + 1 && q.y + q.h < p.y + p.h + 1, `${names}: inside`);
+            else if (!descendantsOf(doc, [b]).has(a)) assert.ok(p.x + p.w <= q.x || q.x + q.w <= p.x || p.y + p.h <= q.y || q.y + q.h <= p.y, `${names}: apart`);
+        }
+        const middle = (ref) => (orientation === 'vertical' ? rects.get(ref).y + rects.get(ref).h / 2 : rects.get(ref).x + rects.get(ref).w / 2);
+        assert.ok(Math.abs(middle(wrap) - middle(sorry)) < 1 && Math.abs(middle(wrap) - middle(wait)) < 1 && Math.abs(middle(tape) - middle(stamp)) < 1, 'what is as far along the flow is in one row, in a box or not');
+        assert.ok(diagram.nodes.every((v) => v.x % 10 === 0 && v.y % 10 === 0));
+        assert.equal(autoLayout(doc, id, T), false, 'arranging again changes nothing');
+        assert.deepEqual(errorsOf(doc), []);
+    }
 });
 
 test('a line that would run through a node goes round it; a line meets a slanting side where the side is', () => {

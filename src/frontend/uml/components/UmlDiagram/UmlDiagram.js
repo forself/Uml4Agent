@@ -30,7 +30,7 @@ import { layoutDiagram } from '../../layout/layout.js';
 import { buildRenderPlan } from '../../render/render-plan.js';
 import { paintPlan, fontString, collectTokens } from '../../render/painter-canvas.js';
 import { createMeasurer } from '../../layout/text.js';
-import { distancePointToPolyline, rectContains, expandRect, clamp, polylineMidpoint, boundsOfPoints } from '../../layout/geometry.js';
+import { onHit, expandRect, clamp, polylineMidpoint, boundsOfPoints } from '../../layout/geometry.js';
 import { formatInstanceName, formatTransitionLabel } from '../../render/text-format.js';
 import { parseTransitionLabel } from '../../render/text-parse.js';
 import { DiagramEditor } from './editor.js';
@@ -469,6 +469,7 @@ export class UmlDiagram extends CanvasChart {
         } else if (hit.points?.length > 1) {
             ctx.moveTo(hit.points[0].x, hit.points[0].y);
             for (let i = 1; i < hit.points.length; i += 1) ctx.lineTo(hit.points[i].x, hit.points[i].y);
+            if (hit.shape === 'polygon') ctx.closePath();
         }
         ctx.stroke();
         ctx.restore();
@@ -589,8 +590,7 @@ export class UmlDiagram extends CanvasChart {
         for (let i = plan.hits.length - 1; i >= 0; i -= 1) {
             const h = plan.hits[i];
             if (h.locked && editing) continue;       // what cannot be picked is not highlighted either
-            const hit = h.shape === 'rect' ? rectContains(h, p) : distancePointToPolyline(p, h.points) <= tolerance;
-            if (hit) return { shape: 'custom', data: h };
+            if (onHit(h, p, tolerance)) return { shape: 'custom', data: h };
         }
         return null;
     }
@@ -651,11 +651,23 @@ export class UmlDiagram extends CanvasChart {
         if (info.bounds && multiline) {
             const tl = toScreen(info.bounds);
             box = { x: tl.x, y: tl.y, w: Math.max(140, info.bounds.w * s), h: Math.max(lineH * 2, info.bounds.h * s) };
+        } else if (info.node?.content.band && info.node.content.horizontal) {
+            // a lane that lies flat: over the band at its left, where the name is written (upwards, in a pool)
+            const tl = toScreen(info.bounds);
+            box = { x: tl.x, y: tl.y + (info.bounds.h * s - lineH) / 2, w: Math.max(140, (info.node.content.headerW || 0) * s), h: lineH };
+        } else if ((info.node?.part || info.node?.content.labelPosition === 'beside') && info.node.labelBounds) {
+            // an item of a chart, a part of a circuit: over its name, wherever that is written
+            const at = info.node.labelBounds;
+            const tl = toScreen(at);
+            const w = Math.max(140, at.w * s + 12);
+            box = { x: tl.x + (at.w * s - w) / 2, y: tl.y + (at.h * s - lineH) / 2, w, h: lineH };
         } else if (info.bounds) {
             const tl = toScreen(info.bounds);
             const w = Math.max(140, info.bounds.w * s);
             let top = tl.y + 2;
+            const written = info.node?.content;
             if (info.node?.labelBounds) top = toScreen(info.node.labelBounds).y - 4;
+            else if (typeof written?.definition?.textAt === 'string' && written.lines.length) top = toScreen({ x: 0, y: info.bounds.y + written.lines[0].y }).y - 4;       // (at the top or the bottom of a room)
             else if (info.type === 'node' && !TOP_LABEL_KINDS.has(info.node.content.kind)) top = tl.y + (info.bounds.h * s - lineH) / 2;
             else if (info.type !== 'node' && info.type !== 'fragment') top = tl.y + (info.bounds.h * s - lineH) / 2;
             box = { x: tl.x + (info.bounds.w * s - w) / 2, y: top, w, h: lineH };

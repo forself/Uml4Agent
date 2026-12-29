@@ -49,10 +49,10 @@ function fitting(measurer, chars, at, before, f, maxWidth, guess) {
     return good;
 }
 
-function wrapParagraph(measurer, para, f, maxWidth) {
+function wrapParagraph(measurer, para, f, maxWidth, keep) {
     const out = [];
     let line = '';
-    const tokens = para.match(/\S+\s*/g) || [];
+    const tokens = para.match(keep ? /^\s+\S+\s*|\S+\s*/g : /\S+\s*/g) || [];
     for (const tok of tokens) {
         const word = tok.trimEnd();
         if (line && measurer.width(line.trimEnd() + ' ' + word, f) > maxWidth && measurer.width(line + word, f) > maxWidth) {
@@ -79,12 +79,15 @@ function wrapParagraph(measurer, para, f, maxWidth) {
     return out;
 }
 
-/** Wrap text to maxWidth; honours explicit newlines; breaks long tokens (CJK) by character. */
-export function wrapText(measurer, text, f, maxWidth) {
+/**
+ * Wrap text to maxWidth; honours explicit newlines; breaks long tokens (CJK) by character. The blanks a line begins with
+ * are dropped, unless `keep` says that they mean something (a script).
+ */
+export function wrapText(measurer, text, f, maxWidth, { keep = false } = {}) {
     const lines = [];
     for (const para of String(text ?? '').split(/\r?\n/)) {
         if (para.trim() === '') { lines.push(''); continue; }
-        lines.push(...wrapParagraph(measurer, para, f, Math.max(1, maxWidth)));
+        lines.push(...wrapParagraph(measurer, para, f, Math.max(1, maxWidth), keep));
     }
     return lines;
 }

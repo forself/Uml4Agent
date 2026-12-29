@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "legend": "chart",
+  "spec": "Statistical charts: the parts of a whole and the course of numbers. No formal standard is followed.",
+  "description": "Legend of the statistical charts. Every item is drawn by the layout of its chart (shape \"part\", uml/layout/charts); charts.<type> holds the sizes. pie: radius of the pie, hole = the open middle of a ring as a part of it, gap = from the pie to the names, nameWidth = where a name wraps.",
+
+  "frames": { "pie": "pie", "xyChart": "chart", "radar": "radar", "sankey": "sankey", "treemap": "treemap" },
+
+  "elements": {
+    "pieSlice": { "shape": "part" },
+    "series": { "shape": "part" },
+    "sankeyNode": { "shape": "part" }
+  },
+
+  "relations": { "sankeyFlow": { "line": "solid", "labels": [] } },
+
+  "charts": { "pie": { "radius": 120, "hole": 0.58, "gap": 22, "nameWidth": 150 }, "xyChart": { "description": "length = of the axis of the values, room = how long the axis of the categories is at least and at most (more only where nothing would be left of a bar), bar = how thick a bar is at most, dot = the radius of a point of a line, nameWidth = where a name wraps", "length": 300, "room": [420, 960], "bar": 24, "dot": 4, "nameWidth": 150 }, "radar": { "description": "radius = of the chart (it grows until the names of its axes are clear of each other), dot = the radius of a point, nameWidth = where a name wraps", "radius": 150, "dot": 4, "nameWidth": 130 }, "sankey": { "description": "height = of the fullest column when names and gaps do not need more, bar = how wide a node is, column = the room between two columns, gap = between two nodes of a column, nameWidth = where a name wraps", "height": 300, "bar": 14, "column": 150, "gap": 12, "nameWidth": 150 }, "treemap": { "description": "width, height = of the whole (it grows with the number of items), leaf = the area an item that holds nothing is given at least on average, least = how wide and high a rectangle is at least where there is room for that, padding = between a rectangle and what it holds", "width": 720, "height": 440, "leaf": 2600, "least": 18, "padding": 4 } },
+
+  "shapePrimitives": ["part"],
+  "diagrams": { "treemap": { "elements": { "treeNode": { "shape": "part" } } } }
+}

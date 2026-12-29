@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "legend": "business",
+  "spec": "Diagrams for presenting and analysing: cycles, steps, pyramids, funnels, sets, causes, matrices. No formal standard is followed.",
+  "description": "Legend of the business diagrams. Every item is drawn by the layout of its diagram (shape \"part\", uml/layout/charts); charts.<type> holds the sizes.",
+
+  "frames": { "matrix": "matrix", "quadrant": "quadrant", "wardley": "map", "cynefin": "cynefin", "cycle": "cycle", "steps": "steps", "pyramid": "pyramid", "funnel": "funnel", "venn": "venn", "fishbone": "cause" },
+
+  "elements": {
+    "matrixCell": { "shape": "part" },
+    "matrixItem": { "shape": "part" },
+    "quadrantPoint": { "shape": "part" },
+    "wardleyComponent": { "shape": "part" },
+    "cynefinItem": { "shape": "part" },
+    "stage": { "shape": "part" },
+    "vennSet": { "shape": "part" },
+    "vennOverlap": { "shape": "part" }
+  },
+
+  "relations": {
+    "wardleyLink": { "line": "solid", "labels": ["name"] },
+    "cynefinMove": { "line": "dashed", "targetHead": "open", "labels": ["name"] }
+  },
+
+  "shapePrimitives": ["part"],
+
+  "charts": { "matrix": { "cellWidth": 260, "minHeight": 96, "padding": 12, "gap": 6, "titleWidth": 110 }, "quadrant": { "size": 440, "dot": 5, "bubble": 40, "nameWidth": 130, "endWidth": 110 }, "wardley": { "width": 860, "height": 500, "dot": 7, "nameWidth": 120, "phases": ["Genesis", "Custom built", "Product", "Commodity"], "axes": { "x": "Evolution", "y": "Visibility" }, "marks": { "build": "Build", "buy": "Buy", "outsource": "Outsource", "inertia": "Inertia", "evolves": "Evolves to" } }, "cynefin": { "cardWidth": 150, "gap": 10, "gapWithMoves": 26, "padding": 18, "minHeight": 190, "domains": { "complex": { "name": "Complex", "way": "probe – sense – respond" }, "complicated": { "name": "Complicated", "way": "sense – analyse – respond" }, "clear": { "name": "Clear", "way": "sense – categorise – respond" }, "chaotic": { "name": "Chaotic", "way": "act – sense – respond" }, "confusion": { "name": "Confusion", "way": "" } } }, "cycle": { "radius": 105, "minWidth": 90, "maxWidth": 160, "minHeight": 46, "padding": 12, "gap": 34 }, "steps": { "rowWidth": 1000, "minWidth": 130, "maxWidth": 200, "textWidth": 165, "minHeight": 48, "point": 18, "gap": 5, "rowGap": 30 }, "pyramid": { "minWidth": 340, "maxWidth": 640, "band": 56, "minHeight": 150, "gap": 26, "textWidth": 240 }, "funnel": { "width": 380, "taper": 0.3, "band": 56, "gap": 26, "textWidth": 240 }, "venn": { "radius": 130, "maxRadius": 230, "depth": 0.4, "textWidth": 170, "gap": 30 }, "fishbone": { "slope": 2, "causeWidth": 175, "boxWidth": 150, "headWidth": 200, "twig": 14, "rowGap": 10, "gap": 26 } },
+  "diagrams": { "fishbone": { "elements": { "treeNode": { "shape": "part" } }, "relations": { "parentOf": { "line": "solid", "labels": [] } } } }
+}

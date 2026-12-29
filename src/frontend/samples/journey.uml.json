@@ -1,0 +1,50 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "A first loan", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "s_card", "kind": "journeySection", "name": "Getting a card", "members": ["t_hours", "t_register", "t_card"] },
+      { "id": "t_hours", "kind": "journeyTask", "name": "Look up the opening hours", "score": 4, "actors": ["Visitor"] },
+      { "id": "t_register", "kind": "journeyTask", "name": "Register at the desk", "score": 2, "actors": ["Visitor", "Librarian"] },
+      { "id": "t_card", "kind": "journeyTask", "name": "Receive the library card", "score": 4, "actors": ["Visitor", "Librarian"] },
+      { "id": "s_find", "kind": "journeySection", "name": "Finding a book", "members": ["t_search", "t_shelf", "t_ask"] },
+      { "id": "t_search", "kind": "journeyTask", "name": "Search the catalogue", "score": 3, "actors": ["Visitor"] },
+      { "id": "t_shelf", "kind": "journeyTask", "name": "Look for the shelf", "score": 1, "actors": ["Visitor"] },
+      { "id": "t_ask", "kind": "journeyTask", "name": "Ask for the way", "score": 5, "actors": ["Visitor", "Librarian"] },
+      { "id": "s_borrow", "kind": "journeySection", "name": "Borrowing it", "members": ["t_kiosk", "t_receipt"] },
+      { "id": "t_kiosk", "kind": "journeyTask", "name": "Check out at the kiosk", "score": 4, "actors": ["Visitor"] },
+      { "id": "t_receipt", "kind": "journeyTask", "name": "Read the due date on the receipt", "score": 3, "actors": ["Visitor"] },
+      { "id": "t_return", "kind": "journeyTask", "name": "Return the book on time", "score": 5, "actors": ["Visitor", "Reminder service"] },
+      { "id": "n_shelf", "kind": "note", "text": "The shelf numbers are not on the floor plan." }
+    ],
+    "relations": [
+      { "id": "a_shelf", "kind": "anchor", "source": "n_shelf", "target": "t_shelf" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_loan", "type": "journey", "name": "A first loan", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "s_card", "x": 0, "y": 0 },
+        { "ref": "t_hours", "x": 0, "y": 0 },
+        { "ref": "t_register", "x": 0, "y": 0 },
+        { "ref": "t_card", "x": 0, "y": 0 },
+        { "ref": "s_find", "x": 0, "y": 0 },
+        { "ref": "t_search", "x": 0, "y": 0 },
+        { "ref": "t_shelf", "x": 0, "y": 0 },
+        { "ref": "t_ask", "x": 0, "y": 0 },
+        { "ref": "s_borrow", "x": 0, "y": 0 },
+        { "ref": "t_kiosk", "x": 0, "y": 0 },
+        { "ref": "t_receipt", "x": 0, "y": 0 },
+        { "ref": "t_return", "x": 0, "y": 0 },
+        { "ref": "n_shelf", "x": 726, "y": 228, "w": 190, "h": 40 }
+      ],
+      "edges": [
+        { "ref": "a_shelf", "routing": "straight" }
+      ]
+    }
+  ]
+}

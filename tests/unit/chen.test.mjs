@@ -28,8 +28,8 @@ const opsOf = (plan) => plan.ops;
 
 test('a diagram type may draw kinds its own way: the Chen diagram is of the ER family and shows the same kinds', () => {
     assert.deepEqual(validateTables({ schema, rules, notation, defaults }), []);
-    assert.deepEqual([familyOfDiagram(rules, 'erChen'), rules.families.er.diagrams, rules.diagrams.erChen, rules.categories.structure.slice(-2)], ['er', ['er', 'erChen'], rules.diagrams.er, ['er', 'erChen']]);
-    assert.deepEqual(diagramCatalog(rules).slice(0, 3).map((group) => [group.id, group.types.length]), [['uml', 13], ['er', 2], ['structure', 6]]);
+    assert.deepEqual([familyOfDiagram(rules, 'erChen'), rules.families.er.diagrams, rules.diagrams.erChen, rules.categories.structure.slice(4, 6)], ['er', ['er', 'erChen'], rules.diagrams.er, ['er', 'erChen']]);
+    assert.deepEqual(diagramCatalog(rules).filter((group) => ['uml', 'er', 'structure'].includes(group.id)).map((group) => [group.id, group.types.length]), [['uml', 13], ['er', 2], ['structure', rules.categories.structure.length]]);
     assert.deepEqual(paletteFor('erChen', { rules }), paletteFor('er', { rules }), 'the same tools: the model is the same');
     // the legend: what the type says replaces the general entry; every other type and kind is drawn as before
     const entity = { id: 'e', kind: 'entity', name: 'E' };

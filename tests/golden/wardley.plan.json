@@ -1,0 +1,1856 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16.19999999999999,
+      "y": 2,
+      "w": 1043.84,
+      "h": 678,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16.19999999999999,
+          "y": 2
+        },
+        {
+          "x": 298.2,
+          "y": 2
+        },
+        {
+          "x": 298.2,
+          "y": 18
+        },
+        {
+          "x": 290.2,
+          "y": 26
+        },
+        {
+          "x": 16.19999999999999,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24.19999999999999,
+      "y": 6,
+      "text": "map What a town library is made of",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 185.5,
+      "y": 590,
+      "text": "Genesis",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 293,
+      "y1": 82,
+      "x2": 293,
+      "y2": 582,
+      "stroke": "--cl-border",
+      "lineWidth": 1,
+      "dash": [
+        4,
+        4
+      ]
+    },
+    {
+      "op": "text",
+      "x": 400.5,
+      "y": 590,
+      "text": "Custom built",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 508,
+      "y1": 82,
+      "x2": 508,
+      "y2": 582,
+      "stroke": "--cl-border",
+      "lineWidth": 1,
+      "dash": [
+        4,
+        4
+      ]
+    },
+    {
+      "op": "text",
+      "x": 615.5,
+      "y": 590,
+      "text": "Product",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 723,
+      "y1": 82,
+      "x2": 723,
+      "y2": 582,
+      "stroke": "--cl-border",
+      "lineWidth": 1,
+      "dash": [
+        4,
+        4
+      ]
+    },
+    {
+      "op": "text",
+      "x": 830.5,
+      "y": 590,
+      "text": "Commodity",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 78,
+      "y1": 582,
+      "x2": 78,
+      "y2": 72,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 78,
+      "y": 72,
+      "rotate": -1.5707963267948966,
+      "stroke": "--cl-text-secondary",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 78,
+      "y": 50,
+      "text": "Visibility",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 78,
+      "y1": 582,
+      "x2": 962,
+      "y2": 582,
+      "stroke": "--cl-text-secondary",
+      "lineWidth": 1
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 962,
+      "y": 582,
+      "rotate": 0,
+      "stroke": "--cl-text-secondary",
+      "fill": null,
+      "lineWidth": 1,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "text",
+      "x": 968,
+      "y": 574,
+      "text": "Evolution",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 90,
+      "cy": 644,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "fillAlpha": 0.12,
+      "lineWidth": 1
+    },
+    {
+      "op": "ellipse",
+      "cx": 90,
+      "cy": 644,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 108,
+      "y": 636,
+      "text": "Build",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 180,
+      "cy": 644,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "fillAlpha": 0.35,
+      "lineWidth": 1
+    },
+    {
+      "op": "ellipse",
+      "cx": 180,
+      "cy": 644,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 198,
+      "y": 636,
+      "text": "Buy",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 256,
+      "cy": 644,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "fillAlpha": 0.7,
+      "lineWidth": 1
+    },
+    {
+      "op": "ellipse",
+      "cx": 256,
+      "cy": 644,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 274,
+      "y": 636,
+      "text": "Outsource",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 363,
+      "y": 634,
+      "w": 4,
+      "h": 20,
+      "stroke": null,
+      "fill": "--cl-text",
+      "lineWidth": 0
+    },
+    {
+      "op": "text",
+      "x": 373,
+      "y": 636,
+      "text": "Inertia",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "line",
+      "x1": 448,
+      "y1": 644,
+      "x2": 482,
+      "y2": 644,
+      "stroke": "--cl-primary",
+      "lineWidth": 1.5,
+      "dash": [
+        5,
+        4
+      ]
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 482,
+      "y": 644,
+      "rotate": 0,
+      "stroke": "--cl-primary",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "ellipse",
+      "cx": 488,
+      "cy": 644,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-primary",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 500,
+      "y": 636,
+      "text": "Evolves to",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 611.7,
+      "y": 94,
+      "text": "Reader",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "id": "w_reader"
+    },
+    {
+      "op": "text",
+      "x": 370.9,
+      "y": 94,
+      "text": "School",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "id": "w_school"
+    },
+    {
+      "op": "ellipse",
+      "cx": 680,
+      "cy": 181.99999999999997,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "w_loan"
+    },
+    {
+      "op": "text",
+      "x": 691,
+      "y": 174,
+      "text": "Borrowing",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 336,
+      "cy": 187,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "fillAlpha": 0.12,
+      "lineWidth": 1,
+      "id": "w_course"
+    },
+    {
+      "op": "ellipse",
+      "cx": 336,
+      "cy": 187,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 347.5,
+      "y": 159.5,
+      "text": "Reading course",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 482.2,
+      "cy": 251.99999999999997,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "w_advice"
+    },
+    {
+      "op": "text",
+      "x": 493.2,
+      "y": 244,
+      "text": "Advice",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 576.8,
+      "cy": 272,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "w_search"
+    },
+    {
+      "op": "line",
+      "x1": 583.8,
+      "y1": 272,
+      "x2": 751.4,
+      "y2": 272,
+      "stroke": "--cl-primary",
+      "lineWidth": 1.5,
+      "dash": [
+        5,
+        4
+      ]
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 751.4,
+      "y": 272,
+      "rotate": 0,
+      "stroke": "--cl-primary",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "ellipse",
+      "cx": 757.4,
+      "cy": 272,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-primary",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "rect",
+      "x": 597.8,
+      "y": 262,
+      "w": 4,
+      "h": 20,
+      "stroke": null,
+      "fill": "--cl-text",
+      "lineWidth": 0
+    },
+    {
+      "op": "text",
+      "x": 566.8,
+      "y": 264,
+      "text": "Catalogue search",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 697.1999999999999,
+      "cy": 342,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "fillAlpha": 0.35,
+      "lineWidth": 1,
+      "id": "w_stock"
+    },
+    {
+      "op": "ellipse",
+      "cx": 697.1999999999999,
+      "cy": 342,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 697.7,
+      "y": 358,
+      "text": "Collection",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 198.4,
+      "cy": 352,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "fillAlpha": 0.12,
+      "lineWidth": 1,
+      "id": "w_recommend"
+    },
+    {
+      "op": "ellipse",
+      "cx": 198.4,
+      "cy": 352,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 210.4,
+      "y1": 352,
+      "x2": 355.8,
+      "y2": 352,
+      "stroke": "--cl-primary",
+      "lineWidth": 1.5,
+      "dash": [
+        5,
+        4
+      ]
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 355.8,
+      "y": 352,
+      "rotate": 0,
+      "stroke": "--cl-primary",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "ellipse",
+      "cx": 361.8,
+      "cy": 352,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-primary",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "ellipse",
+      "cx": 422,
+      "cy": 432,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "w_data"
+    },
+    {
+      "op": "text",
+      "x": 415.1,
+      "y": 439.9,
+      "text": "Loan history",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "right",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 800.4,
+      "cy": 447,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "id": "w_building"
+    },
+    {
+      "op": "text",
+      "x": 811.4,
+      "y": 439,
+      "text": "Building",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 525.2,
+      "cy": 512,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "fillAlpha": 0.7,
+      "lineWidth": 1,
+      "id": "w_server"
+    },
+    {
+      "op": "ellipse",
+      "cx": 525.2,
+      "cy": 512,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "line",
+      "x1": 537.2,
+      "y1": 512,
+      "x2": 725.6,
+      "y2": 512,
+      "stroke": "--cl-primary",
+      "lineWidth": 1.5,
+      "dash": [
+        5,
+        4
+      ]
+    },
+    {
+      "op": "path",
+      "d": "M -12 -6 L 0 0 L -12 6",
+      "x": 725.6,
+      "y": 512,
+      "rotate": 0,
+      "stroke": "--cl-primary",
+      "fill": null,
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "open"
+    },
+    {
+      "op": "ellipse",
+      "cx": 731.6,
+      "cy": 512,
+      "rx": 6,
+      "ry": 6,
+      "stroke": "--cl-primary",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 536.7,
+      "y": 484.5,
+      "text": "Servers",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 886.4,
+      "cy": 557,
+      "rx": 12,
+      "ry": 12,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "fillAlpha": 0.35,
+      "lineWidth": 1,
+      "id": "w_power"
+    },
+    {
+      "op": "ellipse",
+      "cx": 886.4,
+      "cy": 557,
+      "rx": 7,
+      "ry": 7,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5
+    },
+    {
+      "op": "text",
+      "x": 897.9,
+      "y": 529.5,
+      "text": "Power",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 619.8000000000001,
+          "y": 112.00000000000001
+        },
+        {
+          "x": 675.4357251182037,
+          "y": 176.69270362581818
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_1"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 602.6,
+          "y": 112.00000000000001
+        },
+        {
+          "x": 486.7642748817963,
+          "y": 246.69270362581818
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_2"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 366.3529411764706,
+          "y": 112.00000000000001
+        },
+        {
+          "x": 340.501777641267,
+          "y": 175.8764215259392
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_3"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 346.9651199316551,
+          "y": 191.8750533211873
+        },
+        {
+          "x": 475.8036800398678,
+          "y": 249.15621889597404
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_4"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 674.7243700900336,
+          "y": 186.60084003776134
+        },
+        {
+          "x": 582.0756299099663,
+          "y": 267.3991599622386
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_5"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 680.7481892869223,
+          "y": 188.95990034346286
+        },
+        {
+          "x": 695.9173897938475,
+          "y": 330.06874226834935
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_6"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 682.895533408687,
+          "y": 188.37305941280772
+        },
+        {
+          "x": 797.504466591313,
+          "y": 440.6269405871922
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_7"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 475.59786600887475,
+          "y": 254.3263333302062
+        },
+        {
+          "x": 209.7179439847862,
+          "y": 348.01200000536073
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_8"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 209.69861467880395,
+          "y": 356.0424381677295
+        },
+        {
+          "x": 415.4091414373644,
+          "y": 429.64191106882447
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_9"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 571.9326785603746,
+          "y": 277.03082319341115
+        },
+        {
+          "x": 426.8673214396253,
+          "y": 426.96917680658885
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_10"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 427.5323861961531,
+          "y": 436.2886714698861
+        },
+        {
+          "x": 515.7159093780234,
+          "y": 504.6479917659095
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_11"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 804.7114537647827,
+          "y": 452.51465016425703
+        },
+        {
+          "x": 879.0089364032295,
+          "y": 547.5463140041307
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_12"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 537.1079421599634,
+          "y": 513.4835476112911
+        },
+        {
+          "x": 874.4920578400366,
+          "y": 555.5164523887089
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_13"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 685.7944327997229,
+          "y": 345.73001834311384
+        },
+        {
+          "x": 434.3560311336334,
+          "y": 427.95914679495996
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "id": "l_14"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 428.6532475334949,
+      "y": 429.8241559665169,
+      "rotate": 2.8255213740868417,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "rect",
+      "x": 209.92000000000002,
+      "y": 324.48,
+      "w": 109,
+      "h": 16,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "lineWidth": 0
+    },
+    {
+      "op": "text",
+      "x": 209.9,
+      "y": 324.5,
+      "text": "Recommendations",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 507.22384016660885,
+      "y": 379.7770871548154,
+      "w": 100,
+      "h": 16,
+      "stroke": null,
+      "fill": "--cl-bg",
+      "lineWidth": 0
+    },
+    {
+      "op": "text",
+      "x": 557.2,
+      "y": 379.8,
+      "text": "what was lent",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "w_reader",
+      "elementKind": "wardleyComponent",
+      "name": "Reader",
+      "shape": "rect",
+      "x": 585.2,
+      "y": 93.00000000000001,
+      "w": 52,
+      "h": 18
+    },
+    {
+      "kind": "node",
+      "id": "w_school",
+      "elementKind": "wardleyComponent",
+      "name": "School",
+      "shape": "rect",
+      "x": 344.40000000000003,
+      "y": 93.00000000000001,
+      "w": 52,
+      "h": 18
+    },
+    {
+      "kind": "node",
+      "id": "w_loan",
+      "elementKind": "wardleyComponent",
+      "name": "Borrowing",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 671,
+          "y": 172.99999999999997
+        },
+        {
+          "x": 689,
+          "y": 172.99999999999997
+        },
+        {
+          "x": 756,
+          "y": 173.99999999999997
+        },
+        {
+          "x": 756,
+          "y": 189.99999999999997
+        },
+        {
+          "x": 689,
+          "y": 190.99999999999997
+        },
+        {
+          "x": 671,
+          "y": 190.99999999999997
+        }
+      ],
+      "x": 673,
+      "y": 174.99999999999997,
+      "w": 14,
+      "h": 14
+    },
+    {
+      "kind": "node",
+      "id": "w_course",
+      "elementKind": "wardleyComponent",
+      "name": "Reading course",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 322,
+          "y": 173
+        },
+        {
+          "x": 347.52,
+          "y": 159.48
+        },
+        {
+          "x": 448.52,
+          "y": 159.48
+        },
+        {
+          "x": 448.52,
+          "y": 175.48
+        },
+        {
+          "x": 350,
+          "y": 201
+        },
+        {
+          "x": 322,
+          "y": 201
+        }
+      ],
+      "x": 324,
+      "y": 175,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "kind": "node",
+      "id": "w_advice",
+      "elementKind": "wardleyComponent",
+      "name": "Advice",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 473.2,
+          "y": 242.99999999999997
+        },
+        {
+          "x": 491.2,
+          "y": 242.99999999999997
+        },
+        {
+          "x": 537.2,
+          "y": 243.99999999999997
+        },
+        {
+          "x": 537.2,
+          "y": 260
+        },
+        {
+          "x": 491.2,
+          "y": 261
+        },
+        {
+          "x": 473.2,
+          "y": 261
+        }
+      ],
+      "x": 475.2,
+      "y": 244.99999999999997,
+      "w": 14,
+      "h": 14
+    },
+    {
+      "kind": "node",
+      "id": "w_search",
+      "elementKind": "wardleyComponent",
+      "name": "Catalogue search",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 449.79999999999995,
+          "y": 264
+        },
+        {
+          "x": 567.8,
+          "y": 263
+        },
+        {
+          "x": 585.8,
+          "y": 263
+        },
+        {
+          "x": 585.8,
+          "y": 281
+        },
+        {
+          "x": 567.8,
+          "y": 281
+        },
+        {
+          "x": 449.79999999999995,
+          "y": 280
+        }
+      ],
+      "x": 569.8,
+      "y": 265,
+      "w": 14,
+      "h": 14
+    },
+    {
+      "kind": "node",
+      "id": "w_stock",
+      "elementKind": "wardleyComponent",
+      "name": "Collection",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 660.6999999999999,
+          "y": 358
+        },
+        {
+          "x": 683.1999999999999,
+          "y": 328
+        },
+        {
+          "x": 711.1999999999999,
+          "y": 328
+        },
+        {
+          "x": 733.6999999999999,
+          "y": 358
+        },
+        {
+          "x": 733.6999999999999,
+          "y": 374
+        },
+        {
+          "x": 660.6999999999999,
+          "y": 374
+        }
+      ],
+      "x": 685.1999999999999,
+      "y": 330,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "kind": "node",
+      "id": "w_recommend",
+      "elementKind": "wardleyComponent",
+      "name": "Recommendations",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 184.4,
+          "y": 338
+        },
+        {
+          "x": 209.92000000000002,
+          "y": 324.48
+        },
+        {
+          "x": 318.92,
+          "y": 324.48
+        },
+        {
+          "x": 318.92,
+          "y": 340.48
+        },
+        {
+          "x": 212.4,
+          "y": 366
+        },
+        {
+          "x": 184.4,
+          "y": 366
+        }
+      ],
+      "x": 186.4,
+      "y": 340,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "kind": "node",
+      "id": "w_data",
+      "elementKind": "wardleyComponent",
+      "name": "Loan history",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 327.08,
+          "y": 439.92
+        },
+        {
+          "x": 413,
+          "y": 423
+        },
+        {
+          "x": 431,
+          "y": 423
+        },
+        {
+          "x": 431,
+          "y": 441
+        },
+        {
+          "x": 414.08,
+          "y": 455.92
+        },
+        {
+          "x": 327.08,
+          "y": 455.92
+        }
+      ],
+      "x": 415,
+      "y": 425,
+      "w": 14,
+      "h": 14
+    },
+    {
+      "kind": "node",
+      "id": "w_building",
+      "elementKind": "wardleyComponent",
+      "name": "Building",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 791.4,
+          "y": 438
+        },
+        {
+          "x": 809.4,
+          "y": 438
+        },
+        {
+          "x": 869.4,
+          "y": 439
+        },
+        {
+          "x": 869.4,
+          "y": 455
+        },
+        {
+          "x": 809.4,
+          "y": 456
+        },
+        {
+          "x": 791.4,
+          "y": 456
+        }
+      ],
+      "x": 793.4,
+      "y": 440,
+      "w": 14,
+      "h": 14
+    },
+    {
+      "kind": "node",
+      "id": "w_server",
+      "elementKind": "wardleyComponent",
+      "name": "Servers",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 511.20000000000005,
+          "y": 498
+        },
+        {
+          "x": 536.72,
+          "y": 484.48
+        },
+        {
+          "x": 587.72,
+          "y": 484.48
+        },
+        {
+          "x": 587.72,
+          "y": 500.48
+        },
+        {
+          "x": 539.2,
+          "y": 526
+        },
+        {
+          "x": 511.20000000000005,
+          "y": 526
+        }
+      ],
+      "x": 513.2,
+      "y": 500,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "kind": "node",
+      "id": "w_power",
+      "elementKind": "wardleyComponent",
+      "name": "Power",
+      "shape": "polygon",
+      "points": [
+        {
+          "x": 872.4,
+          "y": 543
+        },
+        {
+          "x": 897.92,
+          "y": 529.48
+        },
+        {
+          "x": 933.92,
+          "y": 529.48
+        },
+        {
+          "x": 933.92,
+          "y": 545.48
+        },
+        {
+          "x": 900.4,
+          "y": 571
+        },
+        {
+          "x": 872.4,
+          "y": 571
+        }
+      ],
+      "x": 874.4,
+      "y": 545,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "kind": "edge",
+      "id": "l_1",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 619.8000000000001,
+          "y": 112.00000000000001
+        },
+        {
+          "x": 675.4357251182037,
+          "y": 176.69270362581818
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_2",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 602.6,
+          "y": 112.00000000000001
+        },
+        {
+          "x": 486.7642748817963,
+          "y": 246.69270362581818
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_3",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 366.3529411764706,
+          "y": 112.00000000000001
+        },
+        {
+          "x": 340.501777641267,
+          "y": 175.8764215259392
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_4",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 346.9651199316551,
+          "y": 191.8750533211873
+        },
+        {
+          "x": 475.8036800398678,
+          "y": 249.15621889597404
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_5",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 674.7243700900336,
+          "y": 186.60084003776134
+        },
+        {
+          "x": 582.0756299099663,
+          "y": 267.3991599622386
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_6",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 680.7481892869223,
+          "y": 188.95990034346286
+        },
+        {
+          "x": 695.9173897938475,
+          "y": 330.06874226834935
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_7",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 682.895533408687,
+          "y": 188.37305941280772
+        },
+        {
+          "x": 797.504466591313,
+          "y": 440.6269405871922
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_8",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 475.59786600887475,
+          "y": 254.3263333302062
+        },
+        {
+          "x": 209.7179439847862,
+          "y": 348.01200000536073
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_9",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 209.69861467880395,
+          "y": 356.0424381677295
+        },
+        {
+          "x": 415.4091414373644,
+          "y": 429.64191106882447
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_10",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 571.9326785603746,
+          "y": 277.03082319341115
+        },
+        {
+          "x": 426.8673214396253,
+          "y": 426.96917680658885
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_11",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 427.5323861961531,
+          "y": 436.2886714698861
+        },
+        {
+          "x": 515.7159093780234,
+          "y": 504.6479917659095
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_12",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 804.7114537647827,
+          "y": 452.51465016425703
+        },
+        {
+          "x": 879.0089364032295,
+          "y": 547.5463140041307
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_13",
+      "relationKind": "wardleyLink",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 537.1079421599634,
+          "y": 513.4835476112911
+        },
+        {
+          "x": 874.4920578400366,
+          "y": 555.5164523887089
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_14",
+      "relationKind": "wardleyLink",
+      "name": "what was lent",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 685.7944327997229,
+          "y": 345.73001834311384
+        },
+        {
+          "x": 428.6532475334949,
+          "y": 429.8241559665169
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8.199999999999989,
+    "y": -6,
+    "w": 1059.84,
+    "h": 694
+  },
+  "frame": {
+    "rect": {
+      "x": 16.19999999999999,
+      "y": 2,
+      "w": 1043.84,
+      "h": 678
+    },
+    "tab": {
+      "x": 16.19999999999999,
+      "y": 2,
+      "w": 282,
+      "h": 24,
+      "cut": 8,
+      "text": "map What a town library is made of",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

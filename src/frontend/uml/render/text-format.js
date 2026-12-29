@@ -22,8 +22,11 @@ function props(list) {
     return names.length ? ` {${names.join(', ')}}` : '';
 }
 
-export function formatAttribute(a) {
-    let text = `${a.visibility || ''}${a.isDerived ? '/' : ''}${a.name ?? ''}`;
+/** The mark in front of a member; `gap` is what the text form of the document puts behind it. */
+const visibilityMark = (member, gap) => (member.visibility ? `${member.visibility}${gap}` : '');
+
+export function formatAttribute(a, gap = '') {
+    let text = `${visibilityMark(a, gap)}${a.isDerived ? '/' : ''}${a.name ?? ''}`;
     if (a.type) text += ` : ${a.type}`;
     if (a.multiplicity) text += ` [${a.multiplicity}]`;
     if (a.default !== undefined && a.default !== null && a.default !== '') text += ` = ${a.default}`;
@@ -42,9 +45,9 @@ export function formatParameter(p) {
     return text;
 }
 
-export function formatOperation(o) {
+export function formatOperation(o, gap = '') {
     const params = (o.params || []).map(formatParameter).join(', ');
-    let text = `${o.visibility || ''}${o.name ?? ''}(${params})`;
+    let text = `${visibilityMark(o, gap)}${o.name ?? ''}(${params})`;
     if (o.returnType) text += ` : ${o.returnType}`;
     const extra = [...(o.properties || [])];
     if (o.isQuery) extra.push('query');

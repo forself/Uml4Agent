@@ -19,8 +19,9 @@
  *   custom          a user-defined shape (document.shapes): its own drawing steps, the name inside or below
  */
 import { font, wrapText } from './text.js';
-import { rectBorderPoint, ellipseBorderPoint } from './geometry.js';
+import { rectBorderPoint, ellipseBorderPoint, sideOfRect } from './geometry.js';
 import { pinsOf, isNegated } from '../model/logic.js';
+import { turned } from '../render/custom-shape.js';
 import {
     formatAttribute, formatOperation, formatSlot, formatStereotypes, formatInstanceName, formatPartName, formatInternalActivities, formatColumn,
 } from '../render/text-format.js';
@@ -69,7 +70,7 @@ function nameLines(element, spec, notation, base) {
 }
 
 /** Lines for a member compartment; null means the compartment is omitted altogether. */
-function memberLines(key, element, spec, base) {
+function memberLines(key, element, spec, base, gap) {
     if (key === 'internalActivities') {
         const texts = formatInternalActivities(element);
         if (!texts.length) return null;
@@ -79,8 +80,8 @@ function memberLines(key, element, spec, base) {
     if (!Array.isArray(list)) return null;
     return list.map((item) => {
         let f;
-        if (key === 'attributes') f = formatAttribute(item);
-        else if (key === 'operations') f = formatOperation(item);
+        if (key === 'attributes') f = formatAttribute(item, gap);
+        else if (key === 'operations') f = formatOperation(item, gap);
         else if (key === 'slots') f = formatSlot(item);
         else f = { text: String(item), underline: false, italic: false };
         const italic = !!f.italic && (key !== 'operations' || spec.abstractOperationItalic !== false);
@@ -111,7 +112,7 @@ export function layoutCompartmentBox(element, spec, ctx) {
     for (const key of spec.compartments || ['name']) {
         if (key === 'name') { compartments.push({ key, lines: nameLines(element, spec, notation, base) }); continue; }
         if (view.compartments && view.compartments[key] === false) continue;
-        const lines = memberLines(key, element, spec, base);
+        const lines = memberLines(key, element, spec, base, notation.visibilityGap);
         if (lines === null) continue;
         compartments.push({ key, lines });
     }
@@ -319,7 +320,13 @@ export function layoutSymbol(element, spec, ctx) {
     };
 }
 
-/** Subject (name top-inside) or partition / swimlane (header band; horizontal lanes get the band on the left). */
+/**
+ * Subject (name top-inside) or partition / swimlane (header band; horizontal lanes get the band on the left).
+ * spec.lines: what stands at the top inside instead of the name alone (textRows), one line each.
+ * spec.radius rounds the corners; spec.header.turned writes the name of a horizontal lane upwards along its band, which
+ * then is as wide as the header is high (and grows when the name wraps); header.asHolder: a lane in a pool lies as the
+ * pool does, whatever its own orientation (layout.js).
+ */
 export function layoutContainer(element, spec, ctx) {
     const { notation, style, measurer, forcedW = 0, forcedH = 0 } = ctx;
     const d = defaults(notation);
@@ -328,9 +335,18 @@ export function layoutContainer(element, spec, ctx) {
     const f = font(style.fontSize, { bold });
     const text = element.name ?? '';
     const lh = measurer.lineHeight(f);
-    const textW = measurer.width(text, f);
+    const rows = !band && spec.lines ? textRows(element, spec.lines, { notation, measurer, base: style.fontSize }) : null;
+    const textW = rows ? Math.max(0, ...rows.map((row) => measurer.width(row.text, row.font))) : measurer.width(text, f);
     const horizontal = band && element.orientation === 'horizontal';
-    const headerH = band ? (spec.header?.h ?? notation.layout?.container?.headerHeight ?? 28) : lh + d.padding;
+    const headerH = band ? (spec.header?.h ?? notation.layout?.container?.headerHeight ?? 28) : (rows ? rowsHeight(measurer, rows) : lh) + d.padding;
+    const radius = spec.radius ? { radius: spec.radius } : {};
+    if (horizontal && spec.header?.turned) {
+        const h = Math.max(forcedH, d.minNodeHeight);
+        const wrapped = text ? wrapText(measurer, text, f, Math.max(20, h - d.padding * 2)) : [];
+        const headerW = Math.max(headerH, wrapped.length * lh + d.padding);
+        const lines = wrapped.map((row, i) => ({ text: row, font: f, align: 'center', turned: true, cx: (headerW - wrapped.length * lh) / 2 + i * lh, y: h / 2 }));
+        return { kind: 'container', w: Math.max(forcedW, headerW + d.minNodeWidth), h, band, horizontal, headerH, headerW, lines, padding: d.padding, ...radius };
+    }
     const headerW = horizontal ? Math.ceil(textW + d.padding * 2) : 0;
     const w = Math.max(forcedW, d.minNodeWidth, Math.ceil(textW + d.padding * 2), headerW + d.minNodeWidth * (horizontal ? 1 : 0));
     const h = Math.max(forcedH, (horizontal ? 0 : headerH) + d.minNodeHeight);
@@ -338,9 +354,11 @@ export function layoutContainer(element, spec, ctx) {
     if (horizontal) line = { text, font: f, align: 'left', y: (h - lh) / 2 };
     else if (band) line = { text, font: f, align: 'center', y: (headerH - lh) / 2 };
     else line = { text, font: f, align: 'center', y: d.padding / 2 + 2 };
+    let y = d.padding / 2 + 2;
+    for (const row of rows || []) { row.y = y; y += measurer.lineHeight(row.font); }
     // spec.line: the outline is drawn in that line style (a boundary is dashed)
     const dash = spec.line && spec.line !== 'solid' ? (notation.lineStyles?.[spec.line] || [6, 4]) : null;
-    return { kind: 'container', w, h, band, horizontal, headerH, headerW, lines: text ? [line] : [], padding: d.padding, ...(dash ? { dash } : {}) };
+    return { kind: 'container', w, h, band, horizontal, headerH, headerW, lines: rows || (text ? [line] : []), padding: d.padding, ...(dash ? { dash } : {}), ...radius };
 }
 
 /** Package: folder with a tab. Showing members → the name sits in the tab; otherwise it is centred in the body. */
@@ -461,48 +479,172 @@ export function layoutCustom(element, spec, ctx) {
     return { kind: 'custom', w, h, definition, outline: definition?.outline || 'rect', labelPosition: position, label, lines, padding: d.padding };
 }
 
+/** `{technology}`, `{: |technology}` or `{(|unit|)}`: the property, with what stands before and after it when it has a value. */
+const PLACE = /\{(?:([^{}|]*)\|)?([A-Za-z]+)(?:\|([^{}|]*))?\}/g;
+
+/**
+ * The lines of text a legend entry asks for, one entry each: { field } = a property, { pattern } = a text with places
+ * for properties ("[{c4Type}{: |technology}]"; without a value in any of them the line is left out), { text } = the
+ * same on every element; with bold, italic, size (points added to the font size), align, prefix, and rule = a line is
+ * drawn above it (rule: "<part>" = above the first line shown of those that name the same part, so a part whose first
+ * property is empty still has its line). otherwise = what a field or a pattern says when it has no value.
+ * notation.valueNames.<property> says how the values of a property with a list of values are written.
+ * @returns {{ text, font, align, field?, rule? }[]} wrapped to `width` when one is given
+ */
+export function textRows(element, entries, { notation, measurer, base, width = 0 }) {
+    const shown = (name) => {
+        const value = element[name];
+        if (value === undefined || value === null || String(value) === '') return '';
+        return String(notation.valueNames?.[name]?.[value] ?? value);
+    };
+    const rows = [];
+    const begun = new Set();                   // the parts that have their line
+    for (const entry of entries) {
+        let text = entry.text ?? '';
+        if (entry.pattern) {
+            let known = false;
+            text = entry.pattern.replace(PLACE, (_, before, name, after) => {
+                const value = shown(name);
+                if (value) known = true;
+                return value ? `${before ?? ''}${value}${after ?? ''}` : '';
+            });
+            if (!known) text = entry.otherwise ?? '';
+        } else if (entry.field) {
+            text = shown(entry.field) || (entry.otherwise ?? '');
+        }
+        if (!text) continue;
+        const ruled = !!entry.rule && !begun.has(entry.rule) && rows.length > 0;
+        if (typeof entry.rule === 'string') begun.add(entry.rule);
+        const f = font(Math.max(6, base + (entry.size ?? 0)), { bold: !!entry.bold, italic: !!entry.italic });
+        const texts = width > 0 ? wrapText(measurer, `${entry.prefix || ''}${text}`, f, width) : [`${entry.prefix || ''}${text}`];
+        texts.forEach((line, i) => rows.push({ ...(entry.field ? { field: entry.field } : {}), text: line, font: f, align: entry.align || 'center', ...(ruled && i === 0 ? { rule: true } : {}) }));
+    }
+    return rows;
+}
+
+const rowsHeight = (measurer, rows) => rows.reduce((sum, row) => sum + measurer.lineHeight(row.font), 0);
+
+/**
+ * The small drawings on a drawn shape: spec.marks = [{ by, drawings | drawing, at, dx, dy }]. `by` names a property:
+ * one with a list of values picks one of `drawings` (a value without one shows nothing), a yes / no property shows
+ * `drawing`. at = center, topLeft, topRight or bottom (several there stand side by side). A mark keeps its size.
+ */
+function layoutMarks(element, spec) {
+    const chosen = [];
+    for (const mark of spec.marks || []) {
+        const value = element[mark.by];
+        const definition = mark.drawings ? mark.drawings[value] : value ? mark.drawing : null;
+        if (definition) chosen.push({ definition, at: mark.at || 'center', dx: mark.dx ?? 0, dy: mark.dy ?? 0, w: definition.w, h: definition.h });
+    }
+    const highest = (...places) => Math.max(0, ...chosen.filter((mark) => places.includes(mark.at)).map((mark) => mark.h));
+    const edge = 5;
+    return {
+        marks: chosen,
+        /** What the marks at the top and at the bottom take from the room of the text. */
+        top: highest('topLeft', 'topRight') ? highest('topLeft', 'topRight') + edge : 0,
+        bottom: highest('bottom') ? highest('bottom') + edge : 0,
+        place(w, h) {
+            const row = chosen.filter((mark) => mark.at === 'bottom');
+            let x = (w - row.reduce((sum, mark) => sum + mark.w, 0) - (row.length - 1) * 4) / 2;
+            return chosen.map((mark) => {
+                const at = { definition: mark.definition, w: mark.w, h: mark.h };
+                if (mark.at === 'topLeft') Object.assign(at, { x: edge, y: edge });
+                else if (mark.at === 'topRight') Object.assign(at, { x: w - edge - mark.w, y: edge });
+                else if (mark.at === 'bottom') { Object.assign(at, { x, y: h - edge + 2 - mark.h }); x += mark.w + 4; }
+                else Object.assign(at, { x: (w - mark.w) / 2, y: (h - mark.h) / 2 });
+                return { ...at, x: at.x + mark.dx, y: at.y + mark.dy };
+            });
+        },
+    };
+}
+
+/** The side of a drawing that is free for its name (label "beside"): across from its only pin, else the first side no pin is on. */
+function freeSide({ pins, w, h }) {
+    const taken = Object.values(pins || {}).map(([x, y]) => sideOfRect({ x: 0, y: 0, w, h }, { x, y }));
+    if (taken.length === 1 && taken[0]) return { left: 'right', right: 'left', top: 'bottom', bottom: 'top' }[taken[0]];
+    return ['right', 'bottom', 'top', 'left'].find((side) => !taken.includes(side)) || 'bottom';
+}
+
 /**
  * A shape drawn from its legend entry, in the step language of custom shapes: spec.drawing (one drawing) or
  * spec.drawings[element[spec.by]] (one per value of a property — the kinds of step of a flowchart, of device of a
- * network). A drawing: { w, h, ops, outline, label: 'center' | 'below' | 'none', inset: { x, y } = the part of its
- * width / height on each side the text keeps out of, textAt = where the middle of the text is (0 … 1 of the height),
- * size = the size it has with no text to make room for, square = as wide as tall }. With the text inside, the node
- * is as large as the text needs.
+ * network; with a yes / no property: spec.drawing for no, drawings.true for yes). A drawing: { w, h, ops, outline,
+ * label: 'center' | 'below' | 'beside' (on a side without a pin) | 'free' (below, or on another side when a line leaves
+ * there: layout/name-places.js; lines then meet the symbol itself, not symbol and name as one block) | 'none',
+ * inset: { x, y } = the part of its width / height on each side the text keeps out of, textAt = where the middle of the
+ * text is (0 … 1 of the height; 'top', 'bottom' = as far up or down as the inset lets it), size = the size it has with
+ * no text to make room for, square = as wide as tall, solid = marks on it are filled with the colour of its lines,
+ * pins = { name: [x, y] } where lines may be joined to it, fixedTop = so much of its height at the top keeps its size
+ * when the node grows (the lid of a database, the head of a person): the text stands in the rest, of which inset.y and
+ * textAt are then parts }. With the text inside, the node is as large as the text needs.
+ *   spec.lines      the lines of text (textRows); without it: the name, or the property spec.field
+ *   spec.marks      small drawings on it, chosen by other properties (layoutMarks)
+ *   spec.rotateBy   a property that turns the drawing clockwise by 90, 180 or 270 degrees; its text stays upright
+ *   spec.dashedBy   a yes / no property that makes its lines dashed
+ *   spec.lineEnds   "drawing": with the name below, lines from the side reach the drawing (else the box around both)
  */
 export function layoutDrawn(element, spec, ctx) {
     const { notation, style, measurer, forcedW = 0, forcedH = 0 } = ctx;
     const d = defaults(notation);
-    const definition = (spec.by && spec.drawings?.[element[spec.by]]) || spec.drawing || Object.values(spec.drawings || {})[0] || null;
+    const chosen = (spec.by && spec.drawings?.[element[spec.by]]) || spec.drawing || Object.values(spec.drawings || {})[0] || null;
+    const definition = spec.rotateBy ? turned(chosen, Math.round(Number(element[spec.rotateBy] || 0) / 90)) : chosen;
     const position = definition?.label || spec.label || 'center';
-    const text = String(element[spec.field || 'name'] ?? '');
-    const f = font(style.fontSize, { bold: !!spec.bold });
-    const lh = measurer.lineHeight(f);
+    const rowsFor = (width) => textRows(element, spec.lines || [{ field: spec.field || 'name', bold: !!spec.bold }], { notation, measurer, base: style.fontSize, width });
     const baseW = definition?.size?.w ?? spec.size?.w ?? definition?.w ?? d.minNodeWidth;
     const baseH = definition?.size?.h ?? spec.size?.h ?? definition?.h ?? d.minNodeHeight;
+    const marks = layoutMarks(element, spec);
     let w = forcedW || baseW;
     let h = forcedH || baseH;
     let label = null;
     let lines = [];
-    if (text && position === 'below') {
+    if (['below', 'beside', 'free'].includes(position)) {
         const ext = notation.layout?.externalLabel || {};
         const gap = ext.gap ?? 4;
-        const rows = wrapText(measurer, text, f, ext.maxWidth ?? 140).map((t) => ({ text: t, font: f }));
-        const lw = Math.max(0, ...rows.map((l) => measurer.width(l.text, f)));
-        rows.forEach((l, i) => { l.x = w / 2; l.y = h + gap + i * lh; l.align = 'center'; });
-        label = { lines: rows, bounds: { x: w / 2 - lw / 2, y: h + gap, w: lw, h: rows.length * lh } };
-    } else if (text && position !== 'none') {
+        const rows = rowsFor((position === 'free' && spec.maxTextWidth) || (ext.maxWidth ?? 140));
+        if (rows.length) {
+            const side = position === 'beside' ? freeSide(definition) : 'bottom';
+            const lw = Math.max(0, ...rows.map((l) => measurer.width(l.text, l.font)));
+            const lh = rowsHeight(measurer, rows);
+            const x = side === 'right' ? w + gap : side === 'left' ? -gap - lw : w / 2 - lw / 2;
+            const top = side === 'bottom' ? h + gap : side === 'top' ? -gap - lh : (h - lh) / 2;
+            let y = top;
+            for (const row of rows) {
+                row.align = side === 'right' ? 'left' : side === 'left' ? 'right' : 'center';
+                row.x = side === 'right' ? x : side === 'left' ? x + lw : w / 2;
+                row.y = y;
+                y += measurer.lineHeight(row.font);
+            }
+            label = { lines: rows, bounds: { x, y: top, w: lw, h: lh } };
+        }
+    } else if (position !== 'none') {
         const keepX = 1 - 2 * (definition?.inset?.x ?? 0);
         const keepY = 1 - 2 * (definition?.inset?.y ?? 0);
-        const room = forcedW ? Math.max(20, forcedW * keepX - d.padding * 2) : (spec.maxTextWidth ?? 180);
-        const rows = wrapText(measurer, text, f, room);
-        const textW = Math.max(0, ...rows.map((t) => measurer.width(t, f)));
-        if (!forcedW) w = Math.max(baseW, Math.ceil((textW + d.padding * 2) / keepX));
-        if (!forcedH) h = Math.max(baseH, Math.ceil((rows.length * lh + d.padding) / keepY));
-        if (definition?.square && !forcedW && !forcedH) { w = Math.max(w, h); h = w; }
-        const top = h * (definition?.textAt ?? 0.5) - (rows.length * lh) / 2;
-        lines = rows.map((t, i) => ({ text: t, font: f, align: 'center', y: top + i * lh }));
+        const rows = rowsFor(forcedW ? Math.max(20, forcedW * keepX - d.padding * 2) : (spec.maxTextWidth ?? 180));
+        if (rows.length) {
+            const textW = Math.max(0, ...rows.map((row) => measurer.width(row.text, row.font)));
+            const textH = rowsHeight(measurer, rows);
+            const taken = marks.top + marks.bottom;
+            const fixed = definition?.fixedTop ?? 0;
+            if (!forcedW) w = Math.max(baseW, Math.ceil((textW + d.padding * 2) / keepX));
+            if (!forcedH) h = Math.max(baseH, Math.ceil((textH + d.padding) / keepY) + taken + fixed);
+            if (definition?.square && !forcedW && !forcedH) { w = Math.max(w, h); h = w; }
+            // the text stands in the middle of the shape as long as that keeps it clear of the marks
+            const rest = h - fixed;
+            const out = rest * (definition?.inset?.y ?? 0) + d.padding;
+            const middle = fixed + (definition?.textAt === 'top' ? out : definition?.textAt === 'bottom' ? rest - out - textH : rest * (definition?.textAt ?? 0.5) - textH / 2);
+            let y = Math.max(marks.top, Math.min(middle, h - marks.bottom - textH));
+            if (!taken) y = middle;
+            for (const row of rows) { row.y = y; y += measurer.lineHeight(row.font); }
+            lines = rows;
+        }
     }
-    return { kind: 'custom', w, h, definition, outline: definition?.outline || 'rect', labelPosition: position, label, lines, padding: d.padding };
+    const terminals = definition?.pins ? Object.fromEntries(Object.entries(definition.pins).map(([name, [x, y]]) => [name, { x: (x * w) / definition.w, y: (y * h) / definition.h }])) : null;
+    return {
+        kind: 'custom', w, h, definition, outline: definition?.outline || 'rect', labelPosition: position, label, lines, padding: d.padding,
+        ...(marks.marks.length ? { marks: marks.place(w, h), solid: !!definition?.solid } : {}),
+        ...(spec.dashedBy && element[spec.dashedBy] ? { dashed: true } : {}),
+        ...(terminals ? { terminals } : {}),
+    };
 }
 
 /**
@@ -661,31 +803,33 @@ export function layoutLogicBlock(element, spec, ctx) {
 }
 
 /**
- * Card: a box with some properties of the element, one line each, centred (spec.lines: which, and how — bold,
- * italic, size = points added to the font size). A property that is empty takes no line. spec.dashedBy names a
- * boolean property that makes the outline dashed (a vacant position of an organisation chart). spec.wrap: a text
- * that is wider than the card (its given width, else spec.maxWidth) goes on in the next line (a card of a board).
+ * Card: a box with some properties of the element, one line each, centred (spec.lines: which, and how — see textRows).
+ * A property that is empty takes no line. A line with `rule` starts a new part of the card: a line is drawn above it,
+ * and the text begins at the top instead of standing in the middle. spec.dashedBy names a boolean property that makes
+ * the outline dashed (a vacant position of an organisation chart). spec.wrap: a text that is wider than the card (its
+ * given width, else spec.maxWidth) goes on in the next line (a card of a board).
  */
 export function layoutCard(element, spec, ctx) {
     const { notation, style, measurer, forcedW = 0, forcedH = 0 } = ctx;
     const d = defaults(notation);
-    const base = style.fontSize;
-    const lines = [];
-    for (const entry of spec.lines || [{ field: 'name', bold: true }]) {
-        const value = element[entry.field];
-        if (value === undefined || value === null || String(value) === '') continue;
-        const f = font(base + (entry.size ?? 0), { bold: !!entry.bold, italic: !!entry.italic });
-        const shown = `${entry.prefix || ''}${value}`;
-        const texts = spec.wrap ? wrapText(measurer, shown, f, Math.max(40, (forcedW || spec.maxWidth || 200) - d.padding * 3)) : [shown];
-        for (const text of texts) lines.push({ field: entry.field, text, font: f, align: 'center' });
-    }
+    const room = Math.max(40, (forcedW || spec.maxWidth || 200) - d.padding * 3);
+    const lines = textRows(element, spec.lines || [{ field: 'name', bold: true }], { notation, measurer, base: style.fontSize, width: spec.wrap ? room : 0 });
+    const parts = lines.filter((line) => line.rule).length;
     const contentW = Math.max(0, ...lines.map((l) => measurer.width(l.text, l.font)));
-    const textH = lines.reduce((sum, l) => sum + measurer.lineHeight(l.font), 0);
+    const textH = rowsHeight(measurer, lines) + parts * d.compartmentPadding * 2;
     const w = Math.max(forcedW, spec.minWidth ?? d.minNodeWidth, Math.ceil(contentW + d.padding * 3));
     const h = Math.max(forcedH, spec.minHeight ?? d.minNodeHeight, Math.ceil(textH + d.padding * 2));
-    let y = (h - textH) / 2;
-    for (const line of lines) { line.y = y; y += measurer.lineHeight(line.font); }
-    return { kind: 'card', w, h, rounded: !!spec.rounded, radius: spec.radius ?? 6, lines, padding: d.padding, dashed: !!(spec.dashedBy && element[spec.dashedBy]) };
+    const rules = [];
+    let y = parts ? d.padding : (h - textH) / 2;
+    for (const line of lines) {
+        if (line.rule) { rules.push(y + d.compartmentPadding); y += d.compartmentPadding * 2; }
+        line.y = y;
+        y += measurer.lineHeight(line.font);
+    }
+    return {
+        kind: 'card', w, h, rounded: !!spec.rounded, radius: spec.radius ?? 6, lines, padding: d.padding, dashed: !!(spec.dashedBy && element[spec.dashedBy]),
+        ...(rules.length ? { rules } : {}),
+    };
 }
 
 /**

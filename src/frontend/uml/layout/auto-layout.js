@@ -11,18 +11,23 @@
  *      lanes; a partition holding partitions spans their columns under an extra header band;
  *   5. nodes that sit on a border (pins, ports, expansion nodes, entry / exit points) are not arranged: they are put
  *      back on the border of their owner once that is placed.
- * Directions, reversed relation kinds and gaps come from diagram-rules.json `autoLayout`.
+ * Other arrangements (autoLayout.algorithm): trees (tree-layout.js), stacks, processes with or without pools and lanes (pool-layout.js).
+ * Directions, reversed relation kinds and gaps come from diagram-rules.json `autoLayout`; so does fromFirstLine, the
+ * diagram types where lines that lead round in a circle begin at the source of the first of them, which then stands
+ * above (who uses a system, although the system answers); in the others they begin at the node that is drawn first.
  * Only node views are written (x, y, and w/h of containers); edge waypoints of the diagram are cleared.
  */
 import { createIndex, getDiagram } from '../model/document.js';
 import { layoutDiagram } from './layout.js';
 import { layoutForest, layoutBalanced } from './tree-layout.js';
-import { unionRects } from './geometry.js';
+import { arrangePools } from './pool-layout.js';
+import { unionRects, passesThrough } from './geometry.js';
 
 const DEFAULT_GAP = { layer: 70, node: 40, padding: 30, header: 40, origin: 40 };
 
+/** Whether there is anything to arrange: not where positions follow from meaning, nor where they are the content (algorithm "none": a floor plan). */
 export function canAutoLayout(diagram, rules) {
-    if (!diagram) return false;
+    if (!diagram || rules?.autoLayout?.algorithm?.[diagram.type] === 'none') return false;
     return !(rules?.autoLayout?.semantic || ['sequence', 'timing']).includes(diagram.type);
 }
 
@@ -33,7 +38,7 @@ const snapUp = (v, grid) => (grid > 0 ? Math.ceil(v / grid - 1e-9) * grid : Math
  * Arrange `ids` (boxes with w/h in `size`) along `edges` [[from, to], …].
  * @returns {{ pos: Map<string, {x,y}>, w: number, h: number }} positions relative to the group's top-left corner
  */
-export function layoutGroup(ids, edges, size, { direction = 'TB', gap = DEFAULT_GAP } = {}) {
+export function layoutGroup(ids, edges, size, { direction = 'TB', gap = DEFAULT_GAP, fromFirstLine = false } = {}) {
     const pos = new Map();
     if (!ids.length) return { pos, w: 0, h: 0 };
     const horizontal = direction === 'LR';
@@ -65,8 +70,9 @@ export function layoutGroup(ids, edges, size, { direction = 'TB', gap = DEFAULT_
         }
         state.set(id, 2);
     };
-    for (const id of connected) if (!state.has(id) && !incoming.get(id).length) visit(id);
-    for (const id of connected) if (!state.has(id)) visit(id);
+    const starts = fromFirstLine ? [...new Set([...edges.map(([from]) => from).filter((id) => out.get(id)?.length), ...connected])] : connected;
+    for (const id of starts) if (!state.has(id) && !incoming.get(id).length) visit(id);
+    for (const id of starts) if (!state.has(id)) visit(id);
 
     // longest-path layering
     const layerOf = new Map();
@@ -268,17 +274,6 @@ function autoLayoutStack(doc, diagram, { notation, rules, measurer, grid }) {
     return state() !== before;
 }
 
-const passes = (a, b, r) => {          // does segment a–b pass through rectangle r (Liang–Barsky)
-    let t0 = 0, t1 = 1;
-    const dx = b.x - a.x, dy = b.y - a.y;
-    for (const [p, q] of [[-dx, a.x - r.x], [dx, r.x + r.w - a.x], [-dy, a.y - r.y], [dy, r.y + r.h - a.y]]) {
-        if (p === 0) { if (q < 0) return false; continue; }
-        const t = q / p;
-        if (p < 0) { if (t > t1) return false; t0 = Math.max(t0, t); } else { if (t < t0) return false; t1 = Math.min(t1, t); }
-    }
-    return t1 - t0 > 1e-6;
-};
-
 /**
  * A straight or right-angled line that would run through another node is routed around the nodes instead (routing
  * "auto"). Nodes that hold one of its ends, or are held by one, are not in its way.
@@ -305,9 +300,9 @@ export function rerouteBlocked(doc, diagramId, { notation, rules, measurer }) {
         if (!source || !target || source === target || !view || !['straight', 'orthogonal', undefined].includes(view.routing)) continue;
         const own = new Set([...lineage(source), ...lineage(target)]);
         const blocked = layout.nodes.some((node) => {
-            if (own.has(node.id) || lineage(node.id).has(source) || lineage(node.id).has(target)) return false;
+            if (node.spec.crossable || own.has(node.id) || lineage(node.id).has(source) || lineage(node.id).has(target)) return false;
             const r = { x: node.rect.x + 2, y: node.rect.y + 2, w: Math.max(0, node.rect.w - 4), h: Math.max(0, node.rect.h - 4) };
-            return edge.points.some((point, i) => i > 0 && passes(edge.points[i - 1], point, r));
+            return edge.points.some((point, i) => i > 0 && passesThrough(edge.points[i - 1], point, r));
         });
         if (!blocked) continue;
         view.routing = 'auto';
@@ -317,11 +312,15 @@ export function rerouteBlocked(doc, diagramId, { notation, rules, measurer }) {
     return rerouted;
 }
 
+/** How much the name of a box takes at its top. */
+const BOX_HEADING = 18;
+
 /**
  * A flowchart with lanes (a cross-functional flowchart): every step stands in the row that says how far along the
  * flow it is, and in the column of its lane; a lane is as long as the whole flow, and the lanes lie against each
  * other. Lanes that lie flat (orientation horizontal) are rows, and the flow runs from left to right. What is in
- * no lane stands beside the lanes; a box around some steps (a boundary) is drawn around them afterwards.
+ * no lane stands beside the lanes. A box around some steps (a boundary) has the rows it goes through to itself: what
+ * shares one with it stands beside it, not in it.
  */
 function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, grid }) {
     const config = rules.autoLayout;
@@ -395,41 +394,89 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
 
     const along = (id) => (sideways ? nodeOf.get(id).rect.h : nodeOf.get(id).rect.w);        // across the lanes
     const across = (id) => (sideways ? nodeOf.get(id).rect.w : nodeOf.get(id).rect.h);       // the way the flow runs
-    const cells = new Map();           // "column:row" → ids
-    const columnSize = new Array(lanes.length + 1).fill(0);
+    const columns = Array.from({ length: lanes.length + 1 }, () => []);                     // lane → its steps
     const rowSize = [];
-    for (const id of steps) {
-        const key = `${laneOf(id)}:${row.get(id)}`;
-        if (!cells.has(key)) cells.set(key, []);
-        cells.get(key).push(id);
-        rowSize[row.get(id)] = Math.max(rowSize[row.get(id)] || 0, across(id));
-    }
-    const spanOf = (ids) => ids.reduce((sum, id) => sum + along(id), 0) + gap.step * (ids.length - 1);
-    for (const [key, ids] of cells) {
-        const column = Number(key.split(':')[0]);
-        columnSize[column] = Math.max(columnSize[column], spanOf(ids));
+    for (const id of steps) { columns[laneOf(id)].push(id); rowSize[row.get(id)] = Math.max(rowSize[row.get(id)] || 0, across(id)); }
+    // the boxes a step is in, the outermost first; how far one reaches beyond what it holds, at its top with its heading
+    const around = new Map(steps.map((id) => {
+        const boxes = new Set();
+        for (let cursor = holderOf.get(id); cursor !== undefined && !laneIndex.has(cursor) && !boxes.has(cursor); cursor = holderOf.get(cursor)) boxes.add(cursor);
+        return [id, [...boxes].reverse()];
+    }));
+    const edge = gap.box + grid;
+    const top = edge + BOX_HEADING;
+    /** Where the steps of a lane, or of a box `depth` boxes deep in it, begin across it: { size, at: step → where }. */
+    const pack = (ids, depth = 0) => {
+        const parts = new Map();                              // a row of steps, or a box with all it holds
+        for (const id of ids) {
+            const box = around.get(id)[depth];
+            const key = box ?? row.get(id);
+            if (!parts.has(key)) parts.set(key, { box, held: [] });
+            parts.get(key).held.push(id);
+        }
+        const placed = [];
+        for (const { box, held } of parts.values()) {
+            const rows = held.map((id) => row.get(id));
+            const part = { from: Math.min(...rows), to: Math.max(...rows), start: 0, size: -gap.step, at: new Map() };
+            if (box === undefined) for (const id of held) { part.at.set(id, part.size + gap.step); part.size += gap.step + along(id); } else {
+                const inner = pack(held, depth + 1);
+                const before = sideways ? top : edge;
+                for (const [id, at] of inner.at) part.at.set(id, before + at);
+                part.size = before + inner.size + edge;
+            }
+            // beside whatever is there already and goes through one of its rows, as far in front as there is room
+            for (const other of placed.filter((one) => one.from <= part.to && part.from <= one.to).sort((a, b) => a.start - b.start)) {
+                if (part.start < other.start + other.size + gap.step && other.start < part.start + part.size + gap.step) part.start = other.start + other.size + gap.step;
+            }
+            placed.push(part);
+        }
+        const size = Math.max(0, ...placed.map((part) => part.start + part.size));
+        // what stands side by side is one group; it stands in the middle
+        const at = new Map();
+        let group = null;
+        const settle = () => { for (const part of group?.parts || []) for (const [id, offset] of part.at) at.set(id, (size - group.size) / 2 + part.start + offset); };
+        for (const part of placed.sort((a, b) => a.from - b.from)) {
+            if (!group || part.from > group.to) { settle(); group = { parts: [], to: part.to, size: 0 }; }
+            group.parts.push(part);
+            group.to = Math.max(group.to, part.to);
+            group.size = Math.max(group.size, part.start + part.size);
+        }
+        settle();
+        return { size, at };
+    };
+    const packed = columns.map((ids) => pack(ids));
+    const columnSize = packed.map((column) => column.size);
+    // the room that the boxes which begin with a row take before it, and those which end with it behind it
+    const reach = new Map();                                  // box → its first and its last row
+    for (const [id, boxes] of around) for (const box of boxes) { const [from, to] = reach.get(box) || [Infinity, -1]; reach.set(box, [Math.min(from, row.get(id)), Math.max(to, row.get(id))]); }
+    const lead = new Array(rowSize.length).fill(0);
+    const tail = new Array(rowSize.length).fill(0);
+    for (const [id, boxes] of around) {
+        const r = row.get(id);
+        lead[r] = Math.max(lead[r], boxes.filter((box) => reach.get(box)[0] === r).length * (sideways ? edge : top));
+        tail[r] = Math.max(tail[r], boxes.filter((box) => reach.get(box)[1] === r).length * edge);
     }
     for (let c = 0; c < lanes.length; c += 1) columnSize[c] = snapUp(Math.max(gap.width, columnSize[c]) + gap.padding * 2, grid);
     const head = Math.max(0, ...lanes.map((view) => (sideways ? nodeOf.get(view.ref)?.content?.headerW : nodeOf.get(view.ref)?.content?.headerH) ?? 28));
     const columnStart = [];
     columnSize.reduce((offset, size, c) => { columnStart[c] = offset + (c === lanes.length && lanes.length ? gap.padding * 2 : 0); return columnStart[c] + size; }, origin);
     const rowStart = [];
-    let cursor = origin + head + gap.padding;
-    for (let r = 0; r < rowSize.length; r += 1) { rowStart[r] = cursor; cursor += (rowSize[r] || 0) + gap.row; }
-    const length = snapUp(Math.max(cursor - gap.row + gap.padding - origin, head + gap.padding * 2 + 60), grid);
+    let cursor = origin + head + Math.max(gap.padding, (lead[0] || 0) + grid / 2);
+    let end = cursor - gap.row;
+    for (let r = 0; r < rowSize.length; r += 1) {
+        rowStart[r] = cursor;
+        end = cursor + (rowSize[r] || 0);
+        cursor = end + Math.max(gap.row, tail[r] + grid + (lead[r + 1] || 0));
+    }
+    const length = snapUp(Math.max(end + Math.max(gap.padding, (tail.at(-1) || 0) + grid / 2) - origin, head + gap.padding * 2 + 60), grid);
     // on the grid: steps of one column may then be a few pixels out of line, and the router draws a line between
     // two nodes that stand almost in line straight
     const put = (view, a, b) => {
         if (sideways) { view.x = snapTo(b, grid); view.y = snapTo(a, grid); } else { view.x = snapTo(a, grid); view.y = snapTo(b, grid); }
     };
-    for (const [key, ids] of cells) {
-        const [column, r] = key.split(':').map(Number);
-        let a = columnStart[column] + (columnSize[column] - spanOf(ids)) / 2;
-        for (const id of ids) {
-            put(viewOf.get(id), a, rowStart[r] + (rowSize[r] - across(id)) / 2);
-            a += along(id) + gap.step;
-        }
-    }
+    packed.forEach(({ size, at }, column) => {
+        for (const [id, offset] of at) put(viewOf.get(id), columnStart[column] + (columnSize[column] - size) / 2 + offset, rowStart[row.get(id)] + (rowSize[row.get(id)] - across(id)) / 2);
+    });
     lanes.forEach((view, column) => {
         put(view, columnStart[column], origin);
         view[sideways ? 'h' : 'w'] = Math.round(columnSize[column]);
@@ -445,7 +492,7 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
         if (!inside.length) continue;
         const u = unionRects(inside);
         view.x = snapTo(u.x - gap.box - grid / 2, grid);
-        view.y = snapTo(u.y - gap.box - 18 - grid / 2, grid);
+        view.y = snapTo(u.y - gap.box - BOX_HEADING - grid / 2, grid);
         view.w = snapUp(u.x + u.w + gap.box - view.x, grid);
         view.h = snapUp(u.y + u.h + gap.box - view.y, grid);
     }
@@ -456,14 +503,22 @@ function autoLayoutLanes(doc, diagram, laneKinds, { notation, rules, measurer, g
 
 /**
  * Arrange the nodes of a diagram in place.
+ * @param {string[]} [options.order] ids of its nodes: where nothing else decides, they come in this order (of a text that is
+ *                                   imported), not in the one they are drawn in now
  * @returns {boolean} whether any view changed
  */
-export function autoLayout(doc, diagramId, { notation, rules = null, measurer, grid = 10 } = {}) {
+export function autoLayout(doc, diagramId, { notation, rules = null, measurer, grid = 10, order = [] } = {}) {
     const diagram = getDiagram(doc, diagramId);
     if (!diagram || !canAutoLayout(diagram, rules) || !(diagram.nodes || []).length) return false;
     const config = rules?.autoLayout || {};
     if (config.algorithm?.[diagram.type] === 'tree') return autoLayoutTree(doc, diagram, { notation, rules, measurer, grid });
     if (config.algorithm?.[diagram.type] === 'stack') return autoLayoutStack(doc, diagram, { notation, rules, measurer, grid });
+    if (config.algorithm?.[diagram.type] === 'pools') {
+        const was = JSON.stringify([diagram.nodes, diagram.edges]);
+        arrangePools(doc, diagram, { notation, rules, measurer, grid });
+        rerouteBlocked(doc, diagramId, { notation, rules, measurer });
+        return JSON.stringify([diagram.nodes, diagram.edges]) !== was;
+    }
     // a flowchart that has lanes is arranged by them
     const laneKinds = new Set(config.lanes?.kinds || []);
     if (laneKinds.size) {
@@ -474,6 +529,7 @@ export function autoLayout(doc, diagramId, { notation, rules = null, measurer, g
     const gap = { ...DEFAULT_GAP, ...(config.gap || {}), ...(config.gapByType?.[diagram.type] || {}) };
     const direction = config.direction?.[diagram.type] ?? config.direction?.default ?? 'TB';
     const reverse = new Set(config.reverse || []);
+    const fromFirstLine = (config.fromFirstLine || []).includes(diagram.type);
     const before = JSON.stringify([diagram.nodes, diagram.edges]);
     const index = createIndex(doc);
     const layout = layoutDiagram(doc, diagramId, { notation, rules, measurer, showFrame: false });
@@ -528,8 +584,10 @@ export function autoLayout(doc, diagramId, { notation, rules = null, measurer, g
         }
         return list;
     };
-    // keep the reading order the user already has (left to right, then top to bottom) as the tie-breaker
-    const ordered = (ids) => [...ids].sort((a, b) => (was.get(a).x - was.get(b).x) || (was.get(a).y - was.get(b).y));
+    // the tie-breaker: the order that was given, else the reading order the user already has (left to right, then top to bottom)
+    const given = new Map(order.map((id, i) => [id, i]));
+    const nth = (id) => given.get(id) ?? order.length;
+    const ordered = (ids) => [...ids].sort((a, b) => (nth(a) - nth(b)) || (was.get(a).x - was.get(b).x) || (was.get(a).y - was.get(b).y));
 
     const relative = new Map();       // id → position inside its parent (or the diagram)
     const exact = new Set();          // swim lanes: placed to the pixel so nested lanes tile without gaps
@@ -538,7 +596,7 @@ export function autoLayout(doc, diagramId, { notation, rules = null, measurer, g
         if (!groups) return;
         for (const g of groups) for (const m of g) arrange(m);
         // regions are stacked and centred on one axis, so the renderer's separators come out horizontal
-        const results = groups.map((g) => layoutGroup(ordered(g), edgesFor(g), size, { direction, gap }));
+        const results = groups.map((g) => layoutGroup(ordered(g), edgesFor(g), size, { direction, gap, fromFirstLine }));
         const width = Math.max(...results.map((r) => r.w));
         let y = gap.header;
         for (const result of results) {
@@ -663,7 +721,7 @@ export function autoLayout(doc, diagramId, { notation, rules = null, measurer, g
         }
     } else {
         for (const id of top) arrange(id);
-        const result = layoutGroup(ordered(top), edgesFor(top), size, { direction, gap });
+        const result = layoutGroup(ordered(top), edgesFor(top), size, { direction, gap, fromFirstLine });
         for (const [id, p] of result.pos) relative.set(id, p);
     }
 

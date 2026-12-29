@@ -7,19 +7,34 @@
 //   node scripts/add-kinds.mjs <spec.json> [--dry]
 //
 // The spec (every part optional):
-//   legend      { file, id, family?, spec, description, frames, extra }   a legend file of its own (uml/notation)
+//   legend      { file, id, family?, spec, description, frames, extra }   a legend file of its own (uml/notation); when
+//               the file is there already, what is new is added to it and only file, frames and extra are used
 //   categories  { id: { zh, en } }                                       new functional categories
+//   families    { id: { mark, zh, en } }   new notation families: a standard its diagrams follow. diagrams, elements and
+//               relations then name it: family = id
 //   diagrams    { type: { category, zh, en, defaultName, elements, relations, containers?, direction?, algorithm?,
-//                         stack?, placement?, form?, sample?: { id, zh, en } } }
-//   elements    { kind: { zh, en, notation, defaults?, form?, generic? = true } }
-//   relations   { kind: { zh, en, notation, ends?, defaults?, form?, self?, tree?, generic? = true } }
+//                         stack?, placement?, form?, forms?, start?, defaults?, sample?: { id, zh, en } } }
+//               placement "arranged" = the kind is placed by what it says (uml/layout/charts): the type then lays itself
+//               out; start = what a new diagram begins with: [{ kind, props?, members?: [the same …], children?: [the same …] }]
+//               (members are in it, children hang on it in the tree of the diagram), and relations between them:
+//               { kind, source, target, props? } (their numbers in the order they are made, from 0);
+//               forms = { kind: [fields] }: the form of a kind on this type of diagram, where it is another than elsewhere
+//               sample: its name goes into the lists of the samples; the file samples/<id>.uml.json is written by hand
+//   elements    { kind: { zh, en, notation, defaults?, form?, family? } }   without a family: of no standard (generic)
+//   relations   { kind: { zh, en, notation, ends?, defaults?, form?, self?, styled?, reverse?, family? } }   styled = it
+//               chooses its own line style and arrowheads, like a plain connector (its notation says heads: byRelation);
+//               reverse = the auto layout puts its target above its source (what a requirement is derived from)
 //   treeRelations [kind]   relation kinds the tree layout follows
 //   variants    { kind: { property, label: { zh, en }, values: { value: { zh, en } } } }   one palette tool per value
 //   connectorEnds [kind]   element kinds a plain connector may join to anything
 //   set         { rules: [[path, value]], defaults: [[path, value]] }   anything else, by path
-//   fields / fieldLabels   form fields and their labels; schema { element, relation }   new properties
+//   schema      { element, relation, chart }   new properties; chart = settings of a whole diagram (diagram.chart)
+//   choices     { property: { of? = element | relation | chart, label: { zh, en }, default?, description?,
+//                 values: { value: { zh, en } } } }   a property with a list of values: schema, form field and strings in one
+//   fields / fieldLabels   form fields and their labels
+// What another description has defined already may be named again only when it says the same.
 // Zero dependencies.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertSchema } from '../src/frontend/uml/model/mini-schema.js';
@@ -34,6 +49,8 @@ const files = {
     kindsLocale: 'src/frontend/uml/components/UmlDiagram/locale.js',
     studioLocale: 'src/frontend/studio/locale.js',
 };
+/** The lists of the samples: the menu of the Studio, the unit tests, the browser tests. */
+const sampleLists = ['src/frontend/studio/controller.js', 'tests/unit/helpers.mjs', 'tests/browser/studio-smoke.mjs'];
 const MARK = '// add-kinds:';       // markers in the locale files: new strings go in front of them
 
 /** A value on one line, spaced the way the tables are written: { "a": 1, "b": ["x", "y"] } */
@@ -128,6 +145,13 @@ function insertBeforeMarker(text, marker, lines, file) {
 const js = (value) => `'${String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 const key = (name) => (/^[A-Za-z_$][\w$]*$/.test(name) ? name : js(name));
 
+/** Whether `value` may be written at a place that holds `current`: it is empty, or holds the same already. */
+function isNew(current, value, what) {
+    if (current === undefined) return true;
+    if (inline(current) !== inline(value)) throw new Error(`${what} is defined already, and differently: ${inline(current)}`);
+    return false;
+}
+
 export function applySpec(spec, { dry = false } = {}) {
     const text = Object.fromEntries(Object.entries(files).map(([name, rel]) => [name, readFileSync(path.join(root, rel), 'utf8')]));
     const elements = Object.entries(spec.elements || {});
@@ -139,6 +163,7 @@ export function applySpec(spec, { dry = false } = {}) {
     // (it is written anew from what was read: of a name that stands twice in one place only the second would be left)
     if (text.schema.replace(/\r\n/g, '\n') !== `${JSON.stringify(schema, null, 2)}\n`) throw new Error(`${files.schema} is not written the way JSON.stringify writes it, or has a name twice in one place: put that right first`);
     // a description is applied once: applying it again would write its strings a second time
+    const choices = Object.entries(spec.choices || {});
     const known = [
         ...elements.map(([kind]) => kind).filter((kind) => schema.$defs.elementKind.enum.includes(kind)),
         ...relations.map(([kind]) => kind).filter((kind) => schema.$defs.relationKind.enum.includes(kind)),
@@ -151,8 +176,10 @@ export function applySpec(spec, { dry = false } = {}) {
     add(schema.$defs.diagramType.enum, diagrams.map(([type]) => type));
     const variants = Object.entries(spec.variants || {});
     for (const [, v] of variants) schema.$defs.element.properties[v.property] = { type: 'string', enum: Object.keys(v.values) };
-    for (const [name, definition] of Object.entries(spec.schema?.element || {})) schema.$defs.element.properties[name] = definition;
-    for (const [name, definition] of Object.entries(spec.schema?.relation || {})) schema.$defs.relation.properties[name] = definition;
+    const places = { element: schema.$defs.element.properties, relation: schema.$defs.relation.properties, chart: schema.$defs.diagram.properties.chart.properties };
+    const define = (place, name, definition) => { if (isNew(places[place][name], definition, `the ${place} property "${name}"`)) places[place][name] = definition; };
+    for (const place of Object.keys(places)) for (const [name, definition] of Object.entries(spec.schema?.[place] || {})) define(place, name, definition);
+    for (const [name, c] of choices) define(c.of || 'element', name, { type: 'string', enum: Object.keys(c.values), ...(c.description ? { description: c.description } : {}) });
     assertSchema(schema, 'the schema with this description added');        // (nothing is written yet)
     text.schema = `${JSON.stringify(schema, null, 2)}\n`;
 
@@ -162,6 +189,11 @@ export function applySpec(spec, { dry = false } = {}) {
         rules = extend(rules, ['categories', 'order'], [id]);
         if (getValue(rules, ['categories', id]) === undefined) rules = setValue(rules, ['categories', id], '[]');
     }
+    for (const [id, f] of Object.entries(spec.families || {})) {
+        if (getValue(rules, ['families', id]) !== undefined) throw new Error(`the family "${id}" is defined already`);
+        rules = extend(rules, ['families', 'order'], [id]);
+        rules = setValue(rules, ['families', id], inline({ mark: f.mark, diagrams: [], elements: [], relations: [] }));
+    }
     for (const [type, d] of diagrams) {
         rules = setValue(rules, ['diagrams', type], inline({ elements: d.elements, relations: d.relations }));
         rules = extend(rules, ['categories', d.category], [type]);
@@ -170,13 +202,16 @@ export function applySpec(spec, { dry = false } = {}) {
         if (d.algorithm) rules = setValue(rules, ['autoLayout', 'algorithm', type], inline(d.algorithm));
         if (d.stack) { if (getValue(rules, ['autoLayout', 'stack']) === undefined) rules = setValue(rules, ['autoLayout', 'stack'], '{}'); rules = setValue(rules, ['autoLayout', 'stack', type], inline(d.stack)); }
         if (d.placement) rules = setValue(rules, ['placement', type], inline(d.placement));
+        if (Object.values(d.placement || {}).includes('arranged')) rules = extend(rules, ['autoLayout', 'semantic'], [type]);
         if (d.family) rules = extend(rules, ['families', d.family, 'diagrams'], [type]);
     }
-    rules = extend(rules, ['families', 'generic', 'elements'], elements.filter(([, e]) => e.generic !== false).map(([kind]) => kind));
-    rules = extend(rules, ['families', 'generic', 'relations'], relations.filter(([, r]) => r.generic !== false).map(([kind]) => kind));
+    for (const [kind, e] of elements) rules = extend(rules, ['families', e.family || 'generic', 'elements'], [kind]);
+    for (const [kind, r] of relations) rules = extend(rules, ['families', r.family || 'generic', 'relations'], [kind]);
     for (const [kind, r] of relations) {
         if (r.ends) rules = setValue(rules, ['relationEnds', kind], inline(r.ends));
         if (r.self) rules = extend(rules, ['selfRelations'], [kind]);
+        if (r.styled) rules = extend(rules, ['styledLines'], [kind]);
+        if (r.reverse) rules = extend(rules, ['autoLayout', 'reverse'], [kind]);
     }
     for (const [name, ends] of Object.entries(spec.relationEnds || {})) rules = setValue(rules, ['relationEnds', name], inline(ends));
     if (spec.treeRelations?.length) rules = extend(rules, ['autoLayout', 'tree', 'relations'], spec.treeRelations);
@@ -195,13 +230,32 @@ export function applySpec(spec, { dry = false } = {}) {
         const lines = Object.entries(drawings).map(([name, drawing]) => `${pad}  ${JSON.stringify(name)}: ${inline(drawing)}`);
         return `${inline(rest).slice(0, -2)}, "drawings": {\n${lines.join(',\n')}\n${pad}} }`;
     };
-    if (spec.legend) {
+    const legendPath = spec.legend ? path.join(root, 'src/frontend/uml/notation', spec.legend.file) : null;
+    if (spec.legend && existsSync(legendPath)) {
         const l = spec.legend;
+        let legend = readFileSync(legendPath, 'utf8');
+        const put = (table, name, valueText) => {
+            if (getValue(legend, [table]) === undefined) legend = setValue(legend, [table], '{}');
+            if (getValue(legend, [table, name]) !== undefined) throw new Error(`${l.file}: ${table}.${name} is defined already`);
+            legend = setValue(legend, [table, name], valueText);
+        };
+        for (const [type, frame] of Object.entries(l.frames || {})) put('frames', type, inline(frame));
+        for (const [kind, e] of elements) if (e.notation) put('elements', kind, entry(e.notation, '    '));
+        for (const [kind, r] of relations) if (r.notation) put('relations', kind, inline(r.notation));
+        for (const [table, value] of Object.entries(l.extra || {})) {
+            if (Array.isArray(value)) legend = extend(legend, [table], value);
+            else for (const [name, item] of Object.entries(value)) put(table, name, inline(item));
+        }
+        JSON.parse(legend);
+        legendText = legend;
+    } else if (spec.legend) {
+        const l = spec.legend;
+        const table = (name, lines) => (lines.length ? `\n  "${name}": {\n${lines.join(',\n')}\n  }` : `\n  "${name}": {}`);
         const body = [
             `  "schema_version": 1`, `  ${JSON.stringify(l.family ? 'family' : 'legend')}: ${JSON.stringify(l.id)}`, `  "spec": ${JSON.stringify(l.spec)}`, `  "description": ${JSON.stringify(l.description)}`,
             `\n  "frames": ${inline(l.frames || {})}`,
-            `\n  "elements": {\n${elements.filter(([, e]) => e.notation).map(([kind, e]) => `    ${JSON.stringify(kind)}: ${entry(e.notation, '    ')}`).join(',\n')}\n  }`,
-            `\n  "relations": {\n${relations.filter(([, r]) => r.notation).map(([kind, r]) => `    ${JSON.stringify(kind)}: ${inline(r.notation)}`).join(',\n')}\n  }`,
+            table('elements', elements.filter(([, e]) => e.notation).map(([kind, e]) => `    ${JSON.stringify(kind)}: ${entry(e.notation, '    ')}`)),
+            table('relations', relations.filter(([, r]) => r.notation).map(([kind, r]) => `    ${JSON.stringify(kind)}: ${inline(r.notation)}`)),
             ...Object.entries(l.extra || {}).map(([name, value]) => `\n  ${JSON.stringify(name)}: ${inline(value)}`),
         ];
         legendText = `{\n${body.join(',\n')}\n}\n`;
@@ -213,14 +267,22 @@ export function applySpec(spec, { dry = false } = {}) {
     let defaults = text.defaults;
     for (const [kind, e] of elements) defaults = setValue(defaults, ['elements', kind], inline(e.defaults || {}));
     for (const [kind, r] of relations) defaults = setValue(defaults, ['relations', kind], inline(r.defaults || {}));
-    for (const [type, d] of diagrams) defaults = setValue(defaults, ['diagrams', type], inline({ name: d.defaultName || d.en, ...(d.defaults || {}) }));
+    for (const [type, d] of diagrams) defaults = setValue(defaults, ['diagrams', type], inline({ name: d.defaultName || d.en, ...(d.defaults || {}), ...(d.start ? { start: d.start } : {}) }));
     for (const [keys, value] of spec.set?.defaults || []) defaults = setValue(defaults, keys, inline(value));
     JSON.parse(defaults);
     text.defaults = defaults;
 
     // ── forms ──
     let forms = text.forms;
-    for (const [name, field] of Object.entries(spec.fields || {})) forms = setValue(forms, ['fields', name], inline(field));
+    const field = (name, definition) => { if (isNew(getValue(forms, ['fields', name]), definition, `the form field "${name}"`)) forms = setValue(forms, ['fields', name], inline(definition)); };
+    for (const [name, definition] of Object.entries(spec.fields || {})) field(name, definition);
+    for (const [name, c] of choices) {
+        field(name, {
+            fieldType: 'select', label: `i18n:umlStudio.field.${name}`, codec: 'choice', default: c.default ?? Object.keys(c.values)[0],
+            options: Object.keys(c.values).map((value) => ({ value, label: `i18n:umlStudio.variant.${name}.${value}` })),
+            ...(c.of === 'chart' ? { target: 'diagram', path: `chart.${name}` } : {}),
+        });
+    }
     for (const [, v] of variants) {
         forms = setValue(forms, ['fields', v.property], inline({
             fieldType: 'select', label: `i18n:umlStudio.field.${v.property}`,
@@ -229,7 +291,10 @@ export function applySpec(spec, { dry = false } = {}) {
     }
     for (const [kind, e] of elements) if (e.form) forms = setValue(forms, ['elements', kind], inline(e.form));
     for (const [kind, r] of relations) if (r.form) forms = setValue(forms, ['relations', kind], inline(r.form));
-    for (const [type, d] of diagrams) if (d.form) forms = setValue(forms, ['diagram', type], inline(d.form));
+    for (const [type, d] of diagrams) {
+        if (d.form) forms = setValue(forms, ['diagram', type], inline(d.form));
+        for (const [kind, names] of Object.entries(d.forms || {})) forms = setValue(forms, [schema.$defs.relationKind.enum.includes(kind) ? 'relations' : 'elements', `${kind}@${type}`], inline(names));
+    }
     JSON.parse(forms);
     text.forms = forms;
 
@@ -245,18 +310,43 @@ export function applySpec(spec, { dry = false } = {}) {
         text.studioLocale = insertBeforeMarker(text.studioLocale, `${marker}:zh`, [pairs(entries, 'zh')], files.studioLocale);
         text.studioLocale = insertBeforeMarker(text.studioLocale, `${marker}:en`, [pairs(entries, 'en')], files.studioLocale);
     };
+    // a label that is there already (another description brought it) is not written a second time
+    const labelsOf = (section) => {
+        const end = text.studioLocale.indexOf(`${MARK}${section}:zh`);
+        return text.studioLocale.slice(text.studioLocale.lastIndexOf(`${section}: {`, end), end);
+    };
+    const newLabels = (section, entries) => {
+        const labels = labelsOf(section);
+        return entries.filter(([name, label]) => {
+            const found = new RegExp(`(?:^|[\\s,{])${name}: ('(?:[^'\\\\]|\\\\.)*')`).exec(labels)?.[1];
+            return found === undefined || isNew(found, js(label.zh), `the label of "${name}"`);
+        });
+    };
     studio('diagramType', diagrams);
-    studio('category', Object.entries(spec.categories || {}));
+    studio('category', newLabels('category', Object.entries(spec.categories || {})));
+    studio('family', newLabels('family', Object.entries(spec.families || {})));
     studio('sample', diagrams.filter(([, d]) => d.sample).map(([, d]) => [d.sample.id, d.sample]));
-    studio('field', [...variants.map(([, v]) => [v.property, v.label]), ...Object.entries(spec.fieldLabels || {})]);
+    studio('field', [...variants.map(([, v]) => [v.property, v.label]), ...newLabels('field', [...choices.map(([name, c]) => [name, c.label]), ...Object.entries(spec.fieldLabels || {})])]);
+    const lists = [...variants, ...choices.filter(([name]) => !text.studioLocale.includes(`${key(name)}: { `)).map(([name, c]) => [name, { property: name, values: c.values }])];
     for (const lang of ['zh', 'en']) {
-        const lines = variants.map(([, v]) => `${key(v.property)}: { ${Object.entries(v.values).map(([value, label]) => `${key(value)}: ${js(label[lang])}`).join(', ')} },`);
+        const lines = lists.map(([, v]) => `${key(v.property)}: { ${Object.entries(v.values).map(([value, label]) => `${key(value)}: ${js(label[lang])}`).join(', ')} },`);
         if (lines.length) text.studioLocale = insertBeforeMarker(text.studioLocale, `variant:${lang}`, lines, files.studioLocale);
     }
 
+    // the samples: where they are listed, one to a line (a list that names one already is left as it is)
+    const listed = new Map();
+    for (const rel of sampleLists) {
+        const file = path.join(root, rel);
+        if (!existsSync(file)) continue;
+        const list = readFileSync(file, 'utf8');
+        const names = diagrams.map(([, d]) => d.sample?.id).filter((id) => id && !list.includes(`'${id}',`));
+        if (names.length) listed.set(file, insertBeforeMarker(list, 'samples', names.map((id) => `'${id}',`), rel));
+    }
+
     if (!dry) {
+        for (const [file, list] of listed) writeFileSync(file, list);
         for (const [name, rel] of Object.entries(files)) writeFileSync(path.join(root, rel), text[name]);
-        if (legendText) writeFileSync(path.join(root, 'src/frontend/uml/notation', spec.legend.file), legendText);
+        if (legendText) writeFileSync(legendPath, legendText);
     }
     return { elements: elements.length, relations: relations.length, diagrams: diagrams.length, legend: spec.legend?.file || null };
 }

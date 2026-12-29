@@ -6,6 +6,10 @@
  * selects that node alone. Layers: what is on a hidden layer is not there, what is on a locked one cannot be picked;
  * new items go on the layer in use (options.activeLayer, else the bottom one), which must be visible and unlocked.
  *
+ * An item of a chart (layout/charts: a slice, a commit, a branch of a fishbone …) is placed by what it says. Dragging it
+ * asks the chart what a place means — an order, a container, a parent, a value — and changes that; an arrow key moves it
+ * one place on. It has no size to change, and the lines of a chart have no bends.
+ *
  * An edge is an item in its own right: its ends can be fixed to a point of the outline or led to another node, its
  * labels and — for an association with members of its own — its class box can be dragged, its path can be bent.
  *
@@ -19,13 +23,14 @@ import {
     moveTimelineItem, assignContainer, containerOf, containerKinds, borderHostKinds, descendantsOf, updateItem,
     copyItems, pasteItems, alignNodes, distributeNodes, setLabelOffset, setAnchor, reconnectRelation, reverseRelation, resetEdge,
     groupNodes, ungroupNodes, expandGroups, groupsWithin, reorderItems, setLayer, isLayerBlocked, defineShape, addBranch,
-    shiftTasks, resizeTask, moveRow, indentRow, outdentRow,
+    shiftTasks, resizeTask, moveRow, indentRow, outdentRow, placeItem,
 } from '../../model/edit.js';
 import { today } from '../../model/dates.js';
 import { autoLayout } from '../../layout/auto-layout.js';
 import { getDiagram, createIndex } from '../../model/document.js';
 import { layoutNodeContent } from '../../layout/measure.js';
-import { distancePointToPolyline, rectContains, expandRect, rectCenter, boundsOfPoints, unionRects } from '../../layout/geometry.js';
+import { sitsOnBorder } from '../../layout/sides.js';
+import { onHit, rectContains, expandRect, rectCenter, boundsOfPoints, unionRects } from '../../layout/geometry.js';
 
 const HANDLE_PX = 8;
 const GUIDE_REACH_PX = 6;          // how close (on screen) an edge or centre line must come to another node's to snap to it
@@ -33,12 +38,14 @@ const RECONNECT_REACH_PX = 24;     // an edge end dragged further than this from
 const LABEL_PAD_PX = 2;
 const DRAG_THRESHOLD_PX = 3;
 const LIFELINE_REACH_PX = 16;
+const TERMINAL_REACH_PX = 8;       // how close to the end of a lead counts as on it
 const RESIZE_HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
 const RESIZE_CURSOR = { nw: 'nwse-resize', se: 'nwse-resize', ne: 'nesw-resize', sw: 'nesw-resize', n: 'ns-resize', s: 'ns-resize', e: 'ew-resize', w: 'ew-resize' };
 const MOVABLE = new Set(['node', 'lifeline', 'seqItem', 'timingMessage']);
 
 const snap = (v, grid) => (grid > 0 ? Math.round(v / grid) * grid : Math.round(v));
 const area = (r) => r.w * r.h;
+const rectPoints = (r) => [{ x: r.x, y: r.y }, { x: r.x + r.w, y: r.y }, { x: r.x + r.w, y: r.y + r.h }, { x: r.x, y: r.y + r.h }];
 
 export class DiagramEditor {
     constructor(host) {
@@ -70,9 +77,9 @@ export class DiagramEditor {
         if (!layout) return new Map();
         if (this._indexFor === layout) return this._indexMap;
         const map = new Map();
-        for (const n of layout.nodes) map.set(n.id, { type: 'node', id: n.id, node: n, bounds: n.rect, locked: !!n.locked });
+        for (const n of layout.nodes) map.set(n.id, { type: 'node', id: n.id, node: n, bounds: n.rect, polygon: n.polygon || null, locked: !!n.locked });
         for (const e of layout.edges) {
-            map.set(e.id, { type: 'edge', id: e.id, edge: e, points: e.points, classBox: e.classBox?.rect || null, locked: !!e.locked });
+            map.set(e.id, { type: 'edge', id: e.id, edge: e, points: e.points, polygon: e.polygon || null, classBox: e.classBox?.rect || null, locked: !!e.locked });
             for (const m of e.messages) map.set(m.id, { type: 'linkMessage', id: m.id, bounds: m.bounds });
         }
         const seq = layout.sequence;
@@ -161,8 +168,7 @@ export class DiagramEditor {
         for (let i = plan.hits.length - 1; i >= 0; i -= 1) {
             const h = plan.hits[i];
             if (h.locked) continue;          // on a locked layer: the pointer goes through it
-            const hit = h.shape === 'rect' ? rectContains(h, p) : distancePointToPolyline(p, h.points) <= tolerance;
-            if (hit) return h;
+            if (onHit(h, p, tolerance)) return h;
         }
         return null;
     }
@@ -215,6 +221,7 @@ export class DiagramEditor {
     isResizable(info) {
         // a row of a Gantt chart: only a plain task has a length of its own to change
         if (info?.type === 'node' && info.node.gantt) return info.node.gantt.kind === 'task';
+        if (info?.type === 'node' && (info.node.part || info.node.spec.fixedSize)) return false;      // (a dot where wires join)
         return info?.type === 'node' && (info.node.content.kind !== 'symbol' || info.node.shape === 'bar');
     }
 
@@ -232,6 +239,7 @@ export class DiagramEditor {
         // the two ends: drag along the outline to fix the connection point, onto another node to reconnect
         const out = [{ kind: 'end', end: 'source', x: path[0].x, y: path[0].y }];
         if (edge.targetNode?.id) out.push({ kind: 'end', end: 'target', x: path[path.length - 1].x, y: path[path.length - 1].y });
+        if (edge.arranged) return out;          // a line of a chart: its ends can be led elsewhere, its way is the chart's
         for (let i = 1; i < pts.length - 1; i += 1) out.push({ kind: 'waypoint', index: i - 1, x: pts[i].x, y: pts[i].y });
         for (let i = 0; i < pts.length - 1; i += 1) {
             // a new bend is picked up in the middle of a span: on the curve itself when the edge is curved
@@ -325,11 +333,11 @@ export class DiagramEditor {
             return true;
         }
         if (tool.type === 'connect') {
-            const hit = this.pick(p);
+            const hit = this.endAt(p, tool.kind);
             if (!hit || hit.kind !== 'node') return false;
             const info = this.info(hit.id);
-            const from = info?.bounds ? rectCenter(info.bounds) : p;
-            this.gesture = { type: 'connect', kind: tool.kind, source: hit.id, from, to: p, target: null, ok: false };
+            const from = hit.pin ? info.node.pins[hit.pin] : info?.bounds ? rectCenter(info.bounds) : p;
+            this.gesture = { type: 'connect', kind: tool.kind, source: hit.id, sourcePin: hit.pin, from, to: p, target: null, ok: false };
             return true;
         }
         if (tool.type === 'message') {
@@ -386,8 +394,17 @@ export class DiagramEditor {
             const ids = this.selection.filter((s) => this.info(s)?.node?.gantt);
             return { type: 'gantt', id, ids, start: p, applied: 0 };
         }
+        if (info.type === 'node' && info.node.part) {
+            // an item of a chart: where the pointer leads is asked of the chart as it was when the drag began, so the
+            // answer does not change under the pointer when the items make room
+            const chart = this.host._ensureLayout().chart;
+            // (a series is in many places at once: what counts is the one it is held at, not the middle of all of them)
+            const from = info.node.kind === 'series' ? p : rectCenter(info.node.rect);
+            const home = JSON.stringify(chart.place(from, { kind: info.node.kind, id }));
+            return { type: 'arrange', id, kind: info.node.kind, chart, from, start: p, home, at: home, outline: info.polygon || rectPoints(info.node.rect), by: { dx: 0, dy: 0 } };
+        }
         if (info.type === 'node') {
-            const ids = this.selection.filter((s) => this.info(s)?.type === 'node');
+            const ids = this.selection.filter((s) => this.info(s)?.type === 'node' && !this.info(s).node.part);
             const view = info.node.view;
             // alignment guides: the box around what moves, against every node that stays (and does not hold it)
             const moving = descendantsOf(this.doc, ids);
@@ -450,9 +467,11 @@ export class DiagramEditor {
         if (g.type === 'marquee') { g.end = p; host.render(); return; }
         if (g.type === 'connect') {
             g.to = p;
-            const hit = this.pick(p);
+            const hit = this.endAt(p, g.kind);
             g.target = hit ? hit.id : null;
-            g.ok = !!hit && canConnect(this.doc, this.diagramId, g.kind, g.source, hit.id, { rules: host.options.rules }).ok;
+            g.targetPin = hit?.pin;
+            if (g.targetPin) g.to = this.info(hit.id).node.pins[g.targetPin];
+            g.ok = !!hit && canConnect(this.doc, this.diagramId, g.kind, g.source, hit.id, { rules: host.options.rules, pins: g }).ok;
             host.render();
             return;
         }
@@ -509,6 +528,25 @@ export class DiagramEditor {
             const changed = g.type === 'gantt' ? shiftTasks(this.doc, this.diagramId, g.ids, days - g.applied).length : resizeTask(this.doc, g.id, g.edge, days - g.applied);
             g.applied = days;
             if (changed) host.invalidate();
+        } else if (g.type === 'arrange') {
+            g.by = { dx: p.x - g.start.x, dy: p.y - g.start.y };
+            const at = g.chart.place({ x: g.from.x + g.by.dx, y: g.from.y + g.by.dy }, { kind: g.kind, id: g.id });
+            const key = JSON.stringify(at);
+            if (key === g.at) { host.render(); return; }
+            g.at = key;
+            g.dropTarget = at.container ?? at.parent ?? null;
+            this.begin(g, 'arrange');
+            // each place is taken from where the drag began: what a place on the way took away (the line to a parent, a
+            // set of an overlap) is there again, and back where it began everything is as it was. (The items the chart
+            // knows are the ones from before the drag: they are never changed.)
+            this.restore(g.before ||= JSON.stringify(this.doc));
+            try {
+                if (key !== g.home) placeItem(this.doc, this.diagramId, g.id, at, this.tables);
+            } catch (error) {
+                if (!(error instanceof EditError)) throw error;
+                this.restore(g.before);          // not a place for it: it stays where it is
+            }
+            host.invalidate();
         } else if (g.type === 'reorder') {
             this.begin(g, 'reorder');
             if (moveTimelineItem(this.doc, this.diagramId, g.id, this.timelineBefore(p.y, g.id))) host.invalidate();
@@ -523,20 +561,26 @@ export class DiagramEditor {
             g.to = p;
             const node = this.info(g.nodeId)?.node;
             if (!node) return;
-            // far from its own node and over another one: the end is looking for a new node
+            const { kind } = this.info(g.id).edge;
+            // far from its own node and over another one (or on a terminal of one): the end is looking for a new node
             const reach = RECONNECT_REACH_PX / host._view.scale;
-            const hit = rectContains(expandRect(node.anchorRect || node.rect, reach), p) ? null : this.pick(p);
+            const hit = rectContains(expandRect(node.anchorRect || node.rect, reach), p) ? this.terminalAt(p, kind) : this.endAt(p, kind);
             const over = hit && hit.kind === 'node' && this.info(hit.id)?.type === 'node' && !descendantsOf(this.doc, [hit.id]).has(g.nodeId) ? hit.id : null;
             if (over && over !== g.nodeId) {
                 const relation = this.info(g.id).edge.relation;
                 g.target = over;
-                g.ok = canConnect(this.doc, this.diagramId, relation.kind, g.end === 'source' ? over : relation.source, g.end === 'target' ? over : relation.target, { rules: host.options.rules }).ok;
+                g.pin = hit.pin;
+                if (g.pin) g.to = this.info(over).node.pins[g.pin];
+                const { source, target, sourcePin, targetPin } = { ...relation, [g.end]: over, [`${g.end}Pin`]: g.pin };
+                g.ok = canConnect(this.doc, this.diagramId, relation.kind, source, target, { rules: host.options.rules, except: g.id, pins: { sourcePin, targetPin } }).ok;
                 host.render();
                 return;
             }
             g.target = null;
+            if (this.info(g.id).edge.arranged) { host.render(); return; }
             this.begin(g, 'route');
-            if (setAnchor(this.doc, this.diagramId, g.id, g.end, this.anchorFor(node, p), this.tables)) host.invalidate(); else host.render();
+            const anchor = { ...this.anchorFor(node, p), pin: this.terminalAt(p, kind, g.nodeId)?.pin };
+            if (setAnchor(this.doc, this.diagramId, g.id, g.end, anchor, this.tables)) host.invalidate(); else host.render();
         }
     }
 
@@ -568,7 +612,8 @@ export class DiagramEditor {
             let created = null;
             const ok = this.transaction('connect', () => {
                 const layer = this.landingLayer();
-                created = addRelation(this.doc, this.diagramId, g.kind, g.source, g.target, this.tables);
+                const props = { sourcePin: g.sourcePin || undefined, targetPin: g.targetPin || undefined };
+                created = addRelation(this.doc, this.diagramId, g.kind, g.source, g.target, { ...this.tables, props });
                 if (layer) setLayer(this.doc, this.diagramId, created.created, layer.id);
                 return created.created;
             });
@@ -594,7 +639,7 @@ export class DiagramEditor {
             // dropped on another node: reconnect (the rules decide, as for a new relation)
             if (!g.began) this.begin(g, 'connect');
             try {
-                reconnectRelation(this.doc, this.diagramId, g.id, g.end, g.target, { rules: host.options.rules });
+                reconnectRelation(this.doc, this.diagramId, g.id, g.end, g.target, { rules: host.options.rules, pin: g.pin });
             } catch (error) {
                 host._emit('onChange', this.doc, { type: 'cancel' });
                 host.invalidate();
@@ -615,6 +660,12 @@ export class DiagramEditor {
         }
         host.invalidate();
         host._emit('onChange', this.doc, { type: g.changeType, ids });
+    }
+
+    /** Give the document a content it had before. It stays the same object, which others hold on to. */
+    restore(before) {
+        for (const key of Object.keys(this.doc)) delete this.doc[key];
+        Object.assign(this.doc, JSON.parse(before));
     }
 
     /** Escape while dragging: give the document back as it was. */
@@ -676,6 +727,30 @@ export class DiagramEditor {
             for (const l of edge.labels) if (rectContains(expandRect(l.bounds, pad), p)) return { id: edge.id, key: l.key };
         }
         return null;
+    }
+
+    /**
+     * The terminal nearest to a point, for a relation that is joined to pins: { kind: 'node', id, pin }. Of one part, or
+     * — with none given — of any part within reach. null for parts that let it choose none (the gates of a logic circuit).
+     */
+    terminalAt(p, kind, id = null) {
+        if (!this.host.options.rules?.relationEnds?.[kind]?.pins) return null;
+        let near = null;
+        let least = id ? Infinity : TERMINAL_REACH_PX / this.host._view.scale;
+        for (const info of id ? [this.info(id)] : this.index().values()) {
+            if (!info?.node?.content.terminals || info.node.locked) continue;
+            for (const [pin, at] of Object.entries(info.node.pins)) {
+                const away = Math.hypot(at.x - p.x, at.y - p.y);
+                if (away < least) { least = away; near = { kind: 'node', id: info.id, pin }; }
+            }
+        }
+        return near;
+    }
+
+    /** What a relation of a kind would be joined to at a point. A terminal goes first: it is on the edge of its part, under the wires that end there. */
+    endAt(p, kind) {
+        const hit = this.terminalAt(p, kind) || this.pick(p);
+        return hit && { kind: hit.kind, id: hit.id, pin: hit.pin ?? this.terminalAt(p, kind, hit.id)?.pin ?? null };
     }
 
     /** The side of a node's outline nearest to a point and how far along it (0…1), on the grid. */
@@ -791,7 +866,7 @@ export class DiagramEditor {
      */
     arrange(how) {
         if (!this.host.isEditable()) return null;
-        const ids = this.selection.filter((id) => this.info(id)?.type === 'node');
+        const ids = this.selection.filter((id) => this.info(id)?.type === 'node' && !this.info(id).node.part);
         const spread = how === 'horizontal' || how === 'vertical';
         if (ids.length < (spread ? 3 : 2)) return null;
         const rects = new Map(ids.map((id) => [id, this.info(id).node.rect]));
@@ -832,8 +907,10 @@ export class DiagramEditor {
     /** 'front' | 'forward' | 'backward' | 'back' for the selected nodes and edges. @returns {string[]|null} what moved */
     reorder(how) {
         if (!this.host.isEditable() || !this.selection.length) return null;
+        // the order of the items of a chart is part of what it says, not of how it is painted
+        const ids = this.selection.filter((id) => !this.info(id)?.node?.part);
         let moved = [];
-        this.transaction('order', () => { moved = reorderItems(this.doc, this.diagramId, this.selection, how); return moved.length ? moved : null; });
+        this.transaction('order', () => { moved = reorderItems(this.doc, this.diagramId, ids, how); return moved.length ? moved : null; });
         return moved;
     }
 
@@ -892,7 +969,7 @@ export class DiagramEditor {
         let created = null;
         const ok = this.transaction('add', () => {
             const opts = { ...this.tables, x: p.x, y: p.y, grid: this.grid(), props: tool.props || null };
-            const layer = placement === 'node' ? this.landingLayer() : null;
+            const layer = placement === 'node' || placement === 'arranged' ? this.landingLayer() : null;
             // a custom shape brings its definition: the document keeps the definitions of the shapes it uses
             if (tool.define) opts.props = { ...(opts.props || {}), shape: defineShape(this.doc, tool.define) };
             if (placement === 'task') {
@@ -900,6 +977,9 @@ export class DiagramEditor {
                 opts.start = layout.gantt?.dateAt(p.x);
                 opts.before = layout.gantt?.rowAt(p.y)?.id ?? null;
                 opts.today = today();
+            } else if (placement === 'arranged') {
+                // an item of a chart: the place under the pointer, in the terms of the chart
+                opts.at = layout.chart?.place(p, { kind, id: null }) || null;
             } else if (placement === 'lifeline') {
                 this.pinLifelines();
             } else if (placement === 'timelineItem') {
@@ -990,17 +1070,18 @@ export class DiagramEditor {
         const diagram = this.diagram;
         if (!layout || !diagram) return null;
         const node = layout.nodes.find((n) => n.id === id);
-        if (!node) return null;
+        if (!node || node.part) return null;
         // a node that sits on a border (pin, port, expansion node) may also attach to a border host such as an action
-        const kinds = new Set(containerKinds(this.host.options.rules, diagram.type));
-        if (node.spec?.onBorder) for (const kind of borderHostKinds(this.host.options.rules, diagram.type)) kinds.add(kind);
+        const hosts = new Set(sitsOnBorder(node.spec, node.element) ? borderHostKinds(this.host.options.rules, diagram.type) : []);
+        const kinds = new Set([...containerKinds(this.host.options.rules, diagram.type), ...hosts]);
         if (!kinds.size) return null;
         const c = rectCenter(node.rect);
-        const pad = node.spec?.onBorder ? Math.max(node.rect.w, node.rect.h) / 2 + 1 : 0;
+        // (one that always sits on a border belongs to whatever border is near; an event may as well stand freely in a lane)
+        const padOf = (kind) => (node.spec?.onBorder === true || hosts.has(kind) ? Math.max(node.rect.w, node.rect.h) / 2 + 1 : 0);
         let best = null;
         for (const cand of layout.nodes) {
-            if (exclude.has(cand.id) || !kinds.has(cand.kind)) continue;
-            if (!rectContains(expandRect(cand.rect, pad), c)) continue;
+            if (exclude.has(cand.id) || cand.part || !kinds.has(cand.kind)) continue;
+            if (!rectContains(expandRect(cand.rect, padOf(cand.kind)), c)) continue;
             if (!best || area(cand.rect) < area(best.rect)) best = cand;
         }
         return best;
@@ -1010,7 +1091,7 @@ export class DiagramEditor {
         let changed = false;
         const moving = descendantsOf(this.doc, ids);
         for (const id of ids) {
-            if (this.info(id)?.type !== 'node') continue;
+            if (this.info(id)?.type !== 'node' || this.info(id).node.part) continue;
             const best = this.containerFor(id, moving);
             const next = best ? best.id : null;
             if (next === containerOf(this.doc, id)) continue;
@@ -1063,7 +1144,14 @@ export class DiagramEditor {
             if (dx) return this.transaction('move', () => { const moved = shiftTasks(this.doc, this.diagramId, rows, Math.sign(dx)); return moved.length ? moved : null; });
             return this.transaction('reorder', () => (moveRow(this.doc, this.diagramId, rows[0], Math.sign(dy)) ? [rows[0]] : null));
         }
-        return this.transaction('move', () => { moveNodes(this.doc, this.diagramId, ids, dx, dy); return ids; });
+        const part = this.info(ids[0]).node.part ? ids[0] : null;
+        if (part) {
+            const at = this.host._ensureLayout().chart.nudge(part, Math.sign(dx), Math.sign(dy));
+            if (at) this.transaction('arrange', () => (placeItem(this.doc, this.diagramId, part, at, this.tables).changed ? [part] : null));
+            return true;
+        }
+        const free = ids.filter((id) => !this.info(id).node.part);
+        return this.transaction('move', () => { moveNodes(this.doc, this.diagramId, free, dx, dy); return free; });
     }
 
     keyDown(e) {
@@ -1111,8 +1199,12 @@ export class DiagramEditor {
         ctx.save();
         ctx.lineJoin = 'round';
 
+        const trace = (points) => {
+            ctx.beginPath();
+            points.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+        };
         const g = this.gesture;
-        if (g?.type === 'move' && g.dropTarget) {
+        if ((g?.type === 'move' || (g?.type === 'arrange' && g.began)) && g.dropTarget) {
             const target = this.info(g.dropTarget);
             if (target?.bounds) {
                 ctx.strokeStyle = color('--cl-success');
@@ -1136,10 +1228,14 @@ export class DiagramEditor {
             if (!info) continue;
             ctx.strokeStyle = primary;
             ctx.lineWidth = 2 * px;
-            if (info.points) {
+            if (info.polygon) {
+                ctx.setLineDash([5 * px, 3 * px]);
+                trace(info.polygon);
+                ctx.closePath();
+                ctx.stroke();
+            } else if (info.points) {
                 ctx.setLineDash([]);
-                ctx.beginPath();
-                info.points.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+                trace(info.points);
                 ctx.stroke();
                 if (info.classBox) {
                     const b = expandRect(info.classBox, 3 * px);
@@ -1188,6 +1284,15 @@ export class DiagramEditor {
             ctx.stroke();
         }
 
+        if (g?.type === 'arrange' && (g.by.dx || g.by.dy)) {
+            // where the pointer holds the item, while the item itself already stands in its new place
+            ctx.strokeStyle = primary;
+            ctx.lineWidth = px;
+            ctx.setLineDash([4 * px, 3 * px]);
+            trace(g.outline.map((q) => ({ x: q.x + g.by.dx, y: q.y + g.by.dy })));
+            ctx.closePath();
+            ctx.stroke();
+        }
         if (g?.type === 'marquee') {
             const box = boundsOfPoints([g.start, g.end]);
             ctx.strokeStyle = primary;

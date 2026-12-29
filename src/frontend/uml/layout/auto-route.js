@@ -121,9 +121,10 @@ function searchRoute({ source, target, obstacles = [], sourceExit = null, target
     const nx = xs.length, ny = ys.length;
     const xi = new Map(xs.map((v, i) => [v, i]));
     const yi = new Map(ys.map((v, i) => [v, i]));
-    // a move along a grid line is free unless it runs through the inside of a wall
-    const crossesH = (y, xa, xb) => walls.some((w) => y > w.y1 && y < w.y2 && Math.max(xa, xb) > w.x1 && Math.min(xa, xb) < w.x2);
-    const crossesV = (x, ya, yb) => walls.some((w) => x > w.x1 && x < w.x2 && Math.max(ya, yb) > w.y1 && Math.min(ya, yb) < w.y2);
+    // a move along a grid line is free unless it runs through the inside of a wall; the walls a line meets are looked for once
+    const rows = [], columns = [];
+    const crossesH = (iy, xa, xb) => (rows[iy] ||= walls.filter((w) => ys[iy] > w.y1 && ys[iy] < w.y2)).some((w) => Math.max(xa, xb) > w.x1 && Math.min(xa, xb) < w.x2);
+    const crossesV = (ix, ya, yb) => (columns[ix] ||= walls.filter((w) => xs[ix] > w.x1 && xs[ix] < w.x2)).some((w) => Math.max(ya, yb) > w.y1 && Math.min(ya, yb) < w.y2);
 
     const key = (ix, iy, axis) => (iy * nx + ix) * 3 + axis;
     const best = new Map();
@@ -154,7 +155,7 @@ function searchRoute({ source, target, obstacles = [], sourceExit = null, target
         const moves = [[ix - 1, iy, HORIZONTAL], [ix + 1, iy, HORIZONTAL], [ix, iy - 1, VERTICAL], [ix, iy + 1, VERTICAL]];
         for (const [jx, jy, dir] of moves) {
             if (jx < 0 || jy < 0 || jx >= nx || jy >= ny) continue;
-            if (dir === HORIZONTAL ? crossesH(ys[iy], xs[ix], xs[jx]) : crossesV(xs[ix], ys[iy], ys[jy])) continue;
+            if (dir === HORIZONTAL ? crossesH(iy, xs[ix], xs[jx]) : crossesV(ix, ys[iy], ys[jy])) continue;
             const step = dir === HORIZONTAL ? Math.abs(xs[jx] - xs[ix]) : Math.abs(ys[jy] - ys[iy]);
             const next = cost + step + (dir === axis ? 0 : bend);
             const nk = key(jx, jy, dir);

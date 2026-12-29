@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "family": "sysml",
+  "spec": "OMG SysML 1.x, requirement diagrams: the requirement with its id and text, containment (a circled cross at the containing end) and the dependencies «deriveReqt», «satisfy», «verify», «refine», «trace» and «copy». The kinds of requirement, the risk and the way to verify it are those of the standard's non-normative extensions. Not drawn: callouts, the compartments that list the relationships of a requirement, tables of requirements. No other SysML diagram is here",
+  "description": "Legend of the requirement diagram. requirement is a card: its kind as the keyword, the name, and under a line what is known of it, one line for each property that has a value (rule: \"properties\" = the line belongs to the first of them that is shown). requirementElement stands for whatever satisfies, refines or verifies a requirement — a block, a test case, a document: its elementType is the keyword, «element» when it has none (otherwise). The circled cross of containment is the arrowhead circlePlus of the UML legend, at the requirement that contains; levelSides and turnAt: its lines leave that one below and turn 35 px from it, so all of them share a bar.",
+
+  "frames": { "requirement": "req" },
+
+  "elements": {
+    "requirement": { "shape": "card", "wrap": true, "minWidth": 170, "maxWidth": 230, "lines": [{ "pattern": "«{requirementType}»", "otherwise": "«requirement»", "size": -1 }, { "field": "name", "bold": true }, { "pattern": "Id = \"{requirementId}\"", "align": "left", "rule": "properties" }, { "pattern": "Text = \"{text}\"", "align": "left", "rule": "properties" }, { "pattern": "Risk = {risk}", "align": "left", "rule": "properties" }, { "pattern": "Verification = {verifyMethod}", "align": "left", "rule": "properties" }] },
+    "requirementElement": { "shape": "card", "wrap": true, "minWidth": 130, "maxWidth": 210, "lines": [{ "pattern": "«{elementType}»", "otherwise": "«element»", "size": -1 }, { "field": "name", "bold": true }, { "pattern": "Doc = {docRef}", "align": "left", "rule": "properties" }] }
+  },
+
+  "relations": {
+    "reqContains": { "line": "solid", "sourceHead": "circlePlus", "levelSides": true, "turnAt": 35 },
+    "reqDerive": { "line": "dashed", "targetHead": "open", "keyword": "deriveReqt" },
+    "reqSatisfy": { "line": "dashed", "targetHead": "open", "keyword": "satisfy" },
+    "reqVerify": { "line": "dashed", "targetHead": "open", "keyword": "verify" },
+    "reqRefine": { "line": "dashed", "targetHead": "open", "keyword": "refine" },
+    "reqTrace": { "line": "dashed", "targetHead": "open", "keyword": "trace" },
+    "reqCopy": { "line": "dashed", "targetHead": "open", "keyword": "copy" }
+  },
+
+  "valueNames": { "risk": { "none": "", "low": "Low", "medium": "Medium", "high": "High" }, "verifyMethod": { "none": "", "analysis": "Analysis", "inspection": "Inspection", "test": "Test", "demonstration": "Demonstration" } }
+}

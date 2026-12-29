@@ -13,10 +13,10 @@
  * (diagram.groups: nodes that are selected and moved as one). The document keeps the definitions of the custom
  * shapes it uses (document.shapes).
  */
-import { createIndex, getDiagram, cloneJson } from './document.js';
+import { createIndex, getDiagram, cloneJson, hasValue } from './document.js';
 import { dayNumber, dateOf } from './dates.js';
 import { taskRows, spanOf, leavesOf, ROW_KINDS } from './gantt.js';
-import { freeInput, inputTaken, assignPins, pinAt } from './logic.js';
+import { freeInput, inputTaken, assignPins, pinAt, pinsOf, renamePins, endsWhereItStarts } from './logic.js';
 
 export class EditError extends Error {
     constructor(code, message) {
@@ -54,10 +54,20 @@ export function newId(doc, base) {
 
 /* ───────────────────────── rule tables ───────────────────────── */
 
-/** How a new element of `kind` enters a diagram: node | lifeline | message | timelineItem | fragment | none. */
+/** How a new element of `kind` enters a diagram: node | arranged | lifeline | message | timelineItem | fragment | span | task | none. */
 export function placementOf(rules, diagramType, kind) {
     const table = rules?.placement || {};
     return table[diagramType]?.[kind] ?? table.default ?? 'node';
+}
+
+/** Whether the items of `kind` are placed by what they say in a diagram of this type (layout/charts), not by a point. */
+export function isArranged(rules, diagramType, kind) {
+    return !!kind && placementOf(rules, diagramType, kind) === 'arranged';
+}
+
+/** The relation that makes the tree of a diagram type (parent → child), or null when it has none. */
+export function treeRelationOf(rules, diagramType) {
+    return (rules?.autoLayout?.tree?.relations || []).find((kind) => rules?.diagrams?.[diagramType]?.relations.includes(kind)) || null;
 }
 
 /** Element kinds that own the nodes dropped inside them, for a diagram type. */
@@ -95,9 +105,9 @@ export function paletteFor(diagramType, { rules }) {
             }
             continue;
         }
-        // a kind that comes in types (the gates of a logic circuit): one tool for each
+        // a kind that comes in types (the gates of a logic circuit): one tool for each, where the type means something
         const variants = rules?.variants?.[kind];
-        if (variants?.property && variants.values?.length) {
+        if (variants?.property && variants.values?.length && (variants.diagrams?.includes(diagramType) ?? true)) {
             for (const value of variants.values) elements.push({ tool: `${kind}#${value}`, kind, placement, variant: { property: variants.property, value }, props: { [variants.property]: value } });
             continue;
         }
@@ -169,6 +179,8 @@ export function foreignItems(doc, diagramId, rules) {
  * elements and relations, shown as another diagram type. Possible when both types are of one family and the new
  * type may show everything the diagram shows. The stored sizes of the family's own elements belong to the old
  * notation and are dropped; positions, routes and everything else stay.
+ * Types of no family can be exchanged when both place their items by what these say (layout/charts): then no position
+ * belongs to the old one (stages as a cycle ⇄ steps ⇄ a pyramid ⇄ a funnel).
  * @returns {boolean} whether anything changed
  */
 export function convertDiagram(doc, diagramId, type, { rules = null } = {}) {
@@ -176,7 +188,8 @@ export function convertDiagram(doc, diagramId, type, { rules = null } = {}) {
     if (diagram.type === type) return false;
     const rule = rules?.diagrams?.[type];
     const family = familyOfDiagram(rules, diagram.type);
-    if (!rule || !family || familyOfDiagram(rules, type) !== family) throw new EditError('type', `a ${diagram.type} diagram cannot become a ${type} diagram`);
+    const laidOut = (t) => Object.values(rules?.placement?.[t] || {}).includes('arranged');
+    if (!rule || familyOfDiagram(rules, type) !== family || (!family && !(laidOut(diagram.type) && laidOut(type)))) throw new EditError('type', `a ${diagram.type} diagram cannot become a ${type} diagram`);
     const index = createIndex(doc);
     for (const view of diagram.nodes || []) {
         const kind = index.elements.get(view.ref)?.kind;
@@ -188,7 +201,7 @@ export function convertDiagram(doc, diagramId, type, { rules = null } = {}) {
     }
     if ((diagram.lifelines || []).length || (diagram.messages || []).length || (diagram.fragments || []).length) throw new EditError('type', `a ${diagram.type} diagram cannot become a ${type} diagram`);
     diagram.type = type;
-    const own = new Set(rules.families[family].elements || []);
+    const own = new Set(rules.families[family]?.elements || []);
     for (const view of diagram.nodes || []) {
         if (own.has(index.elements.get(view.ref)?.kind)) { delete view.w; delete view.h; }
     }
@@ -285,25 +298,35 @@ function assignProps(target, props) {
 function newElement(doc, kind, defaults, props) {
     const entry = defaults?.elements?.[kind] || {};
     const element = { id: newId(doc, kind), kind };
-    const name = uniqueName(doc, kind, entry.name, entry.numbered);
+    // a kind that comes in types may be named after its type (nameBy = the property, names = a base for each value): R1, C1
+    const base = entry.nameBy ? entry.names?.[props?.[entry.nameBy] ?? entry.props?.[entry.nameBy]] : entry.name;
+    const name = uniqueName(doc, kind, base, entry.numbered);
     if (name !== undefined) element.name = name;
     assignProps(element, entry.props);
     return assignProps(element, props);
 }
 
-function naturalSize(kind, defaults, notation, definition = null) {
+function naturalSize(element, defaults, notation, definition = null) {
     if (definition) return { w: definition.w, h: definition.h, stored: true };     // a custom shape: the size it was drawn at
-    const size = defaults?.elements?.[kind]?.size;
+    const size = defaults?.elements?.[element.kind]?.size;
     if (size) return { w: size.w, h: size.h, stored: true };
-    const spec = notation?.elements?.[kind]?.size;
+    const legend = notation?.elements?.[element.kind];
+    const spec = legend?.size;
     if (typeof spec === 'number') return { w: spec, h: spec, stored: false };
     if (spec && typeof spec === 'object') return { w: spec.w, h: spec.h, stored: false };
+    // a shape drawn from its legend entry: as large as the drawing of its kind, lying as it is turned
+    const drawing = legend?.drawings?.[element[legend.by]] || legend?.drawing || Object.values(legend?.drawings || {})[0];
+    if (drawing) {
+        const { w, h } = drawing.size || drawing;
+        return legend.rotateBy && Number(element[legend.rotateBy] || 0) % 180 ? { w: h, h: w, stored: false } : { w, h, stored: false };
+    }
     return { w: 0, h: 0, stored: false };
 }
 
 /**
  * Create an element and show it in a diagram. `x`,`y` is where its centre should be (world coordinates).
  * timelineItem needs `covered` (lifeline ids) and takes `before` (timeline item id); fragment needs `messages`.
+ * An arranged item has no centre: it takes `at`, the place it goes to (see placeItem).
  * @returns {{ id: string, created: string[] }}
  */
 export function addElement(doc, diagramId, kind, opts = {}) {
@@ -322,6 +345,19 @@ export function addElement(doc, diagramId, kind, opts = {}) {
     const created = [element.id];
     const definition = kind === 'shape' ? shapeOf(doc, element.shape) : null;
     if (kind === 'shape' && !definition) throw new EditError('shape', `shape "${element.shape ?? ''}" is not defined in this document`);
+
+    if (placement === 'arranged') {
+        doc.model.elements.push(element);
+        diagram.nodes = diagram.nodes || [];
+        diagram.nodes.push({ ref: element.id, x: 0, y: 0 });
+        try {
+            if (opts.at) created.push(...placeItem(doc, diagramId, element.id, opts.at, { rules, defaults }).created);
+        } catch (error) {                                                // it cannot stand there
+            removeItems(doc, created);
+            throw error;
+        }
+        return { id: element.id, created };
+    }
 
     if (placement === 'lifeline') {
         doc.model.elements.push(element);
@@ -342,7 +378,7 @@ export function addElement(doc, diagramId, kind, opts = {}) {
 
     if (placement === 'timelineItem') {
         const shown = new Set((diagram.lifelines || []).map((v) => v.ref));
-        const covered = (opts.covered || []).filter((id) => shown.has(id) && index.elements.get(id)?.kind === 'lifeline');
+        const covered = [...new Set(opts.covered || [])].filter((id) => shown.has(id) && index.elements.get(id)?.kind === 'lifeline');
         if (!covered.length) throw new EditError('needs-lifeline', `"${kind}" must be placed on a lifeline`);
         element.covered = covered;
         doc.model.elements.push(element);
@@ -399,7 +435,7 @@ export function addElement(doc, diagramId, kind, opts = {}) {
         return { id: element.id, created };
     }
 
-    const size = naturalSize(kind, defaults, notation, definition);
+    const size = naturalSize(element, defaults, notation, definition);
     const view = { ref: element.id, x: snap(x - size.w / 2, grid), y: snap(y - size.h / 2, grid) };
     if (size.stored) { view.w = size.w; view.h = size.h; }
     doc.model.elements.push(element);
@@ -418,10 +454,11 @@ export function showElement(doc, diagramId, id, { rules = null, x = 0, y = 0 } =
     if (!element) throw new EditError('missing', `"${id}" not found`);
     const rule = rules?.diagrams?.[diagram.type];
     if (rule && !rule.elements.includes(element.kind)) throw new EditError('diagram-kind', `a ${diagram.type} diagram cannot show "${element.kind}"`);
-    if (placementOf(rules, diagram.type, element.kind) !== 'node') throw new EditError('placement', `"${element.kind}" is not a node of a ${diagram.type} diagram`);
+    const arranged = isArranged(rules, diagram.type, element.kind);
+    if (!arranged && placementOf(rules, diagram.type, element.kind) !== 'node') throw new EditError('placement', `"${element.kind}" is not a node of a ${diagram.type} diagram`);
     diagram.nodes = diagram.nodes || [];
     if (diagram.nodes.some((view) => view.ref === id)) return null;
-    const view = { ref: id, x: Math.round(x), y: Math.round(y) };
+    const view = arranged ? { ref: id, x: 0, y: 0 } : { ref: id, x: Math.round(x), y: Math.round(y) };
     diagram.nodes.push(view);
     return view;
 }
@@ -499,8 +536,11 @@ export function addMessage(doc, diagramId, opts = {}) {
     return { id: element.id, created };
 }
 
-/** Whether a relation of `kind` may run from `sourceId` to `targetId` in this diagram. */
-export function canConnect(doc, diagramId, kind, sourceId, targetId, { rules = null } = {}) {
+/**
+ * Whether a relation of `kind` may run from `sourceId` to `targetId` in this diagram. `except`: the relation that is being led
+ * there; `pins` = { sourcePin, targetPin }: the terminals chosen for a wire.
+ */
+export function canConnect(doc, diagramId, kind, sourceId, targetId, { rules = null, except = null, pins = {} } = {}) {
     const fail = (reason, message) => ({ ok: false, reason, message });
     const diagram = getDiagram(doc, diagramId);
     if (!diagram) return fail('missing', `diagram "${diagramId}" not found`);
@@ -522,6 +562,8 @@ export function canConnect(doc, diagramId, kind, sourceId, targetId, { rules = n
         if (target && ((c.target && !c.target.includes(target.kind)) || c.notTarget?.includes(target.kind))) {
             return fail('target-kind', `"${kind}" cannot end at a ${target.kind}`);
         }
+        if (hasValue(source, c.notSourceWhere)) return fail('source-kind', `"${kind}" cannot start at such a ${source.kind}`);
+        if (hasValue(target, c.notTargetWhere)) return fail('target-kind', `"${kind}" cannot end at such a ${target.kind}`);
         if (c.sameKind && target && source.kind !== target.kind) {
             return fail('same-kind', `"${kind}" connects two elements of the same kind`);
         }
@@ -529,16 +571,19 @@ export function canConnect(doc, diagramId, kind, sourceId, targetId, { rules = n
             return fail('either-kind', `"${kind}" needs a ${c.either.length > 3 ? `${c.either.slice(0, 3).join(', ')} … (a kind of no notation family)` : c.either.join(' or ')} at one end`);
         }
         // a tree: one parent at most, and never round in a circle
-        const same = (doc.model.relations || []).filter((r) => r.kind === kind);
+        const same = (doc.model.relations || []).filter((r) => r.kind === kind && r.id !== except);
         if (c.singleParent && same.some((r) => r.target === targetId)) return fail('single-parent', `"${targetId}" already has a parent`);
         // a wire needs an input pin that no other wire ends in
-        if (c.pins && target && !freeInput(doc, target, rules)) return fail('pins', `every input of "${targetId}" has a wire already`);
+        if (c.pins && target && !freeInput(doc, target, rules, except)) return fail('pins', `every input of "${targetId}" has a wire already`);
+        if (c.pins && sourceId === targetId && endsWhereItStarts(source, pins, rules)) return fail('self', `"${kind}" cannot connect a terminal of "${targetId}" to itself`);
         if (c.acyclic) {
-            const up = new Map(same.map((r) => [r.target, r.source]));
-            const seen = new Set();
-            for (let cursor = sourceId; cursor !== undefined && !seen.has(cursor); cursor = up.get(cursor)) {
+            // (where an item may have several sources — a merge — all of them are followed)
+            const up = new Map();
+            for (const r of same) { if (up.has(r.target)) up.get(r.target).push(r.source); else up.set(r.target, [r.source]); }
+            const seen = new Set([sourceId]);
+            for (const cursor of seen) {
                 if (cursor === targetId) return fail('cycle', `"${kind}" would lead back to where it starts`);
-                seen.add(cursor);
+                for (const source of up.get(cursor) || []) seen.add(source);
             }
         }
     }
@@ -547,7 +592,7 @@ export function canConnect(doc, diagramId, kind, sourceId, targetId, { rules = n
 
 /** Create a relation and its edge view. Throws EditError when the rules forbid it. */
 export function addRelation(doc, diagramId, kind, sourceId, targetId, { rules = null, defaults = null, props = null, routing = null } = {}) {
-    const check = canConnect(doc, diagramId, kind, sourceId, targetId, { rules });
+    const check = canConnect(doc, diagramId, kind, sourceId, targetId, { rules, pins: props || undefined });
     if (!check.ok) throw new EditError(check.reason, check.message);
     const diagram = requireDiagram(doc, diagramId);
     const relation = { id: newId(doc, kind), kind, source: sourceId, target: targetId };
@@ -573,9 +618,8 @@ export function addRelation(doc, diagramId, kind, sourceId, targetId, { rules = 
  */
 export function addBranch(doc, diagramId, nodeId, { rules = null, defaults = null, notation = null, grid = 0, sibling = false } = {}) {
     const diagram = requireDiagram(doc, diagramId);
-    const kinds = (rules?.autoLayout?.tree?.relations || []).filter((kind) => rules?.diagrams?.[diagram.type]?.relations.includes(kind));
-    if (rules?.autoLayout?.algorithm?.[diagram.type] !== 'tree' || !kinds.length) throw new EditError('diagram-kind', `a ${diagram.type} diagram is not a tree`);
-    const kind = kinds[0];
+    const kind = treeRelationOf(rules, diagram.type);
+    if (rules?.autoLayout?.algorithm?.[diagram.type] !== 'tree' || !kind) throw new EditError('diagram-kind', `a ${diagram.type} diagram is not a tree`);
     const index = createIndex(doc);
     const node = index.elements.get(nodeId);
     const viewOf = (id) => (diagram.nodes || []).find((v) => v.ref === id) || null;
@@ -594,8 +638,101 @@ export function addBranch(doc, diagramId, nodeId, { rules = null, defaults = nul
     const x = sideways ? far(parent, 'x', 120) + gap.level : (kids.length ? Math.max(...kids.map((v) => far(v, 'x', 120))) + gap.sibling : parent.x);
     const y = sideways ? (kids.length ? Math.max(...kids.map((v) => far(v, 'y', 40))) + gap.sibling : parent.y) : far(parent, 'y', 40) + gap.level;
     const made = addElement(doc, diagramId, node.kind, { rules, defaults, notation, x, y, grid });
-    const joined = addRelation(doc, diagramId, kind, parentId, made.id, { rules, defaults });
-    return { id: made.id, created: [made.id, joined.id] };
+    try {
+        const joined = addRelation(doc, diagramId, kind, parentId, made.id, { rules, defaults });
+        return { id: made.id, created: [made.id, joined.id] };
+    } catch (error) {                                                    // nothing hangs under a note
+        removeItems(doc, made.created);
+        throw error;
+    }
+}
+
+/* ───────────────────────── items placed by what they say ───────────────────────── */
+
+/** `list` with `id` before `beforeId` (null, or one that is not in it: last), or null when it is there already. */
+function movedBefore(list, id, beforeId) {
+    const next = list.filter((entry) => entry !== id);
+    const at = beforeId === null ? -1 : next.indexOf(beforeId);
+    next.splice(at < 0 ? next.length : at, 0, id);
+    return next.some((entry, i) => entry !== list[i]) ? next : null;
+}
+
+/** Put an arranged item before another one: among the arranged items of the diagram, and in the list of its container. */
+function placeBefore(doc, diagram, id, beforeId, rules) {
+    const index = createIndex(doc);
+    const nodes = diagram.nodes || [];
+    // what is not arranged (a note) keeps its place in the drawing order
+    const slots = nodes.flatMap((view, i) => (!rules || isArranged(rules, diagram.type, index.elements.get(view.ref)?.kind) ? [i] : []));
+    const order = movedBefore(slots.map((i) => nodes[i].ref), id, beforeId);
+    if (order) {
+        const views = new Map(nodes.map((view) => [view.ref, view]));
+        order.forEach((ref, k) => { nodes[slots[k]] = views.get(ref); });
+    }
+    const owner = index.elements.get(containerOf(doc, id));
+    if (!owner?.members?.includes(id)) return !!order;
+    let next = beforeId;
+    if (next !== null && !owner.members.includes(next)) {
+        // before an item of another container: where the order of the diagram puts it among its own
+        const rank = new Map(nodes.map((view, i) => [view.ref, i]));
+        next = owner.members.find((member) => member !== id && rank.get(member) > rank.get(id)) ?? null;
+    }
+    const members = movedBefore(owner.members, id, next);
+    if (members) owner.members = members;
+    return !!order || !!members;
+}
+
+/** Hang an arranged item on another one in the tree of its diagram (null: on none). */
+function placeUnder(doc, diagramId, id, parentId, { rules, defaults }) {
+    const none = { changed: false, created: [] };
+    const diagram = requireDiagram(doc, diagramId);
+    const kind = treeRelationOf(rules, diagram.type);
+    if (!kind) return none;
+    const up = new Map((doc.model.relations || []).filter((r) => r.kind === kind).map((r) => [r.target, r]));
+    const joined = up.get(id) || null;
+    // the tree is made of the lines this diagram shows; the model may hold one that it does not
+    const isShown = !!joined && !!diagram.edges?.some((view) => view.ref === joined.id);
+    if ((isShown ? joined.source : null) === parentId) return none;
+    if (parentId === null) return { changed: removeItems(doc, [joined.id]).length > 0, created: [] };
+    const seen = new Set();
+    for (let at = parentId; at !== undefined && !seen.has(at); at = up.get(at)?.source) { if (at === id) return none; seen.add(at); }
+    if (joined && !isShown) {
+        const check = canConnect(doc, diagramId, kind, parentId, id, { rules, except: joined.id });
+        if (!check.ok) throw new EditError(check.reason, check.message);
+        diagram.edges = [...(diagram.edges || []), { ref: joined.id, routing: 'straight' }];
+        if (joined.source === parentId) return { changed: true, created: [] };
+    }
+    if (joined) return { changed: reconnectRelation(doc, diagramId, joined.id, 'source', parentId, { rules }), created: [] };
+    return { changed: true, created: [addRelation(doc, diagramId, kind, parentId, id, { rules, defaults }).id] };
+}
+
+/**
+ * Give an arranged item another place. Where such an item is drawn follows from what it says, so its place is no point:
+ *   container   the element that holds it (null = none)
+ *   parent      the item it hangs on in the tree of the diagram (null = it begins one)
+ *   before      the item it comes before (null = last)
+ *   props       its properties that say where it is (a position from 0 to 1, a score …)
+ * What is left out stays as it is. A place that cannot be — in itself, under one of its own branches — changes nothing,
+ * and neither does one that is refused (EditError).
+ * @returns {{ changed: boolean, created: string[] }} created = the ids of relations made for it
+ */
+export function placeItem(doc, diagramId, id, at = {}, { rules = null, defaults = null } = {}) {
+    const diagram = requireDiagram(doc, diagramId);
+    const index = createIndex(doc);
+    if (!index.elements.has(id) || !diagram.nodes?.some((view) => view.ref === id)) throw new EditError('missing', `"${id}" is not a node of "${diagramId}"`);
+    if (rules && !isArranged(rules, diagram.type, index.elements.get(id).kind)) throw new EditError('placement', `"${id}" is not placed by what it says`);
+    let changed = false;
+    const created = [];
+    const { container, parent, before, props } = at || {};
+    // (first of all what may be refused)
+    if (parent === null || (index.elements.has(parent) && parent !== id)) {
+        const hung = placeUnder(doc, diagramId, id, parent, { rules, defaults });
+        changed = hung.changed || changed;
+        created.push(...hung.created);
+    }
+    if (container === null || (index.elements.has(container) && !descendantsOf(doc, [id]).has(container))) changed = assignContainer(doc, id, container) || changed;
+    if (before !== undefined && before !== id) changed = placeBefore(doc, diagram, id, before, rules) || changed;
+    if (props) changed = updateItem(doc, id, props) || changed;
+    return { changed, created };
 }
 
 /* ───────────────────────── Gantt chart: rows, dates, levels ───────────────────────── */
@@ -756,6 +893,7 @@ export function removeItems(doc, ids) {
     for (const el of doc.model.elements) {
         if (el.members) { el.members = keep(el.members); if (!el.members.length) delete el.members; }
         if (el.covered) el.covered = keep(el.covered);
+        if (el.executions) el.executions = el.executions.filter((x) => !gone.has(x.from) && !(x.to !== undefined && gone.has(x.to)));
         if (el.regions) {
             for (const region of el.regions) region.members = keep(region.members || []);
             if (el.regions.every((region) => !region.members.length)) delete el.regions;
@@ -812,7 +950,18 @@ export function updateItem(doc, id, patch) {
     const index = createIndex(doc);
     const item = index.elements.get(id) || index.relations.get(id);
     if (!item) throw new EditError('missing', `"${id}" not found`);
-    return applyPatch(item, patch, { keepNull: item.kind === 'message' ? ['source', 'target'] : [] });
+    const before = item.rotation || 0;
+    const pins = item.kind === 'logicBlock' ? pinsOf(item) : null;
+    const changed = applyPatch(item, patch, { keepNull: item.kind === 'message' ? ['source', 'target'] : [] });
+    if (changed && pins) renamePins(doc, item, pins);
+    // turned by a quarter it is as wide as it was tall: a size it was given turns with it, around the middle
+    if (changed && ((item.rotation || 0) - before) % 180 !== 0) {
+        for (const view of doc.diagrams.flatMap((diagram) => (diagram.nodes || []).filter((v) => v.ref === id && v.w > 0 && v.h > 0))) {
+            const { x, y, w, h } = view;
+            Object.assign(view, { x: Math.round(x + (w - h) / 2), y: Math.round(y + (h - w) / 2), w: h, h: w });
+        }
+    }
+    return changed;
 }
 
 /** Set properties of a diagram (name, editable, frame, canvas, timeAxis, messageSpacing, lineJumps, style). */
@@ -930,8 +1079,8 @@ export function containerOf(doc, id) {
 export function assignContainer(doc, id, containerId = null, { region = 0 } = {}) {
     const index = createIndex(doc);
     if (containerId !== null) {
-        if (!index.elements.has(containerId)) throw new EditError('missing', `"${containerId}" not found`);
-        if (descendantsOf(doc, [id]).has(containerId)) throw new EditError('cycle', 'an element cannot be nested in itself');
+        for (const each of [containerId, id]) if (!index.elements.has(each)) throw new EditError('missing', `"${each}" not found`);
+        if (descendantsOf(doc, [id]).has(containerId)) throw new EditError('inside-itself', 'an element cannot be nested in itself');
     }
     let changed = false;
     for (const el of doc.model.elements) {
@@ -965,7 +1114,14 @@ export function assignContainer(doc, id, containerId = null, { region = 0 } = {}
 
 /* ───────────────────────── diagrams ───────────────────────── */
 
-export function addDiagram(doc, type, { rules = null, defaults = null, name = null } = {}) {
+/**
+ * Add an empty diagram. With `start` it begins with what the defaults give a new diagram of its type
+ * (element-defaults.json diagrams.<type>.start: [{ kind, props?, members?: [the same …], children?: [the same …] }]) —
+ * the four fields of a SWOT matrix, the main branch of a git graph; members are in it, children hang on it in the tree
+ * of the diagram (the categories of a fishbone). An entry with `source` and `target` is a relation between two of the
+ * elements before it, by their number in the order they are made (0 = the first): { kind, source, target, props? }.
+ */
+export function addDiagram(doc, type, { rules = null, defaults = null, name = null, start = false } = {}) {
     if (rules && !rules.diagrams?.[type]) throw new EditError('diagram-kind', `unknown diagram type "${type}"`);
     const entry = defaults?.diagrams?.[type] || {};
     const base = name || entry.name || type;
@@ -977,6 +1133,22 @@ export function addDiagram(doc, type, { rules = null, defaults = null, name = nu
     assignProps(diagram, entry.props);
     doc.diagrams = doc.diagrams || [];
     doc.diagrams.push(diagram);
+    const made = [];
+    const add = (items, { container = null, parent = null } = {}) => {
+        for (const item of items || []) {
+            if (item.source !== undefined) {
+                addRelation(doc, diagram.id, item.kind, made[item.source], made[item.target], { rules, defaults, props: item.props || null });
+                continue;
+            }
+            const { id } = addElement(doc, diagram.id, item.kind, { rules, defaults, props: item.props || null });
+            made.push(id);
+            if (container) assignContainer(doc, id, container);
+            if (parent) addRelation(doc, diagram.id, treeRelationOf(rules, type), parent, id, { rules, defaults });
+            add(item.members, { container: id });
+            add(item.children, { parent: id });
+        }
+    };
+    if (start) add(entry.start);
     return { id: diagram.id };
 }
 
@@ -1056,7 +1228,8 @@ export function pasteItems(doc, diagramId, clip, { rules = null, dx = 0, dy = 0 
     if (!clip || !(clip.format === CLIPBOARD_FORMAT || LEGACY_CLIPBOARD_FORMATS.includes(clip.format)) || !Array.isArray(clip.elements)) throw new EditError('clipboard', 'there is nothing to paste');
     const diagram = requireDiagram(doc, diagramId);
     const rule = rules?.diagrams?.[diagram.type];
-    const fits = (el) => !rule || (rule.elements.includes(el.kind) && placementOf(rules, diagram.type, el.kind) === 'node');
+    const arranged = (el) => isArranged(rules, diagram.type, el.kind);
+    const fits = (el) => !rule || (rule.elements.includes(el.kind) && (arranged(el) || placementOf(rules, diagram.type, el.kind) === 'node'));
     const elements = clip.elements.filter(fits);
     if (!elements.length) throw new EditError('diagram-kind', `a ${diagram.type} diagram cannot show what was copied`);
 
@@ -1092,6 +1265,12 @@ export function pasteItems(doc, diagramId, clip, { rules = null, dx = 0, dy = 0 
             for (const region of copy.regions) { region.members = follow(region.members); for (const m of region.members) nested.add(m); }
             if (copy.regions.every((region) => !region.members.length)) delete copy.regions;
         }
+        delete copy.executions;      // they name messages, and messages are not copied
+        // what it is common to: the copies where these were copied too, else what it named, if that was in this document
+        if (copy.covered) {
+            copy.covered = [...new Set([].concat(copy.covered).filter((id) => map.has(id) || index.elements.has(id)).map((id) => map.get(id) ?? id))];
+            if (!copy.covered.length) delete copy.covered;
+        }
         doc.model.elements.push(copy);
     }
     for (const rel of relations) {
@@ -1104,9 +1283,11 @@ export function pasteItems(doc, diagramId, clip, { rules = null, dx = 0, dy = 0 
     }
     diagram.nodes = diagram.nodes || [];
     const at = (value, by) => Math.round((Number.isFinite(value) ? value : 0) + by);
+    const byContent = new Set(elements.filter(arranged).map((el) => el.id));
     for (const view of clip.nodes || []) {
         if (!view || !map.has(view.ref)) continue;
         const copy = { ...cloneJson(view), ref: map.get(view.ref), x: at(view.x, dx), y: at(view.y, dy) };
+        if (byContent.has(view.ref)) { copy.x = 0; copy.y = 0; delete copy.w; delete copy.h; }
         delete copy.layer;
         diagram.nodes.push(copy);
     }
@@ -1129,8 +1310,19 @@ export function pasteItems(doc, diagramId, clip, { rules = null, dx = 0, dy = 0 
         diagram.groups = [...groupsOf(diagram), ...copies];
         pruneGroups(diagram);
     }
+    // an arranged item comes to stand after the one it was copied from — in its container, under its parent — when that is there
+    const own = new Set(diagram.nodes.map((view) => view.ref));
+    const tree = treeRelationOf(rules, diagram.type);
+    const joined = [];
+    for (const el of elements) {
+        const id = map.get(el.id);
+        if (!byContent.has(el.id) || nested.has(id) || !own.has(el.id) || !index.elements.has(el.id)) continue;
+        const parent = tree ? (doc.model.relations || []).find((r) => r.kind === tree && r.target === el.id)?.source : null;
+        const hangs = (doc.model.relations || []).some((r) => r.kind === tree && r.target === id);
+        joined.push(...placeItem(doc, diagramId, id, { container: containerOf(doc, el.id), ...(parent && !hangs && own.has(parent) ? { parent } : {}) }, { rules }).created);
+    }
     const newElements = elements.map((el) => map.get(el.id));
-    const newRelations = relations.map((rel) => map.get(rel.id));
+    const newRelations = [...relations.map((rel) => map.get(rel.id)), ...joined];
     return { ids: [...newElements, ...newRelations], elements: newElements, relations: newRelations, roots: newElements.filter((id) => !nested.has(id)) };
 }
 
@@ -1256,7 +1448,7 @@ export function setLabelOffset(doc, diagramId, relationId, key, offset) {
  * Fix an end of an edge to a point of its node's outline: side + position along it (0…1). null or side 'auto'
  * gives the end back to the router.
  * An end of a wire is not free to slide: it sits on a pin. Moving it along the side picks the pin there (an input
- * that another wire already uses is not taken).
+ * that another wire already uses is not taken). A part with terminals lets it choose any: `anchor.pin`.
  * @param {'source'|'target'} end
  */
 export function setAnchor(doc, diagramId, relationId, end, anchor, { rules = null } = {}) {
@@ -1266,8 +1458,11 @@ export function setAnchor(doc, diagramId, relationId, end, anchor, { rules = nul
     if (relation && rules?.relationEnds?.[relation.kind]?.pins) {
         if (!anchor) return false;
         const element = createIndex(doc).elements.get(relation[end]);
-        const pin = pinAt(element, rules, end, anchor.t);
-        if (!pin || relation[`${end}Pin`] === pin || (end === 'target' && inputTaken(doc, element.id, pin, relationId))) return false;
+        const terminals = pinsOf(element, rules)?.shared ? pinsOf(element, rules).inputs : null;
+        const pin = terminals ? terminals.find((name) => name === anchor.pin) : pinAt(element, rules, end, anchor.t);
+        if (!pin || relation[`${end}Pin`] === pin) return false;
+        const next = { ...relation, [`${end}Pin`]: pin };
+        if (terminals ? relation.source === relation.target && endsWhereItStarts(element, next, rules) : end === 'target' && inputTaken(doc, element.id, pin, relationId)) return false;
         relation[`${end}Pin`] = pin;
         return true;
     }
@@ -1278,8 +1473,12 @@ export function setAnchor(doc, diagramId, relationId, end, anchor, { rules = nul
     return JSON.stringify(view[key] ?? null) !== before;
 }
 
-/** Attach an end of a relation to another node. The rules decide, exactly as for a new relation. */
-export function reconnectRelation(doc, diagramId, relationId, end, nodeId, { rules = null } = {}) {
+/**
+ * Attach an end of a relation to another node. The rules decide, exactly as for a new relation. A wire goes to the
+ * terminal `pin` of the node; where that says nothing it keeps the names of its pins as far as they fit there.
+ * Another diagram that shows the relation, but not what it leads to now, no longer shows it.
+ */
+export function reconnectRelation(doc, diagramId, relationId, end, nodeId, { rules = null, pin = null } = {}) {
     if (end !== 'source' && end !== 'target') throw new EditError('anchor', `an edge has no "${end}" end`);
     const view = edgeViewOf(doc, diagramId, relationId);
     const relation = createIndex(doc).relations.get(relationId);
@@ -1289,29 +1488,58 @@ export function reconnectRelation(doc, diagramId, relationId, end, nodeId, { rul
     if (relation.kind === 'link' && doc.model.elements.some((el) => el.kind === 'message')) throw new EditError('reconnect', 'a link with messages stays between its lifelines');
     const source = end === 'source' ? nodeId : relation.source;
     const target = end === 'target' ? nodeId : relation.target;
-    const check = canConnect(doc, diagramId, relation.kind, source, target, { rules });
+    const { sourcePin, targetPin } = relation;
+    const pins = pin ? { sourcePin, targetPin, [`${end}Pin`]: pin } : undefined;
+    const check = canConnect(doc, diagramId, relation.kind, source, target, { rules, except: relationId, pins });
     if (!check.ok) throw new EditError(check.reason, check.message);
     relation.source = source;
     relation.target = target;
+    if (rules?.relationEnds?.[relation.kind]?.pins) {
+        Object.assign(relation, pins);
+        const index = createIndex(doc);
+        assignPins(doc, relation, { source: index.elements.get(source), target: index.elements.get(target) }, rules);
+    }
     delete view[`${end}Anchor`];
+    const { relations } = createIndex(doc);
+    for (const other of doc.diagrams) {
+        if (other.id === diagramId || !other.edges?.some((edge) => edge.ref === relationId)) continue;
+        for (let before = -1; before !== other.edges.length;) {          // (again, for the line from a note to that line)
+            before = other.edges.length;
+            const shown = usedIds(doc, other);
+            other.edges = other.edges.filter((edge) => { const r = relations.get(edge.ref); return !r || (shown.has(r.source) && shown.has(r.target)); });
+        }
+    }
     return true;
 }
 
-/** Turn a relation around: ends, end properties, anchors and path swap places. */
+/** Turn a relation around: ends, end properties, anchors and path swap places, in every diagram that shows it. */
 export function reverseRelation(doc, diagramId, relationId, { rules = null } = {}) {
-    const view = edgeViewOf(doc, diagramId, relationId);
+    edgeViewOf(doc, diagramId, relationId);
     const relation = createIndex(doc).relations.get(relationId);
     if (!relation) throw new EditError('missing', `"${relationId}" not found`);
     if (relation.source !== relation.target) {
-        const check = canConnect(doc, diagramId, relation.kind, relation.target, relation.source, { rules });
+        const check = canConnect(doc, diagramId, relation.kind, relation.target, relation.source, { rules, except: relationId });
         if (!check.ok) throw new EditError(check.reason, check.message);
     }
     [relation.source, relation.target] = [relation.target, relation.source];
+    if (rules?.relationEnds?.[relation.kind]?.pins) {
+        // a wire between terminals is the same wire read from its other end; one of a logic circuit runs from an output to an input
+        const index = createIndex(doc);
+        const [source, target] = [index.elements.get(relation.source), index.elements.get(relation.target)];
+        if (pinsOf(source, rules)?.shared && pinsOf(target, rules)?.shared) [relation.sourcePin, relation.targetPin] = [relation.targetPin, relation.sourcePin];
+        else assignPins(doc, relation, { source, target }, rules);
+    }
     const { sourceEnd, targetEnd } = relation;
     delete relation.sourceEnd;
     delete relation.targetEnd;
     if (targetEnd) relation.sourceEnd = targetEnd;
     if (sourceEnd) relation.targetEnd = sourceEnd;
+    for (const view of doc.diagrams.flatMap((diagram) => (diagram.edges || []).filter((edge) => edge.ref === relationId))) reverseView(view);
+    return true;
+}
+
+/** The place of a line in a diagram, read from its other end. */
+function reverseView(view) {
     const { sourceAnchor, targetAnchor } = view;
     delete view.sourceAnchor;
     delete view.targetAnchor;
@@ -1325,7 +1553,6 @@ export function reverseRelation(doc, diagramId, relationId, { rules = null } = {
         }
         view.labels = swapped;
     }
-    return true;
 }
 
 /** Give an edge back to the automatic layout: no bends, no fixed ends, labels where they fall. */

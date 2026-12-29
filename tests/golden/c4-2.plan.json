@@ -1,0 +1,2044 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": -8,
+      "w": 1218,
+      "h": 882,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": -8
+        },
+        {
+          "x": 237,
+          "y": -8
+        },
+        {
+          "x": 237,
+          "y": 8
+        },
+        {
+          "x": 229,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": -4,
+      "text": "c4 Containers: cake orders",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 250,
+      "w": 890,
+      "h": 600,
+      "stroke": "--cl-text",
+      "fill": "--cl-bg",
+      "lineWidth": 1.5,
+      "dash": [
+        6,
+        4
+      ],
+      "id": "b_orders",
+      "container": true
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 256,
+      "text": "Cake orders",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 48,
+      "y": 272,
+      "text": "[Software System]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 70,
+          "y": 81.75
+        },
+        {
+          "x": 74,
+          "y": 71.25
+        },
+        {
+          "x": 82,
+          "y": 66
+        },
+        {
+          "x": 149.8,
+          "y": 66
+        },
+        {
+          "x": 145,
+          "y": 55
+        },
+        {
+          "x": 149.4,
+          "y": 44.4
+        },
+        {
+          "x": 160,
+          "y": 40
+        },
+        {
+          "x": 170.6,
+          "y": 44.4
+        },
+        {
+          "x": 175,
+          "y": 55
+        },
+        {
+          "x": 170.2,
+          "y": 66
+        },
+        {
+          "x": 238,
+          "y": 66
+        },
+        {
+          "x": 246,
+          "y": 71.25
+        },
+        {
+          "x": 250,
+          "y": 81.75
+        },
+        {
+          "x": 250,
+          "y": 134.25
+        },
+        {
+          "x": 246,
+          "y": 144.75
+        },
+        {
+          "x": 238,
+          "y": 150
+        },
+        {
+          "x": 82,
+          "y": 150
+        },
+        {
+          "x": 74,
+          "y": 144.75
+        },
+        {
+          "x": 70,
+          "y": 134.25
+        }
+      ],
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": null,
+      "id": "p_customer",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M -15 0 A 15 15 0 1 1 15 0 A 15 15 0 1 1 -15 0 Z",
+      "x": 160,
+      "y": 55,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-warning-light",
+      "join": "round"
+    },
+    {
+      "op": "roundRect",
+      "x": 70,
+      "y": 66,
+      "w": 180,
+      "h": 84,
+      "radius": 14,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-warning-light"
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 77,
+      "text": "Customer",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 95,
+      "text": "[Person]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 109,
+      "text": "Orders a cake and",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 124,
+      "text": "collects it in the shop.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 370,
+          "y": 78.38
+        },
+        {
+          "x": 374,
+          "y": 70.13
+        },
+        {
+          "x": 382,
+          "y": 66
+        },
+        {
+          "x": 449.8,
+          "y": 66
+        },
+        {
+          "x": 445,
+          "y": 55
+        },
+        {
+          "x": 449.4,
+          "y": 44.4
+        },
+        {
+          "x": 460,
+          "y": 40
+        },
+        {
+          "x": 470.6,
+          "y": 44.4
+        },
+        {
+          "x": 475,
+          "y": 55
+        },
+        {
+          "x": 470.2,
+          "y": 66
+        },
+        {
+          "x": 538,
+          "y": 66
+        },
+        {
+          "x": 546,
+          "y": 70.13
+        },
+        {
+          "x": 550,
+          "y": 78.38
+        },
+        {
+          "x": 550,
+          "y": 119.63
+        },
+        {
+          "x": 546,
+          "y": 127.88
+        },
+        {
+          "x": 538,
+          "y": 132
+        },
+        {
+          "x": 382,
+          "y": 132
+        },
+        {
+          "x": 374,
+          "y": 127.88
+        },
+        {
+          "x": 370,
+          "y": 119.63
+        }
+      ],
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": null,
+      "id": "p_baker",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M -15 0 A 15 15 0 1 1 15 0 A 15 15 0 1 1 -15 0 Z",
+      "x": 460,
+      "y": 55,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-warning-light",
+      "join": "round"
+    },
+    {
+      "op": "roundRect",
+      "x": 370,
+      "y": 66,
+      "w": 180,
+      "h": 66,
+      "radius": 14,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-warning-light"
+    },
+    {
+      "op": "text",
+      "x": 460,
+      "y": 75.5,
+      "text": "Baker",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 460,
+      "y": 93.5,
+      "text": "[Person]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 460,
+      "y": 107.5,
+      "text": "Bakes what was ordered.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 70,
+      "y": 310,
+      "w": 180,
+      "h": 84,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-success-light",
+      "id": "c_site",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 321,
+      "text": "Order page",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 339,
+      "text": "[Container: TypeScript]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 353,
+      "text": "Shows the cakes and the",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 368,
+      "text": "free collection times.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 370,
+      "y": 310,
+      "w": 180,
+      "h": 84,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-success-light",
+      "id": "c_screen",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 460,
+      "y": 321,
+      "text": "Bakery screen",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 460,
+      "y": 339,
+      "text": "[Container: Tablet app]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 460,
+      "y": 353,
+      "text": "Shows what to bake, and",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 460,
+      "y": 368,
+      "text": "by when.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 220,
+      "y": 520,
+      "w": 180,
+      "h": 100,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-success-light",
+      "id": "c_service",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 310,
+      "y": 532,
+      "text": "Order service",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 310,
+      "y": 550,
+      "text": "[Container: C#, ASP.NET",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 310,
+      "y": 564,
+      "text": "Core]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 310,
+      "y": 578,
+      "text": "Keeps the orders and",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 310,
+      "y": 593,
+      "text": "plans the day.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L 0 62 C 0 72.6 180 72.6 180 62 L 180 0",
+      "x": 70,
+      "y": 738,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1.3571,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-success-light",
+      "join": "round",
+      "id": "c_db",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "ellipse",
+      "cx": 160,
+      "cy": 738,
+      "rx": 90,
+      "ry": 8,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-success-light"
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 754.5,
+      "text": "Orders",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 772.5,
+      "text": "[Container: SQLite]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 786.5,
+      "text": "Cakes, orders,",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 801.5,
+      "text": "customers.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "path",
+      "d": "M 8 0 L 172 0 C 182.6 0 182.6 70 172 70 L 8 70 C -2.6 70 -2.6 0 8 0 Z",
+      "x": 360,
+      "y": 737,
+      "rotate": 0,
+      "sx": 1.0667,
+      "sy": 1.2,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-success-light",
+      "join": "round",
+      "id": "c_queue",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 172 0 C 161.4 0 161.4 70 172 70",
+      "x": 360,
+      "y": 737,
+      "rotate": 0,
+      "sx": 1.0667,
+      "sy": 1.2,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 456,
+      "y": 748,
+      "text": "Reminders",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 456,
+      "y": 766,
+      "text": "[Container: AMQP]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 456,
+      "y": 780,
+      "text": "Messages waiting to be",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 456,
+      "y": 795,
+      "text": "sent.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 710,
+      "y": 730,
+      "w": 180,
+      "h": 84,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-success-light",
+      "id": "c_sender",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 741,
+      "text": "Reminder sender",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 759,
+      "text": "[Container: C#, worker]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 773,
+      "text": "Tells customers that",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 800,
+      "y": 788,
+      "text": "their cake is ready.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 1030,
+      "y": 527,
+      "w": 180,
+      "h": 84,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "s_pay",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 1120,
+      "y": 538,
+      "text": "Card payments",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1120,
+      "y": 556,
+      "text": "[Software System]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1120,
+      "y": 570,
+      "text": "Takes the money from the",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1120,
+      "y": 585,
+      "text": "card.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "roundRect",
+      "x": 1030,
+      "y": 730,
+      "w": 180,
+      "h": 84,
+      "radius": 4,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg-secondary",
+      "id": "s_sms",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 1120,
+      "y": 741,
+      "text": "Text messages",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1120,
+      "y": 759,
+      "text": "[Software System]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1120,
+      "y": 773,
+      "text": "Sends messages to mobile",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 1120,
+      "y": 788,
+      "text": "phones.",
+      "font": {
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 150
+        },
+        {
+          "x": 160,
+          "y": 299
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_site"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 160,
+      "y": 310,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 166,
+      "y": 214,
+      "text": "Picks a cake and a",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_site"
+    },
+    {
+      "op": "text",
+      "x": 166,
+      "y": 230,
+      "text": "time",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_site"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 460,
+          "y": 132
+        },
+        {
+          "x": 460,
+          "y": 299
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_screen"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 460,
+      "y": 310,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 466,
+      "y": 205,
+      "text": "Ticks off what is",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_screen"
+    },
+    {
+      "op": "text",
+      "x": 466,
+      "y": 221,
+      "text": "baked",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_screen"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 188.89908256880733,
+          "y": 394
+        },
+        {
+          "x": 269.3609852952537,
+          "y": 510.9379652957687
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_api"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 275.5963302752294,
+      "y": 520,
+      "rotate": 0.9681197241595457,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 249.25688073394497,
+      "y": 441,
+      "text": "Sends orders to",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_api"
+    },
+    {
+      "op": "text",
+      "x": 249.25688073394497,
+      "y": 458,
+      "text": "[JSON over HTTPS]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_api"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 424.865572451217,
+          "y": 403.0620347042313
+        },
+        {
+          "x": 350.6390147047463,
+          "y": 510.9379652957687
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_day"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 431.10091743119267,
+      "y": 394,
+      "rotate": -0.9681197241595457,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 344.4036697247706,
+      "y": 520,
+      "rotate": 2.1734729294302477,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 415.77064220183485,
+      "y": 425,
+      "text": "Keeps the plan of",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_day"
+    },
+    {
+      "op": "text",
+      "x": 415.77064220183485,
+      "y": 441,
+      "text": "the day in step",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_day"
+    },
+    {
+      "op": "text",
+      "x": 415.77064220183485,
+      "y": 457,
+      "text": "with",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_day"
+    },
+    {
+      "op": "text",
+      "x": 415.77064220183485,
+      "y": 474,
+      "text": "[WebSocket]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_day"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 274.5390070921986,
+          "y": 620
+        },
+        {
+          "x": 202.8883091114723,
+          "y": 721.0274841528241
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_db"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 196.52482269503545,
+      "y": 730,
+      "rotate": 2.1876833506685047,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 252.87943262411346,
+      "y": 659,
+      "text": "Reads and writes",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_db"
+    },
+    {
+      "op": "text",
+      "x": 252.87943262411346,
+      "y": 676,
+      "text": "[SQL]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_db"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 400,
+          "y": 569.8888888888889
+        },
+        {
+          "x": 1019.0000083828589,
+          "y": 569.1246913476755
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_pay"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1030,
+      "y": 569.1111111111111,
+      "rotate": -0.0012345672740097474,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 715,
+      "y": 548.42,
+      "text": "[HTTPS]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_pay"
+    },
+    {
+      "op": "text",
+      "x": 715,
+      "y": 531.42,
+      "text": "Asks for a payment",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_pay"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 344.92822966507174,
+          "y": 620
+        },
+        {
+          "x": 420.3608914483554,
+          "y": 727.9823720048375
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_queue"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 426.66028708133973,
+      "y": 737,
+      "rotate": 0.9610343723898409,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 397.3827751196172,
+      "y": 670.5,
+      "text": "Adds a reminder to",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_queue"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 710,
+          "y": 773.8313953488372
+        },
+        {
+          "x": 562.9977232935546,
+          "y": 776.8227207469334
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_next"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 552,
+      "y": 777.046511627907,
+      "rotate": 3.12124662433235,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 631,
+      "y": 752.1203488372093,
+      "text": "from",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_next"
+    },
+    {
+      "op": "text",
+      "x": 631,
+      "y": 736.1203488372093,
+      "text": "Takes the next one",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_next"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 890,
+          "y": 772
+        },
+        {
+          "x": 1019,
+          "y": 772
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "l_sms"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 1030,
+      "y": 772,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 960,
+      "y": 751,
+      "text": "[HTTPS]",
+      "font": {
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_sms"
+    },
+    {
+      "op": "text",
+      "x": 960,
+      "y": 734,
+      "text": "Sends",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "l_sms"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "b_orders",
+      "elementKind": "c4Boundary",
+      "name": "Cake orders",
+      "shape": "rect",
+      "x": 40,
+      "y": 250,
+      "w": 890,
+      "h": 600
+    },
+    {
+      "kind": "node",
+      "id": "p_customer",
+      "elementKind": "c4Person",
+      "name": "Customer",
+      "shape": "rect",
+      "x": 70,
+      "y": 40,
+      "w": 180,
+      "h": 110
+    },
+    {
+      "kind": "node",
+      "id": "p_baker",
+      "elementKind": "c4Person",
+      "name": "Baker",
+      "shape": "rect",
+      "x": 370,
+      "y": 40,
+      "w": 180,
+      "h": 92
+    },
+    {
+      "kind": "node",
+      "id": "c_site",
+      "elementKind": "c4Container",
+      "name": "Order page",
+      "shape": "rect",
+      "x": 70,
+      "y": 310,
+      "w": 180,
+      "h": 84
+    },
+    {
+      "kind": "node",
+      "id": "c_screen",
+      "elementKind": "c4Container",
+      "name": "Bakery screen",
+      "shape": "rect",
+      "x": 370,
+      "y": 310,
+      "w": 180,
+      "h": 84
+    },
+    {
+      "kind": "node",
+      "id": "c_service",
+      "elementKind": "c4Container",
+      "name": "Order service",
+      "shape": "rect",
+      "x": 220,
+      "y": 520,
+      "w": 180,
+      "h": 100
+    },
+    {
+      "kind": "node",
+      "id": "c_db",
+      "elementKind": "c4Container",
+      "name": "Orders",
+      "shape": "rect",
+      "x": 70,
+      "y": 730,
+      "w": 180,
+      "h": 103
+    },
+    {
+      "kind": "node",
+      "id": "c_queue",
+      "elementKind": "c4Container",
+      "name": "Reminders",
+      "shape": "rect",
+      "x": 360,
+      "y": 737,
+      "w": 192,
+      "h": 84
+    },
+    {
+      "kind": "node",
+      "id": "c_sender",
+      "elementKind": "c4Container",
+      "name": "Reminder sender",
+      "shape": "rect",
+      "x": 710,
+      "y": 730,
+      "w": 180,
+      "h": 84
+    },
+    {
+      "kind": "node",
+      "id": "s_pay",
+      "elementKind": "c4System",
+      "name": "Card payments",
+      "shape": "rect",
+      "x": 1030,
+      "y": 527,
+      "w": 180,
+      "h": 84
+    },
+    {
+      "kind": "node",
+      "id": "s_sms",
+      "elementKind": "c4System",
+      "name": "Text messages",
+      "shape": "rect",
+      "x": 1030,
+      "y": 730,
+      "w": 180,
+      "h": 84
+    },
+    {
+      "kind": "edge",
+      "id": "l_site",
+      "relationKind": "c4Rel",
+      "name": "Picks a cake and a time",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 150
+        },
+        {
+          "x": 160,
+          "y": 310
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_screen",
+      "relationKind": "c4Rel",
+      "name": "Ticks off what is baked",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 460,
+          "y": 132
+        },
+        {
+          "x": 460,
+          "y": 310
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_api",
+      "relationKind": "c4Rel",
+      "name": "Sends orders to",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 188.89908256880733,
+          "y": 394
+        },
+        {
+          "x": 275.5963302752294,
+          "y": 520
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_day",
+      "relationKind": "c4Rel",
+      "name": "Keeps the plan of the day in step with",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 431.10091743119267,
+          "y": 394
+        },
+        {
+          "x": 344.4036697247706,
+          "y": 520
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_db",
+      "relationKind": "c4Rel",
+      "name": "Reads and writes",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 274.5390070921986,
+          "y": 620
+        },
+        {
+          "x": 196.52482269503545,
+          "y": 730
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_pay",
+      "relationKind": "c4Rel",
+      "name": "Asks for a payment",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 400,
+          "y": 569.8888888888889
+        },
+        {
+          "x": 1030,
+          "y": 569.1111111111111
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_queue",
+      "relationKind": "c4Rel",
+      "name": "Adds a reminder to",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 344.92822966507174,
+          "y": 620
+        },
+        {
+          "x": 426.66028708133973,
+          "y": 737
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_next",
+      "relationKind": "c4Rel",
+      "name": "Takes the next one from",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 710,
+          "y": 773.8313953488372
+        },
+        {
+          "x": 552,
+          "y": 777.046511627907
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "l_sms",
+      "relationKind": "c4Rel",
+      "name": "Sends",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 890,
+          "y": 772
+        },
+        {
+          "x": 1030,
+          "y": 772
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -16,
+    "w": 1234,
+    "h": 898
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": -8,
+      "w": 1218,
+      "h": 882
+    },
+    "tab": {
+      "x": 16,
+      "y": -8,
+      "w": 221,
+      "h": 24,
+      "cut": 8,
+      "text": "c4 Containers: cake orders",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

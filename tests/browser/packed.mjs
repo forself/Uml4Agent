@@ -10,7 +10,7 @@ import JSZip from 'jszip';
 const out=resolve('out/test');
 const remote=process.argv.includes('--azure');
 const samples=readdirSync('src/frontend/samples').map(n=>n.replace('.uml.json',''));
-assert.equal(samples.length,31);
+assert.equal(samples.length,61);
 const zip=await JSZip.loadAsync(readFileSync('out/Uml4Agent.zip'),{checkCRC32:true});
 for(const f of Object.values(zip.files)){
     const dest=resolve(out,f.name);

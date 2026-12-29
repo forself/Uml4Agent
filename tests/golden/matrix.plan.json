@@ -1,0 +1,835 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 16,
+      "y": 2,
+      "w": 574,
+      "h": 398,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 260,
+          "y": 2
+        },
+        {
+          "x": 260,
+          "y": 18
+        },
+        {
+          "x": 252,
+          "y": 26
+        },
+        {
+          "x": 16,
+          "y": 26
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 24,
+      "y": 6,
+      "text": "matrix SWOT of a town library",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 50,
+      "w": 260,
+      "h": 160,
+      "stroke": "--cl-blue-500",
+      "fill": "--cl-blue-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s1"
+    },
+    {
+      "op": "text",
+      "x": 52,
+      "y": 62,
+      "text": "Strengths",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 306,
+      "y": 50,
+      "w": 260,
+      "h": 160,
+      "stroke": "--cl-orange-800",
+      "fill": "--cl-orange-800",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s2"
+    },
+    {
+      "op": "text",
+      "x": 318,
+      "y": 62,
+      "text": "Weaknesses",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 40,
+      "y": 216,
+      "w": 260,
+      "h": 160,
+      "stroke": "--cl-teal-400",
+      "fill": "--cl-teal-400",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s3"
+    },
+    {
+      "op": "text",
+      "x": 52,
+      "y": 228,
+      "text": "Opportunities",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 306,
+      "y": 216,
+      "w": 260,
+      "h": 160,
+      "stroke": "--cl-pink-500",
+      "fill": "--cl-pink-500",
+      "lineWidth": 1.5,
+      "fillAlpha": 0.28,
+      "id": "s4"
+    },
+    {
+      "op": "text",
+      "x": 318,
+      "y": 228,
+      "text": "Threats",
+      "font": {
+        "size": 13,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 57,
+      "cy": 95,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-blue-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s1_1"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 87,
+      "text": "Central building next to the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 103,
+      "text": "station",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 57,
+      "cy": 133,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-blue-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s1_2"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 125,
+      "text": "Loyal readers of all ages",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 57,
+      "cy": 155,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-blue-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s1_3"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 147,
+      "text": "Staff who know the collection",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 163,
+      "text": "well",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 323,
+      "cy": 95,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-orange-800",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s2_1"
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 87,
+      "text": "Closed on Sundays and after",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 103,
+      "text": "six",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 323,
+      "cy": 133,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-orange-800",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s2_2"
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 125,
+      "text": "Catalogue software from",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 141,
+      "text": "another age: no reservations",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 157,
+      "text": "by telephone or on the web",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 323,
+      "cy": 187,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-orange-800",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s2_3"
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 179,
+      "text": "Few places to work in quiet",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 57,
+      "cy": 261,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-teal-400",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s3_1"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 253,
+      "text": "The school next door gives up",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 269,
+      "text": "its own library",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 57,
+      "cy": 299,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-teal-400",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s3_2"
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 291,
+      "text": "People ask for tools and games",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 66,
+      "y": 307,
+      "text": "to borrow",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 323,
+      "cy": 261,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-pink-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s4_1"
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 253,
+      "text": "The town cuts the budget every",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 269,
+      "text": "second year",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 323,
+      "cy": 299,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-pink-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s4_2"
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 291,
+      "text": "Films are streamed, not",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 307,
+      "text": "borrowed",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "ellipse",
+      "cx": 323,
+      "cy": 337,
+      "rx": 2.5,
+      "ry": 2.5,
+      "fill": "--cl-pink-500",
+      "stroke": null,
+      "lineWidth": 0,
+      "id": "s4_3"
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 329,
+      "text": "Rising energy costs of the old",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 332,
+      "y": 345,
+      "text": "building",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "s1",
+      "elementKind": "matrixCell",
+      "name": "Strengths",
+      "shape": "rect",
+      "x": 40,
+      "y": 50,
+      "w": 260,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "s2",
+      "elementKind": "matrixCell",
+      "name": "Weaknesses",
+      "shape": "rect",
+      "x": 306,
+      "y": 50,
+      "w": 260,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "s3",
+      "elementKind": "matrixCell",
+      "name": "Opportunities",
+      "shape": "rect",
+      "x": 40,
+      "y": 216,
+      "w": 260,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "s4",
+      "elementKind": "matrixCell",
+      "name": "Threats",
+      "shape": "rect",
+      "x": 306,
+      "y": 216,
+      "w": 260,
+      "h": 160
+    },
+    {
+      "kind": "node",
+      "id": "s1_1",
+      "elementKind": "matrixItem",
+      "name": "Central building next to the station",
+      "shape": "rect",
+      "x": 52,
+      "y": 87,
+      "w": 236,
+      "h": 32
+    },
+    {
+      "kind": "node",
+      "id": "s1_2",
+      "elementKind": "matrixItem",
+      "name": "Loyal readers of all ages",
+      "shape": "rect",
+      "x": 52,
+      "y": 125,
+      "w": 236,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "s1_3",
+      "elementKind": "matrixItem",
+      "name": "Staff who know the collection well",
+      "shape": "rect",
+      "x": 52,
+      "y": 147,
+      "w": 236,
+      "h": 32
+    },
+    {
+      "kind": "node",
+      "id": "s2_1",
+      "elementKind": "matrixItem",
+      "name": "Closed on Sundays and after six",
+      "shape": "rect",
+      "x": 318,
+      "y": 87,
+      "w": 236,
+      "h": 32
+    },
+    {
+      "kind": "node",
+      "id": "s2_2",
+      "elementKind": "matrixItem",
+      "name": "Catalogue software from another age: no reservations by telephone or on the web",
+      "shape": "rect",
+      "x": 318,
+      "y": 125,
+      "w": 236,
+      "h": 48
+    },
+    {
+      "kind": "node",
+      "id": "s2_3",
+      "elementKind": "matrixItem",
+      "name": "Few places to work in quiet",
+      "shape": "rect",
+      "x": 318,
+      "y": 179,
+      "w": 236,
+      "h": 16
+    },
+    {
+      "kind": "node",
+      "id": "s3_1",
+      "elementKind": "matrixItem",
+      "name": "The school next door gives up its own library",
+      "shape": "rect",
+      "x": 52,
+      "y": 253,
+      "w": 236,
+      "h": 32
+    },
+    {
+      "kind": "node",
+      "id": "s3_2",
+      "elementKind": "matrixItem",
+      "name": "People ask for tools and games to borrow",
+      "shape": "rect",
+      "x": 52,
+      "y": 291,
+      "w": 236,
+      "h": 32
+    },
+    {
+      "kind": "node",
+      "id": "s4_1",
+      "elementKind": "matrixItem",
+      "name": "The town cuts the budget every second year",
+      "shape": "rect",
+      "x": 318,
+      "y": 253,
+      "w": 236,
+      "h": 32
+    },
+    {
+      "kind": "node",
+      "id": "s4_2",
+      "elementKind": "matrixItem",
+      "name": "Films are streamed, not borrowed",
+      "shape": "rect",
+      "x": 318,
+      "y": 291,
+      "w": 236,
+      "h": 32
+    },
+    {
+      "kind": "node",
+      "id": "s4_3",
+      "elementKind": "matrixItem",
+      "name": "Rising energy costs of the old building",
+      "shape": "rect",
+      "x": 318,
+      "y": 329,
+      "w": 236,
+      "h": 32
+    }
+  ],
+  "bounds": {
+    "x": 8,
+    "y": -6,
+    "w": 590,
+    "h": 414
+  },
+  "frame": {
+    "rect": {
+      "x": 16,
+      "y": 2,
+      "w": 574,
+      "h": 398
+    },
+    "tab": {
+      "x": 16,
+      "y": 2,
+      "w": 244,
+      "h": 24,
+      "cut": 8,
+      "text": "matrix SWOT of a town library",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

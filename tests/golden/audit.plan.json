@@ -1,0 +1,1626 @@
+{
+  "ops": [
+    {
+      "op": "rect",
+      "x": 41,
+      "y": -8,
+      "w": 463,
+      "h": 807,
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 41,
+          "y": -8
+        },
+        {
+          "x": 338,
+          "y": -8
+        },
+        {
+          "x": 338,
+          "y": 8
+        },
+        {
+          "x": 330,
+          "y": 16
+        },
+        {
+          "x": 41,
+          "y": 16
+        }
+      ],
+      "stroke": "--cl-text",
+      "fill": null,
+      "lineWidth": 1.5,
+      "frame": true
+    },
+    {
+      "op": "text",
+      "x": 49,
+      "y": -4,
+      "text": "audit Checking a supplier's invoices",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "frame": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 80,
+          "y": 48
+        },
+        {
+          "x": 85.82,
+          "y": 48
+        },
+        {
+          "x": 85.82,
+          "y": 44
+        },
+        {
+          "x": 91.64,
+          "y": 44
+        },
+        {
+          "x": 91.64,
+          "y": 40
+        },
+        {
+          "x": 240,
+          "y": 40
+        },
+        {
+          "x": 240,
+          "y": 76
+        },
+        {
+          "x": 234.18,
+          "y": 76
+        },
+        {
+          "x": 234.18,
+          "y": 80
+        },
+        {
+          "x": 228.36,
+          "y": 80
+        },
+        {
+          "x": 228.36,
+          "y": 94
+        },
+        {
+          "x": 209.02,
+          "y": 88.7
+        },
+        {
+          "x": 191.27,
+          "y": 87.4
+        },
+        {
+          "x": 173.53,
+          "y": 89.6
+        },
+        {
+          "x": 154.18,
+          "y": 95
+        },
+        {
+          "x": 134.4,
+          "y": 100.1
+        },
+        {
+          "x": 116.07,
+          "y": 101.8
+        },
+        {
+          "x": 98.18,
+          "y": 100.1
+        },
+        {
+          "x": 80,
+          "y": 95
+        }
+      ],
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": null,
+      "id": "invoices",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "rect",
+      "x": 91.64,
+      "y": 40,
+      "w": 148.36,
+      "h": 36,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "rect",
+      "x": 85.82,
+      "y": 44,
+      "w": 148.36,
+      "h": 36,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg"
+    },
+    {
+      "op": "path",
+      "d": "M 0 8 L 102 8 L 102 54 C 83 44 70 46 51 55 C 32 64 17 64 0 55 Z",
+      "x": 80,
+      "y": 40,
+      "rotate": 0,
+      "sx": 1.4545,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 53.44,
+      "text": "Supplier",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 69.44,
+      "text": "invoices",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 80,
+          "y": 141
+        },
+        {
+          "x": 240,
+          "y": 141
+        },
+        {
+          "x": 231.04,
+          "y": 152.8
+        },
+        {
+          "x": 228,
+          "y": 166
+        },
+        {
+          "x": 231.04,
+          "y": 179.2
+        },
+        {
+          "x": 240,
+          "y": 191
+        },
+        {
+          "x": 80,
+          "y": 191
+        },
+        {
+          "x": 88.96,
+          "y": 179.2
+        },
+        {
+          "x": 92,
+          "y": 166
+        },
+        {
+          "x": 88.96,
+          "y": 152.8
+        }
+      ],
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": null,
+      "id": "key",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L 100 0 C 90 14 90 36 100 50 L 0 50 C 10 36 10 14 0 0 Z",
+      "x": 80,
+      "y": 141,
+      "rotate": 0,
+      "sx": 1.6,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 150,
+      "text": "Key in the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 166,
+      "text": "amounts",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 102.4,
+          "y": 235
+        },
+        {
+          "x": 240,
+          "y": 235
+        },
+        {
+          "x": 240,
+          "y": 285
+        },
+        {
+          "x": 80,
+          "y": 285
+        },
+        {
+          "x": 80,
+          "y": 249
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "batch",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 244,
+      "text": "Batch of",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 260,
+      "text": "invoices",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 160,
+          "y": 329
+        },
+        {
+          "x": 185,
+          "y": 354
+        },
+        {
+          "x": 160,
+          "y": 379
+        },
+        {
+          "x": 135,
+          "y": 354
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "sort",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 0 25 L 50 25",
+      "x": 135,
+      "y": 329,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 169,
+      "y": 383,
+      "text": "By supplier",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "path",
+      "d": "M 9 0 L 101 0 C 113 0 113 50 101 50 L 9 50 C -3 50 -3 0 9 0 Z",
+      "x": 320,
+      "y": 423,
+      "rotate": 0,
+      "sx": 1.4545,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "orders",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 101 0 C 89 0 89 50 101 50",
+      "x": 320,
+      "y": 423,
+      "rotate": 0,
+      "sx": 1.4545,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 400,
+      "y": 432,
+      "text": "Purchase",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 400,
+      "y": 448,
+      "text": "orders",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "rect",
+      "x": 80,
+      "y": 423,
+      "w": 160,
+      "h": 50,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "match",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 218.18,
+          "y": 423
+        },
+        {
+          "x": 240,
+          "y": 423
+        },
+        {
+          "x": 240,
+          "y": 438
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 432,
+      "text": "Match with",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 448,
+      "text": "orders",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 160,
+          "y": 512
+        },
+        {
+          "x": 255,
+          "y": 542
+        },
+        {
+          "x": 160,
+          "y": 572
+        },
+        {
+          "x": 65,
+          "y": 542
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "agree",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 526,
+      "text": "Amounts",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 542,
+      "text": "agree?",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 146,
+          "y": 638
+        },
+        {
+          "x": 156,
+          "y": 649
+        },
+        {
+          "x": 174,
+          "y": 623
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 3.6,
+      "id": "ok",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 169,
+      "y": 658,
+      "text": "Approved",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 80,
+          "y": 701
+        },
+        {
+          "x": 240,
+          "y": 701
+        },
+        {
+          "x": 240,
+          "y": 749
+        },
+        {
+          "x": 219.35,
+          "y": 743.1
+        },
+        {
+          "x": 200,
+          "y": 741.6
+        },
+        {
+          "x": 180.65,
+          "y": 744.1
+        },
+        {
+          "x": 160,
+          "y": 750
+        },
+        {
+          "x": 138.91,
+          "y": 755.6
+        },
+        {
+          "x": 118.98,
+          "y": 757.5
+        },
+        {
+          "x": 99.49,
+          "y": 755.6
+        },
+        {
+          "x": 80,
+          "y": 750
+        }
+      ],
+      "stroke": null,
+      "lineWidth": 1.5,
+      "fill": null,
+      "id": "pay",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L 110 0 L 110 48 C 90 37 75 39 55 49 C 35 59 18 59 0 49 Z",
+      "x": 80,
+      "y": 701,
+      "rotate": 0,
+      "sx": 1.4545,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round"
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 218.18,
+          "y": 701
+        },
+        {
+          "x": 240,
+          "y": 701
+        },
+        {
+          "x": 240,
+          "y": 716
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-text"
+    },
+    {
+      "op": "text",
+      "x": 160,
+      "y": 716.2,
+      "text": "Payment order",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "path",
+      "d": "M 0 25 L 18 0 L 94 0 C 115 6 115 44 94 50 L 18 50 Z",
+      "x": 320,
+      "y": 517,
+      "rotate": 0,
+      "sx": 1.4545,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "join": "round",
+      "id": "list",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 400,
+      "y": 534,
+      "text": "Differences",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 342.4,
+          "y": 611
+        },
+        {
+          "x": 457.6,
+          "y": 611
+        },
+        {
+          "x": 480,
+          "y": 661
+        },
+        {
+          "x": 320,
+          "y": 661
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "ask",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "text",
+      "x": 400,
+      "y": 620,
+      "text": "Ask the",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "text",
+      "x": 400,
+      "y": 636,
+      "text": "supplier",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false
+    },
+    {
+      "op": "polygon",
+      "points": [
+        {
+          "x": 370,
+          "y": 705
+        },
+        {
+          "x": 430,
+          "y": 705
+        },
+        {
+          "x": 400,
+          "y": 755
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": "--cl-bg",
+      "id": "open",
+      "glyph": "custom",
+      "shape": null
+    },
+    {
+      "op": "path",
+      "d": "M 20.4 34 L 39.6 34",
+      "x": 370,
+      "y": 705,
+      "rotate": 0,
+      "sx": 1,
+      "sy": 1,
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "fill": null,
+      "join": "round"
+    },
+    {
+      "op": "text",
+      "x": 400,
+      "y": 759,
+      "text": "Open queries",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "externalLabel": true
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 93.37593984962406
+        },
+        {
+          "x": 160,
+          "y": 130
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f1"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 160,
+      "y": 141,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 191
+        },
+        {
+          "x": 160,
+          "y": 224
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f2"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 160,
+      "y": 235,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 285
+        },
+        {
+          "x": 160,
+          "y": 318
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f3"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 160,
+      "y": 329,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 379
+        },
+        {
+          "x": 160,
+          "y": 412
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f4"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 160,
+      "y": 423,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 320,
+          "y": 448
+        },
+        {
+          "x": 251,
+          "y": 448
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f5"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 240,
+      "y": 448,
+      "rotate": 3.141592653589793,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 473
+        },
+        {
+          "x": 160,
+          "y": 501
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f6"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 160,
+      "y": 512,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 572
+        },
+        {
+          "x": 160,
+          "y": 607
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f7"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 160,
+      "y": 618,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 166,
+      "y": 587,
+      "text": "yes",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "left",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "f7"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 654
+        },
+        {
+          "x": 160,
+          "y": 690
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f8"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 160,
+      "y": 701,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 255,
+          "y": 542
+        },
+        {
+          "x": 309,
+          "y": 542
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f9"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 320,
+      "y": 542,
+      "rotate": 0,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "text",
+      "x": 287.5,
+      "y": 520,
+      "text": "no",
+      "font": {
+        "size": 12,
+        "bold": false,
+        "italic": false,
+        "mono": false
+      },
+      "color": "--cl-text",
+      "align": "center",
+      "baseline": "top",
+      "underline": false,
+      "labelKey": "name",
+      "edgeId": "f9"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 400,
+          "y": 567
+        },
+        {
+          "x": 400,
+          "y": 600
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f10"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 400,
+      "y": 611,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    },
+    {
+      "op": "polyline",
+      "points": [
+        {
+          "x": 400,
+          "y": 661
+        },
+        {
+          "x": 400,
+          "y": 694
+        }
+      ],
+      "stroke": "--cl-text",
+      "lineWidth": 1.5,
+      "dash": [],
+      "id": "f11"
+    },
+    {
+      "op": "path",
+      "d": "M 0 0 L -12 -6 L -12 6 Z",
+      "x": 400,
+      "y": 705,
+      "rotate": 1.5707963267948966,
+      "stroke": "--cl-text",
+      "fill": "--cl-text",
+      "lineWidth": 1.5,
+      "join": "miter",
+      "head": "filledTriangle"
+    }
+  ],
+  "hits": [
+    {
+      "kind": "node",
+      "id": "invoices",
+      "elementKind": "auditStep",
+      "name": "Supplier invoices",
+      "shape": "rect",
+      "x": 80,
+      "y": 40,
+      "w": 160,
+      "h": 64
+    },
+    {
+      "kind": "node",
+      "id": "key",
+      "elementKind": "auditStep",
+      "name": "Key in the amounts",
+      "shape": "rect",
+      "x": 80,
+      "y": 141,
+      "w": 160,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "batch",
+      "elementKind": "auditStep",
+      "name": "Batch of invoices",
+      "shape": "rect",
+      "x": 80,
+      "y": 235,
+      "w": 160,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "sort",
+      "elementKind": "auditStep",
+      "name": "By supplier",
+      "shape": "rect",
+      "x": 135,
+      "y": 329,
+      "w": 50,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "orders",
+      "elementKind": "auditStep",
+      "name": "Purchase orders",
+      "shape": "rect",
+      "x": 320,
+      "y": 423,
+      "w": 160,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "match",
+      "elementKind": "auditStep",
+      "name": "Match with orders",
+      "shape": "rect",
+      "x": 80,
+      "y": 423,
+      "w": 160,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "agree",
+      "elementKind": "flowStep",
+      "name": "Amounts agree?",
+      "shape": "rect",
+      "x": 65,
+      "y": 512,
+      "w": 190,
+      "h": 60
+    },
+    {
+      "kind": "node",
+      "id": "ok",
+      "elementKind": "auditStep",
+      "name": "Approved",
+      "shape": "rect",
+      "x": 142,
+      "y": 618,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "kind": "node",
+      "id": "pay",
+      "elementKind": "auditStep",
+      "name": "Payment order",
+      "shape": "rect",
+      "x": 80,
+      "y": 701,
+      "w": 160,
+      "h": 58
+    },
+    {
+      "kind": "node",
+      "id": "list",
+      "elementKind": "auditStep",
+      "name": "Differences",
+      "shape": "rect",
+      "x": 320,
+      "y": 517,
+      "w": 160,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "ask",
+      "elementKind": "auditStep",
+      "name": "Ask the supplier",
+      "shape": "rect",
+      "x": 320,
+      "y": 611,
+      "w": 160,
+      "h": 50
+    },
+    {
+      "kind": "node",
+      "id": "open",
+      "elementKind": "auditStep",
+      "name": "Open queries",
+      "shape": "rect",
+      "x": 370,
+      "y": 705,
+      "w": 60,
+      "h": 50
+    },
+    {
+      "kind": "edge",
+      "id": "f1",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 93.37593984962406
+        },
+        {
+          "x": 160,
+          "y": 141
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f2",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 191
+        },
+        {
+          "x": 160,
+          "y": 235
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f3",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 285
+        },
+        {
+          "x": 160,
+          "y": 329
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f4",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 379
+        },
+        {
+          "x": 160,
+          "y": 423
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f5",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 320,
+          "y": 448
+        },
+        {
+          "x": 240,
+          "y": 448
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f6",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 473
+        },
+        {
+          "x": 160,
+          "y": 512
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f7",
+      "relationKind": "flow",
+      "name": "yes",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 572
+        },
+        {
+          "x": 160,
+          "y": 618
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f8",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 160,
+          "y": 654
+        },
+        {
+          "x": 160,
+          "y": 701
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f9",
+      "relationKind": "flow",
+      "name": "no",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 255,
+          "y": 542
+        },
+        {
+          "x": 320,
+          "y": 542
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f10",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 400,
+          "y": 567
+        },
+        {
+          "x": 400,
+          "y": 611
+        }
+      ],
+      "tolerance": 6
+    },
+    {
+      "kind": "edge",
+      "id": "f11",
+      "relationKind": "flow",
+      "name": "",
+      "shape": "polyline",
+      "points": [
+        {
+          "x": 400,
+          "y": 661
+        },
+        {
+          "x": 400,
+          "y": 705
+        }
+      ],
+      "tolerance": 6
+    }
+  ],
+  "bounds": {
+    "x": 33,
+    "y": -16,
+    "w": 479,
+    "h": 823
+  },
+  "frame": {
+    "rect": {
+      "x": 41,
+      "y": -8,
+      "w": 463,
+      "h": 807
+    },
+    "tab": {
+      "x": 41,
+      "y": -8,
+      "w": 297,
+      "h": 24,
+      "cut": 8,
+      "text": "audit Checking a supplier's invoices",
+      "font": {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "mono": false
+      },
+      "padding": 8
+    },
+    "lineWidth": 1.5
+  },
+  "style": {
+    "fontSize": 12,
+    "lineWidth": 1.5,
+    "stroke": "--cl-text",
+    "fill": "--cl-bg",
+    "text": "--cl-text",
+    "background": "--cl-bg"
+  }
+}

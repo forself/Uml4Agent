@@ -1,0 +1,55 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "What a town library is made of", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "w_reader", "kind": "wardleyComponent", "name": "Reader", "wardleyType": "anchor", "evolution": 0.62, "visibility": 0.96 },
+      { "id": "w_school", "kind": "wardleyComponent", "name": "School", "wardleyType": "anchor", "evolution": 0.34, "visibility": 0.96 },
+      { "id": "w_loan", "kind": "wardleyComponent", "name": "Borrowing", "wardleyType": "component", "evolution": 0.7, "visibility": 0.8 },
+      { "id": "w_course", "kind": "wardleyComponent", "name": "Reading course", "wardleyType": "component", "evolution": 0.3, "visibility": 0.79, "sourcing": "build" },
+      { "id": "w_advice", "kind": "wardleyComponent", "name": "Advice", "wardleyType": "component", "evolution": 0.47, "visibility": 0.66 },
+      { "id": "w_search", "kind": "wardleyComponent", "name": "Catalogue search", "wardleyType": "component", "evolution": 0.58, "visibility": 0.62, "hasInertia": true, "evolvesTo": 0.79 },
+      { "id": "w_stock", "kind": "wardleyComponent", "name": "Collection", "wardleyType": "component", "evolution": 0.72, "visibility": 0.48, "sourcing": "buy" },
+      { "id": "w_recommend", "kind": "wardleyComponent", "name": "Recommendations", "wardleyType": "component", "evolution": 0.14, "visibility": 0.46, "evolvesTo": 0.33, "sourcing": "build" },
+      { "id": "w_data", "kind": "wardleyComponent", "name": "Loan history", "wardleyType": "component", "evolution": 0.4, "visibility": 0.3 },
+      { "id": "w_building", "kind": "wardleyComponent", "name": "Building", "wardleyType": "component", "evolution": 0.84, "visibility": 0.27 },
+      { "id": "w_server", "kind": "wardleyComponent", "name": "Servers", "wardleyType": "component", "evolution": 0.52, "visibility": 0.14, "evolvesTo": 0.76, "sourcing": "outsource" },
+      { "id": "w_power", "kind": "wardleyComponent", "name": "Power", "wardleyType": "component", "evolution": 0.94, "visibility": 0.05, "sourcing": "buy" }
+    ],
+    "relations": [
+      { "id": "l_1", "kind": "wardleyLink", "source": "w_reader", "target": "w_loan" },
+      { "id": "l_2", "kind": "wardleyLink", "source": "w_reader", "target": "w_advice" },
+      { "id": "l_3", "kind": "wardleyLink", "source": "w_school", "target": "w_course" },
+      { "id": "l_4", "kind": "wardleyLink", "source": "w_course", "target": "w_advice" },
+      { "id": "l_5", "kind": "wardleyLink", "source": "w_loan", "target": "w_search" },
+      { "id": "l_6", "kind": "wardleyLink", "source": "w_loan", "target": "w_stock" },
+      { "id": "l_7", "kind": "wardleyLink", "source": "w_loan", "target": "w_building" },
+      { "id": "l_8", "kind": "wardleyLink", "source": "w_advice", "target": "w_recommend" },
+      { "id": "l_9", "kind": "wardleyLink", "source": "w_recommend", "target": "w_data" },
+      { "id": "l_10", "kind": "wardleyLink", "source": "w_search", "target": "w_data" },
+      { "id": "l_11", "kind": "wardleyLink", "source": "w_data", "target": "w_server" },
+      { "id": "l_12", "kind": "wardleyLink", "source": "w_building", "target": "w_power" },
+      { "id": "l_13", "kind": "wardleyLink", "source": "w_server", "target": "w_power" },
+      { "id": "l_14", "kind": "wardleyLink", "source": "w_stock", "target": "w_data", "name": "what was lent", "linkKind": "flow" }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d_library", "type": "wardley", "name": "What a town library is made of", "editable": true, "frame": { "show": true },
+      "nodes": [
+        { "ref": "w_reader", "x": 0, "y": 0 }, { "ref": "w_school", "x": 0, "y": 0 }, { "ref": "w_loan", "x": 0, "y": 0 }, { "ref": "w_course", "x": 0, "y": 0 },
+        { "ref": "w_advice", "x": 0, "y": 0 }, { "ref": "w_search", "x": 0, "y": 0 }, { "ref": "w_stock", "x": 0, "y": 0 }, { "ref": "w_recommend", "x": 0, "y": 0 },
+        { "ref": "w_data", "x": 0, "y": 0 }, { "ref": "w_building", "x": 0, "y": 0 }, { "ref": "w_server", "x": 0, "y": 0 }, { "ref": "w_power", "x": 0, "y": 0 }
+      ],
+      "edges": [
+        { "ref": "l_1" }, { "ref": "l_2" }, { "ref": "l_3" }, { "ref": "l_4" },
+        { "ref": "l_5" }, { "ref": "l_6" }, { "ref": "l_7" }, { "ref": "l_8" },
+        { "ref": "l_9" }, { "ref": "l_10" }, { "ref": "l_11" }, { "ref": "l_12" },
+        { "ref": "l_13" }, { "ref": "l_14" }
+      ]
+    }
+  ]
+}

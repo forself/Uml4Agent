@@ -35,7 +35,7 @@ test('the notation table is made of the legends legends.json lists; a legend of 
     const list = readJson('src/frontend/uml/notation/legends.json');
     assert.deepEqual([list.base, legendFiles(list).length, list.legends.includes('tree-notation.json')], ['uml2-notation.json', list.legends.length + 1, true]);
     assert.deepEqual(validateTables({ schema, rules, notation, defaults }), []);
-    assert.deepEqual([Object.keys(notation.families), Object.keys(notation.legends).includes('tree'), notation.legends.tree.spec.startsWith('Hierarchy')], [['uml', 'er'], true, true]);
+    assert.deepEqual([Object.keys(notation.families).includes('tree'), Object.keys(notation.legends).includes('tree'), notation.legends.tree.spec.startsWith('Hierarchy')], [false, true, true]);
     assert.throws(() => mergeNotation(umlNotation, { legend: 'x', relations: { association: {} } }), /notation of family "x": relations\.association is already defined/);
     // every place that loads the notation reads the same list
     for (const file of ['src/frontend/app.js', 'scripts/check-samples.mjs', 'scripts/import-corpus.mjs', 'tests/unit/helpers.mjs']) {
@@ -164,6 +164,10 @@ test('a tree grows from the keyboard: an item under the chosen one, or beside it
     assert.deepEqual([up(second.id), viewOf(second.id).x > viewOf(first.id).x, viewOf(second.id).y], [top, true, viewOf(first.id).y], 'a sibling: same parent, to the right, on the same level');
     assert.throws(() => addBranch(doc, id, top, { ...tables, sibling: true }), (error) => error instanceof EditError && error.code === 'root');
     assert.throws(() => addBranch(doc, id, 'nope', tables), EditError);
+    const note = addElement(doc, id, 'note', { ...tables, x: 600, y: 40, props: { text: 'Remember' } }).id;
+    const before = JSON.stringify(doc.model);
+    assert.throws(() => addBranch(doc, id, note, tables), (error) => error.code === 'source-kind');
+    assert.equal(JSON.stringify(doc.model), before, 'nothing hangs under a note, and nothing is left of the attempt');
     const classes = sample('class-diagram');
     assert.throws(() => addBranch(classes, 'd_domain', 'c_order', tables), (error) => error.code === 'diagram-kind');
     assert.deepEqual(errorsOf(doc), []);

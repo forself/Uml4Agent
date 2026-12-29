@@ -16,7 +16,7 @@ const assets={};
 for(const name of readdirSync(source,{recursive:true}).map(n=>n.replaceAll('\\','/')).sort()){
     if(name.endsWith('.json')) assets[name]=read(source+name);
 }
-assert.equal(Object.keys(assets).filter(k=>k.startsWith('samples/')).length,31);
+assert.equal(Object.keys(assets).filter(k=>k.startsWith('samples/')).length,61);
 const css=await build({stdin:{contents:[lib+'theme.css',lib+'layout/TabContainer/TabContainer.css',source+'styles/main.css']
     .map(file=>'@import "./'+file+'";').join('\n'),resolveDir:process.cwd(),loader:'css'},
     minify:true,bundle:true,write:false,legalComments:'inline'});

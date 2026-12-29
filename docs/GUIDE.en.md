@@ -7,7 +7,8 @@ in the document (`*.uml.json`); there is nothing that "exists only on the screen
 
 - Start: `npm run dev` (frontend only, `http://127.0.0.1:8123`) or `npm run backend:run` (frontend + SQLite backend, `http://127.0.0.1:5080`)
 - The 13 UML 2.0 diagrams are supported: class, object, package, component, composite structure, deployment, use case, activity, state machine, sequence, communication, interaction overview, timing
-- Diagrams beside UML: ER diagram (crow's foot and Chen notation), hierarchy chart, organisation chart, logic circuit, Gantt chart, flowchart, block diagram, mind map, timeline, kanban board, network diagram (sections 13 to 15)
+- Diagrams beside UML: ER diagram, hierarchy chart, organisation chart, logic circuit, Gantt chart (sections 13 and 14); flowchart, block diagram, mind map, timeline, kanban board, network diagram (section 15);
+  charts of numbers (section 16); business diagrams (section 17); BPMN, SDL, requirement, C4, cloud architecture and other diagrams of processes and systems (section 18); packet, railroad, JSON & YAML, electrical circuit, floor plan and rack diagrams (section 19)
 - Notation reference table: [NOTATION.en.md](NOTATION.en.md); architecture and JSON format: [PLAN.md](PLAN.md) (in Chinese)
 
 ## 1. The screen
@@ -165,7 +166,7 @@ Within one layer, shapes and connectors each go by "whichever is drawn later" to
 The "Find" tab on the right, or press `Ctrl+F` (`Ctrl+H` does the same).
 
 - Searching starts as soon as you type. What is searched is **text written by people**: names, attributes and operations (including types and parameters), note text, roles and multiplicities, guards, triggers,
-  stereotypes, documentation, the names of diagrams…; fields that identify things, such as ids and kinds, are not searched, so replacing cannot break the references between elements.
+  stereotypes, documentation, the names of diagrams, the titles and categories on charts and matrices…; fields that identify things, such as ids and kinds, are not searched, so replacing cannot break the references between elements.
 - Each row of the result list is one piece of text: the content above, and below it which field of which item it belongs to. Clicking a row jumps to that item (and switches to another diagram if it is there).
 - Options: "Match case", "Whole word" (`Order` does not find `OrderItem`), "This diagram only".
 - "Replace" changes only the selected row; "Replace all" changes everything in the list and counts as **one** undo step. If the document is not valid after replacing (for example, an attribute name replaced by nothing),
@@ -180,6 +181,7 @@ Positions in a sequence diagram are decided by meaning; things cannot be placed 
 - **Messages**: choose a kind of message (synchronous, asynchronous, reply, create, delete, lost, found) and **drag** from the source lifeline to the target lifeline;
   the height at which you release decides between which two messages it is placed. Dragging back to the same lifeline = a self call. A "lost" message can end on an empty area, a "found" message can start from an empty area.
 - Dragging a message up or down = changing the order in time. Execution specifications (the bars on the lifelines), the lowering of a lifeline when it is created, and the × of a deletion are all derived automatically.
+- **Setting the executions yourself**: write one per line under "Executions" in the properties of the lifeline, `first message id -> last message id`; emptying the field goes back to deriving them from the messages.
 - **Combined fragment**: choose "Combined fragment" and click a message, and it is wrapped; to wrap several, select those messages first and then place it. The operator and the operands are changed in the "Props" tab.
 - **State invariant / interaction use / continuation**: click on the lifeline at the height where it should go. When a continuation is to span several lifelines, add the ids of the other lifelines under "Covered lifelines" in "Props".
 - **Duration constraint**: select two messages first (`Shift` + click), then choose "Duration constraint" and click on the lifeline where it should be marked; with nothing selected, the two messages nearest above and below the place clicked are taken.
@@ -202,12 +204,17 @@ Positions in a sequence diagram are decided by meaning; things cannot be placed 
 
 Place an "N-ary association" diamond, then draw an "Association" from the diamond to each of the participating classes; the role and multiplicity of each end are filled in in the properties as for an ordinary association.
 
+### Which way a name is read
+
+Under "Name is read" an association can say source to target (▶) or target to source (◀): a small triangle beside the name shows from which side to which it is read. Nothing is shown by default.
+
 ### Timing and communication diagrams
 
 - Timing diagram: each lifeline is a row; states and changes are edited as text in the "Props" tab (see below); messages are dragged from one row to another, and the horizontal position is the time.
   The "Timeline notation" of a timeline can be switched to **value lifeline** (a single band, with the values written between the crossings; suited to the values of a bus). "Duration constraint", clicked at some time on a row,
   marks an interval starting there; its start, length and text are adjusted in the properties.
 - Communication diagram: messages are dragged from one lifeline to another; if there is no link between the two yet, one is created automatically, and the sequence numbers are assigned automatically.
+  The small arrow beside a message is drawn as in a sequence diagram: a filled triangle for a synchronous message, an open arrow for an asynchronous one, dashed with an open arrow for a reply.
 
 ### Auto layout
 
@@ -236,7 +243,9 @@ Visibility: `+` public, `-` private, `#` protected, `~` package. A leading `/` =
 When a line cannot be parsed, the whole field is not applied, and the number of the line is given.
 
 Each of the two ends of an association has a role, a multiplicity (`1`, `0..1`, `*`, `1..*`), navigability, aggregation (shared = hollow diamond, composite = filled diamond) and a qualifier.
-Interfaces, actors and interaction uses can be switched between the standard and the alternate notation under "Notation" (the ball of an interface, the «actor» box of an actor…).
+Interfaces, actors, interaction uses, components and artifacts can be switched between the standard and the alternate notation under "Notation" (the ball of an interface, the «actor» box of an actor; a component without «component», an artifact without «artifact» and without its icon).
+
+With nothing selected, "Keywords and members written as" decides whether the whole document says `«keyword»` and `-name`, or `<<keyword>>` and `- name` (as some textbooks do).
 
 ## 4. Read-only diagrams
 
@@ -484,7 +493,7 @@ The "TXT" upload button on the first row of the toolbar (tooltip "Import PlantUM
 
 | File | What is read |
 |---|---|
-| PlantUML: `.puml` `.plantuml` `.pu` `.iuml` `.wsd` | Every `@startuml … @enduml` section in the file |
+| PlantUML: `.puml` `.plantuml` `.pu` `.iuml` `.wsd` | Every `@startuml … @enduml` section in the file (also `@startmindmap`, `@startwbs`, `@startgantt`, `@startjson`, `@startyaml`) |
 | Mermaid: `.mmd` `.mermaid` | The whole file is one diagram |
 | Markdown: `.md` `.markdown` | The ` ```mermaid ` and ` ```plantuml ` blocks in it |
 
@@ -501,19 +510,49 @@ The "TXT" upload button on the first row of the toolbar (tooltip "Import PlantUM
 | Mermaid `timeline` | Timeline: one column for every period, with its events below it (`section` is not kept) |
 | Mermaid `kanban` | Kanban board: columns and cards, with the assignee (`assigned`), ticket (`ticket`) and priority (`priority`) of a card |
 | PlantUML use case diagram, component diagram, deployment diagram, object diagram | The corresponding UML diagram |
+| Mermaid `swimlane` | Flowchart: the outermost `subgraph`s are lanes, those inside them boundaries; with `LR` or `RL` the lanes lie flat |
+| Mermaid `agentflow` | Flowchart: a `flow` is a boundary; the shapes called `task`, `tool`, `input`, `decision`, `refdoc`, `action` become process, subprocess, data, decision, document and preparation; the steps in `global` belong to no boundary, a `connector` is an ordinary step. What else is said in `@{ … }` (`instruction`, `model`, `params`, `connectorRef` …) goes into the "Documentation" of the step |
+| Mermaid `usecase` | Use case diagram: actors, use cases, `systemBoundary` as the subject; associations, `include`, `extend`, generalizations, notes |
+| Mermaid `treeView` | Hierarchy chart: the indentation or `├──` says what is under what; the text behind `##` goes into "Documentation" |
+| Mermaid `pie` | Pie chart: the name and value of every slice, the title, `showData` |
+| Mermaid `gantt` | Gantt chart: tasks, milestones (`milestone`, `vert`, tasks that take no time), a `section` is a summary task, `after` and `until` are dependencies, `done` is 100% complete, `active` counts as 50%, `crit` is a red outline. The dates are worked out during the import, with `excludes`, `includes`, `weekend`, `dateFormat` and `inclusiveEndDates`. See section 14 |
+| PlantUML `@startgantt` | Gantt chart, written in sentences (`requires`, `lasts`, `starts`, `ends`, `happens`, `then`, `->`, `as`): the four kinds of dependency (FS, SS, FF, SF) with their lag (`2 working days after` counts working days only), `is 40% completed`, `on {Ann:50%}` (the assignee; the share counts for the duration), days off (`saturday are closed`, `2026-04-03 to 2026-04-06 is closed`), `today is` (the status date) and notes are read; `-- separator --` is a summary task |
+| Mermaid `block` | Block diagram, **with the columns and rows of the source**: `columns`, `space`, `a:2` (two columns wide); the brackets decide the kind (ellipse, rounded, hexagon, diamond, cylinder, arrow), `block … end` is a boundary, and the text, dashes and arrowheads of the lines are kept |
+| Mermaid `zenuml` | Sequence diagram: `A.m() { … }` is a synchronous message, and what stands between the braces is sent by A; `x = A.m()`, `return` and `@return` are replies, `new A()` creates, `A->B: …` is asynchronous; `if` / `else`, `while` / `for` / `forEach` / `loop`, `opt`, `par` and `critical` are fragments, `try` / `catch` / `finally` is drawn as `alt`, `ref(…)` is a `ref` |
+| Mermaid `xychart` (`xychart-beta`) | Bar and line chart: every `bar` and `line` is a series, with its name, the categories, the titles of both axes and `horizontal` |
+| Mermaid `radar` (`radar-beta`) | Radar chart: `axis` is an axis, `curve` a series (in order, or as `axis: value`); `min`, `max`, `graticule` and `showLegend` are kept |
+| Mermaid `sankey` (`sankey-beta`) | Sankey diagram: every line `source,target,value` is a flow, the same name is the same node |
+| Mermaid `treemap` (`treemap-beta`) | Tree map: the indentation decides what is in what, `"Name": value` is an item that holds nothing |
+| Mermaid `quadrantChart` | Quadrant chart: the position of every point, the names of the four quadrants and of the ends of the axes |
+| Mermaid `wardley` | Wardley map: components and anchors at their positions, links and flows, sourcing, inertia, `evolve`, the names of the phases; the variants of a `pipeline` become components just below their parent, linked to it; `note`, `annotation`, `accelerator` and `deaccelerator` become notes beside the map |
+| Mermaid `cynefin` | Cynefin framework: what stands in the domains and the moves from one thing to another; moves between two domains are listed in one note |
+| Mermaid `railroad-ebnf`, `railroad-abnf`, `railroad-peg`, `railroad` | Railroad diagram: the definition of every rule. EBNF is kept as it is written; ABNF, PEG and calls (`choice(…)`) are rewritten as EBNF |
+| Mermaid `json`, `yaml`; PlantUML `@startjson`, `@startyaml` | JSON & YAML diagram: the content is kept as it is written, with its comments and blank lines; `path@{ view: collapsed }` becomes a folded part |
+| Mermaid `venn` (`venn-beta`) | Venn diagram: `set` is a set (label, size), `union` an overlap, a `text` below one of them is added to its text, `title` is the name of the diagram |
+| Mermaid `ishikawa` (`ishikawa-beta`) | Cause-and-effect diagram: the first line is the effect; the indentation of the others decides what is a cause of what |
+| Mermaid `journey` | User journey: sections, tasks, scores, actors |
+| Mermaid `gitGraph` | Git graph: branches (with `order`), `id`, `type` and `tag` of the commits, `merge`, `cherry-pick`, and `LR`, `TB` |
+| Mermaid `packet` (`packet-beta`) | Packet diagram: every range (`0-15`, `16`, `+8`) is a field |
+| Mermaid `eventmodeling` | Event model: the steps of `tf` and `rf` with their sources (`->> 01`), example data (`[[Name]]` with a `data` block, or `{…}` written after the step) |
+| Mermaid `requirementDiagram` | Requirement diagram: requirements (kind, id, text, risk, verification), elements (type, reference) and the seven relationships |
+| Mermaid `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`; the C4 macros of PlantUML (`Person`, `System`, `Container`, `Component`, `…_Boundary`, `Deployment_Node`, `Rel`…) | C4 diagram: persons, systems, containers and components (`Db` and `Queue` are the shape, `_Ext` is external), boundaries, deployment nodes, relationships and technologies; the relationships of a dynamic diagram get their order in front of the text |
+| Mermaid `architecture` (`architecture-beta`) | Cloud architecture: groups are boundaries, a service becomes the kind the name of its icon speaks of (a server when it is not recognised), junctions, links and their arrowheads |
 | SQL: `.sql` `.ddl` (`CREATE TABLE`, `ALTER TABLE … ADD`) | One new ER diagram for every file: tables are entities, foreign keys are relationships. See section 13 |
-| The C4 macros of PlantUML (`Person`, `System`, `Container`, `Component`, `Rel`, `…_Boundary`) | Component diagram: persons and databases use custom shapes, systems / containers are components with a stereotype, boundaries are packages |
 
 Things to know:
 
-- **Positions are not imported** (these two formats have no coordinates in the first place): sequence diagrams are laid out by meaning, the other diagrams by auto layout; a connector whose straight line would pass through other shapes is changed automatically to "Automatic" routing.
+- **Most sources have no positions to import**: sequence diagrams are laid out by meaning, Gantt charts by their dates, a Mermaid `block` diagram by its columns and rows, the other diagrams by auto layout; a connector whose straight line would pass through other shapes is changed automatically to "Automatic" routing.
 - A PlantUML file does not state which kind of diagram it is; the system judges from the content; what it cannot judge is listed in the result.
 - A decision diamond shows no name in UML, so the question in the diamond of a PlantUML activity diagram is put into the guards of the branches (for example `[In stock? yes]`) and is also kept as the name of the decision node.
+- In a PlantUML activity diagram `:text; <<sendSignal>>`, `<<acceptEvent>>`, `<<timeEvent>>`, `<<object>>` and the SDL forms `:text>` and `:text<` become the UML symbols they stand for; `-[dashed]->` and `-[dotted]->` stay dashed and dotted.
+- In a PlantUML sequence diagram `activate` / `deactivate` become executions; in a class diagram the `>` or `<` in the name of an association (`: owns >`) becomes the way the name is read.
+- The lines of a Mermaid `usecase` diagram: an arrowhead means navigable, a cross not navigable; a circle has no counterpart and is not drawn. A `json` table has no place in a use case diagram and is listed. The icons of a `treeView` are not kept.
+- In a flowchart `@{ … }` may go over several lines and is read as YAML; what cannot be read goes into the "Documentation" as it stands. In an `agentflow` a `flow` that is folded (`view: "collapsed"`) is shown open; a `connectorRef` is only written into the documentation, no line is drawn for it.
 - A Mermaid `flowchart` is imported as a flowchart (not as an activity diagram); a node that is mentioned inside a subgraph belongs to that subgraph.
 - Shapes that UML does not have, such as database, cloud, queue, folder and person, are drawn with the custom shapes of the shape library (see section 9); when the shape library does not have one, a UML element with a stereotype is used instead.
 - The notes of a sequence diagram are placed at the right of the diagram; they do not stay beside their original messages.
 - Styling (`skinparam`, colours, `classDef`, `style`) is always skipped.
-- What cannot be imported yet (Gantt charts, pie charts, Git graphs, user journeys…) is left out; the result says so.
+- What cannot be imported yet (such as the Salt and network diagrams of PlantUML) is left out; the result says so.
 - Every diagram type can contain only the elements and relations its rules allow; what does not fit is listed, not forced in.
 - When one diagram fails to be read, the others are imported all the same; the one that failed is listed in the result.
 
@@ -526,12 +565,53 @@ A very small text can describe a very large diagram (one line `a & b & … --> c
 |---|---|
 | One file | 1,000,000 characters (of a Markdown file only the diagrams in it count, not the prose and not embedded pictures) and 500 diagrams; once all its diagrams together have 3,000 shapes or 4,000 lines, the remaining ones are not imported |
 | One line of text | 10,000 characters |
+| One name, one piece of text | 512 characters for a name, 4,000 for a note or a documentation; what is longer is cut, without being listed |
+| One piece of JSON or YAML | 100,000 characters; of a longer one the lines that fit are kept, and it is listed. The limit for one line does not hold here |
 | One diagram | 1,500 shapes (lifelines and notes included), 2,000 lines (in a sequence diagram: messages, `ref` and fragments) |
 | Nesting | 60 levels; what is deeper is moved outwards |
 | Automatic routing | When too many lines have to go around shapes, the rest are drawn straight |
 | SQL | 1,500 tables, 2,000 foreign keys; the length of the file is not limited |
 
 A file that reaches the limits takes a few seconds, and about ten when the names in it are as long as is allowed, too.
+
+### What does not stay as it was
+
+What is not mentioned here is kept. "Listed" means that the import result names it.
+
+- **A Gantt chart counts whole days.** Hours and minutes are rounded up to days; the result says how many tasks that concerns. Days off are only used to work out the dates during the import: the diagram has no calendar, and moving a task later does not avoid them. A plan that names no day at all begins today, and the result says so.
+- A milestone that is reached when a task ends stands on the last day of that task (the source counts midnight of the next day), so its dependency has a lag of −1 day.
+- Not read from a Gantt chart: the scale and its format (`axisFormat`, `tickInterval`, `todayMarker`, `printscale`, `projectscale`), colours, links and `click`; `pauses on`, the holidays of a resource, deleted tasks and upright separators (`Separator just …`) of PlantUML are listed as lines not understood.
+- Shapes a block diagram does not have become the nearest one: `[[ ]]`, `[/ /]` and `> ]` a box, a double circle an ellipse; of an arrow with several directions the first counts, `x` is to the right and `y` down. Invisible lines (`~~~`) are not drawn.
+- A call of which ZenUML does not say who makes it enters through the frame. A call without a result gets a reply without text, too, so that the execution bar ends where it should. Comments, colours and the box of a `group` are not kept; kinds such as `@Database` become a stereotype, only `@Actor` has a figure of its own.
+
+- For `xychart`, `radar`, `sankey` and `treemap`: colours, styles and settings (`classDef`, `:::name`, what is in `config`) are not kept. The values of a series, the categories and the axes are at most 1,000 each; the result says what was left out.
+- `xychart`: the text behind a value (`540 "low"`) is not kept. A range on the `x-axis` (`2000 --> 2020`) becomes categories shared out evenly.
+  The range of the `y-axis` only makes the axis longer; with bars it still begins at 0. Several `bar`s stand side by side here; Mermaid draws them in the same place, one over the other.
+- `radar`: `ticks` is not kept (the rings are at round numbers), and curves are drawn as straight lines from point to point.
+- `sankey`: a value has to be greater than 0; a line where it is not is left out and listed in the result with its number.
+- `treemap`: the value of an item that also holds others does not count; the sum of those does.
+
+- `quadrantChart`: `radius` and `color` of a point, and `classDef`. Coordinates outside 0–1 become the value at the edge.
+- `wardley`: `size`, `label [x, y]` (names find their places by themselves), the widths of the phases (`@0.2`), the box of a `pipeline`, the coordinates of notes. `(market)` has no counterpart and is listed in the result. Coordinates above 1 are taken for percent.
+- Railroad diagrams:
+  - A number of repetitions (`3*5A`) is written out item by item, up to 5; more of them, or what would get too long, is said in words (`? 1 to 63 times: atext ?`).
+  - Character ranges of ABNF, character classes of PEG, `&A` and `!A` are said in words (`? 0 – 9 ?`, `? [a-z] ?`, `? not followed by A ?`); the common `!A .` of PEG becomes "any character - A".
+  - Two ways of writing EBNF get another meaning, without a warning: the `3 * A` of ISO (three times) is read as a rule called `3`, repeated, and then `A`; the `[a-z]` of the W3C (a class of characters) as a rule called `a-z` that may be left out.
+  - Rules that cannot be read are listed in the result and keep their text: the definition as it was (EBNF), or words in a hexagon (the other three). Rules whose definition is longer than 4,000 characters are left out and named.
+
+- `json`, `yaml`: `direction` (always from left to right), `classDef`, `class`, `style`, and the `#highlight` and styles of PlantUML are not kept. Content that cannot be read is imported all the same; the result names the line.
+
+- `venn`: `style`, the size of a `union` (how far the discs overlap is decided by the layout) and the ids of `text` lines are not kept; a `union` with neither a label nor a `text` does not become an item (the discs overlap anyway). A set that only a `union` names is created.
+
+- `journey`: a score is a whole number from 1 to 5; another one becomes the nearest (listed).
+- `gitGraph`: upwards (`BT`) becomes top to bottom (listed). Of the settings only the name and the order of the main branch are read (`mainBranchName`, `mainBranchOrder`). A commit with an `id` and a message shows the `id`; the message goes into its documentation. A commit without an `id` gets no number of its own. The `parent` of a `cherry-pick` is not kept (listed).
+- `packet`: where ranges leave a gap or overlap (listed) the fields still follow each other, with the number of bits as written. Of the settings `bitsPerRow` becomes "Bits per row".
+- `eventmodeling`: a step without a source comes from the last step before it that makes sense (UI or processor → command → event → read model → UI or processor); `rf` begins anew. The namespace of an event (`Loans.BookReturned`) becomes its stream; the other kinds of steps keep the whole name. The format of the data (`` `json` ``) is not kept; any other syntax is listed as not understood.
+
+- Requirement diagram: colours (`style`, `classDef`, `:::`). An element cannot derive or copy a requirement; such a relationship becomes "Traces to" and is listed in the result.
+- C4: sprites, tags, links, colours, the legend and layout settings (`Update…`, `LAYOUT_…`, `SHOW_LEGEND`, `Lay_…`) and the direction hints of relationships (`Rel_U` and the like; `Rel_Back` is turned round). The descriptions of boundaries, deployment nodes and relationships go into "Documentation" and are not shown on the diagram.
+- What a PlantUML file has beside the C4 macros (`actor`, `database`, `cloud`, `A --> B`, notes…) is read as well: what has a counterpart becomes a box or relationship of C4; clouds, folders and the like become custom shapes, joined with plain connectors.
+- Cloud architecture: the `T`, `B`, `L`, `R` of a line only decide the direction of the layout and what stands before what, they do not fix its ends; the icons of groups and `align` are not kept.
 
 ### Bulk testing
 
@@ -573,10 +653,10 @@ after it has been registered with `ComponentFactory.register('UmlDiagram', UmlDi
 
 Uml4Agent has UML 2.0 at its core and also takes in other diagrams that have a clearly specified notation. Diagram types are classified in two ways:
 
-- **Notation family**: UML, ER model. A family has a mark (UML, ER), which means that a diagram of this type is validated by the rules of that standard and drawn with the legend of that standard.
-- **Functional category**: Structure & data, Architecture & deployment, Process & state, Interaction, Requirements, Organisation & hierarchy, Planning & schedule, Circuits & logic, General & blocks, Ideas & notes.
+- **Notation family**: UML, ER model, BPMN, SysML (only its requirement diagram so far), C4 model. A family has a mark (UML, ER, BPMN, SysML, C4), which means that a diagram of this type is validated by the rules of that standard and drawn with the legend of that standard.
+- **Functional category**: Structure & data, Architecture & deployment, Process & state, Interaction, Requirements, Organisation & hierarchy, Planning & schedule, Circuits & logic, General & blocks, Ideas & notes, Charts, Business analysis, Space & equipment.
 
-Not every diagram type belongs to a notation family: the hierarchy chart, organisation chart, Gantt chart and logic circuit (section 14) and the flowchart, block diagram, mind map, timeline, kanban board and network diagram (section 15) have no family; they are listed under a functional category only and have no mark either.
+Not every diagram type belongs to a notation family: of the diagrams in sections 14 to 19 only BPMN, the requirement diagram and the C4 diagram do; the others are listed under a functional category only and have no mark either.
 
 The "Add diagram…" menu on the toolbar lists the families first (`UML › Class diagram`, `ER model › ER diagram (crow’s foot)`, `ER model › ER diagram (Chen)`),
 and then the functional categories (`Structure & data › Class diagram · UML`, `Structure & data › ER diagram (crow’s foot) · ER`). The same diagram type is the same whichever side it is chosen from; the mark after it tells you which family it belongs to.
@@ -770,7 +850,7 @@ Handling:
 
 The "Issues" tab points out: an end date earlier than the start date (an error; it is blocked); dates that do not respect a dependency (a warning; it is not blocked — a plan may well be inconsistent for a while).
 
-Not available for now: working out dates automatically from the dependencies, a working calendar (holidays), resource load, importing the Gantt charts of Mermaid / PlantUML.
+Not available for now: working out dates automatically from the dependencies, a working calendar (holidays; the import counts them, the diagram does not remember them), resource load.
 
 ## 15. Everyday diagrams: flowchart, block diagram, mind map, timeline, kanban board, network diagram
 
@@ -789,7 +869,7 @@ These six are diagrams that are common in both Visio and Mermaid and that UML do
 - **The kind of a step is a property**: after it has been placed it can be changed to another shape under "Kind of step" in the form; the connections are not affected.
 - The size of a step adjusts to its name; a long name wraps automatically.
 - **Auto layout**: without lanes, in levels from top to bottom; with lanes, every step goes in the row of "how many steps into the flow it is" and in the column of its own lane; the lanes are next to each other and as long as the whole flow.
-  When the "Orientation" of the lanes is changed to horizontal, the flow runs from left to right instead. Lines that would pass through other steps are changed automatically to route round them.
+  A boundary in a lane has the rows it goes through to itself; other steps of these rows stand beside it. When the "Orientation" of the lanes is changed to horizontal, the flow runs from left to right instead. Lines that would pass through other steps are changed automatically to route round them.
 
 ### Block diagram
 
@@ -817,3 +897,502 @@ Both are diagrams of "column after column": the columns of a timeline are **peri
 - **Boundary**: a dashed box that marks out a network segment or a zone; the devices placed inside belong to it.
 
 These icons are simple pictures drawn by this tool itself, not the icon set of any vendor.
+
+## 16. Charts: pie, bar and line, radar, Sankey, tree map
+
+What these five look like is decided by **numbers**. They belong to no notation family and are listed under `Charts` in the "Add diagram…" menu; each has a sample document.
+Positions follow from the content: there are no coordinates and there is no "Auto layout"; dragging changes the order or what an item belongs to. Notes and custom shapes can still be placed freely.
+
+### Pie chart
+
+What share of the whole each part has, for example the kinds of media in a library (`Charts › Pie chart`).
+
+| To do this | Do this |
+|---|---|
+| Add a slice | The "Slice" tool; it goes in where you click. Its value is filled in under "Value" in the form; the slice is as large as its share of the sum |
+| Change the order | Drag a slice, or use the arrow keys; the order runs clockwise from the top |
+| Ring, values | With nothing selected: "Ring (open middle)" and "Write the values" in the form of the diagram |
+
+- The share is written in the slice, or beside its name where the slice is too narrow; names stand outside and are moved apart, with a thin line back to the slice, where they are close together.
+- Items whose value is 0, negative or missing have no slice and do not count for the sum; they stand in dashed boxes below the chart.
+
+### Bar and line chart
+
+The values of one or more series over the same categories, such as the loans of every month (`Charts › Bar and line chart`).
+
+| To do this | Do that |
+|---|---|
+| Add a series | Three tools: "Bars", "Line" and "Area". "Drawn as" in the form changes one into another afterwards; a chart may mix them, for example bars and a line for the target |
+| Give the values | "Values" of the series, separated by commas, in the order of the categories: `3, 5, -, 4`. `-` is no value: that place stays empty, and a line is broken there |
+| Give the categories | With nothing selected: "Categories" in the form of the diagram, one per line. Without any they are counted: 1, 2, 3 … |
+| Horizontal, stacked | In the form of the diagram. "Horizontal": bars from left to right; "Stacked": on each other instead of side by side, negative values on the other side of the zero |
+| Change the value axis | The ticks are round numbers by themselves. "Value axis from" and "Value axis to" only make the range larger, they never cut data off; with bars or areas the zero is always on the axis |
+| Write the values | "Write the values" in the form of the diagram. What there is no room for is left out; the data stay as they are |
+
+- **Order**: drag a bar before or behind another series, press an arrow key while it is selected, or drag the series onto a name in the legend. The colour belongs to the series and stays with it.
+- Lines are always drawn over bars, whatever the order is.
+- A new series begins with a value for each category (from the middle of the axis); change them into yours.
+- The legend appears where one is needed and can be switched off. A single series has none: its name is written at the value axis.
+- Long names of categories wrap; when there is still no room, only every second one is written, every third …
+- Positions and sizes follow from the data, so nothing can be stretched and there is no "Auto layout".
+
+### Radar chart
+
+How several things do on the same list of points, one axis for each point (`Charts › Radar chart`).
+
+| To do this | Do that |
+|---|---|
+| Choose the axes | "Axes" in the form of the diagram, one per line; the first points up, the others follow clockwise |
+| Add something to compare | The "Series" tool. "Values" are in the order of the axes; `-` is no value, and the line is broken there |
+| Change the scale | The middle is 0, the outermost ring a round number. For marks from 1 to 5, set "Value axis from" to 1 and "Value axis to" to 5 |
+| Change the rings | "Rings as polygons"; off = circles |
+
+- Drag a series onto a name in the legend to change the order, or use the arrow keys.
+- With many axes the whole chart grows until their names are clear of each other; with still more only some of them are written.
+- Fewer than three axes are drawn as well, but there is no shape to see: a bar chart suits them better.
+
+### Sankey diagram
+
+How much flows from where to where, such as where a budget comes from and what it is spent on (`Charts › Sankey diagram`).
+
+| To do this | Do that |
+|---|---|
+| Add a node | The "Node" tool |
+| Add a flow | Drag with the "Flow" tool from one node to another. "Amount" in the form is its value; the ribbon is as thick as that |
+| Show the total of a node | "Write the values" in the form of the diagram: what comes in or what goes out, the larger of the two, behind the name |
+| Make a ribbon stand out | It has the colour of the node it comes from, as a light wash; "Line colour" gives it another, "Line width" draws its edges |
+
+- The column a node stands in follows from the flows and cannot be chosen. Within a column nodes can be dragged up and down or moved with `↑` `↓`; where another order lets less cross, that one is used.
+- A flow to an earlier node runs back below the whole diagram. A flow cannot lead to the node it comes from.
+- A flow without an amount counts as 1, and no number is written on it.
+- Nothing warns you when what comes in is not what goes out: the bar is as high as the larger of the two, and part of its other side stays empty.
+
+### Tree map
+
+What a whole consists of and how much each part is: every item is a rectangle, as large as its value (`Charts › Tree map`).
+
+| To do this | Do that |
+|---|---|
+| Add an item | The "Item" tool: click in a rectangle and it goes into that item; outside all of them it is on the top level |
+| Add one after the other | Select an item: `Tab` adds one inside it, `Shift+Tab` one beside it, ready to be named (as in the mind map) |
+| Give the value | "Value" in the form. An item that holds others is worth their sum; its own value does not count |
+| Move it into another item | Drag the rectangle there. One with a heading takes it in; one that held nothing yet gets a heading |
+
+- **An item with no value and nothing in it is drawn as small as can be seen** (at least 18 px each way where there is room); that is not its size. The same goes for values that are too small.
+- Every item on the top level has a colour, and what is in it has the same. When there is only one, it is a plain frame and the items one level below have the colours.
+- Rectangles are set from large to small, and their places follow from the values: within a level they cannot be swapped.
+- A name that does not fit is shortened or left out; the item can still be selected, and the form shows the whole name.
+- Headings and gaps take room too, so rectangles within one item compare exactly, those in different items only roughly.
+
+## 17. Business analysis: matrix, quadrant chart, Wardley map, Cynefin framework, cycle, process steps, pyramid, funnel, Venn diagram, cause-and-effect diagram
+
+These ten are listed under `Business analysis` in the "Add diagram…" menu; they belong to no notation family, and each has a sample document. Their picture, too, **follows from their content**: there are no coordinates and there is no "Auto layout";
+dragging changes the order, what an item belongs to or its values, and the whole diagram is arranged again when it is dropped. Notes and custom shapes can still be placed freely, and plain connectors can join them to the items.
+
+The cycle, the process steps, the pyramid and the funnel use the same element, the "Stage" (a name and the text under it), so the same stages can be drawn in another way: with nothing selected, the form of the diagram has "Drawn as",
+which switches between the four. The stages themselves do not change.
+
+### Matrix (SWOT, Ansoff)
+
+Points sorted into a few cells to be compared: SWOT, the Ansoff matrix, an analysis of stakeholders (`Business analysis › Matrix (SWOT …)`). The sample document holds one of each of the first two.
+
+| To do this | Do that |
+|---|---|
+| Add a point | The "Bullet point" tool: it belongs to the cell you click and goes where you click. Long text wraps |
+| Add a cell | The "Cell" tool; cells fill the grid from left to right and from top to bottom |
+| Move | Drag a point to another cell, or between two points of the same one; drag a cell onto another and it takes its place |
+| How many columns | "Cells side by side" in the form of the diagram (blank is 2) |
+| Titles of columns and rows | "Titles above the columns" and "Titles left of the rows" in the form of the diagram, one per line; `-` leaves one out |
+
+- A new matrix is a SWOT with one point in each cell: change the text and it is yours.
+- Arrow keys: `↑` `↓` change the order within a cell, `←` `→` lead to the cell before or after; with a cell selected they move the cell.
+- Cells cannot be resized: those of a row are equally high, as high as the fullest one needs. A colour belongs to its cell, not to the place; you can choose your own in the form.
+
+### Quadrant chart (priorities, BCG)
+
+Things on a square by two scales, with four fields that say what to do about them: priorities, a BCG portfolio, risks (`Business analysis › Quadrant chart (BCG …)`).
+
+| To do this | Do that |
+|---|---|
+| Add a point | The "Point" tool: it stands where you click |
+| Move | Drag it, or press the arrow keys (0.01 at a time); for exact numbers fill in "Across" and "Upward" (0 to 1) in the form |
+| Show a third quantity by size | Fill in "Value": the point becomes a bubble whose area goes by the value, the larger ones behind. "Write the values" in the form of the diagram puts the numbers behind the names |
+| Names of the quadrants and axes | The form of the diagram: "Names of the quadrants", one per line, in the order top right, top left, bottom left, bottom right (`-` = none); each axis has a name for either end |
+
+- Names are put beside their points by themselves, never on another name or point. Where points crowd, their names stand in a column on either side, with thin lines leading to them; when there is no room at all, the square grows.
+- A point without a position stands in the middle.
+
+### Wardley map
+
+What a value chain is made of, how much of it the user sees (upwards) and how far each part has evolved (to the right): the ground for deciding what to build, buy or outsource (`Business analysis › Wardley map`).
+
+| To do this | Do that |
+|---|---|
+| A user or a need | The "Anchor" tool: a name in bold, nothing else |
+| A component | The "Component" tool: a circle with its name. Dragging it changes "Visibility to the user" and "Evolution", the arrow keys by 0.01 |
+| What needs what | The "Needs / flows to" tool, from the upper one to the lower one. In the form it can be made a flow (an arrow) and be given a text |
+| How one comes by it | "Sourcing" in the form: build, buy or outsource — a ring around the circle, each stronger than the one before |
+| Where it is moving to | "Evolves to" (0–1) in the form: a dashed arrow to that place. "Inertia" adds a short thick bar beside it |
+| Other names for the phases | "Phases of evolution" in the form of the diagram, one per line; there need not be four |
+
+- The marks that are used are explained below the map, the others are not listed.
+- The diagram decides the way of a link (a straight line); there are no bend points. Names find their places by themselves: never on another component or name, and off the lines where they can be.
+
+### Cynefin framework
+
+What you have to deal with, sorted into five domains by whether cause and effect can be seen; each domain has its own way to act (`Business analysis › Cynefin framework`).
+
+| To do this | Do that |
+|---|---|
+| Add something | The "Situation" tool: it belongs to the domain you click |
+| Another domain, another order | Drag it, or press the arrow keys: `↑` `↓` change the order within a domain and lead over its border at the end, `←` `→` lead to the domain beside it. Or choose "Domain" in the form |
+| Nobody knows yet where it belongs | Put it into "Confusion" in the middle; what has no domain stands there too |
+| Something changes its domain | The "Move" tool, from one card to another: a dashed arrow that can say why. It goes around the cards in between |
+
+- The domains grow with their cards, which stand in rows from the top and never on each other. The borders are soft curves, not the axes of a chart.
+- The names of the domains and the ways to act (probe – sense – respond …) are fixed English words from the legend file `business-notation.json`.
+
+### Cycle
+
+For a process that repeats itself, such as plan, do, check, improve.
+
+| Item | Description |
+|---|---|
+| Stage | Rounded boxes of one size, clockwise from the top of a ring; the name is bold, with the text under it |
+| Arrows | From each stage to the next along the ring; drawn automatically, they cannot be selected |
+| Adding, reordering | Place (or drag) it between two stages on the ring and it goes between them; the arrow keys move it one place on or back |
+
+With more text the boxes grow, and the ring with them, so the arrows can always be seen. Two to twelve stages read best.
+
+### Process steps
+
+For a process from left to right without branches (with branches, use a flowchart).
+
+| Item | Description |
+|---|---|
+| Stage | A chevron with the name inside and the text below; the first one has a straight back |
+| Rows | What is wider than about 1000 pixels goes on in further rows, all about equally long |
+| Adding, reordering | On the left half of a chevron it goes before that one, on the right half after it |
+
+### Pyramid
+
+For levels that rank above one another.
+
+| Item | Description |
+|---|---|
+| Stage | Layers of equal height, the first at the top. A name stands in its layer where it fits, otherwise to the right at the end of a line; the text always stands to the right |
+| Upside down | "Upside down (on its tip)" in the form of the diagram |
+| Adding, reordering | Place (or drag) it between two layers |
+
+### Funnel
+
+For a number that gets smaller step by step, such as from the people who saw a poster to those who became members.
+
+| Item | Description |
+|---|---|
+| Stage | Its upper edge is as wide as its value; name and value stand inside, or to the right where they do not fit |
+| Value | Entered in the form of the stage. Without any values the funnel narrows evenly; a single stage without one is as wide as the stage before it and shows no number |
+| Percentages | "Share of the first stage in %" in the form of the diagram |
+
+### Venn diagram
+
+For what several sets have in common.
+
+| Item | Description |
+|---|---|
+| Set | A translucent disc: two side by side, three and more on a ring. Up to five sets have a part in the middle that all of them share |
+| Overlap | Only a text, written in the middle of the area that belongs to exactly these sets |
+| Which sets it belongs to | Those whose discs overlap where it is placed; the form has a switch for every set as well |
+| Size | The areas are to scale only when **every** set has a "Size"; if one has none, all discs are equal |
+| Order of the sets | Drag a set along the ring to another place |
+
+- Four and more discs cannot show every combination: of four, two opposite ones have no area that belongs to them alone. The text then stands beside the discs, at the end of a line, with the sets it is about (`A ∩ C`).
+  A text that is too long for its area also goes beside the discs.
+- When a set is deleted its overlaps stay and belong to the remaining sets.
+
+### Cause-and-effect diagram
+
+For finding the causes of an effect (fishbone or Ishikawa diagram).
+
+| Item | Description |
+|---|---|
+| Effect | The item without a parent: the head, on the right. With several of them each is a fish of its own, one below the other |
+| Category | A child of the effect: a box at the end of a slanted bone, from the tail to the head, by turns above and below |
+| Cause | A child of a category: a level bone with the text on it. What causes a cause is written smaller, on a twig beside the bone, and can be divided further and further |
+
+- It uses the "Item" and "Parent of" of the hierarchy chart and the mind map; a new diagram begins with an effect and four categories.
+- **It grows from the keyboard**: select an item and press `Tab` to add one under it and name it straight away; `Shift+Tab` adds one on the same level.
+- Placed on the head or the spine an item becomes a category, on the box of a category a cause of it, on the text of a cause a cause of that; between two causes it goes between them, and away from the fish it is another effect. Dragging works the same way.
+- Arrow keys: a cause moves up or down one place; a category moves left or right along its side, and up or down to the other side.
+- The bones are the "Parent of" lines: they can be selected and given another colour and width. A cause has no box, so its line colour is that of its bone and its fill lies behind the text.
+
+## 18. Processes, requirements and architecture: BPMN, SDL, audit diagram, Git graph, event model, user journey, requirement diagram, C4 diagram, cloud architecture
+
+BPMN, the requirement diagram (SysML) and the C4 diagram each belong to a notation family and carry its mark; the others are listed under functional categories only. Each has a sample document.
+
+### BPMN diagram
+
+What it is for: showing a business process — who does what, in which order, where it branches or waits, and which messages are exchanged with others.
+Under `BPMN › BPMN diagram` (also listed under `Process & state`); the sample is "BPMN diagram — a cake to order".
+
+| Item | Description |
+|---|---|
+| Pool, Lane | A pool is a participant, a lane a department or role in it; the name runs up the left side. A step belongs to what it is placed on. For somebody whose inside is not shown, an empty pool is enough |
+| Event | Four tools: start (thin ring), intermediate (catching or throwing, double ring), end (thick ring). Choose message, timer, error … under "Trigger" and the ring gets a mark: outlined when it catches, filled when it throws or ends |
+| Task | A rounded box. "Kind of task" (user, service, manual …) puts a mark in the top left corner; repetition, a collapsed sub-process and compensation put one at the bottom; a call of a process defined elsewhere has a thick border |
+| Sub-process (expanded) | A large rounded box with its name at the top; put its steps into it |
+| Gateway | A diamond, five tools: exclusive (×), inclusive (○), parallel (+), complex (∗), event-based (a pentagon in a ring). The name stands outside |
+| Data, Text annotation, Group | Data comes as object, input, output and store; an annotation is text with a bracket on its left; a group is a dash-dotted frame that only marks something and owns nothing |
+| Sequence flow | A solid line with a filled arrowhead between events, tasks, sub-processes and gateways. "Condition": conditional puts a small diamond at the start, default a slash; the condition itself is the name of the line |
+| Message flow | A dashed line, a small circle at the start and an open triangle at the end: joins pools, or events, tasks and sub-processes of another pool |
+| Association | A dotted line, at least one end is data or an annotation. With the "Direction" to the target it has an open arrowhead: which way the data goes |
+
+- **Boundary event**: drag an "Intermediate event (catching)" onto the border of a task or sub-process; it then belongs to it and moves along. With "Does not interrupt" the ring is dashed.
+- **Lines that break the rules are refused**: a sequence flow never leaves an end event, enters a start event or joins data; a message flow does not join a gateway, leaves only events that throw or end and enters only events that start or catch. When the kind of an event is changed while lines are there already, they stay and the Issues tab says so.
+- **Lines and names make room by themselves**: a sequence flow leaves ahead and enters from behind, the branches of a gateway that lead up or down leave at its upper and lower corner, a message flow runs straight and takes the gap beside what is in its way.
+  The name of an event or gateway stands below it and moves above or beside it when a line leaves there. Once you have fixed an end, added a bend or moved the text of a line, it is yours.
+- **Auto layout**: all pools share one set of columns, a column being "how many steps into the flow"; the longest way runs in a straight line with the branches above and below it. Lanes lie against each other and fill their pool, an empty pool becomes a narrow band, data and annotations stand next to their step.
+  Set the "Orientation" of a pool to vertical: its lanes stand upright as well and the whole process runs from top to bottom. With several pools the first one that has steps in it decides.
+
+Not checked: whether a sequence flow leaves its pool, whether the two ends of a message flow are in different pools, and whether a trigger fits the kind of event. There are no choreography or conversation diagrams.
+
+### SDL diagram
+
+What it is for: showing which signals a process waits for in each state, what it does then and which state comes next — a protocol, a door lock.
+Under `Process & state › SDL diagram`; the sample is "SDL diagram — a ticket gate".
+
+| Item | Description |
+|---|---|
+| SDL symbol | One tool each: start, state, input (a notch on the right), output (a point on the right), task, decision, save, procedure call, procedure start, procedure return, create request, stop, connector |
+| Flow | The arrow of the flowchart |
+
+- Below a state come the inputs it waits for; each is a way of its own and ends at the next state. A state may be on the diagram several times: one symbol each, with the same name.
+- The kind can be changed afterwards under "Kind of symbol" in the form. The names of a procedure return and a stop stand outside the symbol.
+- "Auto layout" runs from top to bottom; ways that are not joined to each other are kept apart, from left to right.
+
+These are the symbols commonly used for SDL processes (ITU-T Z.100), not checked against the standard; the grammar of SDL is not checked either.
+
+### Audit diagram
+
+What it is for: showing how documents, files and checks pass through a piece of work, for internal control and audit papers.
+Under `Process & state › Audit diagram`; the sample is "Audit diagram — checking a supplier's invoices".
+
+| Item | Description |
+|---|---|
+| Step, Flow, Lane, Boundary | As in a flowchart |
+| Audit symbol | One tool each: tagged process and tagged document (a black corner), multiple documents, manual file, clerical operation, transaction file, tape, disk storage, merge file, extract file, sort, check (✓), keying, display |
+
+- The small symbols (manual, merge and extract file, tape, sort, check) have their name outside; it moves aside when a line leaves there.
+- The black corner only says that there is a remark; write the remark as a note and join it with a note anchor.
+- "Auto layout" runs from top to bottom; with lanes every step stays in its lane, and the lanes lie against each other.
+
+The symbols are drawn by this tool the way they are commonly drawn; they were not checked against any standard.
+
+### Git graph
+
+What it is for: showing how the branches and merges of a project came about. It is a drawing; no Git repository is read. Under `Process & state › Git graph`; the sample is "Git graph — Releases of a catalogue site".
+
+| Item | What it is |
+|---|---|
+| Branch | A lane, with the name in a box at its start |
+| Commit | Every commit has a place of its own in time, **in one order across all branches**. Kinds: normal (dot), reverse (crossed), highlight (square), cherry-pick (cherries) |
+| Tag | Filled in in the form of the commit, written in a small box above it |
+| Branch off / merge | A line between two commits; which of them is the older one is decided by their order in time, whichever end it is drawn from. To the first commit of a branch it is where the branch starts; to a branch that has commits before it it is a merge, and that commit gets a double ring by itself; to a cherry-pick it is dashed |
+
+- The commits of one branch are joined by themselves; no line has to be drawn for that.
+- Drag a commit sideways to change its place in time, into another lane to put it on that branch; the arrow keys do the same. Drag the name of a branch to change the order of the lanes.
+- The program finds the way of the lines, clear of other commits and of text; to join a line to another commit drag one of its ends. Lines cannot lead round in a circle; such a line is refused.
+- With nothing selected, "Direction" in the form turns the graph from top to bottom.
+
+### Event model
+
+What it is for: telling what happens in a system from left to right, in the manner of event modeling. Under `Process & state › Event model`; the sample is "Event model — Reserving a book".
+
+| Item | What it is |
+|---|---|
+| Step | A tool for each kind in the palette: UI, processor, command, read model, event. The kind stands above the name and has a colour of its own; every step has a column to itself |
+| Lanes | They follow from the kind of step: UI and processors on top, commands and read models in the middle, events below |
+| Stream | Filled in in the form of an event; every stream has a lane of its own, events without one share a lane |
+| Example data | Text of several lines in the form, written under the name. It only explains; its format is not checked |
+| Flow | An arrow between two steps; it runs between the lanes and never through another step |
+
+- Drag sideways to change the order. A step stays in the lane of its kind wherever it is dropped; **an event dropped in the lane of another stream belongs to that stream**.
+- Any kind of step can lead to any other; whether the story makes sense is not judged.
+
+### User journey
+
+What it is for: laying out from left to right what somebody goes through to get something done, to see which steps go well and which do not. Under `Requirements › User journey`; the sample is "User journey — A first loan".
+
+| Item | What it is |
+|---|---|
+| Section | A heading over a few tasks; the tasks of one section share its colour. A task may also stand in no section (grey) |
+| Task | The name in a box, and a face under it: its height is the score from 1 to 5, the higher the better, and the look on it changes with the score; a line joins the faces in order |
+| Actors | Names in the form of the task, separated by commas. Everybody has a row of dots below the chart that shows which tasks they take part in, with the name on the left |
+
+- The places follow from the content, so there is no "Auto layout". **Drag a task sideways to change the order, under another section to put it there; drag it up or down to change the score.** The arrow keys `↑` `↓` change the score as well, `←` `→` the order.
+- A new task gets the score of the height you click at; among the names it gets 3.
+- Drag the heading of a section and the whole section moves with its tasks.
+- An actor is only a name, not an item of the diagram; to rename somebody use "Find and replace".
+
+### Requirement diagram
+
+Lists the requirements a system has to meet, and how requirements relate to each other, to the design and to the tests (the requirement diagram of SysML 1.x).
+Sample: "Requirement — the vaccine fridge of a clinic" under "Samples…".
+
+| Item | How it is used |
+|---|---|
+| Requirement | A box: its kind («requirement», «functionalRequirement»…) and name on top; under the line its id, text, risk and verification. What is not filled in is not shown |
+| Element | A block, a document, a test case…: whatever satisfies or verifies a requirement. "Element type" in the form is its keyword; without it the keyword is «element» |
+| Contains (⊕) | Drawn from the larger requirement to a part of it; the ⊕ is at the larger one. A requirement belongs to one other at most, and never round in a circle |
+| Derived from, Copy of | Drawn from the derived one (or the copy) to the original; both ends must be requirements |
+| Satisfies, Verifies, Refines | Drawn from the element (or a requirement) to the requirement, where the arrowhead is |
+| Traces to | Only says that two are related: requirements and elements at either end |
+
+- A long text wraps: the box becomes taller, not wider.
+- "Auto layout" puts what contains, is satisfied or is derived from above; the parts of one requirement share a bar.
+- A requirement diagram holds requirements and elements only, no classes or use cases. To point at one of those, write its name on an element and where it is found in "Document reference".
+
+### C4 diagram
+
+Describes a software system with one set of boxes: who uses it, which applications and databases it is made of, what is inside them, where they run (the C4 model).
+Sample: "C4 — the cake orders of a bakery" under "Samples…", with two diagrams, the system context and the containers.
+
+| Item | How it is used |
+|---|---|
+| Person, Software system, Container, Component | A box with its name, what it is and its technology in square brackets (`[Container: C#]`), and a description. Every kind has its own colour; "External" makes it grey; a fill you choose yourself goes first |
+| Database, queue | Choose "Shape" in the form: a cylinder (database) or a cylinder on its side (queue). The texts stay the same |
+| Boundary | A dashed box round what belongs to one system, company or container; its second line says what it bounds |
+| Deployment node | A solid box: a server, a runtime, a phone. One can stand inside another |
+| Relationship | Drawn from the one that uses to the one that is used; the text says what for, and the line below it, in square brackets, with what technology. "Both ways" gives it an arrowhead at both ends |
+
+- System context, container, component, deployment and dynamic diagrams are one type here; they differ in what you put on them. Nothing checks that a diagram stays on one level.
+- "Container" is the word of the C4 model for an application or a database that runs on its own. It is neither a Docker container nor a box to put things in.
+- The text of a relationship wraps. When the middle of the line is taken by a box or another text, it moves along the line to a free place; drag it to move it further.
+- C4 says what a box tells, not how it looks: the shapes and colours are choices of this program. No key is drawn beside the diagram; use a note when you need one.
+- What you copy to another diagram is a new box that only has the same name; changing one does not change the other.
+
+### Cloud architecture
+
+Shows which services of a cloud (or of your own data centre) a system uses and how they are joined. It belongs to no notation family.
+Sample: "Cloud architecture — the online reservations of a library" under "Samples…".
+
+| Item | How it is used |
+|---|---|
+| Service | One tool on the palette for every kind: server, database, disk, cloud, internet, function, container, queue, storage, cache, load balancer, gateway, user, mobile device, monitoring, identity. The icon has a fixed size and its name below; "Kind" in the form can be changed later |
+| Boundary | A dashed box round an account, a network or a region; one can stand inside another |
+| Junction | A small dot where three or more lines meet |
+| Network link | The line between services, junctions and boundaries: right-angled and without arrowheads at first; line style, arrowheads and text can be changed. To choose the side of an icon it leaves at, use "Source connection side" and "Target connection side" in the form, or drag the end of the line |
+
+- The middles of the icons are in line with each other on the grid of 10 px, so with "Snap" on, services side by side are joined by straight lines.
+- **No icons of vendors**: those of AWS, Azure and Google Cloud belong to the companies and are not here. These are simple drawings made for this program. They stand for a role ("this is a database"), not for a product.
+  When you have the right to use a set of icons, make them custom shapes (section 9) and join them to the other services with a plain connector.
+
+## 19. Special purposes: packet diagram, railroad diagram, JSON & YAML diagram, electrical circuit, floor plan, rack diagram
+
+These six belong to no notation family; each has a sample document.
+
+### Packet diagram
+
+What it is for: saying which bits of a message or a header each field takes. Under `Structure & data › Packet diagram`; the sample is "Packet diagram — A shelf sensor's message".
+
+| Item | What it is |
+|---|---|
+| Field | Boxes one after the other, as wide as they have bits; above each the numbers of its first and last bit (from 0) |
+| Bits | Filled in in the form of the field. The numbers are worked out: put a field in between and all that follow move on |
+| Bits per row | In the form of the diagram, with nothing selected; empty means 32 |
+
+- A field that does not fit in a row goes on in the next one: the cut edges are dashed, the name stands in the largest piece, the other pieces have it in faint italics.
+- Of a field that takes five rows or more only the first two and the last are drawn, with "⋮" for those between; the numbers go on correctly.
+- Drag a field or use the arrow keys to change the order.
+
+### Railroad (syntax) diagram
+
+A grammar drawn as tracks: every way from the left end to the right one is something the grammar allows. For the syntax of a query, a file format, the options of a command (`Structure & data › Railroad (syntax) diagram`).
+
+A "Grammar rule" has a name and a "Definition". The track is drawn from the definition alone; change the text and it is drawn again:
+
+| In the definition | Meaning | Drawn as |
+|---|---|---|
+| `"text"` or `'text'` | exactly this text | a rounded box |
+| `name`, `<a name>` | another rule (in angle brackets when the name has blanks) | a square box |
+| `A B` or `A , B` | one after the other | boxes in a row |
+| `A \| B` | one of them | branches below each other |
+| `[ A ]` or `A?` | may be left out | a way over it |
+| `{ A }` or `A*` | any number of times, also none | a way back under it, and one over it |
+| `A+` | at least once | a way back under it |
+| `( A )` | a group | |
+| `A - B` | A, but not when it is B | in italics in a box |
+| `? words ?` | said in words | a hexagon |
+| `(* … *)`, `/* … */` | a comment | not drawn |
+
+- A definition may have many lines. A track that gets too long goes on in the next row by itself.
+- **A definition that cannot be read does not disappear**: it is shown as typed in a dashed box, the character where reading ended is underlined in red, and its line and place are given.
+- The rules stand one below the other; drag them or press `↑` `↓` to change the order.
+- A hyphen inside a name belongs to the name (`local-part`); a `-` that takes something away has a blank beside it.
+
+### JSON & YAML diagram
+
+A piece of JSON or YAML as cards that show what holds what: a settings file, what an interface returns, sample data (`Structure & data › JSON & YAML diagram`).
+
+| To do this | Do that |
+|---|---|
+| Add data | The "Data (JSON or YAML)" tool, then paste the text into "Content" in the form. There is no need to say which of the two it is |
+| Leave a part folded | "Folded parts" in the form, one path per line: `address`, `branches[0].hours`, `["a key with blanks"]`; `$` is all of it |
+| Another order | A diagram may hold several pieces of data, one below the other; drag them or press `↑` `↓` |
+
+- A map or a list is a card with a row for every key; the items of a list are counted from 0, as in a path. A map or a list within it is another card further right, joined by a line.
+- What is empty reads `{ }` or `[ ]`; what is folded only says how much there is, such as `{ 3 }`.
+- A text that would be a number, `true` or `null` without its quotes keeps them (`"0071"`). Four lines of a text are shown at most; the form has all of it.
+- **What cannot be read does not get lost**: it stands in a dashed box as it was typed, the place where reading ended underlined in red and named by line and character. Most often a comma is missing.
+- Of YAML the blocks by indentation, texts over several lines behind `|` and `>`, comments, `&name` and `*name` and several documents separated by `---` are read; keys that are lists or maps themselves (`? `) are not.
+- The content may have 100,000 characters. Of very much data the first 1,200 rows are drawn; the rest is given as a number.
+
+### Electrical circuit
+
+How a battery, switches, resistors and transistors are wired together (`Circuits & logic › Electrical circuit`).
+
+| To do this | Do that |
+|---|---|
+| Part | 27 kinds, each with a tool of its own. The name is numbered by kind (resistor `R1`, capacitor `C1`, transistor `Q1`); the "Value of the part" (`10 kΩ`) is written under it |
+| Turn a part | "Turned" in the form; the text stays upright and the wires follow the terminals |
+| Wire | Drag with the "Wire" tool from one part to another: it joins the terminal nearest to where you pressed to the one nearest to where you let go (one that has wires already can take more) |
+| Another terminal | Select the wire and drag its end to another terminal (of the same part or of another), or change "Pin at the source" / "Pin at the target" in the form |
+| Several wires joined | Lead them to the same terminal, or place a "Junction" (a dot) first and lead them all to it |
+
+- Wires run at right angles and go round the parts and their names. **A dot means joined**: there is one where wires that are joined part, and none where wires only cross; as long as there is room, wires that are not joined are kept apart instead of running on top of each other.
+- A wire always ends at a terminal; it cannot be led to the middle of another wire — put a junction there.
+- "Auto layout" arranges from left to right, which is a start; habits such as "supply at the top, ground at the bottom" are yours to follow. Bends you add by hand are joined as they are, not at right angles ("Arrange… › Reset connector" undoes them).
+- The symbols are the common ones (in the style of IEC 60617 where two are in use); they have not been checked against the standard. This only draws the circuit: nothing is simulated, and the wiring is not checked.
+
+### Floor plan
+
+Rooms, walls, doors, windows and furniture seen from above: the layout of an office, a classroom, a shop (`Space & equipment › Floor plan`).
+
+| To do this | Do that |
+|---|---|
+| Room | The "Room" tool; stretch it to the size you want. The name and the "Area" (text of your own, such as `24 m²`) are written inside; when a table is to stand in the middle, set "Place of the name" to the top or the bottom |
+| Two rooms that share a wall | A wall is exactly one step of the grid (10 px) thick: let the edges of the two rooms overlap by one step |
+| Partition, extra wall | The "Wall" tool: a solid bar; stretch it to its length, across or upright |
+| Doors and windows | Door, double door, sliding door, window, passage. Put it on a wall and the wall under it is cut; its direction is "Turned" in the form |
+| Furniture | Desk, chair, bookshelf, counter, sink, stairs, lift … 22 kinds, simple plan views. They can be turned and stretched; a name, if there is one, is written below |
+
+- **What lies on top of what is fixed**: rooms at the bottom, then walls, then doors and windows, furniture on top, whatever order they were added in.
+- A room does not "hold" anything: when it is moved, the furniture in it stays. To move them together, select them together or make a group.
+- Do you keep dragging the room instead of the furniture? Add a layer in the "Layers" tab, move the furniture to it and lock the one below, where the rooms, walls and openings stay.
+- The positions are what this diagram says, so there is no "Auto layout". There is no scale on the drawing and areas are not computed; the sample uses 40 px for a metre.
+
+### Rack diagram
+
+The racks of a server room and the devices in them, from the front (`Space & equipment › Rack diagram`).
+
+| To do this | Do that |
+|---|---|
+| Rack | The "Rack" tool; its height (U) is in the form, 24 by default. Racks stand side by side on one floor, and the numbers on the left count from the bottom |
+| Place a device | The "Rack device" tool: it goes into the rack and the unit you click on. Its height (U) and its type (server, switch, patch panel, UPS …) are in the form |
+| Move a device | Drag it; or press `↑` `↓` for the next place it fits, `←` `→` for the next rack |
+| Change the order of the racks | Drag a rack, or select it and press `←` `→` |
+
+- "Position" is the lowest unit a device takes. A device without a position stands in the lowest free place.
+- **Nothing disappears for want of room**: a device whose place is taken, or that would stick out of the rack, is drawn in the nearest free place with a dashed outline; one for which the whole rack has no room is drawn below the racks.
+- The type decides the colour and the small sign on the right; you can also choose a colour of your own.
+- Positions follow from the units, so there is no "Auto layout" and nothing to stretch.

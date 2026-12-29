@@ -1,0 +1,30 @@
+{
+  "$schema": "../uml/model/uml-document.schema.json",
+  "format": "uml4agent",
+  "formatVersion": 1,
+  "meta": { "name": "What the library lends", "created": "2026-12-29T09:00:00Z", "modified": "2026-12-29T09:00:00Z" },
+  "style": { "fontSize": 12, "lineWidth": 1.5, "stroke": "--cl-text", "fill": "--cl-bg", "text": "--cl-text", "background": "--cl-bg" },
+  "model": {
+    "elements": [
+      { "id": "s_novels", "kind": "pieSlice", "name": "Novels", "value": 4120 },
+      { "id": "s_children", "kind": "pieSlice", "name": "Children's books", "value": 3380 },
+      { "id": "s_facts", "kind": "pieSlice", "name": "Non-fiction", "value": 1950 },
+      { "id": "s_comics", "kind": "pieSlice", "name": "Comics", "value": 1240 },
+      { "id": "s_audio", "kind": "pieSlice", "name": "Audio books", "value": 610 },
+      { "id": "s_games", "kind": "pieSlice", "name": "Games", "value": 270 },
+      { "id": "s_maps", "kind": "pieSlice", "name": "Maps", "value": 90 },
+      { "id": "s_tools", "kind": "pieSlice", "name": "Tools and instruments", "value": 60 }
+    ],
+    "relations": []
+  },
+  "diagrams": [
+    {
+      "id": "d_loans", "type": "pie", "name": "Loans in one year", "editable": true, "frame": { "show": true }, "chart": { "values": true },
+      "nodes": [
+        { "ref": "s_novels", "x": 0, "y": 0 }, { "ref": "s_children", "x": 0, "y": 0 }, { "ref": "s_facts", "x": 0, "y": 0 }, { "ref": "s_comics", "x": 0, "y": 0 },
+        { "ref": "s_audio", "x": 0, "y": 0 }, { "ref": "s_games", "x": 0, "y": 0 }, { "ref": "s_maps", "x": 0, "y": 0 }, { "ref": "s_tools", "x": 0, "y": 0 }
+      ],
+      "edges": []
+    }
+  ]
+}

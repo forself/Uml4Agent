@@ -30,6 +30,7 @@ function stroke(op, style, out) {
 function filled(op, style, out) {
     const fill = paintFor(op.fill, style, 'fill');
     if (fill !== 'none') out.fill = fill === '@fill' && op.fill === style.stroke ? '@stroke' : fill;
+    if (fill !== 'none' && Number.isFinite(op.fillAlpha)) out.fillAlpha = Math.min(1, Math.max(0, op.fillAlpha));
     return out;
 }
 
@@ -69,6 +70,7 @@ function stepsOf(op, ox, oy, style) {
             if (op.font?.italic) step.italic = true;
             if (op.underline) step.underline = true;
             if (op.align && op.align !== 'left') step.align = op.align;
+            if (op.rotate) step.rotate = round2(op.rotate);
             return [step];
         }
         default:
