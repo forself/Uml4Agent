@@ -1,6 +1,6 @@
 {
   "name": "uml4agent",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "UML 2.0 drawing tool built on Bricks4Agent — JSON-defined diagrams rendered on Canvas, saved as JSON.",
   "type": "module",
   "private": true,
